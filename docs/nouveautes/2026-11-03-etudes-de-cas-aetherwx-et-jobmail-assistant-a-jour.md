@@ -15,6 +15,6 @@ Chaque capture porte sa date de prise devant sa description. Celles de mai 2026 
 
 ## Hypothèses
 
-- R2 — Le bloc « Dépôt décrit : … » suit la date en tête de page ; si la règle durable de L39 impose un autre libellé ou un autre emplacement, seul ce bloc de texte change.
-- R5 — Un chiffre non relevé s'affiche comme une phrase « non relevé au … : <raison> » ; si l'on préfère retirer la phrase, seul ce texte disparaît.
+- R2 — Le bloc « Dépôt décrit : … » suit la date en tête de page ; si la règle durable de L39 impose un autre libellé ou un autre emplacement, seul ce bloc de texte change.
+- R5 — Un chiffre non relevé s'affiche comme une phrase « non relevé au … : <raison> » ; si l'on préfère retirer la phrase, seul ce texte disparaît.
 - R6 — Le cadre d'une capture en cours de chargement affiche un message ; si le navigateur montre déjà un cadre vide stable, ce texte est retiré.

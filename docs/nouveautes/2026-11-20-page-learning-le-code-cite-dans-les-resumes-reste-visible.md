@@ -10,7 +10,7 @@ captures:
 ---
 Suite de la revue de la page [Learning](/learning/), au bureau et au téléphone : cinq retouches.
 
-- **Code cité dans un résumé** : le résumé « Utilisez … en HTML » perdait les balises qu'il citait et affichait un blanc. Le texte cité reste désormais visible, en police de code ; seules les vraies balises du flux sont retirées.
+- **Code cité dans un résumé** : le résumé « Utilisez … en HTML » perdait les balises qu'il citait et affichait un blanc. Le texte cité reste désormais visible, en police de code ; seules les vraies balises du flux sont retirées.
 - **Résumés restés en anglais** : ils sont signalés comme tels, et un lecteur d'écran les prononce avec la voix anglaise, comme les titres. Les résumés traduits restent en français.
 - **Filtres et bouton « Réinitialiser »** : le pointeur de la souris prend la forme d'une main au survol, comme sur les liens.
 - **Aucun résultat** : un seul bouton « Réinitialiser » au lieu de deux libellés pour la même action ; le message y renvoie.
