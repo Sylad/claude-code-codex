@@ -1262,6 +1262,7 @@ lots:
     title: Attentes QA des pages /en/ dans docs/qa/expectations.md (bandeau « Not translated yet. », contrôle de langue unique, 404 anglaise) — proposé par la QA de L112 le 28-11
     status: done
     estimate: 1
+    delivered: { date: 2026-11-28, sha: 3663aa0e7563a8bb913484bf95ec32f44d88b257 }
     created: 2026-11-28
     started: 2026-11-28
     review: { date: 2026-11-28, verdict: "conforme (relu par le lead, lot docs + test) : sections /en/<route>/ et 404 anglaise au format des attentes, sélecteurs et textes du rendu, test l118-attendus-en", commit: a08c0c4f857408d398629648f927c14032660163 }
