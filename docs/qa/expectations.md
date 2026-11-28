@@ -51,6 +51,16 @@ Test : `tests/l35-nouveautes-a-tester.test.mjs`, `tests/l35-dernier-releve.test.
 shows: statut 404 (livré par L28) ; h1 « Cette page n'existe pas » ; un lien « Retour à l'accueil » vers /
 never: la page d'accueil servie à la place (constat du 05-10, corrigé par L28)
 
+## /en/<route>/
+Toute adresse du site existe aussi sous /en/ (L108, L112). Sur ces pages, la navigation de la règle `*` se lit en anglais : Get started, AI workshop, Theory, Ecosystem, Case studies, Guides, Resources, What's new.
+shows: statut 200 pour la jumelle /en/ de chaque page française construite ; `<html lang="en">` ; une page non traduite (absente de `TRADUITES`, frontend/src/lib/langues.mjs ; à ce jour toutes sauf /en/case-studies/cadence/) affiche le bandeau « Not translated yet. » (`[data-non-traduite]`, en tête de main) et son texte français dans `<div lang="fr">` (`[data-contenu-fr]`), canonique vers la page française ; une page traduite (/en/case-studies/cadence/) a son texte anglais, sans bandeau ; un seul contrôle de langue visible (`[data-selecteur-langue]`), dans la barre du haut à 1440 px, en tête du menu ouvert sous « Language » à 390 px (masqué hors menu), qui mène à la même adresse dans l'autre langue (/x/ ↔ /en/x/, dans les deux sens, au clic) ; liens de la barre et du pied de page sous /en/, ceux qui mènent à une page restée en français avec `hreflang="fr"`
+never: un sélecteur de langue dans main ou dans le corps d'une page ; un second contrôle de langue visible ; un lien /en/ de la barre, du pied ou du contrôle de langue en 4xx ; un lien de la barre ou du pied qui ramène hors de /en/ ; le bandeau « Not translated yet. » sur une page française ou sur une page traduite ; une page /en/ qui redirige vers la page française au lieu d'être servie
+Tests : `tests/l112-langue-globale.e2e.test.mjs`, `tests/l108-langues.e2e.test.mjs`, `tests/l111-barre-anglaise.e2e.test.mjs`, `tests/l118-attendus-en.test.mjs` (cette section). Vécu : QA de L112 (28-11), 82/82 pages conformes aux deux largeurs.
+
+## /en/<route inexistante>/
+shows: statut 404 (dist/en/404.html, servi par Cloudflare Pages sous /en/) ; `<html lang="en">` ; h1 « This page does not exist » ; un lien « Back to the home page » vers /en/ ; le contrôle de langue de la barre mène à l'accueil français /
+never: la 404 française servie sous /en/ ; la page d'accueil servie à la place
+
 ## Règle transverse — schémas
 Texte SVG ≥ 11 px à 390 px : mesuré rendu (taille de police × largeur rendue du svg ÷ largeur du viewBox), jamais lu dans le source. Tout schéma, Mermaid compris, qui ne tient pas à cette taille défile dans son cadre.
 
