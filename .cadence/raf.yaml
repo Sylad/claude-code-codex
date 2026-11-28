@@ -1265,13 +1265,14 @@ lots:
     created: 2026-11-28
   - id: L119
     title: "Légendes, suites de L117 : l'entrée Nouveautés de L117 dit que les schémas d'architecture gardent « Capture du … » alors que leurs 4 légendes n'ont pas ce préfixe (QA prod 28-11) ; vidéo « Particules vent » légendée « Capture vidéo du … » ; espace insécable avant « … » dans « Capture du … » à 390 (revue UX L117)"
-    status: doing
+    status: done
     estimate: 1
     visible: true
     created: 2026-11-28
     started: 2026-11-28
     review: { date: 2026-11-28, verdict: "conforme : entrée L117 corrigée, nature video au formateur, insécable avant « … », tests ciblés verts ; mineur : messageCapture « Capture vidéo » sans appelant en prod — bilans/2026-11-28/L119-code.md", commit: 43ae51143d263756a69a2e3d3a43825deceedd77 }
     ux: { date: 2026-11-28, verdict: "conforme : « Capture vidéo du 11 mai 2026 » fr et /en/, 1440 et 390 ; entrée L117 juste ; 16 « … » sur la ligne du mot précédent ; mineurs en note : entrée L119 « les huit images » → « les huit autres images datées » (la page en a dix) ; hors lot, entrée ancienne « Voir les SDKs sur / … » à 390 — bilans/2026-11-28/L119-ux.md" }
+    finished: 2026-11-28
 acknowledged:
   - { sha: f826a82bbee8f2dca88b22c5626e7c1ed12ab4d0, subject: "chore(L144): skill sync-site-docs retiré, remplacé par docs.articles de cadence (lot « Article <projet> à rafraîchir »)", date: 2026-10-09, reason: "retrait du skill sync-site-docs fait par la vague cadence 2026-10-09-1303 (lot du dépôt cadence, mécanisme docs.articles) ; l'id cité appartient à cadence" }
   - { sha: ce68cfd54f23613f8c1414916140292e1fb5cd2f, subject: "plan: visible: true sur les lots « Revue UX — » (règle raf check de cadence L271)", date: 2026-10-23, reason: "plan seul : pose visible: true sur les revues UX, cite un lot du dépôt cadence" }
