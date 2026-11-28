@@ -1283,6 +1283,7 @@ lots:
     status: done
     estimate: 1
     visible: true
+    delivered: { date: 2026-11-28, sha: d07adaf208c6361cb5da1674cb8757f44ce686dd }
     created: 2026-11-28
     started: 2026-11-28
     review: { date: 2026-11-28, verdict: "compliant — bilans/2026-11-28/L120-code.md ; 2 notes : espace fine sécable non couverte, le test lit aussi le code (une commande citée avec « … » le ferait échouer)", commit: f265388754b5d47b3907fa8277c7f1d36c5da916 }
