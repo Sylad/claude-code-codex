@@ -1285,6 +1285,7 @@ lots:
     visible: true
     created: 2026-11-28
     started: 2026-11-28
+    review: { date: 2026-11-28, verdict: "compliant — bilans/2026-11-28/L120-code.md ; 2 notes : espace fine sécable non couverte, le test lit aussi le code (une commande citée avec « … » le ferait échouer)", commit: f265388754b5d47b3907fa8277c7f1d36c5da916 }
 acknowledged:
   - { sha: f826a82bbee8f2dca88b22c5626e7c1ed12ab4d0, subject: "chore(L144): skill sync-site-docs retiré, remplacé par docs.articles de cadence (lot « Article <projet> à rafraîchir »)", date: 2026-10-09, reason: "retrait du skill sync-site-docs fait par la vague cadence 2026-10-09-1303 (lot du dépôt cadence, mécanisme docs.articles) ; l'id cité appartient à cadence" }
   - { sha: ce68cfd54f23613f8c1414916140292e1fb5cd2f, subject: "plan: visible: true sur les lots « Revue UX — » (règle raf check de cadence L271)", date: 2026-10-23, reason: "plan seul : pose visible: true sur les revues UX, cite un lot du dépôt cadence" }
