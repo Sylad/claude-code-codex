@@ -1,10 +1,25 @@
 {
   "project": "claude-code-codex",
-  "generated": "2026-11-28 17:10",
+  "generated": "2026-11-28 17:57",
   "entries": [
     {
+      "slug": "2026-11-28-la-video-des-particules-est-legendee-capture-video-du",
+      "title": "La vidéo des particules de vent est légendée « Capture vidéo du … »",
+      "date": "2026-11-28",
+      "lots": [
+        "L119"
+      ],
+      "captures": [
+        "captures/L119-legende-video-390.png"
+      ],
+      "alts": [
+        "Sur un téléphone de 390 px, la vidéo des particules de vent sur la carte, suivie de sa légende qui commence par Capture vidéo du 11 mai 2026"
+      ],
+      "html": "<p>Sur l'étude maritime-atlas, la vidéo « Particules vent » est un enregistrement d'écran : sa légende commence désormais par « Capture vidéo du 11 mai 2026 », et non plus par « Capture du … ». Les huit images de la page gardent « Capture du … ».</p>\n<ul><li><strong>Nouveauté du même jour corrigée</strong> : celle sur les légendes « Photo du … » dit maintenant précisément quelles légendes gardent « Capture du … » (les captures de la carte et les deux schémas de l'étude maritime-atlas) ; les schémas de l'étude AetherWX, qui ne sont pas datés, n'ont pas de mot de tête.</li><li><strong>Sur téléphone</strong>, dans ces deux nouveautés, « … » reste sur la même ligne que le mot qui le précède.</li></ul>"
+    },
+    {
       "slug": "2026-11-28-une-photo-est-legendee-photo-du-plus-capture-du",
-      "title": "Une photo est légendée « Photo du … », et non plus « Capture du … »",
+      "title": "Une photo est légendée « Photo du … », et non plus « Capture du … »",
       "date": "2026-11-28",
       "lots": [
         "L117"
@@ -15,7 +30,7 @@
       "alts": [
         "Sur un téléphone de 390 px, la photo de la tour Big-Blue dans la pénombre, suivie de sa légende qui commence par Photo du 31 octobre 2026"
       ],
-      "html": "<p>Sur les études de cas, la légende d'une image dit maintenant ce qu'elle est : « Photo du … » pour une photographie, « Capture du … » pour une capture d'écran ou un schéma.</p>\n<ul><li><strong>Étude AetherWX</strong> : la photo de la tour Big-Blue est légendée « Photo du 31 octobre 2026 », à l'adresse française comme à l'adresse anglaise, où la page reste en français.</li><li><strong>Les captures ne changent pas</strong> : celles de la carte et les schémas d'architecture gardent « Capture du … ».</li><li><strong>En anglais</strong>, quand une étude sera traduite, ces légendes diront « Photo from … » et « Screenshot from … ».</li></ul>"
+      "html": "<p>Sur les études de cas, la légende d'une image dit maintenant ce qu'elle est : « Photo du … » pour une photographie, « Capture du … » pour une capture d'écran ou un schéma.</p>\n<ul><li><strong>Étude AetherWX</strong> : la photo de la tour Big-Blue est légendée « Photo du 31 octobre 2026 », à l'adresse française comme à l'adresse anglaise, où la page reste en français.</li><li><strong>Les captures ne changent pas</strong> : sur l'étude maritime-atlas, les captures de la carte et les deux schémas d'architecture gardent « Capture du … ». Les schémas de l'étude AetherWX ne sont pas datés : leur légende reste sans mot de tête.</li><li><strong>En anglais</strong>, quand une étude sera traduite, ces légendes diront « Photo from … » et « Screenshot from … ».</li></ul>"
     },
     {
       "slug": "2026-11-28-un-seul-choix-de-langue-dans-la-barre-pour-tout-le-site",

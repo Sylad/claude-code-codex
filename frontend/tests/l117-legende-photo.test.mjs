@@ -13,7 +13,7 @@ const nb = (s) => s.replace(/[\u00a0\u202f]/g, ' ');
 const D = 'Une description.';
 
 test('L117 — formateur : « Photo du » pour une photo, « Capture du » pour une capture, en français', () => {
-  assert.deepEqual(NATURES, ['capture', 'photo']);
+  assert.deepEqual(NATURES, ['capture', 'photo', 'video']);
   assert.equal(nb(legendeCapture({ date: '2026-10-31', nature: 'photo', description: D })), `Photo du 31 octobre 2026 — ${D}`);
   assert.equal(nb(legendeCapture({ date: '2026-10-31', nature: 'capture', description: D })), `Capture du 31 octobre 2026 — ${D}`);
   assert.equal(nb(legendeCapture({ date: '2026-05-11', nature: 'capture', carte2d: true, description: D, langue: 'fr' })),
@@ -85,6 +85,7 @@ for (const [langue, prefixe] of [['fr', ''], ['en', '/en']]) {
     const ma = readFileSync(join(DIST, prefixe, 'case-studies/maritime-atlas/index.html'), 'utf8');
     const legs = [...ma.matchAll(/data-testid="legende-capture"[^>]*>([\s\S]*?)<\/figcaption>/g)].map((m) => texte(m[1]));
     assert.equal(legs.length, 9);
-    for (const l of legs) assert.match(l, /^Capture du /, l.slice(0, 60));
+    // L119 : la vidéo des particules est légendée « Capture vidéo du », les 8 images « Capture du »
+    for (const l of legs) assert.match(l, /Particules vent/.test(l) ? /^Capture vidéo du / : /^Capture du /, l.slice(0, 60));
   });
 }

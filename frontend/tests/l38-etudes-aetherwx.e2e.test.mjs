@@ -96,7 +96,7 @@ test('R3 — aucun chiffre de l\'état réel (pods, lignes, scripts) sans date d
   }
 });
 
-test('R4 — chaque image des études touchées a une légende « Capture du <date> — <description existante> » (« Photo du » pour une photo, L117)', () => {
+test('R4 — chaque image des études touchées a une légende « Capture du <date> — <description existante> » (« Photo du » pour une photo, L117 ; « Capture vidéo du » pour un enregistrement d’écran, L119)', () => {
   const attendues = ['Navires AIS live (2500+ positions)', 'SST (température de surface de la mer)', 'Vent (GFS)', 'Vagues — NOAA WaveWatch III',
     'Radar pluie (RainViewer', 'Alerts engine', 'Particules vent style windy.com'];
   for (const e of Object.keys(ETUDES)) {
@@ -104,7 +104,7 @@ test('R4 — chaque image des études touchées a une légende « Capture du <da
     const legendes = figures.map((f) => marques(f, 'legende-capture')[0]);
     legendes.forEach((l, i) => {
       assert.ok(l, `${e} : figure ${i} légendée`);
-      assert.match(l, new RegExp(`^(?:Capture|Photo) du ${DATE}(?: \\(carte 2D, avant le globe\\))? — \\S`), `${e} : « ${l.slice(0, 60)} »`);
+      assert.match(l, new RegExp(`^(?:Capture|Photo|Capture vidéo) du ${DATE}(?: \\(carte 2D, avant le globe\\))? — \\S`), `${e} : « ${l.slice(0, 60)} »`);
     });
     if (e === 'maritime-atlas') {
       assert.equal(legendes.length, attendues.length + 2);
@@ -113,7 +113,9 @@ test('R4 — chaque image des études touchées a une légende « Capture du <da
       assert.match(legendes[7], /^Capture du 17 septembre 2026 — État de la prod dark-blue au 17 septembre 2026\./);
       assert.match(legendes[8], /^Capture du 17 septembre 2026 — La chaîne de livraison/);
       // fichiers d'origine du 11 mai 2026 : la légende le dit
-      for (const l of legendes.slice(0, 7)) assert.match(l, /^Capture du 11 mai 2026 \(carte 2D, avant le globe\) — /);
+      for (const l of legendes.slice(0, 6)) assert.match(l, /^Capture du 11 mai 2026 \(carte 2D, avant le globe\) — /);
+      // la vidéo des particules est un enregistrement d'écran (L119)
+      assert.match(legendes[6], /^Capture vidéo du 11 mai 2026 \(carte 2D, avant le globe\) — Particules vent/);
       assert.equal(legendes[0], 'Capture du 11 mai 2026 (carte 2D, avant le globe) — Navires AIS live (2500+ positions) + trajets daily agrégés. Chaque couleur = catégorie de bateau (cargo bleu, tanker rose, pêche jaune, passenger vert).');
     }
   }

@@ -31,24 +31,26 @@ export const MENTION_CARTE_2D_EN = '2D map, before the globe';
 /**
  * L117 — nature d'une image, DÉCLARÉE par qui la pose (jamais devinée du nom de fichier) :
  * `capture` pour une capture d'écran (ou l'image d'un écran, d'un diagramme rendu), `photo` pour une
- * photographie. Le mot de tête de la légende en dépend, dans chaque langue.
+ * photographie, `video` (L119) pour un enregistrement d'écran. Le mot de tête de la légende en dépend,
+ * dans chaque langue.
  */
-export const NATURES = /** @type {const} */ (['capture', 'photo']);
+export const NATURES = /** @type {const} */ (['capture', 'photo', 'video']);
 const TETE = {
-  fr: { capture: 'Capture du', photo: 'Photo du' },
-  en: { capture: 'Screenshot from', photo: 'Photo from' },
+  fr: { capture: 'Capture du', photo: 'Photo du', video: 'Capture vidéo du' },
+  en: { capture: 'Screenshot from', photo: 'Photo from', video: 'Screen recording from' },
 };
 
 /**
  * Légende d'une image datée : « Capture du <date> [(carte 2D, avant le globe)] — <description> » pour une
- * capture d'écran, « Photo du <date> — <description> » pour une photo ; sous une page traduite en anglais,
- * « Screenshot from <date> [(2D map, before the globe)] — … » ou « Photo from <date> — … ».
+ * capture d'écran, « Capture vidéo du <date> [(…)] — … » pour un enregistrement d'écran, « Photo du <date> —
+ * <description> » pour une photo ; sous une page traduite en anglais, « Screenshot from <date> [(2D map, before
+ * the globe)] — … », « Screen recording from … » ou « Photo from <date> — … ».
  * `nature` est obligatoire : une image sans nature déclarée fait échouer le build.
- * @param {{date: string, description: string, carte2d?: boolean, nature: 'capture'|'photo', langue?: 'fr'|'en'}} p
+ * @param {{date: string, description: string, carte2d?: boolean, nature: 'capture'|'photo'|'video', langue?: 'fr'|'en'}} p
  */
 export function legendeCapture({ date, description, carte2d, nature, langue = 'fr' }) {
   if (typeof description !== 'string' || !description.trim()) throw new Error('légende : description absente');
-  if (!NATURES.includes(nature)) throw new Error(`légende : nature ${JSON.stringify(nature)} (attendu « capture » ou « photo »)`);
+  if (!NATURES.includes(nature)) throw new Error(`légende : nature ${JSON.stringify(nature)} (attendu « capture », « photo » ou « video »)`);
   if (!(langue in TETE)) throw new Error(`légende : langue ${JSON.stringify(langue)}`);
   if (nature === 'photo' && carte2d) throw new Error('légende : une photo ne montre pas la carte 2D');
   const en = langue === 'en';
@@ -71,12 +73,14 @@ export function chiffreDate({ valeur, unite, libelleAbsent, date, source, pourqu
   return `${libelleAbsent} non relevé au ${quand} : ${pourquoi.trim()}. Il sera ajouté à la prochaine mise à jour.`;
 }
 
+const MOT_MESSAGE = { capture: 'Capture', photo: 'Photo', video: 'Capture vidéo' };
+
 /** Messages d'une capture (ou d'une photo, L117) en cours de chargement et en échec (R6, R7). */
 export function messageCapture(nom, nature = 'capture') {
   if (typeof nom !== 'string' || !nom.trim()) throw new Error('capture : nom absent');
   if (!NATURES.includes(nature)) throw new Error(`capture : nature ${JSON.stringify(nature)}`);
   const n = nom.trim();
-  const mot = nature === 'photo' ? 'Photo' : 'Capture';
+  const mot = MOT_MESSAGE[nature];
   return {
     chargement: `${mot} « ${n} » en cours de chargement. Elle apparaît dans un instant.`,
     erreur: `${mot} « ${n} » indisponible : le fichier n'a pas pu être chargé. Recharge la page pour la réafficher ; sa description reste lisible dans la légende ci-dessous.`,
