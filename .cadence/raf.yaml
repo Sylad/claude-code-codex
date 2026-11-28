@@ -1260,9 +1260,10 @@ lots:
     finished: 2026-11-28
   - id: L118
     title: Attentes QA des pages /en/ dans docs/qa/expectations.md (bandeau « Not translated yet. », contrôle de langue unique, 404 anglaise) — proposé par la QA de L112 le 28-11
-    status: todo
+    status: doing
     estimate: 1
     created: 2026-11-28
+    started: 2026-11-28
   - id: L119
     title: "Légendes, suites de L117 : l'entrée Nouveautés de L117 dit que les schémas d'architecture gardent « Capture du … » alors que leurs 4 légendes n'ont pas ce préfixe (QA prod 28-11) ; vidéo « Particules vent » légendée « Capture vidéo du … » ; espace insécable avant « … » dans « Capture du … » à 390 (revue UX L117)"
     status: done
