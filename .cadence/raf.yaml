@@ -1268,6 +1268,7 @@ lots:
     status: done
     estimate: 1
     visible: true
+    delivered: { date: 2026-11-28, sha: 8acdc1287204da60b043dccc8bccbdc083c49d36 }
     created: 2026-11-28
     started: 2026-11-28
     review: { date: 2026-11-28, verdict: "conforme : entrée L117 corrigée, nature video au formateur, insécable avant « … », tests ciblés verts ; mineur : messageCapture « Capture vidéo » sans appelant en prod — bilans/2026-11-28/L119-code.md", commit: 43ae51143d263756a69a2e3d3a43825deceedd77 }
