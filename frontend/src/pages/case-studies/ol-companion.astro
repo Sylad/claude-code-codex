@@ -19,7 +19,7 @@ import CaseStudySection from "@/components/site/CaseStudySection.astro";
 
   <section class="mx-auto max-w-3xl px-borne-5 sm:px-8 py-12">
     <div class="space-y-12">
-      <EtudeFraicheur depots={[{ nom: "Sylad/ol-companion", href: "https://github.com/Sylad/ol-companion" }]} date="2026-11-22">État relu d'après son README, ses Nouveautés et son plan.</EtudeFraicheur>
+      <EtudeFraicheur depots={[{ nom: "Sylad/ol-companion", href: "https://github.com/Sylad/ol-companion" }]} date="2026-11-30">État relu d'après son README, ses Nouveautés et son plan le 22 novembre 2026 ; complété le 30 novembre par les livraisons de fin novembre (prochain adversaire au classement, marqueurs de la carte, compositions, Mes carrières).</EtudeFraicheur>
 
       <CaseStudySection eyebrow="Pourquoi cette app">
         <p>
@@ -64,7 +64,7 @@ import CaseStudySection from "@/components/site/CaseStudySection.astro";
 
   subgraph EXT["Sources externes"]
     s365["365scores (LIGUE1=35, OL=465) — classement, saison, live, brackets, shot chart"]
-    fdo["football-data.org (teamId=523, compId=2015) — heures des coups d'envoi, .ics, « Ce que ça change »"]
+    fdo["football-data.org (teamId=523, compId=2015) — heures des coups d'envoi, .ics, « Ce que ça change », prochains adversaires"]
     wiki["Wikipedia FR"]
   end
 
@@ -236,7 +236,7 @@ import CaseStudySection from "@/components/site/CaseStudySection.astro";
 
       <CaseStudySection eyebrow="Depuis mai 2026 · carte L1, Équipe de France, accessibilité">
         <p>
-          Les 18 clubs de la <strong>carte Ligue 1</strong> ont une zone cliquable de 24 × 24 px,
+          Les 18 clubs de la <strong>carte Ligue 1</strong> ont une zone cliquable d'au moins 24 × 24 px,
           une fiche qui est un vrai dialogue (focus à l'ouverture, Échap pour fermer) et un motif
           blanc par moitié de marqueur (aplat = victoire, barre = nul, oblique = défaite) pour que
           la couleur ne porte jamais seule le résultat. La page <strong>Équipe de France</strong>
@@ -288,7 +288,7 @@ import CaseStudySection from "@/components/site/CaseStudySection.astro";
         <p>
           <strong>Sources citées</strong>. La mention qu'exige football-data.org (« Football data provided
           by the Football-Data.org API ») s'affiche là où ses données apparaissent : accueil, calendrier,
-          carte, page d'un match de Ligue 1 (à venir, ou terminé sous « Ce que ça change ») et À propos. Le bloc « Joueurs en vue » écrit enfin ce
+          carte, classement (prochains adversaires), page d'un match de Ligue 1 (à venir, ou terminé sous « Ce que ça change ») et À propos. Le bloc « Joueurs en vue » écrit enfin ce
           que compte chaque chiffre de 365scores (« Tacles gagnés par match : 0,1 » au lieu de « Tacles :
           0,1 ») et n'affiche plus un chiffre dont le sens n'est pas établi.
         </p>
@@ -297,8 +297,9 @@ import CaseStudySection from "@/components/site/CaseStudySection.astro";
           12 px mesuré dans Chromium sur toutes les pages à 390 et 1 440 px ; quand le serveur ne répond
           plus, l'accueil n'affiche qu'un « Réessayer » qui relance tout ; au téléphone, la barre du bas
           nomme la page ouverte sous « Plus » et la pastille du direct montre le score et la minute ; les
-          lignes d'une formation tiennent chacune sur une ligne, les noms trop larges se coupant en
-          syllabes en dernier recours.
+          lignes d'une formation tiennent chacune sur une ligne : un nom long prend un peu plus de place et
+          ses voisins en cèdent, et si la ligne ne tient vraiment pas, le nom le plus long passe sur deux
+          lignes, coupé entre deux syllabes avec un trait d'union.
         </p>
       <figure class="my-6">
         <img src="/case-studies/ol-companion/03-abonnement-calendrier.png" alt="Page Calendrier à 1440 px : panneau S'abonner ouvert avec les liens Apple Calendrier, Outlook et Google Agenda, l'adresse à copier et la mention de football-data.org" class="rounded-lg border border-white/10" loading="lazy" />
@@ -312,6 +313,45 @@ import CaseStudySection from "@/components/site/CaseStudySection.astro";
           « Ce que ça change » (L265) dans la carte Dernier résultat de l'accueil. Capture du 20 novembre 2026.
         </figcaption>
       </figure>
+      </CaseStudySection>
+
+      <CaseStudySection eyebrow="Fin novembre 2026 · prochain adversaire, carte plus lisible, Mes carrières">
+        <ul class="space-y-2.5 leading-relaxed">
+          <li class="flex gap-3">
+            <span class="mt-2 inline-block w-1 h-1 rounded-full bg-claude shrink-0"></span>
+            <span><strong>Le prochain adversaire au classement</strong> : le classement de Ligue 1 montre
+            le prochain adversaire en championnat de chaque club — son écusson, son nom court sur grand
+            écran, et « Dom. » ou « Ext. » selon que le club reçoit ou se déplace. Un toucher ou la touche
+            Entrée sur la case ouvre une bulle avec le nom complet, la journée, la date et l'heure du
+            match ; Échap la ferme. Sur téléphone, la bascule « Bilan | Proch. » au-dessus du tableau
+            remplace les colonnes G, N et P par celle du prochain adversaire. Une case vide dit toujours
+            pourquoi : trêve, saison terminée, match reporté ou données indisponibles. Les matchs viennent
+            de football-data.org.</span>
+          </li>
+          <li class="flex gap-3">
+            <span class="mt-2 inline-block w-1 h-1 rounded-full bg-claude shrink-0"></span>
+            <span><strong>Une carte Ligue 1 plus lisible</strong> : les ronds des clubs passent à 22 pixels
+            au lieu de 14, et 26 au lieu de 18 pour Lyon, sans que deux voisins se chevauchent. La zone
+            qu'on peut toucher va jusqu'à 44 pixels dès que les voisins en laissent la place ; les clubs
+            très proches gardent au moins 24 pixels, sans déborder sur le voisin. Chaque rond a un
+            contour double, un anneau sombre à l'extérieur et un anneau clair à l'intérieur, pour se
+            détacher du fond clair d'OpenStreetMap comme du fond sombre ; le gris du nul est plus foncé et
+            le rouge de la défaite un peu plus profond. La légende sous la carte montre les mêmes ronds,
+            à leur taille et aux mêmes couleurs.</span>
+          </li>
+          <li class="flex gap-3">
+            <span class="mt-2 inline-block w-1 h-1 rounded-full bg-claude shrink-0"></span>
+            <span><strong>FC Noobz : mes carrières Football Manager</strong> : la tuile « Mes carrières »
+            remplace « Palmarès virtuel » et mène à une page qui suivra, pour chaque édition de Football
+            Manager, les clubs dirigés : chaque saison avec sa division, sa place et les titres gagnés, la
+            saison en cours signalée comme telle. Au 30 novembre, aucune carrière n'est encore importée,
+            et la page le dit : elles apparaîtront après le prochain import, relevé depuis les sauvegardes
+            du jeu ou saisie à la main ; une ligne en bas de page dira la date du relevé et la provenance
+            des saisons. Ce sont des parties de jeu vidéo, pas de vrais matchs, et la page le rappelle. Sur
+            téléphone, une saison se lit en deux lignes, l'année et la place d'abord, la division dessous ;
+            après un échec de chargement, « Réessayer » ne fait plus perdre sa place au clavier.</span>
+          </li>
+        </ul>
       </CaseStudySection>
 
       <article class="space-y-4 pt-2">
@@ -336,7 +376,7 @@ import CaseStudySection from "@/components/site/CaseStudySection.astro";
             </li>
             <li>
               <strong class="text-ink">Sources</strong> · 365scores (classement, forme, calendrier de la saison, brackets,
-              shot chart) · football-data.org (heures des coups d'envoi, abonnement <code>.ics</code>, « Ce que ça change ») · Wikipedia FR via
+              shot chart) · football-data.org (heures des coups d'envoi, abonnement <code>.ics</code>, « Ce que ça change », prochains adversaires du classement) · Wikipedia FR via
               <code class="font-mono text-claude-soft text-[0.9em] px-1 py-0.5 rounded bg-white/5">/api/wiki-image</code>
               · CDN 365scores pour logos clubs.
             </li>

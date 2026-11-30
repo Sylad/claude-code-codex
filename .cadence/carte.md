@@ -159,3 +159,10 @@
   rafraîchissement partiel ne réécrit que ce que ses livraisons rendent faux ou incomplet ; les montées de version
   livrées entre-temps (React, Vite, Tailwind, SDK, NestJS, Node) ne sont pas reprises (hors du lot). Test :
   `tests/l205-finance-tracker-titulaire-comparaison.e2e.test.mjs` (lit `dist`).
+- L271 ol-companion (30-11) : `/case-studies/ol-companion/` gagne la section « Fin novembre 2026 · prochain adversaire,
+  carte plus lisible, Mes carrières » (colonne du prochain adversaire L273, marqueurs de la carte L272 et L275, page
+  FC Noobz « Mes carrières » L121), d'après les Nouveautés d'ol-companion ; les shas cités par la demande (b216fa2,
+  96e906a, 4c91424) sont des commits de plan. Corrigés en place : zone cliquable « d'au moins 24 × 24 px », phrase des
+  compositions (L269), football-data dans le schéma, les sources et « Sources citées » (classement). Date : 30 novembre ;
+  la note garde le relevé du 22 novembre (≈ 1 950 cas de test) tel quel. Test :
+  `tests/l271-ol-companion-carrieres-classement.e2e.test.mjs` (lit `dist`, balises retirées sans expression régulière).
