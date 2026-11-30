@@ -10,7 +10,8 @@ import { DIST } from './lib/e2e-dist.mjs';
 import { apps } from '../src/data/apps.ts';
 
 const html = (p) => readFileSync(join(DIST, p, 'index.html'), 'utf8');
-const sansBalises = (h) => h.replace(/<[^>]+>/g, ' ').replace(/&amp;/g, '&').replace(/&#39;/g, "'")
+// Balises retirées par un parcours linéaire (une expression `<[^>]+>` est super-linéaire : sonarjs).
+const sansBalises = (h) => h.split('<').map((m, i) => (i === 0 ? m : ' ' + m.slice(m.indexOf('>') + 1))).join('').replace(/&amp;/g, '&').replace(/&#39;/g, "'")
   .replace(/&nbsp;| | /g, ' ').replace(/\s+/g, ' ').trim();
 const texte = (p) => sansBalises(html(p));
 
@@ -53,8 +54,8 @@ test('R2 — toute étude datée cite aussi ses dépôts, et inversement', () =>
 });
 
 test('R3 — les études relues le 17 novembre 2026 portent leur date de dernière mise à jour', () => {
-  // evatosorus rafraîchie le 22 novembre 2026 par L41 (plan d'evatosorus).
-  const DATES = { 'avatar-pandora': '17 novembre 2026', evatosorus: '22 novembre 2026', 'claude-code-codex': '17 novembre 2026' };
+  // evatosorus rafraîchie le 22 novembre 2026 par L41 (plan d'evatosorus) ; avatar-pandora complétée le 30 novembre 2026 par L41 (plan d'avatar-pandora).
+  const DATES = { 'avatar-pandora': '30 novembre 2026', evatosorus: '22 novembre 2026', 'claude-code-codex': '17 novembre 2026' };
   for (const [p, jour] of Object.entries(DATES)) {
     const d = parTestId(html(`case-studies/${p}`), 'date-maj');
     assert.equal(d.texte, `Mis à jour le ${jour}`, p);
@@ -68,7 +69,7 @@ test('R4 — avatar-pandora : Astro 7, aucun backend ni proxy d\'images, nouvell
   assert.match(t, /avatar-pandora-12q\.pages\.dev/);
   assert.doesNotMatch(t, /eywa-eywa\.pages\.dev|http:\/\/nas|port 3003/);
   assert.match(t, /1er octobre 2026/);
-  assert.match(t, /Aucune image tierce/);
+  assert.match(t, /© 20th Century Studios/); // L41 avatar-pandora : images officielles des films depuis le 20-11
   assert.doesNotMatch(t, /· GSAP ·|GSAP — transitions/);
 });
 

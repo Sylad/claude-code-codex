@@ -8,22 +8,24 @@ import EtudeFraicheur from "@/components/site/EtudeFraicheur.astro";
 
 // L39 — état relu le 17 novembre 2026 dans le dépôt avatar-pandora : README, CLAUDE.md, HOW-IT-WORKS.md,
 // historique git, frontend/package.json, frontend/dist (81 pages HTML).
-const DATE_ETUDE = "2026-11-17";
+// L41 avatar-pandora — complété le 30 novembre 2026 d'après les livraisons notées sur L41 depuis le 27 octobre
+// (Nouveautés docs/nouveautes/, README et plan d'avatar-pandora) : images, « Pandora vivante », texte agrandi.
+const DATE_ETUDE = "2026-11-30";
 ---
 
 <BaseLayout
   title="Case study · avatar-pandora (Eywa)"
-  description="Eywa, codex Avatar / Pandora offert à une proche : atmosphère temps-driven, particules WebGL, Astro 7 statique pur sur Cloudflare Pages, sans backend ni image tierce. Codé en pair-programming avec Claude Code, relu avec Codex."
+  description="Eywa, codex Avatar / Pandora offert à une proche : atmosphère temps-driven, particules WebGL, Astro 7 statique pur sur Cloudflare Pages, sans backend, images des films créditées. Codé en pair-programming avec Claude Code, relu avec Codex."
 >
   <PageHero
     eyebrow="Case study · avatar-pandora"
     title="Eywa — un codex Pandora à offrir"
-    intro="Un codex Avatar offert à une proche, fan absolue des schtroumpfs géants à trois mètres de haut. Moi je trouve ça moyen, mais bon — l'occasion d'apprendre Astro, React Three Fiber et les shaders en codant avec Claude Code. Zéro ligne écrite à la main. Depuis octobre 2026, le site est 100 % statique : plus de backend, plus d'image tierce."
+    intro="Un codex Avatar offert à une proche, fan absolue des schtroumpfs géants à trois mètres de haut. Moi je trouve ça moyen, mais bon — l'occasion d'apprendre Astro, React Three Fiber et les shaders en codant avec Claude Code. Zéro ligne écrite à la main. Depuis octobre 2026, le site est 100 % statique : plus de backend. Depuis novembre, le codex montre les images officielles des films, créditées."
   />
 
   <section class="mx-auto max-w-3xl px-borne-5 sm:px-8 py-12">
     <div class="space-y-12">
-      <EtudeFraicheur depots={["avatar-pandora"]} date={DATE_ETUDE} />
+      <EtudeFraicheur depots={["avatar-pandora"]} date={DATE_ETUDE}>État relu le 17 novembre 2026 ; complété le 30 novembre par les livraisons de fin octobre à fin novembre (images des films, Pandora vivante, texte agrandi).</EtudeFraicheur>
 
       <CaseStudySection eyebrow="Le pitch">
         <p>
@@ -97,9 +99,9 @@ const DATE_ETUDE = "2026-11-17";
           d'images vers Avatar Fandom et Wikipédia, et une copie du site
           tournait sur un NAS pour la validation. Fandom a commencé à répondre
           par un défi anti-robot ; plutôt que de le contourner, on a tout
-          retiré : proxy, Function, backend et copie sur NAS. Les fiches sans
-          illustration propre affichent un visuel par défaut aux couleurs
-          d'Eywa.
+          retiré : proxy, Function, backend et copie sur NAS. Les images
+          que montre aujourd'hui le codex sont des fichiers WebP du dépôt,
+          servis avec le site (voir plus bas, « Fin novembre 2026 »).
         </p>
       </CaseStudySection>
 
@@ -162,7 +164,7 @@ const DATE_ETUDE = "2026-11-17";
             <span
               ><strong>Bouton pause partout</strong> (WCAG 2.2.2) : sur l'accueil
               et sur chaque page du codex, il fige images, particules et
-              animations de fond ; le choix est mémorisé, et le bouton disparaît
+              animations de fond, y compris les effets ajoutés en novembre ; le choix est mémorisé, et le bouton disparaît
               quand le système demande un mouvement réduit (le hook
               <code>useReducedMotion</code> coupe alors l'ambiance).</span
             >
@@ -176,7 +178,9 @@ const DATE_ETUDE = "2026-11-17";
               en pourcentage (suit le réglage du navigateur), titres de fiche
               fluides sur la largeur de la colonne, points de rupture en rem.
               Testé sur les 81 pages, police de 16 à 32 px, largeurs de 320 à
-              480 px : ni défilement horizontal ni texte coupé.</span
+              480 px : ni défilement horizontal ni texte coupé. Fin novembre,
+              le menu, les cartes et la coupure des mots ont suivi (voir plus
+              bas).</span
             >
           </li>
           <li class="flex gap-3">
@@ -196,10 +200,70 @@ const DATE_ETUDE = "2026-11-17";
               class="mt-2 inline-block w-1 h-1 rounded-full bg-claude shrink-0"
             ></span>
             <span
-              ><strong>Aucune image tierce</strong> : ni capture des films, ni
-              image de wiki. Code sous licence MIT, textes du codex sous CC
+              ><strong>Images créditées, licences séparées</strong> : images
+              officielles des films avec « © 20th Century Studios », aucune
+              image de wiki ni de fan, pages non indexées par les moteurs de
+              recherche. Code sous licence MIT, textes du codex sous CC
               BY-NC-SA 4.0, univers Avatar non couvert par ces licences.</span
             >
+          </li>
+        </ul>
+      </CaseStudySection>
+
+      <CaseStudySection eyebrow="Fin novembre 2026 · images des films, Pandora vivante, texte agrandi">
+        <ul class="space-y-2.5 leading-relaxed">
+          <li class="flex gap-3">
+            <span class="mt-2 inline-block w-1 h-1 rounded-full bg-claude shrink-0"></span>
+            <span><strong>Chaque fiche a son image</strong> : jusqu'au 19 novembre, presque toutes les
+            fiches partageaient le même visuel par défaut. Un premier passage a donné leur image à
+            67 fiches, générées en local et regardées une à une — mais une créature mal dessinée devenait
+            son paysage, un personnage devenait un objet. Dès le lendemain, le codex est passé aux
+            images officielles des films : le bestiaire d'abord, puis les personnages, les engins de la
+            RDA, les lieux, les clans et la flore. Le crédit « © 20th Century Studios » est écrit sous
+            chaque image et sous chaque liste, la page À propos dit d'où elles viennent, et chaque fiche
+            renvoie vers sa fiche officielle sur Pandorapedia quand elle existe. Seules quatre ambiances
+            sans sujet précis des films gardent une illustration générée en local avec Stable Diffusion
+            XL. Pas d'image plutôt qu'une image fausse : le glow snake et la vallée Mo'ara gardent le
+            visuel aux couleurs d'Eywa, faute d'image officielle sûre. Aucune image de wiki ni de fan,
+            aucune image générée d'une créature, d'un personnage ou d'un lieu nommé des films.</span>
+          </li>
+          <li class="flex gap-3">
+            <span class="mt-2 inline-block w-1 h-1 rounded-full bg-claude shrink-0"></span>
+            <span><strong>Pandora vivante</strong> : cinq effets, essayés sur un prototype en octobre et tous
+            retenus. Une mousse lumineuse s'allume autour du doigt ou de la souris, sur l'accueil et le
+            codex : la tache née d'un passage de souris s'éteint en trois secondes, celle d'un toucher
+            un peu plus lentement — toujours autour des mots, jamais dessous. Dans
+            les listes, chaque carte dort dans la pénombre et s'éveille au survol, au toucher ou à la
+            touche Tab : liseré qui pulse, image qui s'éclaire, spores lumineuses qui montent. De temps
+            en temps, un ikran traverse les bandeaux des sections Pandora et Bestiaire ; un toucher en
+            appelle un. Le ciel suit l'heure locale du visiteur : forêt en pleine lumière l'après-midi,
+            crépuscule, puis nuit où la forêt luit, avec un petit rond qui propose « Selon ton heure »,
+            « Jour » ou « Nuit ». Sur les fiches de l'océan — les Metkayina, La Voie de l'eau, le
+            Tulkun, l'Akula et Payakan — l'eau du bandeau ondule sous le doigt, et le bouton
+            « Agrandir » ouvre alors l'image en grand. Pour tous ces effets, le bouton de pause les fige,
+            et un appareil qui demande de réduire les animations n'en voit aucun bouger. Le menu du codex,
+            lui, repose désormais sur une bande de nuit à peine transparente : le pollen passe derrière
+            sans rendre un lien illisible.</span>
+          </li>
+          <li class="flex gap-3">
+            <span class="mt-2 inline-block w-1 h-1 rounded-full bg-claude shrink-0"></span>
+            <span><strong>Le texte agrandi</strong> : sur un écran d'ordinateur, dès que le menu
+            du codex prendrait trop de place, il se range derrière le bouton menu, comme au téléphone. Les
+            cartes du codex se rangent en moins de colonnes pour que leurs titres se lisent mot par mot.
+            Partout, un mot passe d'abord entier à la ligne et ne se coupe qu'entre deux syllabes, avec un
+            trait, s'il est plus large que la ligne ; les noms des personnages ne sont jamais coupés, et
+            les titres anglais des vidéos se coupent à l'anglaise. Les descriptions des vidéos se lisent
+            en entier, au lieu de s'arrêter au bout de trois lignes.</span>
+          </li>
+          <li class="flex gap-3">
+            <span class="mt-2 inline-block w-1 h-1 rounded-full bg-claude shrink-0"></span>
+            <span><strong>Parcourir le codex</strong> : fin octobre, les revues UX section par section
+            ont remplacé le « ← retour » des fiches par un lien qui dit où il mène (« ← Tous les engins »,
+            « ← Tout le bestiaire »…), haut d'au moins 44 px ; les pages Langue, Vidéos et À propos
+            annoncent leurs liens vers un nouvel onglet et leurs passages en Na'vi ou en anglais aux
+            lecteurs d'écran. Le 17 novembre, les fiches ont enfin des paragraphes espacés et des
+            intertitres mis en forme, et une carte touchée ouvre sa fiche tout de
+            suite, au lieu de 1,6 s d'attente.</span>
           </li>
         </ul>
       </CaseStudySection>

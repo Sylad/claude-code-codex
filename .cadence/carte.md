@@ -166,3 +166,11 @@
   compositions (L269), football-data dans le schéma, les sources et « Sources citées » (classement). Date : 30 novembre ;
   la note garde le relevé du 22 novembre (≈ 1 950 cas de test) tel quel. Test :
   `tests/l271-ol-companion-carrieres-classement.e2e.test.mjs` (lit `dist`, balises retirées sans expression régulière).
+- L41 avatar-pandora (30-11) : `/case-studies/avatar-pandora/` gagne la section « Fin novembre 2026 · images des films,
+  Pandora vivante, texte agrandi » (quatre puces par thème : images L17 puis L63/L64, effets L32 à L36 et menu L67,
+  texte agrandi L69/L70/L73/L74/L78 et vidéos L47, parcours du codex : retours de fiche d'octobre, L29, L30), d'après
+  les Nouveautés, le README et le plan d'avatar-pandora. Corrigé en place : « Aucune image tierce » (faux depuis L63/L64,
+  20-11) dans le héros, la description, l'Architecture et les détails techniques. Date : 30 novembre ; le relevé du
+  17 novembre (81 pages) reste daté. Les shas notés sur L41 qui sont des commits de plan (e424b70, 32993b0) ont été
+  lus par leur lot (L29, L30). Test : `tests/l41-avatar-pandora-images-pandora-vivante.e2e.test.mjs` (lit `dist`, sans
+  expression super-linéaire) ; l39 R3/R4 mis à jour.
