@@ -11,8 +11,10 @@ const t = brut.replace(/<[^>]+>/g, ' ').replace(/&amp;/g, '&').replace(/&#39;/g,
   .replace(/&nbsp;| | /g, ' ').replace(/\s+/g, ' ');
 
 // L8 (revue UX) : la date n'apparaît plus qu'une fois, dans le bloc de date commun à toutes les études.
-test('R1 — l\'étude est datée du 21 novembre 2026, une seule fois, en tête ; plus de mise à jour au 31 octobre', () => {
-  assert.match(t, /Mis à jour le 21 novembre 2026/);
+// L205 : l'étude a été complétée le 30 novembre 2026 ; le relevé du 21 novembre reste dit, daté, dans la note.
+test('R1 — l\'étude est datée une seule fois, en tête (30 novembre 2026 depuis L205) ; relevé du 21 novembre gardé ; plus de mise à jour au 31 octobre', () => {
+  assert.match(t, /Mis à jour le 30 novembre 2026/);
+  assert.match(t, /son plan le 21 novembre 2026/);
   assert.doesNotMatch(t, /Case study · mise à jour/);
   assert.doesNotMatch(t, /[Mm]ise à jour 31 octobre 2026/);
   assert.match(t, /97 Nouveautés/);

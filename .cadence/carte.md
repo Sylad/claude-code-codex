@@ -151,3 +151,11 @@
   (`TOOLS_SURVEYED_AT`) n'a ni `stars` ni `lastPush` : ses étoiles sont citées dans la description, pour que l'en-tête
   « relevées le … » reste vrai. Aucune fiche publique ne nomme une machine, un chemin, un lot ou une demande interne, ni
   le compte pro (`tests/l107-outils-27-11.test.mjs`).
+
+- L205 finance-tracker (30-11) : `/case-studies/finance-tracker/` gagne la section « Fin novembre 2026 · un relevé qui dit
+  ce qu'il n'a pas pu faire » (titulaire à vérifier, choix réversible, échecs en français, carte Débits sans mois
+  précédent), d'après les Nouveautés L202 et L203 de finance-tracker. Date de l'étude : 30 novembre ; la note garde le
+  relevé du 21 novembre (97 Nouveautés, ~1 780 cas de test) tel quel : rien d'autre n'a été recompté. Décision : un
+  rafraîchissement partiel ne réécrit que ce que ses livraisons rendent faux ou incomplet ; les montées de version
+  livrées entre-temps (React, Vite, Tailwind, SDK, NestJS, Node) ne sont pas reprises (hors du lot). Test :
+  `tests/l205-finance-tracker-titulaire-comparaison.e2e.test.mjs` (lit `dist`).

@@ -18,7 +18,7 @@ import CaseStudySection from "@/components/site/CaseStudySection.astro";
   />
 
   <section class="mx-auto max-w-3xl px-borne-5 sm:px-8 py-12 space-y-12">
-    <EtudeFraicheur depots={[{ nom: "Sylad/finance-tracker", href: "https://github.com/Sylad/finance-tracker" }]} date="2026-11-21">État relu d'après son README, ses 97 Nouveautés et son plan.</EtudeFraicheur>
+    <EtudeFraicheur depots={[{ nom: "Sylad/finance-tracker", href: "https://github.com/Sylad/finance-tracker" }]} date="2026-11-30">État relu d'après son README, ses 97 Nouveautés et son plan le 21 novembre 2026 ; complété le 30 novembre par deux livraisons sur la page d'un relevé (titulaire à vérifier, comparaison avec le mois précédent).</EtudeFraicheur>
     <CaseStudySection eyebrow="Aperçu visuel">
       <p>
         Captures prises en <strong>mode démo</strong> (persona "Alex Démo",
@@ -239,6 +239,53 @@ import CaseStudySection from "@/components/site/CaseStudySection.astro";
         se trouve) ; et l'onglet du navigateur nomme le relevé ouvert, par exemple « Octobre 2026 —
         Historique — Finance Tracker », ou « Relevé introuvable » quand l'adresse ne mène à aucun relevé.
       </p>
+    </CaseStudySection>
+
+    <CaseStudySection eyebrow="Fin novembre 2026 · un relevé qui dit ce qu'il n'a pas pu faire">
+      <p>
+        Le 30 novembre, deux livraisons sur la page d'un relevé suivent le même principe que le
+        graphique d'amortissement : <strong>quand l'app écarte une donnée ou ne peut pas calculer,
+        elle le dit et propose quoi faire</strong>, au lieu de remplacer en silence ou d'afficher un vide.
+      </p>
+      <ul class="space-y-2.5 leading-relaxed">
+        <li class="flex gap-3">
+          <span class="mt-2 inline-block w-1 h-1 rounded-full bg-claude shrink-0"></span>
+          <span><strong>Un titulaire écarté se voit</strong> : quand le nom lu sur un relevé est
+          écarté — il ressemble à une adresse ou à un organisme, ou ce n'est pas le titulaire des relevés
+          précédents —, la page du relevé affiche un encadré « Titulaire à vérifier » avec le nom lu et
+          celui affiché à la place, et la ligne du mois porte la mention « titulaire à vérifier » dans
+          l'Historique. « Valider le nouveau titulaire » enregistre le nom lu ; « Garder le titulaire
+          affiché » retire l'encadré. La validation n'emporte avec elle que les relevés en attente qui portent
+          exactement le même nom.</span>
+        </li>
+        <li class="flex gap-3">
+          <span class="mt-2 inline-block w-1 h-1 rounded-full bg-claude shrink-0"></span>
+          <span><strong>Un choix se défait</strong> : chaque bouton dit ce qu'il fait avant le clic
+          (pour un nom pris pour une adresse, « Laisser le titulaire inconnu » remplace « Ignorer »).
+          Laisser un nom de côté n'efface plus rien : un rappel « Nom lu laissé de côté » garde le nom lu,
+          « Revenir sur ce choix » remet l'encadré, et le choix tient quand le relevé est ré-analysé et
+          que le même nom est relu.</span>
+        </li>
+        <li class="flex gap-3">
+          <span class="mt-2 inline-block w-1 h-1 rounded-full bg-claude shrink-0"></span>
+          <span><strong>Un échec se dit en français</strong> : si le choix n'a pas pu être enregistré,
+          le message dit quoi faire — vérifier la connexion quand le serveur est injoignable, réessayer
+          dans un instant quand il a échoué. Si le relevé a déjà été tranché dans un autre onglet ou sur
+          un autre appareil, les boutons se désactivent et « Recharger le relevé » affiche son état
+          actuel.</span>
+        </li>
+        <li class="flex gap-3">
+          <span class="mt-2 inline-block w-1 h-1 rounded-full bg-claude shrink-0"></span>
+          <span><strong>La comparaison avec le mois précédent dit pourquoi elle manque</strong> : la
+          carte Débits compare le total au mois précédent, et chaque absence a sa phrase. Pas de relevé
+          le mois précédent : « Pas de relevé en avril 2026 : importe-le pour comparer les débits. », avec un
+          lien vers l'import, et les catégories ne sont plus toutes marquées « nouveau » faute de point
+          de comparaison. La liste des relevés n'a pas pu être lue : un message orange invite à
+          recharger la page. Le relevé existe mais ne se lit pas : « Relevé d'août 2026 illisible :
+          réimporte-le pour comparer les débits. » Ouvrir son plus ancien relevé ne produit plus
+          d'erreur en arrière-plan.</span>
+        </li>
+      </ul>
     </CaseStudySection>
 
     <CaseStudySection eyebrow="Le process avec Claude Code">
