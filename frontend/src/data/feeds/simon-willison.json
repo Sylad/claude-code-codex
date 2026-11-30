@@ -1,5 +1,41 @@
 [
   {
+    "id": "e7e8cb3d14ff0aaf",
+    "source": "simon-willison",
+    "url": "https://simonwillison.net/2026/Nov/29/lennys-podcast/",
+    "title": "Lenny's Podcast: Coding is solved—now what do we do? - Simon Willison",
+    "summary": "Les agents IA automatisent le code, mais les vrais skills d'ingénieur—architecture, trade-offs, perf, sécurité—restent essentiels.",
+    "publishedAt": "2026-11-29T23:58:09+00:00",
+    "fetchedAt": "2026-11-30T18:16:31.137Z"
+  },
+  {
+    "id": "cb9c58904170486c",
+    "source": "simon-willison",
+    "url": "https://simonwillison.net/2026/Nov/27/datasette-mcp/",
+    "title": "datasette-mcp 0.4",
+    "summary": "datasette-mcp 0.4 compatible Datasette 1.0a44 : intégration MCP pour requêtes DB via Claude Code.",
+    "publishedAt": "2026-11-27T00:26:17+00:00",
+    "fetchedAt": "2026-11-30T18:16:31.137Z"
+  },
+  {
+    "id": "0b260d07579db847",
+    "source": "simon-willison",
+    "url": "https://simonwillison.net/2026/Nov/24/llm-inflection-points/",
+    "title": "Three LLM inflection points in twelve months",
+    "summary": "Claude Opus 4.5 a transformé Claude Code en assistant de codage fiable et quotidien pour résoudre des bugs complexes.",
+    "publishedAt": "2026-11-24T23:02:07+00:00",
+    "fetchedAt": "2026-11-30T18:16:31.137Z"
+  },
+  {
+    "id": "2d9b2b8de4028adf",
+    "source": "simon-willison",
+    "url": "https://simonwillison.net/2026/Nov/24/astra-historical-mystery/",
+    "title": "GPT 6.2 Astra Solves a Historical Mystery",
+    "summary": "GPT 6.2 Astra a identifié l'auteur d'un carnet anonyme de 1808 en 22 minutes via des sources publiques, montrant le potentiel des agents IA autonomes pour la recherche.",
+    "publishedAt": "2026-11-24T16:53:59+00:00",
+    "fetchedAt": "2026-11-30T18:16:31.137Z"
+  },
+  {
     "id": "f27b1f34ce20932c",
     "source": "simon-willison",
     "url": "https://simonwillison.net/2026/Nov/20/levent-alpoge/",
@@ -411,42 +447,6 @@
     "title": "Note on 24th September 2026",
     "summary": "<p>The more time I spend working with coding agents, the more convinced I am that they make software engineering even harder.</p> <p>We can",
     "publishedAt": "2026-09-24T23:31:08+00:00",
-    "fetchedAt": "2026-09-28T12:49:15.659Z"
-  },
-  {
-    "id": "5159a3d492b23299",
-    "source": "simon-willison",
-    "url": "https://simonwillison.net/2026/Sep/24/commit-rewriter/",
-    "title": "commit-rewriter 0.2",
-    "summary": "<p><strong>Release:</strong> <a href=\"https://github.com/simonw/commit-rewriter/releases/tag/0.2\">commit-rewriter 0.2</a></p> <blockquote> <",
-    "publishedAt": "2026-09-24T20:06:53+00:00",
-    "fetchedAt": "2026-09-28T12:49:15.659Z"
-  },
-  {
-    "id": "0fc7c0f362de8929",
-    "source": "simon-willison",
-    "url": "https://simonwillison.net/2026/Sep/24/datasette/",
-    "title": "datasette 1.0a41",
-    "summary": "<p><strong>Release:</strong> <a href=\"https://github.com/simonw/datasette/releases/tag/1.0a41\">datasette 1.0a41</a></p> <p>Alec Garcia added",
-    "publishedAt": "2026-09-24T19:15:23+00:00",
-    "fetchedAt": "2026-09-28T12:49:15.659Z"
-  },
-  {
-    "id": "03a38f20f9628179",
-    "source": "simon-willison",
-    "url": "https://simonwillison.net/2026/Sep/23/hn-49823961/",
-    "title": "We just shipped support for the ugliest part of HTTP: Vary",
-    "summary": "<p><a href=\"https://news.ycombinator.com/item?id=49823195#49823961\">My comment</a> on <a href=\"https://news.ycombinator.com/item?id=49823195",
-    "publishedAt": "2026-09-23T23:14:57+00:00",
-    "fetchedAt": "2026-09-28T12:49:15.659Z"
-  },
-  {
-    "id": "e47986333e4f6766",
-    "source": "simon-willison",
-    "url": "https://simonwillison.net/2026/Sep/23/gemini-tts-playground/",
-    "title": "Gemini 3.8 TTS Playground",
-    "summary": "<p><strong>Tool:</strong> <a href=\"https://tools.simonwillison.net/gemini-tts-playground\">Gemini 3.8 TTS Playground</a></p> <p>Google <a hre",
-    "publishedAt": "2026-09-23T17:12:27+00:00",
     "fetchedAt": "2026-09-28T12:49:15.659Z"
   }
 ]
