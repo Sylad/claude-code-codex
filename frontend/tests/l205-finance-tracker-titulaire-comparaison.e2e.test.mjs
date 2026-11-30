@@ -9,7 +9,9 @@ import { join } from 'node:path';
 import { DIST } from './lib/e2e-dist.mjs';
 
 const brut = readFileSync(join(DIST, 'case-studies/finance-tracker/index.html'), 'utf8');
-const t = brut.replace(/<[^>]+>/g, ' ').replace(/&amp;/g, '&').replace(/&#39;/g, "'").replace(/&quot;/g, '"')
+// Balises retirées par un parcours linéaire (une expression `<[^>]+>` est super-linéaire : sonarjs).
+const sansBalises = (html) => html.split('<').map((morceau, i) => (i === 0 ? morceau : morceau.slice(morceau.indexOf('>') + 1))).join(' ');
+const t = sansBalises(brut).replace(/&amp;/g, '&').replace(/&#39;/g, "'").replace(/&quot;/g, '"')
   .replace(/&nbsp;| | /g, ' ').replace(/’/g, "'").replace(/\s+/g, ' ');
 
 test('R1 — l\'étude est datée du 30 novembre 2026 et dit ce qui a été relu ce jour-là', () => {
