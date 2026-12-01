@@ -91,4 +91,6 @@ On ne retient pour `/test-tool` qu'un besoin chiffré chez nous :
 Voir le compte rendu de L36. En résumé :
 
 - context-mode : licence, puis banc rejoué en bac à sable, puis `/test-tool` seulement si les deux passent.
-- Fiche catalogue de superpowers (en service, télémétrie à signaler).
+- Fiche catalogue de superpowers (en service, télémétrie à signaler). Faite le 1er décembre 2026 (L72) :
+  `frontend/src/data/tools-tested-recents.ts`, code de la v7.0.2 relu, les trois variables qui coupent
+  la télémétrie y sont nommées.

@@ -46,6 +46,8 @@ const RELEVE = {
   'agent-browser': [undefined, undefined],
   treg: [undefined, undefined],
   openjarvis: [undefined, undefined],
+  // Superpowers (01-12) : en service sans fiche, relu après le relevé du 22-11 ; étoiles dans la description.
+  superpowers: [undefined, undefined],
 };
 const page = (p) => readFileSync(join(DIST, p, 'index.html'), 'utf8');
 const texte = (p) => page(p).replace(/<[^>]+>/g, ' ').replace(/&nbsp;| /g, ' ').replace(/\s+/g, ' ');

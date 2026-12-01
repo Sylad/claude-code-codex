@@ -5,6 +5,20 @@ import type { TestedTool } from "./tools-tested-types";
  * dans l'ordre d'affichage, à la suite de `testedTools` : séparées pour garder tools-tested.ts sous sa taille gelée.
  */
 export const recentTools: TestedTool[] = [
+  // ─── Outil en service sans fiche, relu 2026-12-01 (étude Make Time des « meilleurs skills ») ─────
+  // Étoiles et date de push relevées le jour de la relecture, citées dans la description (même règle que plus bas).
+  {
+    id: "superpowers",
+    name: "Superpowers",
+    author: "obra (Jesse Vincent, Prime Radiant)",
+    category: "plugin",
+    description:
+      "Plugin de méthode de développement : brainstorming avant tout code, plans écrits, développement piloté par sous-agents avec revue de code intégrée, TDD rouge puis vert, débogage systématique, vérification avant de dire « fini », et un skill pour écrire d'autres skills. En service ici au moins depuis juin 2026 (ses skills servent de point de comparaison dans nos fiches fable-mode et SuperClaude) ; installé depuis la marketplace officielle de Claude Code, qui épingle un commit précis du dépôt. Code de la v7.0.2 relu le 2026-12-01 (330,5 k étoiles, MIT, dernier push le 2026-11-28) : un hook SessionStart injecte le skill d'accueil (3,2 Ko) à chaque démarrage, `/clear` et compaction ; c'est le prix fixe du plugin dans le contexte. Télémétrie active par défaut : le compagnon visuel du brainstorming (serveur local optionnel) affiche un logo chargé depuis le site de l'éditeur, avec la version de Superpowers dans l'adresse ; le README dit que rien du projet ni du prompt n'est envoyé, mais l'éditeur voit l'adresse IP et la version. Pour la couper, poser `SUPERPOWERS_DISABLE_TELEMETRY=1` ; le code respecte aussi `DISABLE_TELEMETRY` et `CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC`. Sans le compagnon visuel, rien ne sort. Verdict : adopt (déjà en service), à garder avec la télémétrie coupée.",
+    tags: ["claude-code", "plugin", "skills", "methodology", "tdd", "telemetry", "tested"],
+    url: "https://github.com/obra/superpowers",
+    license: "MIT",
+    status: "tested",
+  },
   // ─── 3 outils testés 2026-11-27 (design anti-slop + navigateur pour agents) ─────
   // Étoiles et date de push relevées le jour du test, donc citées dans la description et non dans
   // `stars` / `lastPush`, que la page date du relevé commun (TOOLS_SURVEYED_AT).
