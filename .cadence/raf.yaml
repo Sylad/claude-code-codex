@@ -1293,6 +1293,11 @@ lots:
     review: { date: 2026-11-28, verdict: "compliant — bilans/2026-11-28/L120-code.md ; 2 notes : espace fine sécable non couverte, le test lit aussi le code (une commande citée avec « … » le ferait échouer)", commit: f265388754b5d47b3907fa8277c7f1d36c5da916 }
     ux: { date: 2026-11-28, verdict: "conforme — bilans/2026-11-28/L120-ux.md ; 39 « … » mesurés, 8 passes sur 8 (fr et /en/, 390 et 1440, 100 et 200 %) ; mineur : alt de la capture L120 sans guillemets autour de « Voir les SDKs sur … » (WCAG 1.1.1)" }
     finished: 2026-11-28
+  - id: L121
+    title: "Césure (L88) : un tiret cadratin collé (« solved—now », « sécurité—restent ») est coupé sans trait à 175-200 % ; vécu du 01-12 : le rafraîchissement hebdo du bot (47c0718) a fait rougir l88-cesure.e2e.test.mjs sur main (pages /learning et /en/learning). Mesure : le test redevient vert sur ces titres sans désactiver le contrôle"
+    status: todo
+    estimate: 1
+    created: 2026-12-01
 acknowledged:
   - { sha: f826a82bbee8f2dca88b22c5626e7c1ed12ab4d0, subject: "chore(L144): skill sync-site-docs retiré, remplacé par docs.articles de cadence (lot « Article <projet> à rafraîchir »)", date: 2026-10-09, reason: "retrait du skill sync-site-docs fait par la vague cadence 2026-10-09-1303 (lot du dépôt cadence, mécanisme docs.articles) ; l'id cité appartient à cadence" }
   - { sha: ce68cfd54f23613f8c1414916140292e1fb5cd2f, subject: "plan: visible: true sur les lots « Revue UX — » (règle raf check de cadence L271)", date: 2026-10-23, reason: "plan seul : pose visible: true sur les revues UX, cite un lot du dépôt cadence" }
