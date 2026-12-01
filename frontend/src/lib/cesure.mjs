@@ -115,11 +115,12 @@ export function frontiereDeSyllabe(mot, p) {
   return VOYELLE.test(a) || !GROUPE.test(a + b);
 }
 
-function ligneDe(range, node, i) {
+// Rectangles non vides du caractère i du nœud ; le dernier dit sa ligne (Chromium rattache parfois le trait
+// qu'il dessine au caractère suivant).
+function rectsDe(range, node, i) {
   range.setStart(node, i);
   range.setEnd(node, i + 1);
-  // Dernier rectangle : Chromium rattache parfois le trait qu'il dessine au caractère suivant.
-  return [...range.getClientRects()].filter((x) => x.width > 0.1 || x.height > 0).at(-1);
+  return [...range.getClientRects()].filter((x) => x.width > 0.1 || x.height > 0);
 }
 
 function surPlusieursLignes(rects) {
@@ -146,9 +147,7 @@ function coupeDeForce(range, node, debut, fin) {
   let traitAvant = false;
   let dessineAvant = false;
   for (let i = debut; i < fin; i++) {
-    range.setStart(node, i);
-    range.setEnd(node, i + 1);
-    const rects = [...range.getClientRects()].filter((x) => x.width > 0.1 || x.height > 0);
+    const rects = rectsDe(range, node, i);
     const r = rects.at(-1);
     if (!r) continue;
     if (haut !== null && r.top - haut >= r.height / 2) {
@@ -272,11 +271,7 @@ function signesSeuls(racine, range) {
     for (const e of chemin) blocs.set(e, b);
     return b;
   };
-  const rect = (m) => {
-    range.setStart(m.n, m.i);
-    range.setEnd(m.n, m.i + 1);
-    return [...range.getClientRects()].filter((x) => x.width > 0.1 || x.height > 0).at(-1);
-  };
+  const rect = (m) => rectsDe(range, m.n, m.i).at(-1);
   const alnum = (m) => ALNUM.test(m.c);
   const juger = (u) => {
     if (u.length < 2 || !u.some(alnum) || u.every(alnum)) return;
@@ -481,11 +476,7 @@ function positionDeRepli(texte, k, plafond = k) {
 }
 
 // Le trait d'un U+00AD est-il dessiné (la ligne se coupe là) ? Sa boîte a alors une largeur.
-function traitDessine(range, node, i) {
-  range.setStart(node, i);
-  range.setEnd(node, i + 1);
-  return [...range.getClientRects()].some((x) => x.width > 0.1);
-}
+const traitDessine = (range, node, i) => rectsDe(range, node, i).some((x) => x.width > 0.1);
 
 // Dans un conteneur flex ou grid, chaque élément enfant est un élément de la grille : y poser un <span>
 // couperait le texte en plusieurs colonnes (« K8s pour | déve-loppeurs | Java » dans un lien inline-flex).
@@ -559,13 +550,6 @@ function traiter({ node: origine, blocs }, range) {
       }
       continue;
     }
-    // L121 : ligne coupée juste avant un tiret collé au mot (« solved|—now ») : ce n'est pas le mot qui
-    // déborde, c'est le tiret qui ouvre la ligne. Le tiret reste collé à la dernière lettre du mot ; la ligne
-    // se coupe alors après lui (« solved—|now »), ou le mot passe entier à la ligne suivante.
-    if (coupure > debut && TIRET.test(node.data[coupure] ?? '') && ALNUM.test(node.data[coupure - 1])) {
-      remplacer(node, coupure - 1, coupure + 1, colle);
-      continue;
-    }
     // Un nombre soudé à son voisin par une insécable (« 149 888 ») qui tient seul : il passe entier à la
     // ligne suivante plutôt que d'être coupé entre deux chiffres.
     if (NOMBRE.test(interieur) && INSECABLE.test(node.data[debut - 1] ?? '')) {
@@ -606,6 +590,19 @@ function traiter({ node: origine, blocs }, range) {
   }
 }
 
+// L121 : ligne coupée juste avant un tiret collé au mot (« solved|—now ») : ce n'est pas le mot qui déborde,
+// c'est le tiret qui ouvre la ligne. Le dernier tiret ainsi coupé du nœud reste collé à la dernière lettre de
+// son mot ; la ligne se coupe alors après lui (« solved—|now »), ou le mot passe entier à la ligne suivante.
+// Les blocs d'avant restent à traiter ; ceux d'après, passés dans un nouveau nœud, attendent la passe suivante.
+function collerTiret({ node: origine, blocs }) {
+  const avantTiret = (b) => b.coupure > b.debut && TIRET.test(origine.data[b.coupure] ?? '') && ALNUM.test(origine.data[b.coupure - 1]);
+  const tiret = blocs.findLast(avantTiret);
+  if (!tiret || origine.parentElement.closest('astro-island, [data-cesure-vu]')) return { node: origine, blocs };
+  const node = horsDeLaGrille(origine);
+  remplacer(node, tiret.coupure - 1, tiret.coupure + 1, colle);
+  return { node, blocs: blocs.filter((b) => b.debut < tiret.debut) };
+}
+
 export function marquerCesures(racine = document.body) {
   defairePoses();
   for (const el of racine.querySelectorAll('[data-cesure]')) el.removeAttribute('data-cesure');
@@ -621,7 +618,7 @@ export function marquerCesures(racine = document.body) {
     const coupes = blocsCoupes(racine, range, signes.blocs);
     if (!coupes.length && !signes.colles.length && !signes.bornes.length) break;
     const avant = gestes;
-    for (const c of coupes) traiter(c, range);
+    for (const c of coupes) traiter(collerTiret(c), range);
     poserDansLeCode(signes);
     passe++;
     if (gestes === avant) break;
