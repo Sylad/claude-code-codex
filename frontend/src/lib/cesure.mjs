@@ -17,7 +17,9 @@
 //     la règle vaut pour tout ce que des insécables soudent (« Réinitialiser | », ») et pour le code en
 //     ligne, seul endroit où le script y touche : les signes de tête d'un mot de code (« -- » d'une option)
 //     restent collés au caractère qui suit, et un nom de code suivi d'un signe se coupe à sa ponctuation
-//     (« ~/.claude/|skills/, ») plutôt que de renvoyer le signe seul à la ligne (revue r3, m-a-bis).
+//     (« ~/.claude/|skills/, ») plutôt que de renvoyer le signe seul à la ligne (revue r3, m-a-bis) ;
+//   - un tiret collé au mot qui le précède (« solved—now ») : la ligne se coupe après le tiret, jamais avant
+//     (le tiret reste collé à la dernière lettre du mot), et le mot n'est pas césuré pour autant (L121).
 // Rien n'est écrit dans le texte (aucun U+00AD) : le texte copié et le nom accessible restent ceux de la
 // page (m1). Dans un îlot Vue, qui réécrit son DOM, on ne touche pas aux nœuds : l'élément reçoit
 // l'attribut data-cesure (Vue ne réécrit pas un attribut qu'il ne gère pas).
@@ -36,8 +38,12 @@ const CAMEL = /\p{Ll}\p{Lu}/u;
 const LETTRE = /[\p{L}\p{M}]/u;
 // Une coupure dans une suite de signes (« »…). ») ne coupe aucun mot.
 const ALNUM = /[\p{L}\p{N}]/u;
-// Coupure déjà permise sans trait de césure : après un trait d'union écrit ou une barre oblique.
-const APRES_PERMIS = /[-‐‑/]/u;
+// Coupure déjà permise sans trait de césure : après un trait d'union écrit, une barre oblique ou un tiret
+// (L121 : « solved—|now »).
+const APRES_PERMIS = /[-‐‑/–—―]/u;
+// Tiret demi-cadratin ou cadratin collé au mot qui le précède (« solved—now », « sécurité—restent ») :
+// Chromium peut couper la ligne AVANT lui (UAX #14, classe B2), ce qui détache le mot de son tiret sans trait.
+const TIRET = /[–—―]/u;
 const SHY = '­';
 // Espace où une ligne peut se couper (une insécable soude ses voisins : elle n'en est pas une).
 const ESPACE = /[ \t\n\r\f]/;
@@ -551,6 +557,13 @@ function traiter({ node: origine, blocs }, range) {
         node.data = data;
         gestes++;
       }
+      continue;
+    }
+    // L121 : ligne coupée juste avant un tiret collé au mot (« solved|—now ») : ce n'est pas le mot qui
+    // déborde, c'est le tiret qui ouvre la ligne. Le tiret reste collé à la dernière lettre du mot ; la ligne
+    // se coupe alors après lui (« solved—|now »), ou le mot passe entier à la ligne suivante.
+    if (coupure > debut && TIRET.test(node.data[coupure] ?? '') && ALNUM.test(node.data[coupure - 1])) {
+      remplacer(node, coupure - 1, coupure + 1, colle);
       continue;
     }
     // Un nombre soudé à son voisin par une insécable (« 149 888 ») qui tient seul : il passe entier à la

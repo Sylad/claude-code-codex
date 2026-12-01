@@ -187,6 +187,55 @@ test('l\'oracle voit une coupure sans trait, une césure trop courte, une césur
   await seul(`un ${code('-<wbr>-dry-run')}`, await largeur('un -'), 'option coupée entre ses deux traits');
   assert.deepEqual(await juger(bloc('', `un ${code('~/.claude/<wbr>skills/')}, ${code('--dry-<wbr>run')} «\u00a0Réini\u00adtialiser\u00a0»,`, await largeur('un ~/.claude/'))), [],
     'code coupé à sa ponctuation, option coupée après son nom, mot césuré avant son guillemet');
+  // L121 : un tiret cadratin collé (« solved—now », flux de /learning). Chromium peut couper avant lui : le mot
+  // perd son tiret sans trait, c'est une faute ; après lui, la coupure est à la ponctuation, elle est permise.
+  const f12 = await juger(bloc('', 'Coding solved—now', await largeur('Coding solved')));
+  assert.ok(f12.some((x) => /^sans trait « solved\|—now »/.test(x)), `coupure avant le tiret cadratin : ${f12}`);
+  assert.deepEqual(await juger(bloc('', 'Coding solved—now', await largeur('Coding solved—'))), [], 'coupure après le tiret cadratin');
+  await page.close();
+});
+
+// L121 : à 320 px 175 % et 768 px 200 %, « solved—now » et « sécurité—restent » (/learning) se coupaient avant
+// le tiret cadratin ; le script césurait alors le mot (« sol-ved— »), trait jamais dessiné puisque la ligne
+// se coupait avant le tiret. Le script, chargé seul sur une page d'essai, doit faire couper la ligne après le
+// tiret (ou passer le mot entier à la ligne) sans césurer le mot.
+test('L121 : un mot suivi d\'un tiret cadratin collé ne se coupe pas avant le tiret', { timeout: 60_000 }, async (t) => {
+  const env = await setupBrowser(t);
+  if (!env) return;
+  const page = await env.browser.newPage({ viewport: { width: 600, height: 600 } });
+  const source = readFileSync(fileURLToPath(new URL('../src/lib/cesure.mjs', import.meta.url)), 'utf8');
+  const css = '[data-cesure]{hyphens:auto;hyphenate-limit-chars:6 3 3}[data-cesure-colle]{white-space:nowrap}'
+    + '[data-cesure-copie]{font-size:0;line-height:0;letter-spacing:0;white-space:nowrap}';
+  const largeur = (texte) => page.evaluate((tx) => {
+    const s = document.createElement('span');
+    s.style.cssText = 'font:20px/1.4 sans-serif;white-space:pre';
+    s.textContent = tx;
+    document.body.append(s);
+    const w = s.getBoundingClientRect().width;
+    s.remove();
+    return Math.ceil(w) + 4;
+  }, texte);
+  for (const [texte, avant] of [['Coding is solved—now what', 'Coding is solved'], ['perf, sécurité—restent essentiels', 'perf, sécurité']]) {
+    await page.setContent(`<html lang="en"><head><style>${css}</style></head><body style="margin:0;background:#111;color:#eee;font:20px/1.4 sans-serif"></body></html>`);
+    const l = await largeur(avant);
+    await page.evaluate(([tx, w]) => {
+      const h = document.createElement('h3');
+      h.style.cssText = `width:${w}px;overflow-wrap:anywhere;font:inherit;margin:0`;
+      h.textContent = tx;
+      document.body.append(h);
+    }, [texte, l]);
+    // Témoin : sans le script, la page d'essai reproduit la coupure fautive.
+    const brut = await verifierCoupures(page);
+    assert.ok(brut.some((x) => /^sans trait .*\|—/.test(x)), `${texte} : la page d'essai ne coupe pas avant le tiret (${brut})`);
+    await page.addScriptTag({ type: 'module', content: `${source}\nwindow.__marquer = marquerCesures;` });
+    await page.waitForFunction(() => typeof window.__marquer === 'function');
+    await page.evaluate(() => window.__marquer(document.body));
+    assert.deepEqual(await verifierCoupures(page), [], `${texte} après le script`);
+    const pose = await page.evaluate(() => ({ colle: [...document.querySelectorAll('[data-cesure-colle]')].map((e) => e.textContent), cesure: document.querySelectorAll('[data-cesure], [data-cesure-vu]').length }));
+    assert.equal(pose.cesure, 0, `${texte} : mot césuré au lieu d'être collé à son tiret`);
+    assert.equal(pose.colle.length, 1, `${texte} : ${JSON.stringify(pose.colle)}`);
+    assert.match(pose.colle[0], /^\p{L}—$/u);
+  }
   await page.close();
 });
 
