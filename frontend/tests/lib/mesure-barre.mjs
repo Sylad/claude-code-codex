@@ -32,6 +32,25 @@ export async function fontHostsReachable(browser) {
     await context.close();
   }
 }
+/** Réponses des polices web gardées pour tout le processus : chaque configuration ouvre un contexte neuf, donc
+ *  sans cache ; une requête Inter perdue de temps en temps (une mesure sur trois passages) laissait la page
+ *  en police de repli et faisait échouer « Inter absente ». Même feuille et mêmes fichiers que la prod,
+ *  téléchargés une fois, avec deux nouvelles tentatives ; un échec persistant laisse la requête échouer. */
+const reponsesPolices = new Map();
+async function servirPolice(route) {
+  const url = route.request().url();
+  if (!reponsesPolices.has(url)) {
+    for (let essai = 0; essai < 3 && !reponsesPolices.has(url); essai++) {
+      try {
+        const r = await route.fetch({ timeout: 10_000 });
+        if (r.ok()) reponsesPolices.set(url, { status: r.status(), headers: r.headers(), body: await r.body() });
+      } catch { /* nouvelle tentative */ }
+    }
+  }
+  const rep = reponsesPolices.get(url);
+  await (rep ? route.fulfill(rep) : route.abort());
+}
+
 const COMMON = [1024, 1280, 1366, 1440, 1920];
 export const widths = (fs) => [...new Set([...COMMON, BAR_EM * fs - 1, BAR_EM * fs, BAR_EM * fs + 1])].sort((a, b) => a - b);
 
@@ -43,10 +62,17 @@ export async function openPage(env, { width, height = 800, fontSize = 16, webFon
     await cdp.send('Page.setFontSizes', { fontSizes: { standard: fontSize, fixed: Math.round(fontSize * 13 / 16) } });
   }
   if (!webFonts || process.env.CCC_FONTS_OFFLINE) await page.route(/fonts\.(googleapis|gstatic)\.com/, (r) => r.abort());
+  else await page.route(/fonts\.(googleapis|gstatic)\.com/, servirPolice);
   if (badge) await page.addInitScript(([k, v]) => localStorage.setItem(k, JSON.stringify(v)), [SEEN_KEY, OLD_VISIT]);
   await page.goto(`${env.base}${path}`, { waitUntil: 'load' });
   if (badge) await page.waitForSelector('header .news-badge', { state: 'attached' });
-  await page.evaluate(() => document.fonts.ready);
+  // fonts.ready seul peut se résoudre avant que Chromium ait demandé Inter (aucun chargement en cours à cet
+  // instant) : « Inter absente » au hasard, une largeur sur trois passages. On demande donc Inter (400 et 600,
+  // ceux de la barre) ; hors ligne ou polices bloquées, load() se résout sans police et le constat reste juste.
+  await page.evaluate(async () => {
+    await Promise.all(['400 1em Inter', '600 1em Inter'].map((f) => document.fonts.load(f).catch(() => [])));
+    await document.fonts.ready;
+  });
   return { context, page };
 }
 

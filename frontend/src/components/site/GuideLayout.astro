@@ -76,11 +76,14 @@ const autres = GUIDES.filter((g) => g.href !== ici);
 
 <style is:global>
   /* L9 (mineur m2, WCAG 1.4.8) : lignes de texte courant de 80 caractères au plus ; les blocs de code,
-     schémas et tableaux gardent la largeur de la colonne. */
+     schémas et tableaux gardent la largeur de la colonne.
+     En ch (largeur du « 0 » de la police réellement affichée), pas en rem : une police de repli plus étroite
+     qu'Inter (Noto Sans, 7,1 px par caractère de texte pour 9,15 px le ch à 16 px) logeait 81 caractères dans
+     37rem, et Inter (7,3 px par caractère pour 10 px le ch) jusqu’à 83. 56ch : 80 au plus avec l’une et l’autre. */
   .guide-prose > p,
   .guide-prose > ul,
   .guide-prose > ol {
-    max-width: 37rem;
+    max-width: 56ch;
   }
   /* Encadrés en petit texte (14 px) : plus de caractères par rem, colonne plus étroite. */
   .guide-prose > p.text-sm {

@@ -38,6 +38,35 @@ function serveDist() {
 }
 
 // Renvoie { browser, base } ou null (test passé en skip) ; ferme tout en fin de test.
+// Sur une machine où des interfaces réseau naissent et meurent sans cesse (nœud Kubernetes : veth des pods
+// sur cni0), Chromium abandonne la navigation en cours à chaque changement, même vers 127.0.0.1 :
+// `net::ERR_NETWORK_CHANGED` (un ou deux tests au hasard sur quatre passages de la suite le 2026-12-01). Ce n'est pas un défaut du
+// site : on relance alors la même navigation (deux fois au plus) ; toute autre erreur remonte telle quelle.
+const COUPURE_RESEAU = /net::ERR_NETWORK_CHANGED/;
+function reprendreGoto(page) {
+  const goto = page.goto.bind(page);
+  page.goto = async (url, options) => {
+    for (let essai = 0; ; essai++) {
+      try {
+        return await goto(url, options);
+      } catch (e) {
+        if (essai >= 2 || !COUPURE_RESEAU.test(String(e?.message))) throw e;
+      }
+    }
+  };
+  return page;
+}
+function reprendreNavigationsCoupees(browser) {
+  const newContext = browser.newContext.bind(browser);
+  browser.newContext = async (...args) => {
+    const context = await newContext(...args);
+    const newPage = context.newPage.bind(context);
+    context.newPage = async () => reprendreGoto(await newPage());
+    return context;
+  };
+  // browser.newPage passe par this.newContext : couvert aussi.
+}
+
 export async function setupBrowser(t) {
   let chromium;
   try {
@@ -54,6 +83,7 @@ export async function setupBrowser(t) {
     t.skip(`Chromium indisponible (${String(e.message).split('\n')[0]})`);
     return null;
   }
+  reprendreNavigationsCoupees(browser);
   const server = await serveDist();
   t.after(async () => {
     await browser.close();
