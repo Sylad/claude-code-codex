@@ -501,6 +501,7 @@ lots:
     title: "config cadence : porte de tests — orchestrate.test (cd frontend && npm test, node --test, vérifié vert sur main avant d'être déclaré) et orchestrate.build (astro build, vérifié vert), dans cadence.yaml avec un commentaire ; precheck: true ; CLAUDE.md si la section cadence le décrit"
     status: done
     estimate: 0.1
+    delivered: { date: 2026-12-01, sha: e3871d5ce217435212203cc2781f3d0ff5b55767 }
     created: 2026-10-25
     started: 2026-10-25
     review: { date: 2026-12-01, verdict: "conforme (tmp/lead/revue-L41.md, verdict reposé après le rebase du 01-12)", commit: 0cbc4a88973d162bcf78a99bcebcec7288b07d73 }
@@ -1297,6 +1298,7 @@ lots:
     title: "Césure (L88) : un tiret cadratin collé (« solved—now », « sécurité—restent ») est coupé sans trait à 175-200 % ; vécu du 01-12 : le rafraîchissement hebdo du bot (47c0718) a fait rougir l88-cesure.e2e.test.mjs sur main (pages /learning et /en/learning). Mesure : le test redevient vert sur ces titres sans désactiver le contrôle"
     status: done
     estimate: 1
+    delivered: { date: 2026-12-01, sha: e3871d5ce217435212203cc2781f3d0ff5b55767 }
     created: 2026-12-01
     started: 2026-12-01
     review: { date: 2026-12-01, verdict: "conforme : 2 notes mineures (collerTiret ne traite que le dernier tiret d'un nœud par passe, cas français testé sous lang=en) — rapport tmp/lead/revue-L121.md", commit: 3a2fae13039e6ff2635ccc2354c45124e470db7e }
