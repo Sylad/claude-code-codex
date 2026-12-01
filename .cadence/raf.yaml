@@ -503,7 +503,7 @@ lots:
     estimate: 0.1
     created: 2026-10-25
     started: 2026-10-25
-    review: { date: 2026-12-01, verdict: "conforme (3a0e039, étude avatar-pandora) — rapport tmp/lead/revue-L41.md", commit: 3a0e0399e940ed9d73009b46fbf3ab7ea4c4a5e8 }
+    review: { date: 2026-12-01, verdict: "conforme (tmp/lead/revue-L41.md, verdict reposé après le rebase du 01-12)", commit: 0cbc4a88973d162bcf78a99bcebcec7288b07d73 }
     finished: 2026-10-25
     notes:
       - { date: 2026-10-25, text: "Re-vérifié par le lead le 25-10 depuis un dist supprimé : astro build vert, node --test 123 passés / 1 ignoré, raf check propre. Sous-tâche proposée (construire avant les tests) déjà faite par e076938. Config seule : rien à livrer." }
@@ -753,7 +753,7 @@ lots:
     estimate: 0.5
     created: 2026-11-13
     started: 2026-12-01
-    review: { date: 2026-12-01, verdict: "compliant (étape 1 : note legacy-scan, tmp/lead/revue-L68.md)", commit: 6d923c763f07b607410c871995ecff38912074e8 }
+    review: { date: 2026-12-01, verdict: conforme pour l'étape 1 (tmp/lead/revue-L68.md), commit: 7ba5ecc0116e36b8e35a1499bb7c12e3700040c5 }
     notes:
       - { date: 2026-12-01, text: "01-12 : étape 1 faite (6d923c7, docs/etudes/modern-web-guidance-legacy-scan.md) : 9 pistes utiles sur 45 ; conseil : étape 2 /test-tool du skill (version figée 1.0.3, DISABLE_TELEMETRY=1, compter les déclenchements « MANDATORY », surveiller « PROBLEM DETECTED »). Étape 2 = geste du lead (touche ~/.claude)." }
   - id: L69
