@@ -1,0 +1,71 @@
+// L122 — trois bancs du 02-12 ajoutés au catalogue Tools tested : EGM (skillify), Ponytail (skillify),
+// claude-code-setup (reject, 2 idées retenues). Dépôt, licence et étoiles relevés sur l'API GitHub le 02-12 ;
+// mesures et verdicts d'après la demande du lead. Rien de privé, pas d'étude de cas.
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { testedTools } from '../src/data/tools-tested.ts';
+
+const ATTENDU = {
+  'elephant-goldfish-model': {
+    author: 'google',
+    category: 'plugin',
+    url: 'https://github.com/google/elephant-goldfish-model',
+    license: 'Apache-2.0',
+    verdict: /Verdict : skillify/,
+    mesures: [/24,5 k étoiles/, /4 décisions laissées à celui qui code/, /21 s/, /0,51 \$/, /sans contexte/],
+  },
+  ponytail: {
+    author: 'DietrichGebert',
+    category: 'skill',
+    url: 'https://github.com/DietrichGebert/ponytail',
+    license: 'MIT',
+    verdict: /Verdict : skillify/,
+    mesures: [/203 k étoiles/, /2026-11-22/, /−29 % de code/, /4 tests au lieu de 8/, /Plugin évité/, /hooks/, /ligne d'état/],
+  },
+  'claude-code-setup': {
+    author: 'anthropics',
+    category: 'plugin',
+    url: 'https://github.com/anthropics/claude-plugins-official/tree/main/plugins/claude-code-setup',
+    license: 'Apache-2.0',
+    verdict: /Verdict : reject/,
+    mesures: [/officiel/, /claude-automation-recommender/, /rien à installer/, /déjà couvertes/, /2 idées retenues/,
+      /bibliothèque standard/, /dossier de données réelles/, /0,18 \$/, /2 de nos dépôts/],
+  },
+};
+
+const PRIVE = [
+  /big-blue|mini-blue|dark-blue|mobi-blue/i,
+  /fonds-ecran/i,
+  /\bL\d{2,}\b/,
+  /\bD-\d+/,
+  /compte pro/i,
+  /\/home\/|~\/|\btmp\//,
+  /sylvain/i,
+  /sladoire/i,
+  /test-tool/,
+];
+
+for (const [id, a] of Object.entries(ATTENDU)) {
+  test(`L122 — ${id} : source, statut, verdict et mesures du banc du 02-12`, () => {
+    const t = testedTools.find((x) => x.id === id);
+    assert.ok(t, `fiche ${id} absente`);
+    assert.equal(t.status, 'tested');
+    assert.equal(t.author, a.author);
+    assert.equal(t.category, a.category);
+    assert.equal(t.url, a.url);
+    assert.equal(t.license, a.license);
+    assert.equal(t.caseStudyHref, undefined, 'pas d’étude de cas');
+    assert.equal(t.stars, undefined, 'étoiles du jour du banc dans la description, pas de badge daté du relevé commun');
+    assert.equal(t.lastPush, undefined);
+    assert.match(t.description, /Testé 2026-12-02/);
+    assert.match(t.description, a.verdict);
+    for (const re of a.mesures) assert.match(t.description, re, `${id} : ${re}`);
+  });
+
+  test(`L122 — ${id} : rien de privé, une seule fiche`, () => {
+    const t = testedTools.find((x) => x.id === id);
+    const tout = [t.name, t.description, ...t.tags].join(' ');
+    for (const re of PRIVE) assert.doesNotMatch(tout, re, `${id} : ${re}`);
+    assert.equal(testedTools.filter((x) => x.id === id || x.url === a.url).length, 1);
+  });
+}

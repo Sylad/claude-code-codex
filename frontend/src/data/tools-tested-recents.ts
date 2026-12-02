@@ -5,6 +5,44 @@ import type { TestedTool } from "./tools-tested-types";
  * dans l'ordre d'affichage, à la suite de `testedTools` : séparées pour garder tools-tested.ts sous sa taille gelée.
  */
 export const recentTools: TestedTool[] = [
+  // ─── 3 bancs du 2026-12-02 (après les outils vercel-labs) ─────
+  // Étoiles et date de push relevées sur l'API GitHub le jour du banc, citées dans la description (même règle que plus bas).
+  {
+    id: "elephant-goldfish-model",
+    name: "Elephant-Goldfish Model (EGM)",
+    author: "google",
+    category: "plugin",
+    description:
+      "Plugin de conception et de relecture de documents avec des agents, pour Claude Code, Codex et Antigravity : l'« éléphant », une session qui garde tout le contexte du projet, rédige la spécification ; des « poissons rouges », relecteurs sans la conversation, la relisent avec les sources qu'elle cite pour faire sortir les hypothèses tues et les angles morts ; l'humain tranche les choix d'architecture et valide avant le code. Testé 2026-12-02 (24,5 k étoiles, Apache 2.0, dernier push le jour même). Mesuré : la relecture d'un de nos briefs par un relecteur sans contexte a trouvé 4 décisions laissées à celui qui code, en 21 s pour 0,51 $. Verdict : skillify. Idée reprise : faire relire un brief par un relecteur qui n'a pas le contexte de sa rédaction, avant qu'il parte au code.",
+    tags: ["claude-code", "plugin", "review", "specification", "fresh-context", "skillify", "tested"],
+    url: "https://github.com/google/elephant-goldfish-model",
+    license: "Apache-2.0",
+    status: "tested",
+  },
+  {
+    id: "ponytail",
+    name: "Ponytail",
+    author: "DietrichGebert",
+    category: "skill",
+    description:
+      "Skill qui fait coder l'agent comme « le senior le plus paresseux de la pièce » : le meilleur code est celui qu'on n'écrit pas ; livrée aussi en plugin, pour une vingtaine d'agents. Testé 2026-12-02 (203 k étoiles, MIT, dernier push le 2026-11-22). Le README annonce −53 % de code et davantage de logique risquée livrée avec un test ; mesuré à notre banc : −29 % de code, mais 4 tests au lieu de 8. Plugin évité : ses hooks et sa ligne d'état entrent en conflit avec les nôtres. Verdict : skillify. Idée reprise : la sobriété du code, sans le plugin et sans rien lâcher sur les tests.",
+    tags: ["claude-code", "skill", "yagni", "code-size", "skillify", "tested"],
+    url: "https://github.com/DietrichGebert/ponytail",
+    license: "MIT",
+    status: "tested",
+  },
+  {
+    id: "claude-code-setup",
+    name: "claude-code-setup",
+    author: "anthropics",
+    category: "plugin",
+    description:
+      "Plugin officiel d'Anthropic (v1.0.0, dans le dépôt claude-plugins-official) : sa skill `claude-automation-recommender` lit un dépôt, sans rien modifier, et recommande une ou deux automatisations de Claude Code par catégorie (serveurs MCP, skills, hooks, sous-agents, commandes). Testé 2026-12-02 sur 2 de nos dépôts pour 0,18 $ (dépôt claude-plugins-official : 49 k étoiles, Apache 2.0, dernier push le jour même). Mesuré : rien à installer, les recommandations sont surtout déjà couvertes chez nous ; 2 idées retenues : un test qui vérifie qu'un outil n'utilise que la bibliothèque standard, et une garde qui empêche un agent d'écrire dans un dossier de données réelles. Verdict : reject, les 2 idées reprises à part.",
+    tags: ["claude-code", "plugin", "official", "automation", "hooks", "tested"],
+    url: "https://github.com/anthropics/claude-plugins-official/tree/main/plugins/claude-code-setup",
+    license: "Apache-2.0",
+    status: "tested",
+  },
   // ─── 4 outils vercel-labs passés au banc 2026-12-02 (bac à sable, dossier personnel isolé) ─────
   // Étoiles et date de push relevées le jour du banc, citées dans la description (même règle que plus bas).
   {

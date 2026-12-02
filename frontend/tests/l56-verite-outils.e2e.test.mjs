@@ -55,6 +55,10 @@ const RELEVE = {
   'vercel-ui': [undefined, undefined],
   'vercel-agent-desktop': [undefined, undefined],
   'vercel-native': [undefined, undefined],
+  // L122 (02-12) : EGM, Ponytail et claude-code-setup, bancs du 02-12 ; étoiles dans la description.
+  'elephant-goldfish-model': [undefined, undefined],
+  ponytail: [undefined, undefined],
+  'claude-code-setup': [undefined, undefined],
 };
 const page = (p) => readFileSync(join(DIST, p, 'index.html'), 'utf8');
 const texte = (p) => page(p).replace(/<[^>]+>/g, ' ').replace(/&nbsp;| /g, ' ').replace(/\s+/g, ' ');
