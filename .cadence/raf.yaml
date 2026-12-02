@@ -1378,6 +1378,11 @@ lots:
     started: 2026-12-02
     review: { date: 2026-12-02, verdict: "conforme — revue du lead : diff relu (clés des vagues retirées, porte identique), 2 tests ciblés verts", commit: 175021be3e8fcb8a8ea8b03cd1017b68574f0502 }
     finished: 2026-12-02
+  - id: L128
+    title: "Polices hébergées sur le site (D-53) : Inter et JetBrains Mono servies depuis le site au lieu de fonts.googleapis/gstatic (BaseLayout.astro), même rendu ; mesure : 0 requête vers Google Fonts, capture avant/après"
+    status: todo
+    estimate: 1
+    created: 2026-12-02
 acknowledged:
   - { sha: f826a82bbee8f2dca88b22c5626e7c1ed12ab4d0, subject: "chore(L144): skill sync-site-docs retiré, remplacé par docs.articles de cadence (lot « Article <projet> à rafraîchir »)", date: 2026-10-09, reason: "retrait du skill sync-site-docs fait par la vague cadence 2026-10-09-1303 (lot du dépôt cadence, mécanisme docs.articles) ; l'id cité appartient à cadence" }
   - { sha: ce68cfd54f23613f8c1414916140292e1fb5cd2f, subject: "plan: visible: true sur les lots « Revue UX — » (règle raf check de cadence L271)", date: 2026-10-23, reason: "plan seul : pose visible: true sur les revues UX, cite un lot du dépôt cadence" }
