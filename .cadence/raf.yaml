@@ -935,15 +935,16 @@ lots:
     review: { date: 2026-12-02, verdict: "non conforme — tmp/lead/revue-L84.md : 2 majeurs (ecc.astro:29/:33 disent repris des mécanismes abandonnés au plan de cadence, L813/L814 abandonnés le 29-11, et verite-site.md les classe ok ; lot non marqué visible), 1 mineur (ecc.astro:65 attribue au README le lancement d'office)", commit: d6a91d7655a78d21cc331c2cc88e55cc9210102d }
   - id: L85
     title: "En-tête à 1440 px avec le texte à 200 % : « Guides », « Ressources » et « Nouveautés » sortent du cadre et ne sont plus atteignables (WCAG 1.4.4, revue UX L82, capture tmp/ux-codex-L82/zoom-1440-200-entete.png)"
-    status: doing
+    status: done
     estimate: 1
     visible: true
     created: 2026-11-23
     started: 2026-12-02
-    review: { date: 2026-12-02, verdict: "conforme (2 mineurs : seuil décalé par une barre de défilement classique ; commentaire de navbar.e2e périmé) ; rapport tmp/lead/revue-L85.md", commit: c74954f0e92671a4d0d555f0719d54c4551bf3f3 }
+    review: { date: 2026-12-02, verdict: "02-12 11 h : 2e revue de code conforme (066b961, barre qui mesure sa place ; 3 mineurs en note : flash avant hydratation, débordement sans JS, data-barre sans lecteur ; tmp/lead/revue-L85-2.md). Revue UX 2 conforme (tmp/lead/ux-L85-2.md).", commit: 066b961a9bddaebecee4b1814fd81a32166262db }
     ux: { date: 2026-12-02, verdict: "conforme (2e revue) : B1 1.4.12 corrigé, 0 hors champ, 0 défilement, 0 violation axe sur 132 cas, clavier et Échap ok, aucune oscillation ; m1, m2 corrigés ; mineurs restants m3-m8 (dont m5 pas de remesure au passage de 80rem, m6 bascule menu/barre/menu selon la largeur avec espacements) → lot suivant. tmp/lead/ux-L85-2.md" }
     tasks:
       - { id: t1, title: "WCAG 1.4.12 : la barre déborde de 1024 à 1112 px avec espacements élargis (76 px fr, 95 px en) — basculer en menu au débordement ; plus les mineurs : pas de glissement sous prefers-reduced-motion, curseur main sur le bouton du menu", status: done }
+    finished: 2026-12-02
   - id: L86
     title: "Anglicismes restants hors /videos (QA L82 en prod, 23-11) : /learning/ « curés », « ship », « Filtres de curation » ; /about/ « curés » ; réécrire en français courant comme L82 (le tu/vous de /about reste à L18). /nouveautes garde son historique tel quel."
     status: done
