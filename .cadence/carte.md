@@ -174,3 +174,11 @@
   17 novembre (81 pages) reste daté. Les shas notés sur L41 qui sont des commits de plan (e424b70, 32993b0) ont été
   lus par leur lot (L29, L30). Test : `tests/l41-avatar-pandora-images-pandora-vivante.e2e.test.mjs` (lit `dist`, sans
   expression super-linéaire) ; l39 R3/R4 mis à jour.
+- L84 (02-12) : fiche ECC (everything-claude-code) au catalogue Tools tested (`tools-tested-recents.ts`, en tête,
+  verdict reject + watchlist, banc du 23-11) et étude Test bench `/case-studies/ecc/` (`caseStudyHref`), sur le modèle de
+  ruflo : pourquoi, ce qu'on a testé, inventaire, agents sans mesure, verdict, 3 leçons (écho de cadence v1 avec lien
+  vers `/case-studies/pourquoi-cadence/`, verdict « non concluant » chiffré, banc qui départage), watchlist à 4
+  conditions (`data-condition`). Décisions : testé après le relevé commun, donc ni `stars` ni `lastPush` (étoiles et date
+  dans la description, comme les fiches du 27-11) ; tout nombre affiché doit figurer dans la liste relevée du rapport
+  (`tests/l84-ecc.e2e.test.mjs`) ; une liste rendue par `map` finit chaque `<li>` par une espace, sinon la césure (L88)
+  voit « défaut✓ » comme un bloc insécable. Section `/case-studies/ecc` ajoutée à `docs/verite-site.md`.

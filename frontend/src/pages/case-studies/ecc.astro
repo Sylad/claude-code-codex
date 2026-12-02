@@ -1,0 +1,179 @@
+---
+// Étude Test bench : ECC (everything-claude-code), banc d'essai du 23 novembre 2026, verdict reject + watchlist.
+// Chiffres repris du rapport du banc seulement (tests/l84-ecc.e2e.test.mjs vérifie chaque nombre affiché).
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import PageHero from "@/components/site/PageHero.astro";
+import RetourEtudes from "@/components/site/RetourEtudes.astro";
+import EtudeFraicheur from "@/components/site/EtudeFraicheur.astro";
+
+const code = "font-mono text-claude-soft text-[0.9em] px-1 py-0.5 rounded bg-white/5";
+const h2 = "font-mono text-xs font-normal uppercase tracking-[0.2em] text-claude";
+
+const inventaire = [
+  { nombre: "72", quoi: "agents", detail: "dont 46 relecteurs ou réparateurs de build par langage ; 33 disent dans leur texte qu'il faut les lancer d'office" },
+  { nombre: "328", quoi: "skills", detail: "54 installées avec le profil core, toutes avec le profil full" },
+  { nombre: "99", quoi: "commandes", detail: "dont des pipelines qui enchaînent des sous-agents" },
+  { nombre: "122", quoi: "règles", detail: "11 chargées à chaque session, les autres à la demande" },
+  { nombre: "28", quoi: "hooks", detail: "sur 8 événements de Claude Code, dont 8 à chaque fin de réponse" },
+];
+
+const lessons = [
+  {
+    title: "Des agents sans mesure : l'écho de cadence v1",
+    body: "ECC fait le pari que la première génération de cadence a fait : une étape, un agent, des sessions enchaînées. Chez nous, ce modèle a été mesuré 3,8 fois plus lent qu'une session seule, et c'est cet échec qui a fait cadence 2. ECC ne publie aucune comparaison. Règle gardée : un agent ne s'ajoute que contre une mesure qui montre son gain.",
+    href: "/case-studies/pourquoi-cadence/",
+    lien: "La mesure, dans « Pourquoi cadence »",
+  },
+  {
+    title: "Un verdict « non concluant » chiffré",
+    body: "Leur évaluation de GateGuard écrit ses hypothèses et son seuil avant le passage, calcule la taille utile (177 paires pour détecter 15 points avec 80 % de puissance), déclare « non confirmé » un résultat sous-dimensionné au lieu de « nul », et donne le coût comme le chiffre le plus fiable. Méthode reprise pour le banc de cadence : pas de décision d'adoption ou de retrait sans critère écrit avant.",
+  },
+  {
+    title: "Vérifier qu'un banc peut départager",
+    body: "Un banc où les deux bras réussissent à 100 % ne mesure rien, et des contrôles choisis d'après le mécanisme testé passent par construction. Leur correctif : ne garder que les scénarios où le bras sans le mécanisme réussit entre 13 et 75 %. Repris pour le banc de cadence : un banc saturé est signalé et ne compte pas dans un verdict.",
+  },
+];
+
+const conditions = [
+  "ECC publie une comparaison mesurée entre orchestration d'agents et session seule (qualité, temps, coût)",
+  "GateGuard est confirmé par une évaluation écrite d'avance et assez puissante, ou désactivé par défaut",
+  "L'installeur cesse d'écrire includeCoAuthoredBy, ou la désinstallation le retire",
+  "Un profil « hooks à la carte » permet de prendre un hook seul, sans le runtime commun",
+];
+---
+
+<BaseLayout
+  title="Test bench · ECC (everything-claude-code)"
+  description="Banc d'essai d'ECC, la collection tout-en-un pour Claude Code : 72 agents lancés d'office, 28 hooks, aucun gain mesuré des agents. Verdict reject + watchlist."
+>
+  <PageHero
+    eyebrow="Test bench"
+    title="ECC (everything-claude-code)"
+    intro="La collection tout-en-un pour Claude Code : agents, skills, commandes, règles, hooks, mémoire et un installeur pour une vingtaine d'outils. Testée en bac à sable sur la v2.2.3, sans rien installer dans la vraie configuration."
+  />
+
+  <section class="mx-auto max-w-3xl px-borne-5 sm:px-8 py-12">
+    <div class="space-y-12">
+      <EtudeFraicheur depots={[{ nom: "affaan-m/ECC", href: "https://github.com/affaan-m/ECC" }]} date="2026-11-23" nature="testé" />
+
+      <article class="space-y-4">
+        <h2 class={h2}>Pourquoi le tester</h2>
+        <p class="text-ink leading-relaxed text-base sm:text-lg">
+          Le dépôt
+          <a href="https://github.com/affaan-m/ECC" target="_blank" rel="noopener" class="text-claude hover:text-claude-soft underline underline-offset-4">affaan-m/ECC</a>
+          compte 309 k étoiles et livre d'un bloc ce que nous avons construit pièce par pièce : agents spécialisés,
+          hooks de contrôle, mémoire entre sessions, pipelines de revue. Son README annonce des agents qui travaillent
+          d'eux-mêmes. Il fallait compter ce qu'il installe, ce qu'il coûte à chaque session, et chercher ce qu'il a
+          mesuré.
+        </p>
+      </article>
+
+      <article class="space-y-4">
+        <h2 class={h2}>Ce qu'on a testé</h2>
+        <ul class="space-y-2.5 text-ink leading-relaxed">
+          <li class="flex gap-3"><span class="mt-2 inline-block w-1 h-1 rounded-full bg-claude shrink-0"></span><span><strong class="text-ink">Lecture de l'installeur avant tout lancement</strong>, puis installations en profil core et full dans un dossier personnel factice : la vraie configuration de Claude Code a gardé la même empreinte avant et après.</span></li>
+          <li class="flex gap-3"><span class="mt-2 inline-block w-1 h-1 rounded-full bg-claude shrink-0"></span><span><strong class="text-ink">L'option <code class={code}>--dry-run</code></strong> : elle n'écrit rien, comme annoncé.</span></li>
+          <li class="flex gap-3"><span class="mt-2 inline-block w-1 h-1 rounded-full bg-claude shrink-0"></span><span><strong class="text-ink">La fusion avec nos réglages</strong>, sur une copie : nos 3 hooks sont gardés, et l'on passe à 31.</span></li>
+          <li class="flex gap-3"><span class="mt-2 inline-block w-1 h-1 rounded-full bg-claude shrink-0"></span><span><strong class="text-ink">La désinstallation</strong>, puis la recherche de toute mesure dans le dépôt : docs, skills, agents, commandes, règles.</span></li>
+        </ul>
+      </article>
+
+      <article class="space-y-4">
+        <h2 class={h2}>Ce que contient ECC</h2>
+        <p class="text-ink-muted leading-relaxed">Compté dans le dépôt ; les nombres du README sont exacts, et le catalogue grossit d'une version à l'autre (67 agents, 281 skills et 94 commandes en 2.0.0).</p>
+        <dl class="grid gap-3 sm:grid-cols-2">
+          {inventaire.map((i) => (
+            <div class="rounded-xl border border-white/10 bg-paper-elevated p-borne-5">
+              <dt class="text-ink"><span class="text-2xl font-medium text-claude-soft">{i.nombre}</span> {i.quoi}</dt>
+              <dd class="mt-1 text-sm text-ink-muted leading-relaxed">{i.detail}</dd>
+            </div>
+          ))}
+        </dl>
+        <p class="text-ink leading-relaxed">
+          <strong>Prix fixe à chaque session, avant tout travail :</strong> environ 21 k tokens en profil core
+          (règles toujours chargées, descriptions des skills, des agents et des commandes) et environ 44 k en profil
+          full. S'y ajoute GateGuard, un hook actif par défaut qui refuse le premier Edit ou Write de chaque fichier
+          et le premier Bash de la session : chaque refus coûte un aller-retour.
+        </p>
+      </article>
+
+      <article class="space-y-4">
+        <h2 class={h2}>Agents : de l'orchestration sans mesure</h2>
+        <ul class="space-y-2.5 text-ink leading-relaxed">
+          <li class="flex gap-3"><span class="mt-2 inline-block w-1 h-1 rounded-full bg-claude shrink-0"></span><span><strong class="text-ink">Lancés d'office.</strong> Une règle chargée à chaque session dit au modèle, sans demande de l'utilisateur : feature complexe, un planificateur ; code écrit, un relecteur ; bug ou feature, un agent TDD ; décision d'architecture, un architecte. Elle ajoute « toujours en parallèle » et une analyse à 5 sous-agents.</span></li>
+          <li class="flex gap-3"><span class="mt-2 inline-block w-1 h-1 rounded-full bg-claude shrink-0"></span><span><strong class="text-ink">Enchaînés.</strong> Des pipelines vont de la recherche au commit par étapes ; la revue lance 1 à 3 relecteurs puis un vérificateur adverse par constat grave ; des boucles générateur-évaluateur itèrent.</span></li>
+          <li class="flex gap-3"><span class="mt-2 inline-block w-1 h-1 rounded-full bg-claude shrink-0"></span><span><strong class="text-ink">Aucun gain mesuré.</strong> Aucune comparaison entre agents et session seule dans le dépôt. Le seul chiffre est une anecdote sur le coût de leur propre pipeline (11 constats bruts réduits à 4).</span></li>
+          <li class="flex gap-3"><span class="mt-2 inline-block w-1 h-1 rounded-full bg-claude shrink-0"></span><span><strong class="text-ink">La seule vraie évaluation porte sur GateGuard</strong>, et elle est bien faite : hypothèses écrites avant, bras placebo, 96 essais. Résultat « non confirmé » : 52 % contre 38 % de réussite, p = 0,21, pour +37 % de tours et +40 % de dépense. Le skill affiche pourtant toujours « +2.25 quality points », tiré de 2 tâches, et le hook reste actif par défaut.</span></li>
+        </ul>
+      </article>
+
+      <article class="space-y-4">
+        <h2 class={h2}>Verdict</h2>
+        <div class="grid gap-4 sm:grid-cols-2">
+          <div class="rounded-xl border border-emerald-500/20 bg-emerald-500/5 p-borne-5">
+            <h3 class="font-mono text-xs uppercase tracking-wider text-emerald-400 mb-2">Ce qui fonctionne</h3>
+            <ul class="text-sm text-ink-muted leading-relaxed space-y-1.5">
+              <li>• <code class="font-mono text-positive text-[0.9em]">--dry-run</code> véridique</li>
+              <li>• L'installeur respecte le dossier personnel, sans chemin caché</li>
+              <li>• Nos hooks existants sont préservés</li>
+              <li>• Désinstallation presque propre ; MIT, très actif</li>
+              <li>• Leur évaluation de GateGuard, ce qu'il y a de meilleur à lire</li>
+            </ul>
+          </div>
+          <div class="rounded-xl border border-rose-500/20 bg-rose-500/5 p-borne-5">
+            <h3 class="font-mono text-xs uppercase tracking-wider text-rose-400 mb-2">Ce qui pète</h3>
+            <ul class="text-sm text-ink-muted leading-relaxed space-y-1.5">
+              <li>• 28 hooks, dont 2 qui refusent par défaut, 2 qui reformatent les fichiers après coup et 2 qui doublonnent les nôtres</li>
+              <li>• L'installeur ajoute <code class="font-mono text-negative text-[0.9em]">includeCoAuthoredBy: false</code> : plus de ligne Co-Authored-By dans les commits, et la désinstallation la laisse</li>
+              <li>• Environ 21 k tokens fixes par session, 44 k en full</li>
+              <li>• Des agents lancés sans demande, sans aucune mesure de gain</li>
+            </ul>
+          </div>
+        </div>
+        <div class="rounded-xl border border-claude/20 bg-claude/5 p-borne-5 sm:p-6 mt-2">
+          <h3 class="font-mono text-xs uppercase tracking-wider text-claude mb-2">Décision : reject + watchlist</h3>
+          <p class="text-ink leading-relaxed">
+            Trop envahissant pour notre façon de travailler : ses hooks fausseraient nos sessions automatiques et
+            notre banc, son prix fixe est élevé, et ses agents reprennent un modèle qui s'est montré 3,8 fois plus
+            lent chez nous, sans mesure pour le contredire. Le seul gain qu'ECC ait mesuré n'est pas confirmé. On
+            garde sa méthode d'évaluation, pas l'outil.
+          </p>
+        </div>
+      </article>
+
+      <article class="space-y-4">
+        <h2 class={h2}>Leçons à reprendre (3)</h2>
+        <p class="text-ink-muted leading-relaxed">Ne pas adopter ECC n'invalide pas ce qu'il enseigne :</p>
+        <ol class="grid gap-3">
+          {lessons.map((l, i) => (
+            <li class="rounded-xl border border-white/10 bg-paper-elevated p-borne-5">
+              <p class="font-mono text-xs text-claude mb-2">{String(i + 1).padStart(2, "0")}</p>
+              <h3 class="text-base font-medium text-ink mb-1.5">{l.title}</h3>
+              <p class="text-sm text-ink-muted leading-relaxed">{l.body}</p>
+              {l.href && (
+                <a href={l.href} class="mt-2 inline-flex min-h-11 items-center text-sm text-claude underline underline-offset-4 hover:text-claude-soft">{l.lien} →</a>
+              )}
+            </li>
+          ))}
+        </ol>
+      </article>
+
+      <article class="space-y-4 pt-2">
+        <h2 class={h2}>Watchlist</h2>
+        <div class="rounded-xl border border-white/10 bg-paper-elevated p-borne-6 sm:p-8">
+          <p class="text-ink leading-relaxed mb-3">ECC reste sur notre liste d'outils à re-tester. Conditions de réévaluation :</p>
+          <ul class="text-sm text-ink-muted space-y-1.5">
+            {/* Espace après chaque condition : sans lui, « défaut✓ » forme un bloc insécable d'un item à l'autre (césure, L88). */}
+            {conditions.map((c) => <li data-condition><span aria-hidden="true">✓</span> {c}{" "}</li>)}
+          </ul>
+          <div class="mt-4 flex flex-wrap gap-3 text-xs">
+            <a href="https://github.com/affaan-m/ECC" target="_blank" rel="noopener" class="inline-flex min-h-11 items-center gap-1 px-2.5 py-1 rounded border border-white/10 hover:border-claude/40 text-ink-muted hover:text-claude transition-colors">↗ Dépôt GitHub</a>
+          </div>
+        </div>
+      </article>
+
+      <p class="text-center text-xs text-ink-muted font-mono pt-4">Version testée : 2.2.3 (commit 4adeee6).</p>
+    </div>
+  </section>
+  <RetourEtudes />
+</BaseLayout>

@@ -48,6 +48,8 @@ const RELEVE = {
   openjarvis: [undefined, undefined],
   // Superpowers (01-12) : en service sans fiche, relu après le relevé du 22-11 ; étoiles dans la description.
   superpowers: [undefined, undefined],
+  // ECC (testé 23-11, après le relevé du 22-11) : étoiles dans la description.
+  ecc: [undefined, undefined],
 };
 const page = (p) => readFileSync(join(DIST, p, 'index.html'), 'utf8');
 const texte = (p) => page(p).replace(/<[^>]+>/g, ' ').replace(/&nbsp;| /g, ' ').replace(/\s+/g, ' ');

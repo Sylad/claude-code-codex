@@ -5,6 +5,21 @@ import type { TestedTool } from "./tools-tested-types";
  * dans l'ordre d'affichage, à la suite de `testedTools` : séparées pour garder tools-tested.ts sous sa taille gelée.
  */
 export const recentTools: TestedTool[] = [
+  // ─── Testé 2026-11-23 au banc d'essai (bac à sable, profils core et full) ─────
+  // Étoiles et date de push relevées le jour du test, citées dans la description (même règle que plus bas).
+  {
+    id: "ecc",
+    name: "ECC (everything-claude-code)",
+    author: "affaan-m",
+    category: "framework",
+    description:
+      "Collection tout-en-un pour Claude Code : agents, skills, commandes, règles, hooks, mémoire et un installeur pour une vingtaine d'outils. Testé 2026-11-23 (v2.2.3, 309 k étoiles, MIT) dans un bac à sable, dossier personnel isolé, après lecture de l'installeur ; vraie configuration de Claude Code vérifiée inchangée avant et après. Compté dans le dépôt : 72 agents, 328 skills, 99 commandes, 122 règles et 28 hooks. Une règle toujours chargée fait lancer les agents par le modèle sans demande (planificateur, relecteur après chaque code écrit, TDD, architecte) et des commandes enchaînent des sous-agents en pipeline, mais aucune mesure ne compare ces agents à une session seule. Coût fixe : environ 21 k tokens par session en profil core (44 k en full), avant tout travail. Le hook GateGuard, actif par défaut, refuse le premier Edit ou Write de chaque fichier et le premier Bash de la session ; leur propre évaluation, bien menée (hypothèses écrites avant, bras placebo), le déclare non confirmé : 52 % contre 38 % de réussite, p = 0,21, pour +37 % de tours et +40 % de dépense. L'installeur ajoute `includeCoAuthoredBy: false` aux réglages, ce qui coupe la ligne Co-Authored-By de tous les commits, et la désinstallation la laisse. Bons points : `--dry-run` véridique, hooks existants préservés, désinstallation presque propre. Verdict : reject + watchlist, à revoir s'il publie une comparaison mesurée entre orchestration d'agents et session seule, si GateGuard est confirmé ou désactivé par défaut, si l'installeur cesse de couper l'attribution des commits, ou si un hook peut se prendre seul.",
+    tags: ["claude-code", "agents", "skills", "hooks", "orchestration", "tested"],
+    url: "https://github.com/affaan-m/ECC",
+    license: "MIT",
+    status: "tested",
+    caseStudyHref: "/case-studies/ecc",
+  },
   // ─── Outil en service sans fiche, relu 2026-12-01 (étude Make Time des « meilleurs skills ») ─────
   // Étoiles et date de push relevées le jour de la relecture, citées dans la description (même règle que plus bas).
   {
