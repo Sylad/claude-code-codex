@@ -1327,7 +1327,7 @@ lots:
     finished: 2026-12-01
   - id: L122
     title: "Catalogue Outils testés : vercel-labs/skills (npx skills 1.10.0, tested, adopt conditionnel : télémétrie active par défaut, DISABLE_TELEMETRY=1 ; add --dry-run ignoré) et vercel-labs/ui (UI SDK 0.1.0-beta.23, tested, reject + watchlist : bêta, React ≥ 19, Dialog cassé avec Tailwind 4), d'après les bancs du 02-12 (tmp/test-tool-vercel-skills.md, tmp/test-tool-vercel-ui.md du dossier parent, à lire en entier). Pas de page d'étude de cas. Lot visible : entrée Nouveautés."
-    status: doing
+    status: done
     estimate: 1
     visible: true
     created: 2026-12-02
@@ -1341,6 +1341,7 @@ lots:
       - { id: t3, title: "Recapturer la Nouveauté du 02-12 : la capture montre l'ancien texte de la fiche skills (copie .agents/skills par add), retiré par c136358", status: done }
     ux: { date: 2026-12-02, verdict: "02-12 12 h 56, cadence:ux-reviewer : conforme après 1 correction (tmp/lead/ux-L122.md) — capture de la Nouveauté avec l'ancien texte de la fiche skills → L122/t3 ; notes : lien vers #outils-testes 5 900 px au-dessus des fiches, pas d'ancre par carte ; aucun badge de verdict sur les 42 cartes ; ★ et dernier push absents des 4 nouvelles." }
     started: 2026-12-02
+    finished: 2026-12-02
   - id: L123
     title: "En-tête, suite de L85 (revue UX du 02-12, tmp/lead/ux-L85-2.md) : remesurer barre/menu au passage de 80rem (m5 : chargée à 1200 px puis élargie, la barre déborde de 66/85 px), choix barre/menu monotone avec la largeur (m6), liens du menu alignés sur le logo à 1440 px, focus qui ne passe pas sous le menu ouvert (m3), icône du menu qui suit le texte à 200 % (m4), chevron sans rotation sous reduced-motion (m8)"
     status: todo
