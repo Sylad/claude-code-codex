@@ -929,8 +929,10 @@ lots:
     title: "Outils testés : ajouter ECC / everything-claude-code (github.com/affaan-m/ECC), statut tested, verdict reject + watchlist, d'après le banc du 23-11 (rapport bilans/2026-11-23/banc-ECC.md du dossier parent) : 72 agents lancés d'office par une règle, 328 skills, 28 hooks, ~21 k tokens par session ; aucun gain mesuré des agents ; GateGuard non confirmé par leur propre éval (p = 0,21, +37 à +45 % de coût) ; l'installeur coupe Co-Authored-By. Étude de cas si les leçons le justifient (orchestration d'agents sans mesure, écho de cadence v1)."
     status: doing
     estimate: 1
+    visible: true
     created: 2026-11-23
     started: 2026-12-02
+    review: { date: 2026-12-02, verdict: "non conforme — tmp/lead/revue-L84.md : 2 majeurs (ecc.astro:29/:33 disent repris des mécanismes abandonnés au plan de cadence, L813/L814 abandonnés le 29-11, et verite-site.md les classe ok ; lot non marqué visible), 1 mineur (ecc.astro:65 attribue au README le lancement d'office)", commit: d6a91d7655a78d21cc331c2cc88e55cc9210102d }
   - id: L85
     title: "En-tête à 1440 px avec le texte à 200 % : « Guides », « Ressources » et « Nouveautés » sortent du cadre et ne sont plus atteignables (WCAG 1.4.4, revue UX L82, capture tmp/ux-codex-L82/zoom-1440-200-entete.png)"
     status: doing
@@ -1314,6 +1316,12 @@ lots:
     started: 2026-12-01
     review: { date: 2026-12-01, verdict: "conforme : 2 notes mineures (collerTiret ne traite que le dernier tiret d'un nœud par passe, cas français testé sous lang=en) — rapport tmp/lead/revue-L121.md", commit: 3a2fae13039e6ff2635ccc2354c45124e470db7e }
     finished: 2026-12-01
+  - id: L122
+    title: "Catalogue Outils testés : vercel-labs/skills (npx skills 1.10.0, tested, adopt conditionnel : télémétrie active par défaut, DISABLE_TELEMETRY=1 ; add --dry-run ignoré) et vercel-labs/ui (UI SDK 0.1.0-beta.23, tested, reject + watchlist : bêta, React ≥ 19, Dialog cassé avec Tailwind 4), d'après les bancs du 02-12 (tmp/test-tool-vercel-skills.md, tmp/test-tool-vercel-ui.md du dossier parent, à lire en entier). Pas de page d'étude de cas. Lot visible : entrée Nouveautés."
+    status: todo
+    estimate: 1
+    visible: true
+    created: 2026-12-02
 acknowledged:
   - { sha: f826a82bbee8f2dca88b22c5626e7c1ed12ab4d0, subject: "chore(L144): skill sync-site-docs retiré, remplacé par docs.articles de cadence (lot « Article <projet> à rafraîchir »)", date: 2026-10-09, reason: "retrait du skill sync-site-docs fait par la vague cadence 2026-10-09-1303 (lot du dépôt cadence, mécanisme docs.articles) ; l'id cité appartient à cadence" }
   - { sha: ce68cfd54f23613f8c1414916140292e1fb5cd2f, subject: "plan: visible: true sur les lots « Revue UX — » (règle raf check de cadence L271)", date: 2026-10-23, reason: "plan seul : pose visible: true sur les revues UX, cite un lot du dépôt cadence" }
