@@ -4,8 +4,8 @@
 // Leçon de warhammer40k L30 : mesurée aux largeurs courantes ET à chaque seuil ±1 px dans
 // six configurations — polices web chargées, polices web bloquées (repli), police par
 // défaut 18 px et 20 px (CDP Page.setFontSizes), polices bloquées + 18 px et + 20 px.
-// Hors ligne (ou CCC_FONTS_OFFLINE=1 pour le simuler), les configurations « polices web »
-// sont mesurées avec les polices de repli, et la sortie du test le dit.
+// Polices servies par le site depuis L128 (public/fonts/) ; CCC_FONTS_OFFLINE=1 simule leur absence :
+// les configurations « polices web » sont alors mesurées avec les polices de repli, et la sortie le dit.
 //
 // Lit le site CONSTRUIT : lancer `npx astro build` avant. Tests en « skip » sans
 // playwright-core ni Chromium. CCC_NAV_TABLE=<fichier> écrit le tableau des mesures.
@@ -21,7 +21,7 @@ test('barre : mode attendu à chaque largeur et seuil ±1 px, six configurations
   const env = await setupBrowser(t);
   if (!env) return;
   const { rows, failures, online } = await mesurerBarre(env);
-  if (!online) t.diagnostic('hôtes des polices web injoignables : les configurations « polices web » sont mesurées avec les polices de repli (même attente que « polices web bloquées »)');
+  if (!online) t.diagnostic('CCC_FONTS_OFFLINE : les configurations « polices web » sont mesurées avec les polices de repli (même attente que « polices web bloquées »)');
   const table = tableBarre(rows);
   t.diagnostic(`\n${table}`);
   if (process.env.CCC_NAV_TABLE) writeFileSync(process.env.CCC_NAV_TABLE, `${table}\n`);
@@ -34,7 +34,7 @@ test('tablette tactile en paysage (pointeur grossier, barre du bureau) : liens e
   for (const [width, height] of [[1024, 768], [1180, 820], [1366, 1024]]) {
     const context = await env.browser.newContext({ viewport: { width, height }, hasTouch: true, isMobile: true });
     const page = await context.newPage();
-    await page.route(/fonts\.(googleapis|gstatic)\.com/, (r) => r.abort());
+    await page.route(/\.woff2(\?|$)/, (r) => r.abort());
     await page.addInitScript(([k, v]) => localStorage.setItem(k, JSON.stringify(v)), [SEEN_KEY, OLD_VISIT]);
     await page.goto(`${env.base}/about/`, { waitUntil: 'load' });
     await page.waitForSelector('header .news-badge', { state: 'attached' });

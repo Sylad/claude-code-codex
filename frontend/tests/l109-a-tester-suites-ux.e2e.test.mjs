@@ -17,7 +17,7 @@ for (const width of [768, 1024, 1440, 390]) {
     const env = await setupBrowser(t);
     if (!env) return;
     const context = await env.browser.newContext({ viewport: { width, height: 900 } });
-    await context.route(/fonts\.(googleapis|gstatic)\.com/, (r) => r.abort());
+    await context.route(/\.woff2(\?|$)/, (r) => r.abort());
     const page = await context.newPage();
     await page.goto(`${env.base}/ecosystem/`, { waitUntil: 'networkidle' });
     const section = page.locator('[data-a-tester]');

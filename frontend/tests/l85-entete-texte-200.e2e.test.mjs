@@ -72,7 +72,7 @@ const mesurer = (page) => page.evaluate(() => {
 async function ouvrirPage(env, { route, width, taille }) {
   const context = await env.browser.newContext({ viewport: { width, height: 900 } });
   const page = await context.newPage();
-  await page.route(/fonts\.(googleapis|gstatic)\.com/, (r) => r.abort());
+  await page.route(/\.woff2(\?|$)/, (r) => r.abort());
   await page.addInitScript(zoomTexte, taille);
   await page.goto(`${env.base}${route}`, { waitUntil: 'load' });
   await pageReady(page);

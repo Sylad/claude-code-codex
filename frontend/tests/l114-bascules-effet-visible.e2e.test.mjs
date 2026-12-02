@@ -16,7 +16,7 @@ const BASCULES = 'button[aria-pressed]';
 
 async function open(env, { width, height, fontSize }) {
   const context = await env.browser.newContext({ viewport: { width, height } });
-  await context.route(/fonts\.(googleapis|gstatic)\.com/, (r) => r.abort());
+  await context.route(/\.woff2(\?|$)/, (r) => r.abort());
   const page = await context.newPage();
   if (fontSize !== '100%') {
     await page.addInitScript((z) => {

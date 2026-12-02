@@ -39,7 +39,7 @@ const focusStyle = (page) => page.evaluate(async () => { const e = document.acti
 // de repli quand Inter, la police que voit le visiteur, donnait 80 à 84 (revue UX L5).
 async function plusLongueLigne(browser, base, { web }) {
   const context = await browser.newContext({ viewport: { width: 1440, height: 900 } });
-  if (!web) await context.route(/fonts\.(googleapis|gstatic)\.com/, (r) => r.abort());
+  if (!web) await context.route(/\.woff2(\?|$)/, (r) => r.abort());
   const page = await context.newPage();
   await page.goto(`${base}/theory/`, { waitUntil: 'networkidle' });
   const inter = await page.evaluate(async () => {
@@ -120,7 +120,7 @@ test('L5/t1 — /theory au bureau : lignes ≤ 80 caractères avec Inter et avec
   if (repli.inter) failures.push('polices web bloquées mais Inter chargée : mesure de repli faussée');
   if (repli.longest > 80) failures.push(`police de repli : ligne de ${repli.longest} caractères > 80`);
   const vue = await plusLongueLigne(env.browser, env.base, { web: true });
-  if (!vue.inter) t.diagnostic('Inter non chargée (pas de réseau vers Google Fonts) : longueur des lignes avec Inter NON mesurée');
+  if (!vue.inter) t.diagnostic('Inter non chargée (public/fonts) : longueur des lignes avec Inter NON mesurée');
   else if (vue.longest > 80) failures.push(`Inter : ligne de ${vue.longest} caractères > 80`);
   assert.deepEqual(failures, []);
 });

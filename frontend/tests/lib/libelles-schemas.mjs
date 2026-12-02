@@ -141,7 +141,7 @@ export const POLICES = [16, 32];
  */
 export async function mesurerPage(env, path, largeur, police, policesWeb) {
   const context = await env.browser.newContext({ viewport: { width: largeur, height: 900 } });
-  if (!policesWeb) await context.route(/fonts\.(googleapis|gstatic)\.com/, (r) => r.abort());
+  if (!policesWeb) await context.route(/\.woff2(\?|$)/, (r) => r.abort());
   const page = await context.newPage();
   const cdp = await context.newCDPSession(page);
   await cdp.send('Page.setFontSizes', { fontSizes: { standard: police, fixed: Math.round(police * 13 / 16) } });

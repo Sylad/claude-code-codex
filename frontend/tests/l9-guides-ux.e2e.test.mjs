@@ -26,7 +26,7 @@ const FIG = 'figure:has([data-mermaid-inline])';
 
 async function ouvrir(env, path, width, { zoom = false } = {}) {
   const context = await env.browser.newContext({ viewport: { width, height: 900 } });
-  await context.route(/fonts\.(googleapis|gstatic)\.com/, (r) => r.abort());
+  await context.route(/\.woff2(\?|$)/, (r) => r.abort());
   const page = await context.newPage();
   if (zoom) await page.addInitScript(() => {
     document.addEventListener('DOMContentLoaded', () => {

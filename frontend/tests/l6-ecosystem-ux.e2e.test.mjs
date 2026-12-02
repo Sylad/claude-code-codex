@@ -23,7 +23,7 @@ const CATEGORY_BUTTONS = 'main button:has(> span.font-mono)';
 async function open(env, { width = 1440, height = 900, fontSize } = {}) {
   const context = await env.browser.newContext({ viewport: { width, height } });
   await context.grantPermissions(['clipboard-read', 'clipboard-write']);
-  await context.route(/fonts\.(googleapis|gstatic)\.com/, (r) => r.abort());
+  await context.route(/\.woff2(\?|$)/, (r) => r.abort());
   const page = await context.newPage();
   if (fontSize) {
     await page.addInitScript((z) => {

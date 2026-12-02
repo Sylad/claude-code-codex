@@ -96,7 +96,7 @@ test('L33 R7 — 390 et 1440 px : textes des nouveaux schémas ≥ 11 px à 390,
   if (!env) return;
   for (const largeur of [390, 1440]) {
     const context = await env.browser.newContext({ viewport: { width: largeur, height: 900 } });
-    await context.route(/fonts\.(googleapis|gstatic)\.com/, (r) => r.abort());
+    await context.route(/\.woff2(\?|$)/, (r) => r.abort());
     const page = await context.newPage();
     await page.goto(`${env.base}/case-studies/cadence/`);
     const r = await page.evaluate(() => ({

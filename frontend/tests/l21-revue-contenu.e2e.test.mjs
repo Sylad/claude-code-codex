@@ -58,7 +58,7 @@ test('L21 — blocs de revue et actualités sans défilement latéral à 320 et 
   for (const p of Object.values(PAGES_REVUES)) {
     for (const width of [320, 390]) {
       const context = await env.browser.newContext({ viewport: { width, height: 844 } });
-      await context.route(/fonts\.(googleapis|gstatic)\.com/, (r) => r.abort());
+      await context.route(/\.woff2(\?|$)/, (r) => r.abort());
       const page = await context.newPage();
       await page.goto(`${env.base}${p.chemin}`, { waitUntil: 'load' });
       await page.locator('[data-revue] summary').click();

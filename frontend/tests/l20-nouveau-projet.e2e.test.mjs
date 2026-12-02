@@ -106,7 +106,7 @@ test('390 et 1440 px : pas de défilement horizontal, aucun bloc hors de la colo
   if (!env) return;
   for (const width of [390, 1440]) {
     const context = await env.browser.newContext({ viewport: { width, height: 900 } });
-    await context.route(/fonts\.(googleapis|gstatic)\.com/, (r) => r.abort());
+    await context.route(/\.woff2(\?|$)/, (r) => r.abort());
     const page = await context.newPage();
     await page.goto(`${env.base}/${PAGE}/`, { waitUntil: 'networkidle' });
     const r = await page.evaluate(() => {

@@ -8,7 +8,7 @@
 //  m3 : à 320 px et texte à 200 %, plus de coupure au milieu de « Kubernetes » (h1), « Sommaire », « Spring »
 //     (cartes de traduction) ; moins de mots coupés en tout ; toujours aucun défilement horizontal.
 //  m4 : « Revenir au sommaire » place le focus sur le sommaire.
-// m1 et m2 se mesurent avec la police réelle des schémas (JetBrains Mono, Google Fonts, comme
+// m1 et m2 se mesurent avec la police réelle des schémas (JetBrains Mono, servie par le site, comme
 // mots-coupes.e2e) : sans elle, les libellés sont plus étroits et le débord ne se voit pas.
 import test from 'node:test';
 import assert from 'node:assert/strict';
@@ -23,7 +23,7 @@ const TUNNEL = 'section#tunnel figure:has([data-mermaid-inline])';
 
 async function ouvrir(env, path, width, { zoom = false, polices = true } = {}) {
   const context = await env.browser.newContext({ viewport: { width, height: 900 } });
-  if (!polices) await context.route(/fonts\.(googleapis|gstatic)\.com/, (r) => r.abort());
+  if (!polices) await context.route(/\.woff2(\?|$)/, (r) => r.abort());
   const page = await context.newPage();
   if (zoom) await page.addInitScript(() => {
     document.addEventListener('DOMContentLoaded', () => {
@@ -43,7 +43,7 @@ async function schemaTunnel(t, page) {
   await fig.scrollIntoViewIfNeeded();
   await page.waitForFunction((s) => document.querySelector(s)?.querySelector('[data-mermaid-inline] svg'), TUNNEL, { timeout: 20_000 });
   const police = await page.evaluate(() => document.fonts.check("13px 'JetBrains Mono'"));
-  if (!police) t.skip('JetBrains Mono injoignable (Google Fonts) : débord non mesurable');
+  if (!police) t.skip('JetBrains Mono non chargée (public/fonts) : débord non mesurable');
   return police;
 }
 

@@ -83,7 +83,7 @@ const mesurer = (page) => page.evaluate(() => {
 async function ouvrir(env, { route, width, avecEspacements = true, reducedMotion = 'no-preference' }) {
   const context = await env.browser.newContext({ viewport: { width, height: 800 }, reducedMotion });
   const page = await context.newPage();
-  await page.route(/fonts\.(googleapis|gstatic)\.com/, (r) => r.abort());
+  await page.route(/\.woff2(\?|$)/, (r) => r.abort());
   if (avecEspacements) await page.addInitScript(espacements);
   await page.goto(`${env.base}${route}`, { waitUntil: 'load' });
   await pageReady(page);

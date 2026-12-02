@@ -18,37 +18,10 @@ export const CONFIGS = [
   { name: 'polices bloquées + police 20 px', fontSize: 20, webFonts: false },
 ];
 
-/** Hôtes des polices web joignables ? Hors ligne, les configurations « polices web » se
- *  replient sur les polices de repli (et le disent) au lieu de faire échouer la suite. */
-export async function fontHostsReachable(browser) {
-  if (process.env.CCC_FONTS_OFFLINE) return false;
-  const context = await browser.newContext();
-  try {
-    const r = await context.request.get('https://fonts.googleapis.com/css2?family=Inter:wght@400&display=swap', { timeout: 5000 });
-    return r.ok();
-  } catch {
-    return false;
-  } finally {
-    await context.close();
-  }
-}
-/** Réponses des polices web gardées pour tout le processus : chaque configuration ouvre un contexte neuf, donc
- *  sans cache ; une requête Inter perdue de temps en temps (une mesure sur trois passages) laissait la page
- *  en police de repli et faisait échouer « Inter absente ». Même feuille et mêmes fichiers que la prod,
- *  téléchargés une fois, avec deux nouvelles tentatives ; un échec persistant laisse la requête échouer. */
-const reponsesPolices = new Map();
-async function servirPolice(route) {
-  const url = route.request().url();
-  if (!reponsesPolices.has(url)) {
-    for (let essai = 0; essai < 3 && !reponsesPolices.has(url); essai++) {
-      try {
-        const r = await route.fetch({ timeout: 10_000 });
-        if (r.ok()) reponsesPolices.set(url, { status: r.status(), headers: r.headers(), body: await r.body() });
-      } catch { /* nouvelle tentative */ }
-    }
-  }
-  const rep = reponsesPolices.get(url);
-  await (rep ? route.fulfill(rep) : route.abort());
+/** Polices web disponibles ? Depuis L128 elles sont servies par le site (public/fonts/), donc toujours là ;
+ *  CCC_FONTS_OFFLINE=1 simule encore leur absence (configurations « polices web » mesurées en repli). */
+export async function fontHostsReachable() {
+  return !process.env.CCC_FONTS_OFFLINE;
 }
 
 const COMMON = [1024, 1280, 1366, 1440, 1920];
@@ -61,8 +34,7 @@ export async function openPage(env, { width, height = 800, fontSize = 16, webFon
     const cdp = await context.newCDPSession(page);
     await cdp.send('Page.setFontSizes', { fontSizes: { standard: fontSize, fixed: Math.round(fontSize * 13 / 16) } });
   }
-  if (!webFonts || process.env.CCC_FONTS_OFFLINE) await page.route(/fonts\.(googleapis|gstatic)\.com/, (r) => r.abort());
-  else await page.route(/fonts\.(googleapis|gstatic)\.com/, servirPolice);
+  if (!webFonts || process.env.CCC_FONTS_OFFLINE) await page.route(/\.woff2(\?|$)/, (r) => r.abort());
   if (badge) await page.addInitScript(([k, v]) => localStorage.setItem(k, JSON.stringify(v)), [SEEN_KEY, OLD_VISIT]);
   await page.goto(`${env.base}${path}`, { waitUntil: 'load' });
   if (badge) await page.waitForSelector('header .news-badge', { state: 'attached' });
@@ -166,7 +138,7 @@ const nomConfig = (cfg, online) => (cfg.webFonts && !online ? `${cfg.name} (hors
 export async function mesurerBarre(env, { path = '/about/', langue = 'fr' } = {}) {
   const rows = [];
   const failures = [];
-  const online = await fontHostsReachable(env.browser);
+  const online = await fontHostsReachable();
   for (const cfg of CONFIGS) {
     for (const width of widths(cfg.fontSize)) {
       const { context, page } = await openPage(env, { width, fontSize: cfg.fontSize, webFonts: cfg.webFonts, path });

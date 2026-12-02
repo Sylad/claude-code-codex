@@ -62,15 +62,8 @@ const newsIndex = newsData.entries.map(({ slug, date }) => ({ slug, date }));
     <meta name="twitter:title" content={fullTitle} />
     <meta name="twitter:description" content={meta} />
     <meta name="twitter:image" content={ogImage} />
-    <link
-      rel="preconnect"
-      href="https://fonts.googleapis.com"
-    />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      rel="stylesheet"
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"
-    />
+    {/* L128 : polices hébergées par le site (src/styles/polices.css) ; seule la graisse principale, Inter latin, est préchargée */}
+    <link rel="preload" href="/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
     {/* L112 (revue UX) : sous /en/, une page sans anglais garde son titre français, marqué comme tel (WCAG 3.1.2) */}
     <title lang={nonTraduite ? "fr" : undefined}>{fullTitle}</title>
     <ClientRouter />

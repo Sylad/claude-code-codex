@@ -18,7 +18,7 @@ const html = () => readFileSync(join(DIST, 'atelier-ia', 'index.html'), 'utf8');
 
 async function open(env, width, height = 900) {
   const context = await env.browser.newContext({ viewport: { width, height } });
-  await context.route(/fonts\.(googleapis|gstatic)\.com/, (r) => r.abort());
+  await context.route(/\.woff2(\?|$)/, (r) => r.abort());
   const page = await context.newPage();
   await page.goto(`${env.base}/atelier-ia/`, { waitUntil: 'networkidle' });
   return { context, page };

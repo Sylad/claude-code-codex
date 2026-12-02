@@ -19,7 +19,7 @@ const FIG = 'figure:has([data-mermaid-inline])';
 
 async function open(env, path, width, height = 900, route) {
   const context = await env.browser.newContext({ viewport: { width, height } });
-  await context.route(/fonts\.(googleapis|gstatic)\.com/, (r) => r.abort());
+  await context.route(/\.woff2(\?|$)/, (r) => r.abort());
   if (route) await context.route(route, (r) => r.abort());
   const page = await context.newPage();
   await page.goto(`${env.base}${path}`, { waitUntil: 'networkidle' });

@@ -141,7 +141,7 @@ test('C7 — mêmes chiffres, dates et sources des deux côtés, carte par carte
 
 async function ouvrir(env, url, options) {
   const context = await env.browser.newContext(options);
-  await context.route(/fonts\.(googleapis|gstatic)\.com/, (r) => r.abort());
+  await context.route(/\.woff2(\?|$)/, (r) => r.abort());
   const page = await context.newPage();
   await page.goto(`${env.base}${url}`);
   await pageReady(page);

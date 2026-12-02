@@ -154,7 +154,7 @@ test('G6 — tablette tactile (pointeur grossier) : le contrôle de langue de la
     for (const url of ['/about/', '/en/case-studies/cadence/', '/en/about/']) {
       const context = await env.browser.newContext({ viewport: { width, height }, hasTouch: true, isMobile: true });
       const page = await context.newPage();
-      await page.route(/fonts\.(googleapis|gstatic)\.com/, (r) => r.abort());
+      await page.route(/\.woff2(\?|$)/, (r) => r.abort());
       await page.goto(`${env.base}${url}`, { waitUntil: 'load' });
       assert.ok(await page.evaluate(() => matchMedia('(pointer: coarse)').matches), 'pointeur grossier non émulé');
       const boite = await page.locator('header nav a[data-selecteur-langue]:visible').first().boundingBox();

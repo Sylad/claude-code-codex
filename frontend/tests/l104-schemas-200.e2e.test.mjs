@@ -21,7 +21,7 @@ const PAGES = ['/case-studies/cadence/', '/case-studies/pourquoi-cadence/', '/li
 
 async function mesurer(env, path, largeur, police) {
   const context = await env.browser.newContext({ viewport: { width: largeur, height: 900 } });
-  await context.route(/fonts\.(googleapis|gstatic)\.com/, (r) => r.abort());
+  await context.route(/\.woff2(\?|$)/, (r) => r.abort());
   const page = await context.newPage();
   const cdp = await context.newCDPSession(page);
   await cdp.send('Page.setFontSizes', { fontSizes: { standard: police, fixed: Math.round(police * 13 / 16) } });
