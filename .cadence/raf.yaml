@@ -1338,7 +1338,7 @@ lots:
     tasks:
       - { id: t1, title: "Fiche skills : copie .agents/skills par install, pas par add (banc, étape 1), et ligne ok de verite-site", status: done }
       - { id: t2, title: "Nouveauté vercel-labs : « plus de 75 agents, dont Claude Code » et « chaque fiche testée », puis npm run news", status: done }
-      - { id: t3, title: "Recapturer la Nouveauté du 02-12 : la capture montre l'ancien texte de la fiche skills (copie .agents/skills par add), retiré par c136358", status: todo }
+      - { id: t3, title: "Recapturer la Nouveauté du 02-12 : la capture montre l'ancien texte de la fiche skills (copie .agents/skills par add), retiré par c136358", status: done }
     ux: { date: 2026-12-02, verdict: "02-12 12 h 56, cadence:ux-reviewer : conforme après 1 correction (tmp/lead/ux-L122.md) — capture de la Nouveauté avec l'ancien texte de la fiche skills → L122/t3 ; notes : lien vers #outils-testes 5 900 px au-dessus des fiches, pas d'ancre par carte ; aucun badge de verdict sur les 42 cartes ; ★ et dernier push absents des 4 nouvelles." }
     started: 2026-12-02
   - id: L123
