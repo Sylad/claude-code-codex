@@ -1324,6 +1324,7 @@ lots:
     created: 2026-12-02
     notes:
       - { date: 2026-12-02, text: "02-12 : ajouter aussi vercel-labs/native (Native SDK 0.11.1, apps de bureau TS/Zig) — banc fait, reject hard : hors de nos besoins, rien installé ; leçon : leur banc d'évaluation d'agents (claude -p, CLAUDE_CONFIG_DIR par essai, juge consultatif, --trials)" }
+      - { date: 2026-12-02, text: "02-12 : ajouter aussi vercel-labs/agent-desktop 1.4.0 (computer use par arbre d'accessibilité) — reject + watchlist ; usage plausible : vérifier l'app Windows fonds-ecran" }
 acknowledged:
   - { sha: f826a82bbee8f2dca88b22c5626e7c1ed12ab4d0, subject: "chore(L144): skill sync-site-docs retiré, remplacé par docs.articles de cadence (lot « Article <projet> à rafraîchir »)", date: 2026-10-09, reason: "retrait du skill sync-site-docs fait par la vague cadence 2026-10-09-1303 (lot du dépôt cadence, mécanisme docs.articles) ; l'id cité appartient à cadence" }
   - { sha: ce68cfd54f23613f8c1414916140292e1fb5cd2f, subject: "plan: visible: true sur les lots « Revue UX — » (règle raf check de cadence L271)", date: 2026-10-23, reason: "plan seul : pose visible: true sur les revues UX, cite un lot du dépôt cadence" }
