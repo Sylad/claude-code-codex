@@ -1352,10 +1352,14 @@ lots:
     created: 2026-12-02
   - id: L125
     title: "Étude ECC : renommer « Leçons à reprendre (3) », contredit par les leçons 02 et 03 (retenues puis écartées), et redater « Mis à jour le » au dernier changement du texte (QA L84, 02-12, tmp/lead/qa-codex-L84-L85.md)"
-    status: todo
+    status: done
     estimate: 0.1
     visible: true
     created: 2026-12-02
+    review: { date: 2026-12-02, verdict: "conforme (lead) : c880852, 7 fichiers, titre « Ce qu'ECC enseigne (3) » et date 2026-12-02, test e2e l84 mis à jour ; pas de version anglaise propre (route générale /en/, non traduite)", commit: c880852f75abc01d52390517d3eaf3bcc79ae128 }
+    ux: { date: 2026-12-02, verdict: "conforme (lead) : capture L125-ecc-lecons.png à 1440 px — titre de section lisible, rien d'autre ne bouge" }
+    started: 2026-12-02
+    finished: 2026-12-02
   - id: L126
     title: "Tools tested : une ancre par carte (le lien d'une Nouveauté mène à la fiche, pas 5 900 px plus haut), un badge de verdict lisible d'un coup d'œil (adopt / skillify / reject + watchlist / reject hard) et ★ + dernier push sur chaque carte — constats de la revue UX de L122 (Nielsen 6, 7, 8)"
     status: todo
