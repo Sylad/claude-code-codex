@@ -930,6 +930,7 @@ lots:
     status: done
     estimate: 1
     visible: true
+    delivered: { date: 2026-12-02, sha: 5c5226bfce0c1211ac7df842ebbf0f1335178d7c }
     created: 2026-11-23
     started: 2026-12-02
     review: { date: 2026-12-02, verdict: "02-12 11 h 28 : 2e revue de code conforme (6c20a07 corrige les 2 majeurs, le mineur et le m1 UX ; tmp/lead/revue-L84-2.md).", commit: 6c20a07d9d8ffba11ff2d63bef2ec949edabfcf0 }
@@ -940,6 +941,7 @@ lots:
     status: done
     estimate: 1
     visible: true
+    delivered: { date: 2026-12-02, sha: 5c5226bfce0c1211ac7df842ebbf0f1335178d7c }
     created: 2026-11-23
     started: 2026-12-02
     review: { date: 2026-12-02, verdict: "02-12 11 h : 2e revue de code conforme (066b961, barre qui mesure sa place ; 3 mineurs en note : flash avant hydratation, débordement sans JS, data-barre sans lecteur ; tmp/lead/revue-L85-2.md). Revue UX 2 conforme (tmp/lead/ux-L85-2.md).", commit: 066b961a9bddaebecee4b1814fd81a32166262db }
