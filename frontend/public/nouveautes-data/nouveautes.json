@@ -3,19 +3,21 @@
   "generated": "2026-12-02 12:17",
   "entries": [
     {
-      "slug": "2026-12-02-trois-outils-de-plus-dans-les-outils-testes-egm-ponytail-et-claude-code-setup",
-      "title": "Trois outils de plus dans les outils testés : EGM, Ponytail et claude-code-setup",
+      "slug": "2026-12-02-quatre-outils-testes-de-plus-egm-ponytail-claude-code-setup-et-harness",
+      "title": "Quatre outils testés de plus : EGM, Ponytail, claude-code-setup et harness",
       "date": "2026-12-02",
       "lots": [
         "L122"
       ],
       "captures": [
-        "captures/L122-bancs-02-12.png"
+        "captures/L122-bancs-02-12.png",
+        "captures/L122-harness.png"
       ],
       "alts": [
-        "Trois nouvelles cartes du catalogue des outils testés : Elephant-Goldfish Model (EGM) de google, Ponytail de DietrichGebert et claude-code-setup d'anthropics, avec leur catégorie, leur licence, leur fiche complète et leur verdict"
+        "Trois nouvelles cartes du catalogue des outils testés : Elephant-Goldfish Model (EGM) de google, Ponytail de DietrichGebert et claude-code-setup d'anthropics, avec leur catégorie, leur licence, leur fiche complète et leur verdict",
+        "La carte harness de revfactory dans le catalogue des outils testés : plugin, licence Apache-2.0, sa fiche complète et son verdict, reject hard"
       ],
-      "html": "<p>Le catalogue des <a href=\"/case-studies/#outils-testes\">outils testés</a> compte trois fiches de plus, passées au banc d'essai le 2 décembre 2026.</p>\n<ul><li><strong>Elephant-Goldfish Model (EGM)</strong>, de Google, qui fait relire une spécification par des relecteurs sans le contexte de sa rédaction : skillify. Un relecteur sans contexte a trouvé dans un de nos briefs 4 décisions laissées à celui qui code, en 21 s pour 0,51 $.</li><li><strong>Ponytail</strong>, une skill qui pousse l'agent à écrire le moins de code possible : skillify. Au banc, 29 % de code en moins, mais 4 tests au lieu de 8 ; son plugin n'a pas été gardé, ses hooks et sa ligne d'état entrent en conflit avec les nôtres.</li><li><strong>claude-code-setup</strong>, le plugin officiel d'Anthropic qui recommande des automatisations pour un dépôt : reject, rien à installer et des recommandations surtout déjà couvertes ; deux idées sont retenues à part, pour 0,18 $ sur deux dépôts.</li></ul>\n<p>Chaque fiche donne les étoiles et la licence relevées le jour du banc. Aucune n'a d'étude de cas.</p>"
+      "html": "<p>Le catalogue des <a href=\"/case-studies/#outils-testes\">outils testés</a> compte quatre fiches de plus, passées au banc d'essai le 2 décembre 2026.</p>\n<ul><li><strong>Elephant-Goldfish Model (EGM)</strong>, de Google, qui fait relire une spécification par des relecteurs sans le contexte de sa rédaction : skillify. Un relecteur sans contexte a trouvé dans un de nos briefs 4 décisions laissées à celui qui code, en 21 s pour 0,51 $.</li><li><strong>Ponytail</strong>, une skill qui pousse l'agent à écrire le moins de code possible : skillify. Au banc, 29 % de code en moins, mais 4 tests au lieu de 8 ; son plugin n'a pas été gardé, ses hooks et sa ligne d'état entrent en conflit avec les nôtres.</li><li><strong>claude-code-setup</strong>, le plugin officiel d'Anthropic qui recommande des automatisations pour un dépôt : reject, rien à installer et des recommandations surtout déjà couvertes ; deux idées sont retenues à part, pour 0,18 $ sur deux dépôts.</li><li><strong>harness</strong>, de revfactory, qui génère une équipe d'agents à partir d'une phrase : reject hard, rien à reprendre. Sa skill, décrite en coréen seulement, ne se déclenche pas sur une demande en anglais ; appelée explicitement, elle a produit en une centaine de secondes trois agents et un hook de commit, une forme que notre outil de plan couvre déjà.</li></ul>\n<p>Chaque fiche donne les étoiles et la licence relevées le jour du banc. Aucune n'a d'étude de cas.</p>"
     },
     {
       "slug": "2026-12-02-etude-ecc-la-section-des-lecons-dit-ce-qu-elle-contient",

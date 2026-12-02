@@ -1,5 +1,5 @@
-// L122 — trois bancs du 02-12 ajoutés au catalogue Tools tested : EGM (skillify), Ponytail (skillify),
-// claude-code-setup (reject, 2 idées retenues). Dépôt, licence et étoiles relevés sur l'API GitHub le 02-12 ;
+// L122 — quatre bancs du 02-12 ajoutés au catalogue Tools tested : EGM (skillify), Ponytail (skillify),
+// claude-code-setup (reject, 2 idées retenues), harness (reject hard, précisions de Sylvain du 02-12). Dépôt, licence et étoiles relevés sur l'API GitHub le 02-12 ;
 // mesures et verdicts d'après la demande du lead. Rien de privé, pas d'étude de cas.
 import test from 'node:test';
 import assert from 'node:assert/strict';
@@ -30,6 +30,15 @@ const ATTENDU = {
     verdict: /Verdict : reject/,
     mesures: [/officiel/, /claude-automation-recommender/, /rien à installer/, /déjà couvertes/, /2 idées retenues/,
       /bibliothèque standard/, /dossier de données réelles/, /0,18 \$/, /2 de nos dépôts/],
+  },
+  'revfactory-harness': {
+    author: 'revfactory',
+    category: 'plugin',
+    url: 'https://github.com/revfactory/harness',
+    license: 'Apache-2.0',
+    verdict: /Verdict : reject hard, rien à reprendre/,
+    mesures: [/v2\.1\.0/, /9,4 k étoiles/, /2026-09-28/, /--plugin-dir/, /rien d'installé/, /coréen seulement/,
+      /~100 s/, /trois agents/, /hook de commit/, /\+60 %[^.]*l'auteur, sur 15 tâches, non vérifiés/, /À revoir/],
   },
 };
 

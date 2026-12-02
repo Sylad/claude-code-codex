@@ -5,7 +5,7 @@ import type { TestedTool } from "./tools-tested-types";
  * dans l'ordre d'affichage, à la suite de `testedTools` : séparées pour garder tools-tested.ts sous sa taille gelée.
  */
 export const recentTools: TestedTool[] = [
-  // ─── 3 bancs du 2026-12-02 (après les outils vercel-labs) ─────
+  // ─── Bancs du 2026-12-02 après les outils vercel-labs (EGM, Ponytail, claude-code-setup ; harness plus bas) ─────
   // Étoiles et date de push relevées sur l'API GitHub le jour du banc, citées dans la description (même règle que plus bas).
   {
     id: "elephant-goldfish-model",
@@ -92,6 +92,19 @@ export const recentTools: TestedTool[] = [
     url: "https://github.com/vercel-labs/native",
     license: "Apache-2.0",
     status: "browsed",
+  },
+  // harness (revfactory) : banc du 02-12, rangé après les outils vercel-labs pour ne pas décaler leurs cartes.
+  {
+    id: "revfactory-harness",
+    name: "harness",
+    author: "revfactory",
+    category: "plugin",
+    description:
+      "Méta-skill qui, à partir d'une phrase, génère une équipe d'agents (fichiers d'agents, skills, ligne dans CLAUDE.md), choisit un motif d'équipe (pipeline, fan-out, producteur-relecteur) et un modèle par agent ; une seconde skill, evolve, reporte les retours d'usage dans les agents. Testé 2026-12-02 (plugin v2.1.0, 9,4 k étoiles, Apache 2.0, dernier push le 2026-09-28) dans un bac à sable isolé, chargé avec `--plugin-dir` : rien d'installé, état global inchangé. Constaté : la description de la skill est en coréen seulement, elle ne se déclenche donc pas sur une demande en anglais ; appelée explicitement, elle a produit en ~100 s trois agents (rédacteur de spec, codeur, relecteur en lecture seule) et un hook de commit, une forme qu'un outil de plan et de porte comme cadence couvre déjà (plan versionné, porte, livraison prouvée). Les +60 % de qualité annoncés sont ceux de l'auteur, sur 15 tâches, non vérifiés chez nous. Verdict : reject hard, rien à reprendre. À revoir seulement pour un projet neuf sans outil d'équipe, si sa description existe en anglais.",
+    tags: ["claude-code", "plugin", "meta-skill", "agent-team", "orchestration", "tested"],
+    url: "https://github.com/revfactory/harness",
+    license: "Apache-2.0",
+    status: "tested",
   },
   // ─── Testé 2026-11-23 au banc d'essai (bac à sable, profils core et full) ─────
   // Étoiles et date de push relevées le jour du test, citées dans la description (même règle que plus bas).
