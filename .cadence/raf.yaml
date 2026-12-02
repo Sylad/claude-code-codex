@@ -927,12 +927,14 @@ lots:
     finished: 2026-11-23
   - id: L84
     title: "Outils testés : ajouter ECC / everything-claude-code (github.com/affaan-m/ECC), statut tested, verdict reject + watchlist, d'après le banc du 23-11 (rapport bilans/2026-11-23/banc-ECC.md du dossier parent) : 72 agents lancés d'office par une règle, 328 skills, 28 hooks, ~21 k tokens par session ; aucun gain mesuré des agents ; GateGuard non confirmé par leur propre éval (p = 0,21, +37 à +45 % de coût) ; l'installeur coupe Co-Authored-By. Étude de cas si les leçons le justifient (orchestration d'agents sans mesure, écho de cadence v1)."
-    status: doing
+    status: done
     estimate: 1
     visible: true
     created: 2026-11-23
     started: 2026-12-02
-    review: { date: 2026-12-02, verdict: "non conforme — tmp/lead/revue-L84.md : 2 majeurs (ecc.astro:29/:33 disent repris des mécanismes abandonnés au plan de cadence, L813/L814 abandonnés le 29-11, et verite-site.md les classe ok ; lot non marqué visible), 1 mineur (ecc.astro:65 attribue au README le lancement d'office)", commit: d6a91d7655a78d21cc331c2cc88e55cc9210102d }
+    review: { date: 2026-12-02, verdict: "02-12 11 h 28 : 2e revue de code conforme (6c20a07 corrige les 2 majeurs, le mineur et le m1 UX ; tmp/lead/revue-L84-2.md).", commit: 6c20a07d9d8ffba11ff2d63bef2ec949edabfcf0 }
+    ux: { date: 2026-12-02, verdict: "conforme — revue UX tmp/lead/ux-L84.md (grille 5/5, 0 tic d'IA) ; son mineur m1 (trou de la grille à 2 colonnes) corrigé par 6c20a07, mesuré par un test à 390, 640 et 1280 px" }
+    finished: 2026-12-02
   - id: L85
     title: "En-tête à 1440 px avec le texte à 200 % : « Guides », « Ressources » et « Nouveautés » sortent du cadre et ne sont plus atteignables (WCAG 1.4.4, revue UX L82, capture tmp/ux-codex-L82/zoom-1440-200-entete.png)"
     status: done
