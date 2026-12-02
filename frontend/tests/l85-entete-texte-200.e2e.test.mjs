@@ -4,7 +4,7 @@
 // n'étaient plus atteignables — les requêtes média `lg:` (64em) ne suivent pas la taille du texte de la
 // page, seulement la police par défaut du navigateur.
 //
-// Attendu, à 320, 390, 1024, 1280, 1440 et 1920 px, texte à 100, 125, 150 et 200 %, en français et en
+// Attendu, à 320, 390, 600, 840, 1024, 1280, 1440 et 1920 px, texte à 100, 125, 150 et 200 %, en français et en
 // anglais : chaque entrée de la barre (liens, boutons Guides et Ressources, contrôle de langue) ou, si la
 // barre a cédé la place au menu, le bouton du menu puis chaque lien du menu ouvert, est entièrement dans
 // la fenêtre, sans débordement de la barre ni de la page, et répond au clic à son centre (rien ne le
@@ -14,7 +14,7 @@ import assert from 'node:assert/strict';
 import { setupBrowser, pageReady } from './lib/e2e-dist.mjs';
 import { libelles } from '../src/lib/libelles-site.mjs';
 
-const LARGEURS = [320, 390, 1024, 1280, 1440, 1920];
+const LARGEURS = [320, 390, 600, 840, 1024, 1280, 1440, 1920];
 const TAILLES = ['100%', '125%', '150%', '200%'];
 const PAGES = [{ route: '/about/', langue: 'fr' }, { route: '/en/about/', langue: 'en' }];
 

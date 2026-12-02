@@ -11,6 +11,7 @@ import {
 } from "@/lib/news-badge";
 import { libelles, lienDans } from "@/lib/libelles-site.mjs";
 import { CODES, NOMS } from "@/lib/langues.mjs";
+import { barreDeborde, suivreBarre } from "@/lib/barre-entete";
 
 const props = defineProps<{
   pathname: string;
@@ -64,6 +65,26 @@ const autreNom = computed(() => `${CODES[autre.value.langue]} — ${NOMS[autre.v
 
 const open = ref(false);
 const scrolled = ref(false);
+
+// L85/t1 — au-delà du seuil 64rem, la barre mesure sa place réelle et cède au menu quand ses entrées
+// ne tiennent pas (espacements de texte WCAG 1.4.12, traduction plus longue) : src/lib/barre-entete.ts.
+const compact = ref(false);
+const navEl = ref<HTMLElement | null>(null);
+const logoEl = ref<HTMLElement | null>(null);
+const barEl = ref<HTMLElement | null>(null);
+let arreterSuivi: (() => void) | null = null;
+
+function mesurerBarre() {
+  if (!navEl.value || !logoEl.value || !barEl.value) return;
+  const c = barreDeborde(navEl.value, logoEl.value, barEl.value);
+  if (c !== compact.value) {
+    compact.value = c;
+    // Retour à la barre : le menu ouvert n'a plus de bouton, on le ferme.
+    if (!c) open.value = false;
+    else openDropdown.value = null;
+  }
+}
+
 /** Un seul panneau ouvert à la fois (Guides ou Ressources). */
 const openDropdown = ref<string | null>(null);
 
@@ -119,6 +140,8 @@ onMounted(() => {
   document.addEventListener("click", onClickOutside);
   document.addEventListener("keydown", onKeydown);
   document.addEventListener("astro:after-swap", closeAll);
+  mesurerBarre();
+  if (navEl.value && logoEl.value) arreterSuivi = suivreBarre(navEl.value, logoEl.value, mesurerBarre);
 });
 
 onUnmounted(() => {
@@ -128,6 +151,7 @@ onUnmounted(() => {
   document.removeEventListener("click", onClickOutside);
   document.removeEventListener("keydown", onKeydown);
   document.removeEventListener("astro:after-swap", closeAll);
+  arreterSuivi?.();
 });
 
 function isActive(href: string, pathname: string) {
@@ -171,8 +195,9 @@ const panelId = (id: string) => `panneau-${id}`;
          14,25em, seuil à 14,75em. Requête de
          conteneur en em (police de la barre) : elle suit le texte agrandi, par la police par défaut
          du navigateur comme par la taille du texte de la page. -->
-    <nav class="@container mx-auto max-w-6xl px-borne-5 sm:px-8 h-16 flex items-center justify-between gap-3">
+    <nav ref="navEl" :data-barre="compact ? 'menu' : undefined" class="@container mx-auto max-w-6xl px-borne-5 sm:px-8 h-16 flex items-center justify-between gap-3">
       <a
+        ref="logoEl"
         :href="lien('/').href"
         :hreflang="hreflangDe('/')"
         class="flex min-w-0 @min-[64rem]/entete:shrink-0 items-center gap-2.5 whitespace-nowrap group"
@@ -188,7 +213,7 @@ const panelId = (id: string) => `panneau-${id}`;
         </span>
       </a>
 
-      <ul class="hidden @min-[64rem]/entete:flex min-w-0 items-center gap-0.5 ml-1">
+      <ul ref="barEl" :class="['hidden min-w-0 items-center gap-0.5 ml-1', { '@min-[64rem]/entete:flex': !compact }]">
         <template v-for="link in links" :key="link.label">
           <!-- Lien simple -->
           <li v-if="'href' in link">
@@ -293,7 +318,7 @@ const panelId = (id: string) => `panneau-${id}`;
       </ul>
 
       <button
-        class="@min-[64rem]/entete:hidden relative shrink-0 grid place-items-center w-11 h-11 rounded-md text-ink hover:bg-white/5 transition-colors"
+        :class="['relative shrink-0 grid place-items-center w-11 h-11 cursor-pointer rounded-md text-ink hover:bg-white/5 transition-colors', { '@min-[64rem]/entete:hidden': !compact }]"
         ref="menuToggle"
         type="button"
         :aria-expanded="open"
@@ -318,18 +343,19 @@ const panelId = (id: string) => `panneau-${id}`;
       </button>
     </nav>
 
+    <!-- L85/t1 — prefers-reduced-motion : ni fondu ni glissement, le menu apparaît d'un coup. -->
     <Transition
-      enter-active-class="transition duration-200 ease-out"
-      enter-from-class="opacity-0 -translate-y-2"
-      enter-to-class="opacity-100 translate-y-0"
-      leave-active-class="transition duration-150 ease-in"
-      leave-from-class="opacity-100"
-      leave-to-class="opacity-0"
+      enter-active-class="motion-safe:transition motion-safe:duration-200 motion-safe:ease-out"
+      enter-from-class="motion-safe:opacity-0 motion-safe:-translate-y-2"
+      enter-to-class="motion-safe:opacity-100 motion-safe:translate-y-0"
+      leave-active-class="motion-safe:transition motion-safe:duration-150 motion-safe:ease-in"
+      leave-from-class="motion-safe:opacity-100"
+      leave-to-class="motion-safe:opacity-0"
     >
       <div
         v-if="open"
         id="mobile-menu"
-        class="@min-[64rem]/entete:hidden border-t border-white/5 bg-paper max-h-[calc(100dvh-4rem)] overflow-y-auto overscroll-contain"
+        :class="['border-t border-white/5 bg-paper max-h-[calc(100dvh-4rem)] overflow-y-auto overscroll-contain', { '@min-[64rem]/entete:hidden': !compact }]"
       >
         <ul class="px-borne-5 py-4 flex flex-col gap-1">
           <!-- L112 : le contrôle de langue en tête du menu, visible dès l'ouverture (pas sous le pli). -->
