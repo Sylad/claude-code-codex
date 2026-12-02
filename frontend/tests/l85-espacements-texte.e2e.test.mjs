@@ -80,12 +80,26 @@ const mesurer = (page) => page.evaluate(() => {
   };
 });
 
-async function ouvrir(env, { route, width, avecEspacements = true, reducedMotion = 'no-preference' }) {
+/** Page construite à la largeur `width`. `policesWeb` : Inter chargée et attendue, comme la configuration
+ *  « polices web » de tests/lib/mesure-barre.mjs (sinon polices web bloquées, repli système). */
+async function ouvrir(env, { route, width, avecEspacements = true, reducedMotion = 'no-preference', policesWeb = false }) {
   const context = await env.browser.newContext({ viewport: { width, height: 800 }, reducedMotion });
   const page = await context.newPage();
-  await page.route(/\.woff2(\?|$)/, (r) => r.abort());
+  if (!policesWeb) await page.route(/\.woff2(\?|$)/, (r) => r.abort());
   if (avecEspacements) await page.addInitScript(espacements);
   await page.goto(`${env.base}${route}`, { waitUntil: 'load' });
+  if (policesWeb) {
+    // Même attente que openPage (mesure-barre.mjs) : fonts.ready seul peut se résoudre avant la demande d'Inter.
+    const inter = await page.evaluate(async () => {
+      await Promise.all(['400 1em Inter', '600 1em Inter'].map((f) => document.fonts.load(f).catch(() => [])));
+      await document.fonts.ready;
+      return [...document.fonts].some((f) => f.family.replace(/"/g, '') === 'Inter' && f.status === 'loaded');
+    });
+    if (!inter) {
+      await context.close();
+      throw new Error(`${route} ${width} px : Inter non chargée — la mesure se ferait en police de repli`);
+    }
+  }
   await pageReady(page);
   return { context, page };
 }
@@ -176,6 +190,9 @@ test('L85/t1 — bouton du menu : curseur main ; avec prefers-reduced-motion, le
 // barre jusqu'à 1279, menu au-delà : au passage de 80rem, les entrées prennent plus de retrait et l'icône de
 // langue, la barre ne tenait plus). Attendu : une fois la barre affichée à une largeur, elle l'est à toute
 // largeur plus grande.
+// Revue de code L123 (F1) : polices web bloquées, la barre avec espacements ne tient à AUCUNE largeur (tenue
+// serrée 882 px pour 874 de place) : le test voyait « menu » partout et ne comparait rien. m5 et m6 chargent
+// donc Inter (`policesWeb`), et m6 exige au moins une largeur en barre par langue.
 const SUITE = [1024, 1080, 1112, 1116, 1120, 1160, 1200, 1240, 1279, 1280, 1281, 1320, 1366, 1440, 1600, 1920];
 
 async function modeA(env, c) {
@@ -191,16 +208,26 @@ test('L123 (m6) — espacements 1.4.12 : le choix barre/menu est monotone avec l
   const failures = [];
   for (const p of PAGES) {
     const suite = [];
-    for (const width of SUITE) suite.push([width, await modeA(env, { ...p, width })]);
+    for (const width of SUITE) suite.push([width, await modeA(env, { ...p, width, policesWeb: true })]);
     t.diagnostic(`${p.route} : ${suite.map((x) => x.join(' ')).join(', ')}`);
-    const premiereBarre = suite.findIndex(([, m]) => m === 'barre');
-    if (premiereBarre >= 0) {
-      for (const [w, m] of suite.slice(premiereBarre)) {
-        if (m !== 'barre') failures.push(`${p.route} : barre à ${suite[premiereBarre][0]} px mais ${m} à ${w} px`);
-      }
-    }
+    failures.push(...ecartsMonotonie(p.route, suite));
   }
   assert.deepEqual(failures, []);
+});
+
+/** Écarts d'une suite [largeur, mode] croissante : menu après une barre, ou aucune barre (test vide). */
+export function ecartsMonotonie(route, suite) {
+  const premiereBarre = suite.findIndex(([, m]) => m === 'barre');
+  if (premiereBarre < 0) return [`${route} : menu à toutes les largeurs (${suite[0][0]} à ${suite.at(-1)[0]} px), rien à comparer`];
+  return suite.slice(premiereBarre).filter(([, m]) => m !== 'barre')
+    .map(([w, m]) => `${route} : barre à ${suite[premiereBarre][0]} px mais ${m} à ${w} px`);
+}
+
+test('L123 (m6) — garde : une suite sans barre, ou une barre suivie d\'un menu, est un écart', () => {
+  assert.deepEqual(ecartsMonotonie('/', [[1024, 'menu'], [1920, 'menu']]), ['/ : menu à toutes les largeurs (1024 à 1920 px), rien à comparer']);
+  assert.deepEqual(ecartsMonotonie('/', [[1024, 'menu'], [1280, 'barre'], [1440, 'menu']]), ['/ : barre à 1280 px mais menu à 1440 px']);
+  assert.deepEqual(ecartsMonotonie('/', [[1024, 'menu'], [1280, 'barre'], [1440, 'barre']]), []);
+  assert.deepEqual(ecartsMonotonie('/', [[1024, 'barre'], [1920, 'barre']]), []);
 });
 
 /** Après un redimensionnement : ResizeObserver, mise à jour de Vue, puis deux images. */
@@ -237,7 +264,7 @@ test('L123 (m5) — chargée à 1200 px puis élargie (ou l\'inverse) : barre et
   const env = await setupBrowser(t);
   if (!env) return;
   const parcours = [[1200, 1279, 1280, 1300, 1440, 1920], [1920, 1440, 1280, 1200, 1100, 1024]];
-  const cas = PAGES.flatMap((p) => [true, false].map((avecEspacements) => ({ ...p, avecEspacements })));
+  const cas = PAGES.flatMap((p) => [true, false].map((avecEspacements) => ({ ...p, avecEspacements, policesWeb: true })));
   const failures = [];
   for (const c of cas) {
     for (const largeurs of parcours) failures.push(...await ecartsDuParcours(env, c, largeurs));

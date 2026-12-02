@@ -190,3 +190,8 @@
   ni machine ni nom d'app non publiée (l'app Windows WPF reste « notre app Windows de bureau »). Tests :
   `tests/l122-outils-vercel-labs.test.mjs` (fiches) et `.e2e` (groupe de chaque carte dans dist) ; ligne « ok » dans
   `docs/verite-site.md` ; RELEVE de L56 étendu aux quatre ids.
+
+- L123 (02-12, revue de code F1) : les tests m5 et m6 de `tests/l85-espacements-texte.e2e.test.mjs` mesurent avec
+  Inter chargée (`ouvrir(…, { policesWeb: true })`, même attente que `openPage` de `tests/lib/mesure-barre.mjs`,
+  échec si Inter n'est pas chargée) ; m6 passe par `ecartsMonotonie`, qui refuse une suite sans aucune largeur en
+  barre (test vide). Les tests L85/t1 gardent les polices bloquées. Rouges sur 2222b70, verts sur L123.
