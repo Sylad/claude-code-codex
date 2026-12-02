@@ -8,14 +8,14 @@ import { readFileSync } from 'node:fs';
 
 const { parse } = createRequire(new URL('../package.json', import.meta.url))('yaml');
 const CONFIG = parse(readFileSync(new URL('../../cadence.yaml', import.meta.url), 'utf8'));
-const ORCHESTRATE = CONFIG.orchestrate;
+// cadence 3.0.0 : la clé s'appelle porte: (cadence migrate) ; le precheck des vagues est retiré.
+const ORCHESTRATE = CONFIG.porte ?? CONFIG.orchestrate;
 
-test('L42 — orchestrate.test lance la suite sans reconstruire le site', () => {
+test('L42 — porte.test lance la suite sans reconstruire le site', () => {
   assert.match(ORCHESTRATE.test, /npm test/);
   assert.doesNotMatch(ORCHESTRATE.test, /astro build|npm run build/);
 });
 
-test('L41 — orchestrate.build est la porte de construction, et le precheck est actif', () => {
+test('L41 — porte.build est la porte de construction', () => {
   assert.match(ORCHESTRATE.build, /astro build/);
-  assert.equal(ORCHESTRATE.precheck, true);
 });
