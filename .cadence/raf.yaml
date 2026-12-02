@@ -1374,6 +1374,7 @@ lots:
     title: "Migrer codex en cadence 3.0.0 : cadence migrate (orchestrate: devient porte:), le test de porte lit porte: et ne réclame plus le precheck retiré, plan-path.test.mjs sous migrate.keep"
     status: done
     estimate: 1
+    delivered: { date: 2026-12-02, sha: 618c7557e31ac3c47e1db01ff28771c074269b47 }
     created: 2026-12-02
     started: 2026-12-02
     review: { date: 2026-12-02, verdict: "conforme — revue du lead : diff relu (clés des vagues retirées, porte identique), 2 tests ciblés verts", commit: 175021be3e8fcb8a8ea8b03cd1017b68574f0502 }
@@ -1382,6 +1383,7 @@ lots:
     title: "Polices hébergées sur le site (D-53) : Inter et JetBrains Mono servies depuis le site au lieu de fonts.googleapis/gstatic (BaseLayout.astro), même rendu ; mesure : 0 requête vers Google Fonts, capture avant/après"
     status: done
     estimate: 1
+    delivered: { date: 2026-12-02, sha: 618c7557e31ac3c47e1db01ff28771c074269b47 }
     created: 2026-12-02
     started: 2026-12-02
     review: { date: 2026-12-02, verdict: "conforme — test L128 rouge sans correctif (3/4), 19 tests e2e changés sans perte d'assertion, 13 woff2 identiques à Google (sha256), aucune requête Google Fonts à 1440/390. Rapport tmp/lead/revue-codex-L128.md", commit: 1d22ebb64eed9490627ba102b47d5604c782666e }
