@@ -1330,6 +1330,7 @@ lots:
     status: done
     estimate: 1
     visible: true
+    delivered: { date: 2026-12-02, sha: fa4ee4326110c48f3c59110c639f84ebe0648629 }
     created: 2026-12-02
     notes:
       - { date: 2026-12-02, text: "02-12 : ajouter aussi vercel-labs/native (Native SDK 0.11.1, apps de bureau TS/Zig) — banc fait, reject hard : hors de nos besoins, rien installé ; leçon : leur banc d'évaluation d'agents (claude -p, CLAUDE_CONFIG_DIR par essai, juge consultatif, --trials)" }
@@ -1357,6 +1358,7 @@ lots:
     status: done
     estimate: 0.1
     visible: true
+    delivered: { date: 2026-12-02, sha: fa4ee4326110c48f3c59110c639f84ebe0648629 }
     created: 2026-12-02
     review: { date: 2026-12-02, verdict: "conforme (lead) : c880852, 7 fichiers, titre « Ce qu'ECC enseigne (3) » et date 2026-12-02, test e2e l84 mis à jour ; pas de version anglaise propre (route générale /en/, non traduite)", commit: c880852f75abc01d52390517d3eaf3bcc79ae128 }
     ux: { date: 2026-12-02, verdict: "conforme (lead) : capture L125-ecc-lecons.png à 1440 px — titre de section lisible, rien d'autre ne bouge" }
