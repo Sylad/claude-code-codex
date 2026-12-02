@@ -95,10 +95,15 @@ test('L84 — /case-studies/ecc/ : verdict, chiffres du banc, leçons, condition
   assert.ok(existsSync(join(DIST, 'case-studies', 'ecc', 'index.html')), 'page absente de dist');
   const h = main(html('case-studies/ecc'));
   const t = texteDe(h);
-  assert.match(t, /Mis à jour le 23 novembre 2026/);
+  // L125 : la date est celle du dernier changement du texte (6c20a07 et L125, 2 décembre 2026), pas celle du banc.
+  assert.match(t, /Mis à jour le 2 décembre 2026/);
+  // L125 : le titre de section ne dit pas « à reprendre » alors que deux leçons sont dites écartées (QA de L84).
+  assert.doesNotMatch(t, /Leçons à reprendre/);
+  // La date du banc reste dite, à côté de la version testée.
+  assert.match(t, /Version testée : 2\.2\.3 \(commit 4adeee6\), au banc d'essai du 23 novembre 2026/);
   assert.match(h, /href="https:\/\/github\.com\/affaan-m\/ECC"/);
   for (const titre of ['Pourquoi le tester', 'Ce qu\'on a testé', 'Ce que contient ECC', 'Agents : de l\'orchestration sans mesure',
-    'Verdict', 'Leçons à reprendre (3)', 'Watchlist']) {
+    'Verdict', 'Ce qu\'ECC enseigne (3)', 'Watchlist']) {
     assert.match(h, new RegExp(`<h2\\b[^>]*>\\s*${titre.replace(/[()+]/g, '\\$&')}\\s*</h2>`), `h2 « ${titre} »`);
   }
   for (const re of [/72 agents/, /328 skills/, /28 hooks/, /21 k tokens/, /44 k/, /p = 0,21/, /\+37 %/, /\+40 %/,

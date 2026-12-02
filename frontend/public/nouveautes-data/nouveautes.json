@@ -3,6 +3,21 @@
   "generated": "2026-12-02 12:17",
   "entries": [
     {
+      "slug": "2026-12-02-etude-ecc-la-section-des-lecons-dit-ce-qu-elle-contient",
+      "title": "Étude ECC : la section des leçons dit ce qu'elle contient",
+      "date": "2026-12-02",
+      "lots": [
+        "L125"
+      ],
+      "captures": [
+        "captures/L125-ecc-lecons.png"
+      ],
+      "alts": [
+        "L'étude ECC sous son verdict : la section « Ce qu'ECC enseigne (3) », introduite par « Ne pas adopter ECC n'invalide pas ce qu'il enseigne », et sa première leçon sur les agents sans mesure"
+      ],
+      "html": "<p>Sur l'<a href=\"/case-studies/ecc/\">étude de cas ECC</a>, la section des trois leçons s'appelle désormais « Ce qu'ECC enseigne ». Son ancien titre, « Leçons à reprendre », laissait croire que les trois étaient appliquées chez nous, alors que la page dit que deux d'entre elles ont été retenues puis écartées.</p>\n<p>La date en tête de l'étude, « Mis à jour le 2 décembre 2026 », est celle de la dernière modification du texte, et non plus celle du banc d'essai (23 novembre 2026), qui reste indiquée au bas de l'étude, à côté de la version testée.</p>"
+    },
+    {
       "slug": "2026-12-02-quatre-outils-de-vercel-labs-rejoignent-les-outils-testes",
       "title": "Quatre outils de vercel-labs rejoignent les outils testés",
       "date": "2026-12-02",

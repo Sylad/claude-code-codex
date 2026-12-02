@@ -1,5 +1,6 @@
 ---
 // Étude Test bench : ECC (everything-claude-code), banc d'essai du 23 novembre 2026, verdict reject + watchlist.
+// Date « Mis à jour » : dernier changement du texte (L125, 2 décembre 2026), pas la date du banc.
 // Chiffres repris du rapport du banc seulement (tests/l84-ecc.e2e.test.mjs vérifie chaque nombre affiché).
 import BaseLayout from "@/layouts/BaseLayout.astro";
 import PageHero from "@/components/site/PageHero.astro";
@@ -54,7 +55,7 @@ const conditions = [
 
   <section class="mx-auto max-w-3xl px-borne-5 sm:px-8 py-12">
     <div class="space-y-12">
-      <EtudeFraicheur depots={[{ nom: "affaan-m/ECC", href: "https://github.com/affaan-m/ECC" }]} date="2026-11-23" nature="testé" />
+      <EtudeFraicheur depots={[{ nom: "affaan-m/ECC", href: "https://github.com/affaan-m/ECC" }]} date="2026-12-02" nature="testé" />
 
       <article class="space-y-4">
         <h2 class={h2}>Pourquoi le tester</h2>
@@ -141,7 +142,7 @@ const conditions = [
       </article>
 
       <article class="space-y-4">
-        <h2 class={h2}>Leçons à reprendre (3)</h2>
+        <h2 class={h2}>Ce qu'ECC enseigne (3)</h2>
         <p class="text-ink-muted leading-relaxed">Ne pas adopter ECC n'invalide pas ce qu'il enseigne :</p>
         <ol class="grid gap-3">
           {lessons.map((l, i) => (
@@ -171,7 +172,7 @@ const conditions = [
         </div>
       </article>
 
-      <p class="text-center text-xs text-ink-muted font-mono pt-4">Version testée : 2.2.3 (commit 4adeee6).</p>
+      <p class="text-center text-xs text-ink-muted font-mono pt-4">Version testée : 2.2.3 (commit 4adeee6), au banc d'essai du 23 novembre 2026.</p>
     </div>
   </section>
   <RetourEtudes />

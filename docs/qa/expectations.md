@@ -36,6 +36,10 @@ shows: toutes les images chargées (naturalWidth > 0) ; à 390 px, blocs de code
 ## /case-studies/cadence/
 shows: chaque schéma rendu (svg présent), dont « Le lead et ses créneaux » et « Une mémoire en fichiers » ; texte SVG ≥ 11 px rendu à 390 px ; la bande cadence-hud chargée (naturalWidth > 0) et datée du 8 octobre 2026 ; liens vers le dépôt github.com/Sylad/cadence et le paquet npm @sylad/cadence
 
+## /case-studies/ecc/ /en/case-studies/ecc/
+shows: « Mis à jour le » égal à la date du dernier changement du texte de l'étude (à ce jour 2 décembre 2026, L125) ; titre de section des leçons « Ce qu'ECC enseigne (3) », autant de leçons que le nombre entre parenthèses
+never: « Leçons à reprendre » tant qu'une leçon y est dite « retenue, puis écartée » (QA de L84, 02-12)
+
 ## /case-studies/aetherwx-encyclopedia/
 shows: chaque schéma rendu (svg présent) ; texte SVG ≥ 11 px rendus à 390 px (et à 360 px) : un schéma trop large défile dans son cadre au lieu d'être réduit ; la page ne défile pas latéralement
 
