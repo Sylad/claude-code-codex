@@ -84,3 +84,13 @@ test('L122 — un seul exemplaire de chaque fiche, et des identifiants uniques d
   assert.equal(new Set(ids).size, ids.length, 'identifiant en double');
   for (const id of Object.keys(ATTENDU)) assert.equal(ids.filter((x) => x === id).length, 1, id);
 });
+
+// L122/t1 — le banc (étape 1) : `add` n'écrit que `.claude/skills/` et le verrou ; c'est `install` (étape 4) qui écrit `.agents/skills/`.
+test('L122/t1 — skills : la copie dans .agents/skills est attribuée à install, pas à add', () => {
+  const d = testedTools.find((t) => t.id === 'vercel-skills').description;
+  const add = d.slice(d.indexOf('`add <dépôt>'), d.indexOf('`list`'));
+  assert.ok(add.length > 0, 'phrase sur `add` trouvée');
+  assert.ok(!/\.agents/.test(add), `la phrase sur add ne doit pas citer .agents : ${add}`);
+  assert.match(add, /rien d'autre/);
+  assert.match(d, /`install` restaure depuis le verrou dans `\.agents\/skills\/`/);
+});
