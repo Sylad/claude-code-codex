@@ -26,11 +26,11 @@ const lessons = [
   },
   {
     title: "Un verdict « non concluant » chiffré",
-    body: "Leur évaluation de GateGuard écrit ses hypothèses et son seuil avant le passage, calcule la taille utile (177 paires pour détecter 15 points avec 80 % de puissance), déclare « non confirmé » un résultat sous-dimensionné au lieu de « nul », et donne le coût comme le chiffre le plus fiable. Méthode reprise pour le banc de cadence : pas de décision d'adoption ou de retrait sans critère écrit avant.",
+    body: "Leur évaluation de GateGuard écrit ses hypothèses et son seuil avant le passage, calcule la taille utile (177 paires pour détecter 15 points avec 80 % de puissance), déclare « non confirmé » un résultat sous-dimensionné au lieu de « nul », et donne le coût comme le chiffre le plus fiable. Pour cadence, l'idée d'un critère écrit avant toute décision d'adoption ou de retrait a été retenue, puis écartée au tri de son plan : cadence ne l'applique pas.",
   },
   {
     title: "Vérifier qu'un banc peut départager",
-    body: "Un banc où les deux bras réussissent à 100 % ne mesure rien, et des contrôles choisis d'après le mécanisme testé passent par construction. Leur correctif : ne garder que les scénarios où le bras sans le mécanisme réussit entre 13 et 75 %. Repris pour le banc de cadence : un banc saturé est signalé et ne compte pas dans un verdict.",
+    body: "Un banc où les deux bras réussissent à 100 % ne mesure rien, et des contrôles choisis d'après le mécanisme testé passent par construction. Leur correctif : ne garder que les scénarios où le bras sans le mécanisme réussit entre 13 et 75 %. Pour cadence, l'idée de signaler un banc saturé et de l'écarter du verdict a été retenue, puis écartée au tri de son plan : cadence ne l'applique pas.",
   },
 ];
 
@@ -62,8 +62,7 @@ const conditions = [
           Le dépôt
           <a href="https://github.com/affaan-m/ECC" target="_blank" rel="noopener" class="text-claude hover:text-claude-soft underline underline-offset-4">affaan-m/ECC</a>
           compte 309 k étoiles et livre d'un bloc ce que nous avons construit pièce par pièce : agents spécialisés,
-          hooks de contrôle, mémoire entre sessions, pipelines de revue. Son README annonce des agents qui travaillent
-          d'eux-mêmes. Il fallait compter ce qu'il installe, ce qu'il coûte à chaque session, et chercher ce qu'il a
+          hooks de contrôle, mémoire entre sessions, pipelines de revue. Ses agents se disent à lancer d'office. Il fallait compter ce qu'il installe, ce qu'il coûte à chaque session, et chercher ce qu'il a
           mesuré.
         </p>
       </article>
@@ -83,7 +82,7 @@ const conditions = [
         <p class="text-ink-muted leading-relaxed">Compté dans le dépôt ; les nombres du README sont exacts, et le catalogue grossit d'une version à l'autre (67 agents, 281 skills et 94 commandes en 2.0.0).</p>
         <dl class="grid gap-3 sm:grid-cols-2">
           {inventaire.map((i) => (
-            <div class="rounded-xl border border-white/10 bg-paper-elevated p-borne-5">
+            <div class="rounded-xl border border-white/10 bg-paper-elevated p-borne-5 sm:odd:last:col-span-2">
               <dt class="text-ink"><span class="text-2xl font-medium text-claude-soft">{i.nombre}</span> {i.quoi}</dt>
               <dd class="mt-1 text-sm text-ink-muted leading-relaxed">{i.detail}</dd>
             </div>
@@ -135,8 +134,8 @@ const conditions = [
           <p class="text-ink leading-relaxed">
             Trop envahissant pour notre façon de travailler : ses hooks fausseraient nos sessions automatiques et
             notre banc, son prix fixe est élevé, et ses agents reprennent un modèle qui s'est montré 3,8 fois plus
-            lent chez nous, sans mesure pour le contredire. Le seul gain qu'ECC ait mesuré n'est pas confirmé. On
-            garde sa méthode d'évaluation, pas l'outil.
+            lent chez nous, sans mesure pour le contredire. Le seul gain qu'ECC ait mesuré n'est pas confirmé. Sa
+            méthode d'évaluation mérite la lecture ; l'outil, on ne l'adopte pas.
           </p>
         </div>
       </article>

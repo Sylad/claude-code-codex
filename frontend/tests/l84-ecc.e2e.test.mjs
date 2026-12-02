@@ -6,7 +6,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { DIST } from './lib/e2e-dist.mjs';
+import { DIST, setupBrowser } from './lib/e2e-dist.mjs';
 import { testedTools } from '../src/data/tools-tested.ts';
 
 const fiche = () => testedTools.find((t) => t.id === 'ecc');
@@ -107,6 +107,15 @@ test('L84 — /case-studies/ecc/ : verdict, chiffres du banc, leçons, condition
   }
   // L'écho de cadence v1 renvoie à la page qui porte la mesure.
   assert.match(h, /href="\/case-studies\/pourquoi-cadence\/"/);
+  // Revue L84 : les mécanismes proposés par le banc ont été écartés du plan de cadence (L813, L814) ;
+  // la page ne dit pas que cadence les a repris.
+  assert.doesNotMatch(t, /[Rr]epris(e)? pour (le banc de )?cadence/);
+  assert.doesNotMatch(t, /garde sa méthode/);
+  assert.equal((t.match(/retenue, puis écartée/g) ?? []).length, 2);
+  // Le lancement d'office vient des agents et de leur règle, pas du README.
+  assert.doesNotMatch(t, /README annonce des agents/);
+  // Inventaire impair en 2 colonnes : la dernière carte couvre la ligne (pas de trou, revue UX L84 m1).
+  assert.match(h, /sm:odd:last:col-span-2/);
   // Quatre conditions de réévaluation, comme le rapport.
   const watch = h.slice(h.search(/<h2\b[^>]*>\s*Watchlist/));
   assert.equal((watch.match(/data-condition/g) ?? []).length, 4);
@@ -116,4 +125,21 @@ test('L84 — /case-studies/ecc/ : aucun nombre hors du rapport, rien de privé'
   const t = texteDe(main(html('case-studies/ecc')));
   assert.deepEqual(inventes(t), []);
   for (const re of PRIVE) assert.doesNotMatch(t, re, String(re));
+});
+
+test('L84 — /case-studies/ecc/ : l\'inventaire en deux colonnes ne laisse pas de trou (revue UX m1)', async (t) => {
+  const env = await setupBrowser(t);
+  if (!env) return;
+  for (const largeur of [390, 640, 1280]) {
+    const page = await env.browser.newPage({ viewport: { width: largeur, height: 900 } });
+    await page.goto(`${env.base}/case-studies/ecc/`);
+    const r = await page.evaluate(() => {
+      const dl = document.querySelector('main dl').getBoundingClientRect();
+      const cartes = [...document.querySelectorAll('main dl > div')].map((c) => c.getBoundingClientRect());
+      return { dl: dl.width, derniere: cartes.at(-1).width, scroll: document.documentElement.scrollWidth, vue: innerWidth };
+    });
+    assert.ok(Math.abs(r.derniere - r.dl) <= 1, `${largeur} px : la dernière carte (${r.derniere}) couvre la grille (${r.dl})`);
+    assert.ok(r.scroll <= r.vue, `${largeur} px : pas de défilement horizontal`);
+    await page.close();
+  }
 });

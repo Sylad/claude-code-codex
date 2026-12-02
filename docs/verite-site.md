@@ -19,7 +19,7 @@ classe et une source, décomptes exacts).
 | faux | 7 |
 | dépassé | 30 |
 | non sourcé | 23 |
-| ok | 65 |
+| ok | 67 |
 
 ## Ce qui a été vérifié, et ce qui ne l'a pas été
 
@@ -156,6 +156,8 @@ classe et une source, décomptes exacts).
 
 - **ok** — banc du 23 novembre 2026, v2.2.3, 309 k étoiles, MIT : 72 agents, 328 skills, 99 commandes, 122 règles, 28 hooks, environ 21 k tokens par session en core et 44 k en full, aucune mesure des agents, GateGuard « non confirmé » (52 % contre 38 %, p = 0,21, +37 % de tours, +40 % de dépense), `includeCoAuthoredBy: false` laissé par la désinstallation, verdict reject + watchlist et ses 4 conditions ; chaque nombre affiché est contrôlé par `tests/l84-ecc.e2e.test.mjs` (source : rapport du banc d'essai ECC du 23-11-2026, `bilans/2026-11-23/banc-ECC.md`, sections 1 à 7)
 - **ok** — « 3,8 fois plus lent » pour le modèle d'agents enchaînés de cadence v1 : même mesure que `/case-studies/pourquoi-cadence`, citée par le rapport du banc (source : `cadence/docs/v2/2026-11-07-cadence-2-design.md`, §0 ; rapport du banc ECC, section 7)
+- **ok** — leçons 2 et 3 (critère écrit avant toute décision, banc saturé écarté du verdict) : le banc les proposait pour cadence, ses lots L813 et L814 ont été abandonnés au tri du 29-11-2026 ; la page dit « retenue, puis écartée », jamais « reprise », et la décision ne dit plus « on garde sa méthode » (source : rapport du banc ECC, section 6 ; plan de cadence, L813 et L814 ; revue de code de L84 du 02-12-2026)
+- **ok** — « ses agents se disent à lancer d'office » : 33 agents « proactively / MUST BE USED » et la règle `rules/common/agents.md` (source : rapport du banc ECC, section 4)
 
 ## `/case-studies/evatosorus`
 
