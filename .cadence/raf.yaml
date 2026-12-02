@@ -927,9 +927,10 @@ lots:
     finished: 2026-11-23
   - id: L84
     title: "Outils testés : ajouter ECC / everything-claude-code (github.com/affaan-m/ECC), statut tested, verdict reject + watchlist, d'après le banc du 23-11 (rapport bilans/2026-11-23/banc-ECC.md du dossier parent) : 72 agents lancés d'office par une règle, 328 skills, 28 hooks, ~21 k tokens par session ; aucun gain mesuré des agents ; GateGuard non confirmé par leur propre éval (p = 0,21, +37 à +45 % de coût) ; l'installeur coupe Co-Authored-By. Étude de cas si les leçons le justifient (orchestration d'agents sans mesure, écho de cadence v1)."
-    status: todo
+    status: doing
     estimate: 1
     created: 2026-11-23
+    started: 2026-12-02
   - id: L85
     title: "En-tête à 1440 px avec le texte à 200 % : « Guides », « Ressources » et « Nouveautés » sortent du cadre et ne sont plus atteignables (WCAG 1.4.4, revue UX L82, capture tmp/ux-codex-L82/zoom-1440-200-entete.png)"
     status: todo
