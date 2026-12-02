@@ -1349,6 +1349,7 @@ lots:
     title: "En-tête, suite de L85 (revue UX du 02-12, tmp/lead/ux-L85-2.md) : remesurer barre/menu au passage de 80rem (m5 : chargée à 1200 px puis élargie, la barre déborde de 66/85 px), choix barre/menu monotone avec la largeur (m6), liens du menu alignés sur le logo à 1440 px, focus qui ne passe pas sous le menu ouvert (m3), icône du menu qui suit le texte à 200 % (m4), chevron sans rotation sous reduced-motion (m8)"
     status: done
     estimate: 0.25
+    delivered: { date: 2026-12-02, sha: bbd193e53598c4baa4457465fefd863630595f3e }
     created: 2026-12-02
     started: 2026-12-02
     review: { date: 2026-12-02, verdict: "conforme après 1 correction (1c11b5c, vérifiée par le lead) : m5/m6 mesurent avec les polices web, m6 exige une largeur en barre ; sur l'en-tête de 2222b70 m5, m6 et m8 rouges, sur la tête 7/7 verts", commit: 1c11b5c2f0a9aeaf9d49a890f195a575a35f96bc }
