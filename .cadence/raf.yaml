@@ -940,6 +940,7 @@ lots:
     visible: true
     created: 2026-11-23
     started: 2026-12-02
+    review: { date: 2026-12-02, verdict: "conforme (2 mineurs : seuil décalé par une barre de défilement classique ; commentaire de navbar.e2e périmé) ; rapport tmp/lead/revue-L85.md", commit: c74954f0e92671a4d0d555f0719d54c4551bf3f3 }
   - id: L86
     title: "Anglicismes restants hors /videos (QA L82 en prod, 23-11) : /learning/ « curés », « ship », « Filtres de curation » ; /about/ « curés » ; réécrire en français courant comme L82 (le tu/vous de /about reste à L18). /nouveautes garde son historique tel quel."
     status: done
