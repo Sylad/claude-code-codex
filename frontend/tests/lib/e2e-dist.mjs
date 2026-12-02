@@ -67,6 +67,17 @@ function reprendreNavigationsCoupees(browser) {
   // browser.newPage passe par this.newContext : couvert aussi.
 }
 
+// L123 — Chromium headless sans affichage : avec DISPLAY ou WAYLAND_DISPLAY (WSLg sous WSL2), le navigateur s'y
+// connecte et, affichage « froid », n'a rendu sa première image qu'au bout de ~96 s (mesuré le 2026-12-02 : six
+// navigateurs lancés ensemble, 96 à 99 s chacun, 171 ms sans ces deux variables, avec ou sans GPU ni D-Bus) :
+// requestAnimationFrame muet, clics de Playwright jamais « stables », îlots non hydratés, ~70 tests de la porte
+// en délai dépassé. Un navigateur headless n'en a pas besoin ; tous les lancements des tests passent par ici.
+export const SANS_AFFICHAGE = Object.fromEntries(
+  Object.entries(process.env).filter(([k]) => k !== 'DISPLAY' && k !== 'WAYLAND_DISPLAY'),
+);
+/** Options de `chromium.launch` des tests (headless, sans affichage), complétées par `options`. */
+export const lancement = (options = {}) => ({ env: SANS_AFFICHAGE, ...options });
+
 export async function setupBrowser(t) {
   let chromium;
   try {
@@ -78,7 +89,7 @@ export async function setupBrowser(t) {
   }
   let browser;
   try {
-    browser = await chromium.launch();
+    browser = await chromium.launch(lancement());
   } catch (e) {
     t.skip(`Chromium indisponible (${String(e.message).split('\n')[0]})`);
     return null;

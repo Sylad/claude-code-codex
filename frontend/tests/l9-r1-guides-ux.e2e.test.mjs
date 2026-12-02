@@ -15,7 +15,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { createRequire } from 'node:module';
-import { DIST, setupBrowser } from './lib/e2e-dist.mjs';
+import { DIST, setupBrowser, lancement } from './lib/e2e-dist.mjs';
 
 const CF = '/cloudflare-pour-les-nuls/';
 const GUIDES = ['k8s-for-java-developers', 'argocd-k8s-pour-les-nuls', 'cloudflare-pour-les-nuls'];
@@ -94,7 +94,7 @@ test('R1 — dans le dessin, les requêtes passent par le tunnel : même trait q
 async function navigateurBarreClassique() {
   const require = createRequire(new URL('../package.json', import.meta.url));
   const { chromium } = require('playwright-core');
-  return chromium.launch({ ignoreDefaultArgs: ['--hide-scrollbars'] });
+  return chromium.launch(lancement({ ignoreDefaultArgs: ['--hide-scrollbars'] }));
 }
 
 test('m1 — à 390 et 360 px, le schéma du tunnel tient dans son cadre (police réelle, barre de défilement classique ou non)', { timeout: 180_000 }, async (t) => {

@@ -6,7 +6,7 @@ import assert from 'node:assert/strict';
 import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { createRequire } from 'node:module';
-import { DIST, setupBrowser } from './lib/e2e-dist.mjs';
+import { DIST, setupBrowser, lancement } from './lib/e2e-dist.mjs';
 import { SCHEMAS } from '../src/data/livre-de-bord-schemas.ts';
 
 const IDS = Object.keys(SCHEMAS);
@@ -17,7 +17,7 @@ const IDS = Object.keys(SCHEMAS);
 async function classicScrollbarPage(t, env, width) {
   const require = createRequire(new URL('../package.json', import.meta.url));
   const { chromium } = require('playwright-core');
-  const browser = await chromium.launch({ ignoreDefaultArgs: ['--hide-scrollbars'] });
+  const browser = await chromium.launch(lancement({ ignoreDefaultArgs: ['--hide-scrollbars'] }));
   t.after(() => browser.close());
   const page = await browser.newPage({ viewport: { width, height: 800 } });
   await page.goto(`${env.base}/livre-de-bord/`, { timeout: 60_000 });
