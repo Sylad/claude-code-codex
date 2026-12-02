@@ -5,6 +5,56 @@ import type { TestedTool } from "./tools-tested-types";
  * dans l'ordre d'affichage, à la suite de `testedTools` : séparées pour garder tools-tested.ts sous sa taille gelée.
  */
 export const recentTools: TestedTool[] = [
+  // ─── 4 outils vercel-labs passés au banc 2026-12-02 (bac à sable, dossier personnel isolé) ─────
+  // Étoiles et date de push relevées le jour du banc, citées dans la description (même règle que plus bas).
+  {
+    id: "vercel-skills",
+    name: "skills (npx skills)",
+    author: "vercel-labs",
+    category: "tool",
+    description:
+      "CLI `npx skills` (paquet npm `skills`, annuaire skills.sh) qui installe des skills publiées sur GitHub ou GitLab pour plus de 75 agents, dont Claude Code (`.claude/skills/` du projet, ou `~/.claude/skills/` avec `-g`). Testé 2026-12-02 (v1.10.0, 41,8 k étoiles, MIT, dernier push le jour même) dans un dépôt jetable, dossier personnel isolé, après lecture du code de la télémétrie et de l'audit ; vraie configuration de Claude Code inchangée (empreintes identiques avant et après), pas de postinstall. Ce qui marche : `add <dépôt> --skill <nom> -a claude-code -y` copie la skill dans `.claude/skills/` (une copie, pas un lien), ajoute une copie dans `.agents/skills/` et un `skills-lock.json` qui garde le commit et l'empreinte du contenu ; `list` n'écrit rien, `install --dry-run` est fidèle, `remove` retire les deux copies et l'entrée du verrou ; skill inexistante ou `remove` d'une skill absente : rien ne change. Aucun code de la skill n'est exécuté à l'installation, mais une skill est une consigne qui s'exécute avec tous les droits de l'agent : la relire avant. Pièges : télémétrie active par défaut vers skills.sh (version, agent, source, noms des skills, recherches `find`), coupée par `DISABLE_TELEMETRY=1` ou `DO_NOT_TRACK=1` (lu dans le code, pas observé sur le réseau) ; `add --dry-run` est ignoré sans erreur et installe quand même ; `install` restaure dans `.agents/` sans refaire le lien `.claude/` d'une skill déjà au verrou, alors que Claude Code ne lit pas `.agents/` ; en non interactif, l'agent est détecté sans question ; `-g`, qui écrirait dans le vrai `~/.claude/skills`, n'a pas été testé. Apport pour nous : presque rien aujourd'hui, nos skills sont écrites ici pour Claude Code seul ; il servirait à installer ponctuellement une skill tierce en épinglant sa version. Verdict : adopt conditionnel, en usage ponctuel, toujours avec `DISABLE_TELEMETRY=1`, jamais `-g` sans banc dédié, sans se fier à `add --dry-run` ; à défaut, copier le dossier de la skill à la main revient au même. Rien gardé installé. À revoir si la télémétrie est coupée par défaut, si `add --dry-run` est honoré ou refusé, ou si `install` relie tous les agents choisis.",
+    tags: ["claude-code", "cli", "skills", "registry", "multi-agents", "telemetry", "tested"],
+    url: "https://github.com/vercel-labs/skills",
+    license: "MIT",
+    status: "tested",
+  },
+  {
+    id: "vercel-ui",
+    name: "UI SDK",
+    author: "vercel-labs",
+    category: "framework",
+    description:
+      "Bibliothèque de comportements d'interface sans style (clavier, focus, sélection, fenêtres surgissantes, ARIA selon les patrons WAI-ARIA APG, moteur maison sans Radix) : une soixantaine de composants, paquets `@ui-sdk/core` et `@ui-sdk/react`, adaptateurs Vue, Svelte, Solid, Web et Angular. Volet agents : une skill, de la documentation `llms.txt` dans chaque paquet et `@ui-sdk/core/agent` pour rendre une interface pilotable par un agent (WebMCP) ; ce n'est pas un outil de Claude Code, la skill n'a pas été installée. Le premier auteur du dépôt est shadcn (919 commits), mais ce n'est pas shadcn/ui : ni registre ni copie des sources, un paquet npm sans style. Testé 2026-12-02 (v0.1.0-beta.23, le tag `latest` est la bêta ; 8,3 k étoiles, Apache 2.0, dépôt créé le 2026-10-26) dans un projet Vite + React 19.3 + Tailwind 4.3 jetable, dossier personnel isolé ; configuration de Claude Code inchangée ; aucune dépendance à l'exécution, aucun postinstall, aucune télémétrie trouvée dans les sources. Ce qui marche : l'exemple du README passe le typage et le build (130 Ko gzip avec Select et Dialog) ; essai fonctionnel : Select au clavier (combobox, options, flèche puis Entrée), Dialog nommé qui se ferme à Échap et rend le focus au déclencheur, aucune erreur console. Pièges : React 19 au minimum (refus d'installation avec React 18) ; sa feuille `web.css` avec Tailwind 4 colle le Dialog en haut à gauche, même en ordonnant les couches CSS ; API annoncée mouvante tant que c'est une bêta. Verdict : reject + watchlist ; finance-tracker (React 19, Tailwind 4) serait compatible, sans besoin aujourd'hui, ol-companion (React 18) est exclu. À revoir à la 1.0, si la compatibilité avec Tailwind 4 est corrigée, si une app a besoin de composants accessibles complexes (combobox, sélecteur de date, arbre) ou doit être pilotée par un agent.",
+    tags: ["ui-components", "headless", "accessibility", "react", "wai-aria", "tested"],
+    url: "https://github.com/vercel-labs/ui",
+    license: "Apache-2.0",
+    status: "tested",
+  },
+  {
+    id: "vercel-agent-desktop",
+    name: "agent-desktop",
+    author: "vercel-labs",
+    category: "tool",
+    description:
+      "Computer use sans captures d'écran, cousin de bureau d'agent-browser : un binaire Rust lit l'arbre d'accessibilité d'une app de bureau (AX sur macOS, UI Automation sur Windows, AT-SPI sur Linux) et le rend en JSON avec une référence par élément ; l'agent agit sur une référence (clic, saisie…) puis relit l'arbre. 57 commandes, un serveur MCP, une skill, sans écran par défaut. Testé 2026-12-02 (v1.4.0, 27,7 k étoiles, Apache 2.0, dernier push le jour même) dans un dossier jetable, dossier personnel isolé : le postinstall vérifie l'empreinte sha256 des binaires fournis pour chaque plateforme ; configuration de Claude Code et skills inchangées ; dossier supprimé ensuite. Mesuré sous Linux (WSL) : sans bus D-Bus, `status` répond « accessibility denied » ; avec un bus de session et le lanceur AT-SPI, l'accès est accordé mais `list-apps` reste vide faute d'app graphique ouverte, rien de plus à mesurer là. Pour nous : nos apps sont web, déjà couvertes par le MCP Playwright et agent-browser ; le seul usage plausible est notre app Windows de bureau en WPF, dont un agent pourrait vérifier la fenêtre de réglages par UI Automation au lieu d'une capture faite à la main. Piège probable, non vérifié : une session ouverte par SSH sur Windows ne voit sans doute pas le bureau de l'utilisateur. Verdict : reject + watchlist, à revoir si un essai sur cette app Windows montre qu'un agent vérifie sa fenêtre sans geste humain, ou si une autre app de bureau entre dans nos projets.",
+    tags: ["computer-use", "accessibility", "desktop", "rust", "cli", "mcp", "tested"],
+    url: "https://github.com/vercel-labs/agent-desktop",
+    license: "Apache-2.0",
+    status: "tested",
+  },
+  {
+    id: "vercel-native",
+    name: "Native SDK",
+    author: "vercel-labs",
+    category: "framework",
+    description:
+      "Boîte à outils d'applications de bureau natives : un cœur en TypeScript restreint ou en Zig, des vues en balisage `.native`, le tout compilé en exécutable, avec `native dev`, `native build`, `native test` et un mode d'automatisation pour piloter l'app lancée. Examiné 2026-12-02 sans rien installer (v0.11.1, une 0.20.0-next existe ; 7,9 k étoiles, Apache 2.0, dépôt créé le 2026-05-08, marqué « Labs experiment ») : prérequis Node ≥ 24 et la chaîne Zig 0.16. Ce n'est pas un outil de Claude Code ; son volet agents se limite à des skills et à un banc d'évaluation (`claude -p` avec un `CLAUDE_CONFIG_DIR` propre à chaque essai, contrôles déterministes, juge LLM seulement consultatif, `--trials N` pour des taux de réussite), le banc de cadence isole déjà `CLAUDE_CONFIG_DIR` à chaque essai : aucune idée neuve pour nous. Verdict : reject hard, hors de nos besoins : aucun de nos projets ne demande une nouvelle application de bureau ; rien installé, pas de watchlist. À rouvrir seulement si nous voulons un jour une vraie application de bureau.",
+    tags: ["desktop", "native-apps", "typescript", "zig", "evals"],
+    url: "https://github.com/vercel-labs/native",
+    license: "Apache-2.0",
+    status: "browsed",
+  },
   // ─── Testé 2026-11-23 au banc d'essai (bac à sable, profils core et full) ─────
   // Étoiles et date de push relevées le jour du test, citées dans la description (même règle que plus bas).
   {

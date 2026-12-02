@@ -182,3 +182,11 @@
   dans la description, comme les fiches du 27-11) ; tout nombre affiché doit figurer dans la liste relevée du rapport
   (`tests/l84-ecc.e2e.test.mjs`) ; une liste rendue par `map` finit chaque `<li>` par une espace, sinon la césure (L88)
   voit « défaut✓ » comme un bloc insécable. Section `/case-studies/ecc` ajoutée à `docs/verite-site.md`.
+
+- L122 (02-12) — catalogue Outils testés (`/case-studies/#outils-testes`) : fiches vercel-labs/skills (tested, adopt
+  conditionnel), vercel-labs/ui (tested, reject + watchlist), vercel-labs/agent-desktop (tested, reject + watchlist) et
+  vercel-labs/native (browsed, groupe « Sur le radar », reject hard), en tête de `tools-tested-recents.ts`. Étoiles du
+  jour du banc dans la description, pas de `stars`/`lastPush` (badge daté du relevé commun du 22-11). Rien de privé :
+  ni machine ni nom d'app non publiée (l'app Windows WPF reste « notre app Windows de bureau »). Tests :
+  `tests/l122-outils-vercel-labs.test.mjs` (fiches) et `.e2e` (groupe de chaque carte dans dist) ; ligne « ok » dans
+  `docs/verite-site.md` ; RELEVE de L56 étendu aux quatre ids.

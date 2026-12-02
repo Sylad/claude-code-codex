@@ -19,7 +19,7 @@ classe et une source, décomptes exacts).
 | faux | 7 |
 | dépassé | 30 |
 | non sourcé | 23 |
-| ok | 67 |
+| ok | 68 |
 
 ## Ce qui a été vérifié, et ce qui ne l'a pas été
 
@@ -80,6 +80,7 @@ classe et une source, décomptes exacts).
 - **non sourcé** — aucune date de relevé n'accompagne les étoiles ni la licence sur la page ; le lecteur ne peut pas juger leur fraîcheur (source : `case-studies.astro` lignes 311-351)
 - **ok** — licences des 20 autres outils (MIT, Apache-2.0, AGPL-3.0, PolyForm Noncommercial pour alexgreensh, « unlicensed » pour fable-mode, MIT pour ccusage) conformes aux fichiers LICENSE ou aux métadonnées PyPI (source : API GitHub `repos/<dépôt>` relevée le 30-10-2026 + `/license`)
 - **ok** — aucun des 21 dépôts n'est archivé ni supprimé (source : API GitHub `repos/<dépôt>` relevée le 30-10-2026)
+- **ok** — (L122, 02-12) fiches vercel-labs/skills (v1.10.0, 41,8 k étoiles, MIT, adopt conditionnel : télémétrie active par défaut coupée par `DISABLE_TELEMETRY=1`, `add --dry-run` ignoré), vercel-labs/ui (v0.1.0-beta.23, 8,3 k étoiles, Apache 2.0, reject + watchlist : React ≥ 19, Dialog décalé avec Tailwind 4), vercel-labs/agent-desktop (v1.4.0, 27,7 k étoiles, Apache 2.0, reject + watchlist, 57 commandes, mesure sous WSL) et vercel-labs/native (v0.11.1, 7,9 k étoiles, Apache 2.0, examiné sans installation, reject hard) : chaque chiffre, piège et verdict vient du rapport de banc du 02-12-2026 ; étoiles relevées ce jour-là et citées dans la description, pas dans le badge daté du 22-11 (source : rapports de banc `test-tool-vercel-skills.md`, `test-tool-vercel-ui.md` et notes de banc de native et agent-desktop du 02-12-2026 ; `tests/l122-outils-vercel-labs.test.mjs`)
 
 ## `/case-studies/aetherwx-encyclopedia`
 
