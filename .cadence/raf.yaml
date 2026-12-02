@@ -1347,9 +1347,10 @@ lots:
     finished: 2026-12-02
   - id: L123
     title: "En-tête, suite de L85 (revue UX du 02-12, tmp/lead/ux-L85-2.md) : remesurer barre/menu au passage de 80rem (m5 : chargée à 1200 px puis élargie, la barre déborde de 66/85 px), choix barre/menu monotone avec la largeur (m6), liens du menu alignés sur le logo à 1440 px, focus qui ne passe pas sous le menu ouvert (m3), icône du menu qui suit le texte à 200 % (m4), chevron sans rotation sous reduced-motion (m8)"
-    status: todo
+    status: doing
     estimate: 0.25
     created: 2026-12-02
+    started: 2026-12-02
   - id: L124
     title: "/learning/ à 320 px, texte 200 % et espacements WCAG 1.4.12 : 18 px de défilement horizontal, « (auteur, sujet, tag) » ne se coupe pas (revue UX de L85 du 02-12)"
     status: todo
