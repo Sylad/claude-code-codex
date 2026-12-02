@@ -1352,6 +1352,7 @@ lots:
     created: 2026-12-02
     started: 2026-12-02
     review: { date: 2026-12-02, verdict: "non conforme : 1 majeur — tests m5/m6 de l85-espacements-texte verts sans le correctif (polices web bloquées : m6 voit « menu » de 1024 à 1920 px, m5 compare menu à menu) ; le code tient les 6 points avec polices web ; 55a47d4 ne masque rien (tmp/lead/revue-codex-L123.md)", commit: 55a47d4c7a3feb7f25386931caf7340e43912738 }
+    ux: { date: 2026-12-02, verdict: "conforme (revue UX 1) : m3, m4, m5, m6 et m8 corrigés ; 0 px de débordement de 1200 à 1920 px, aucun va-et-vient de 960 à 2400 px, focus jamais caché, chevron fixe sous reduced-motion, contraste 7,89-8,60:1 (tmp/lead/ux-codex-L123.md)" }
   - id: L124
     title: "/learning/ à 320 px, texte 200 % et espacements WCAG 1.4.12 : 18 px de défilement horizontal, « (auteur, sujet, tag) » ne se coupe pas (revue UX de L85 du 02-12)"
     status: todo
