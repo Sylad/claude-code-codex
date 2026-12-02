@@ -1338,6 +1338,8 @@ lots:
     tasks:
       - { id: t1, title: "Fiche skills : copie .agents/skills par install, pas par add (banc, étape 1), et ligne ok de verite-site", status: done }
       - { id: t2, title: "Nouveauté vercel-labs : « plus de 75 agents, dont Claude Code » et « chaque fiche testée », puis npm run news", status: done }
+      - { id: t3, title: "Recapturer la Nouveauté du 02-12 : la capture montre l'ancien texte de la fiche skills (copie .agents/skills par add), retiré par c136358", status: todo }
+    ux: { date: 2026-12-02, verdict: "02-12 12 h 56, cadence:ux-reviewer : conforme après 1 correction (tmp/lead/ux-L122.md) — capture de la Nouveauté avec l'ancien texte de la fiche skills → L122/t3 ; notes : lien vers #outils-testes 5 900 px au-dessus des fiches, pas d'ancre par carte ; aucun badge de verdict sur les 42 cartes ; ★ et dernier push absents des 4 nouvelles." }
   - id: L123
     title: "En-tête, suite de L85 (revue UX du 02-12, tmp/lead/ux-L85-2.md) : remesurer barre/menu au passage de 80rem (m5 : chargée à 1200 px puis élargie, la barre déborde de 66/85 px), choix barre/menu monotone avec la largeur (m6), liens du menu alignés sur le logo à 1440 px, focus qui ne passe pas sous le menu ouvert (m3), icône du menu qui suit le texte à 200 % (m4), chevron sans rotation sous reduced-motion (m8)"
     status: todo
@@ -1352,6 +1354,12 @@ lots:
     title: "Étude ECC : renommer « Leçons à reprendre (3) », contredit par les leçons 02 et 03 (retenues puis écartées), et redater « Mis à jour le » au dernier changement du texte (QA L84, 02-12, tmp/lead/qa-codex-L84-L85.md)"
     status: todo
     estimate: 0.1
+    visible: true
+    created: 2026-12-02
+  - id: L126
+    title: "Tools tested : une ancre par carte (le lien d'une Nouveauté mène à la fiche, pas 5 900 px plus haut), un badge de verdict lisible d'un coup d'œil (adopt / skillify / reject + watchlist / reject hard) et ★ + dernier push sur chaque carte — constats de la revue UX de L122 (Nielsen 6, 7, 8)"
+    status: todo
+    estimate: 0.5
     visible: true
     created: 2026-12-02
 acknowledged:
