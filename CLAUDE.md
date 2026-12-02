@@ -32,9 +32,11 @@ visible, lui donner un `public:` en français pour le visiteur. `tests/plan-page
 tout texte privé du plan dans tout `dist/`. Le titre de Nouveauté d'un lot visible sans `public:` est vérifié dès la vague (`newsTitleProblems`, `tests/l62-titres-publics.test.mjs`, tous états de lot), pas seulement au build. Dates : un seul formateur, `src/lib/format-date.mjs`
 (« 1er octobre 2026 », « 20 h 42 »).
 
-**Navigation** (L17, `frontend/src/components/site/Navbar.vue`) : barre du bureau dès 64em (`lg:`,
-1024 px à la police par défaut — les requêtes média en rem suivent la taille de police du
-navigateur, ne jamais passer en px ni fixer `html { font-size }` en px). Learning + Vidéos sous
+**Navigation** (L17, `frontend/src/components/site/Navbar.vue`) : barre du bureau dès 64rem de large d'en-tête
+(requête de conteneur `@min-[64rem]/entete:`, L85 ; 1024 px à la police par défaut) : en conteneur, rem suit la police
+par défaut du navigateur ET le texte agrandi par la page (`html { font-size: 200% }`, WCAG 1.4.4), ce que `lg:` ne
+fait pas — ne jamais revenir à `lg:`/`xl:` dans l'en-tête, ni passer en px, ni fixer `html { font-size }` en px
+(`tests/l85-entete-texte-200.e2e.test.mjs`). Learning + Vidéos sous
 « Ressources ▾ », Guides sous « Guides ▾ » : boutons à divulgation (`aria-expanded`/`aria-controls`,
 jamais `role=menu` ni ouverture au survol, un seul panneau ouvert). « Nouveautés » toujours dans la
 barre avec sa pastille ; « Plan de travail » et « À propos » n'y tiennent pas avec une vraie marge :

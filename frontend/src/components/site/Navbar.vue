@@ -36,7 +36,7 @@ const NEWS_HREF = "/nouveautes";
 // de page) : sur une page /en/, la barre est en anglais. Les adresses restent les adresses françaises
 // (rubrique active comparée à l'adresse française de la page) ; `lien` mène à la version anglaise
 // quand elle existe, sinon à la page française, annoncée par hreflang="fr".
-// L17 — barre du bureau dès 64em (1024 px à la taille de police par défaut) : Learning et
+// L17, L85 — barre du bureau dès 64rem de large d'en-tête (1024 px au texte par défaut ; requête de conteneur) : Learning et
 // Vidéos regroupés sous « Ressources ▾ », « Nouveautés » toujours visible (avec sa
 // pastille). « Plan de travail » et « À propos » ne tiennent pas dans la barre avec une
 // vraie marge (mesuré par tests/navbar.e2e.test.mjs) : pied de page et menu du téléphone.
@@ -149,7 +149,7 @@ const panelId = (id: string) => `panneau-${id}`;
 <template>
   <header
     :class="[
-      'fixed top-0 inset-x-0 z-50 transition-colors duration-300 backdrop-blur-md border-b',
+      '@container/entete fixed top-0 inset-x-0 z-50 transition-colors duration-300 backdrop-blur-md border-b',
       // Fond toujours présent (WCAG 1.4.3) : en haut de page, la barre
       // transparente laissait les liens à 4,2:1 sur l'image de fond.
       scrolled || open
@@ -157,9 +157,13 @@ const panelId = (id: string) => `panneau-${id}`;
         : 'bg-paper/85 border-transparent',
     ]"
   >
-    <!-- Seuils en rem dans les requêtes média (= em : taille de police par défaut du
-         navigateur) : avec une police par défaut plus grande, le menu du téléphone prend
-         le relais plus tôt au lieu d'une barre qui déborde. -->
+    <!-- L85 — seuils de la barre (64rem) et de ses retraits (80rem) en requêtes de CONTENEUR sur
+         l'en-tête (`@container/entete`, toute la largeur de la fenêtre), pas en requêtes média :
+         en conteneur, rem suit la taille du texte de la page (html { font-size: 200% }, WCAG 1.4.4)
+         autant que la police par défaut du navigateur, alors qu'une requête média `lg:` ne voit que
+         la seconde (à 1440 px, texte à 200 %, Guides, Ressources et Nouveautés sortaient de l'écran).
+         Avec un texte plus grand, le menu du téléphone prend le relais plus tôt au lieu d'une barre
+         qui déborde. Mesuré par tests/l85-entete-texte-200.e2e.test.mjs. -->
     <!-- L12 — la barre est un conteneur : sous la barre du bureau, quand « claude-code-codex »
          ne tient pas entier à côté du bouton du menu (320 px, texte 200 % : il tombait à « c… »),
          on ne garde que l'icône — le nom du lien reste dans aria-label. La requête lit la boîte de
@@ -171,7 +175,7 @@ const panelId = (id: string) => `panneau-${id}`;
       <a
         :href="lien('/').href"
         :hreflang="hreflangDe('/')"
-        class="flex min-w-0 lg:shrink-0 items-center gap-2.5 whitespace-nowrap group"
+        class="flex min-w-0 @min-[64rem]/entete:shrink-0 items-center gap-2.5 whitespace-nowrap group"
         :aria-label="L.accueil"
       >
         <span
@@ -179,12 +183,12 @@ const panelId = (id: string) => `panneau-${id}`;
         >
           <BookOpenText :size="16" />
         </span>
-        <span data-wordmark class="min-w-0 truncate font-mono text-sm tracking-tight text-ink max-lg:@max-[14.75em]:hidden">
+        <span data-wordmark class="min-w-0 truncate font-mono text-sm tracking-tight text-ink @max-[64rem]/entete:@max-[14.75em]:hidden">
           claude-code-codex
         </span>
       </a>
 
-      <ul class="hidden lg:flex min-w-0 items-center gap-0.5 ml-1">
+      <ul class="hidden @min-[64rem]/entete:flex min-w-0 items-center gap-0.5 ml-1">
         <template v-for="link in links" :key="link.label">
           <!-- Lien simple -->
           <li v-if="'href' in link">
@@ -194,7 +198,7 @@ const panelId = (id: string) => `panneau-${id}`;
               :aria-current="isActive(link.href, props.pathname) ? 'page' : undefined"
               :class="[
                 // Pointeur grossier (tablette en paysage, barre affichée) : cible de 44 px.
-                'relative inline-flex items-center pointer-coarse:min-h-11 whitespace-nowrap px-1.5 xl:px-2.5 py-2 text-sm rounded-md transition-colors motion-safe:active:scale-95',
+                'relative inline-flex items-center pointer-coarse:min-h-11 whitespace-nowrap px-1.5 @min-[80rem]/entete:px-2.5 py-2 text-sm rounded-md transition-colors motion-safe:active:scale-95',
                 isActive(link.href, props.pathname)
                   ? 'text-claude bg-claude/10'
                   : 'text-ink-muted hover:text-ink hover:bg-white/5',
@@ -225,7 +229,7 @@ const panelId = (id: string) => `panneau-${id}`;
             <button
               type="button"
               :class="[
-                'flex items-center gap-1 cursor-pointer pointer-coarse:min-h-11 whitespace-nowrap px-1.5 xl:px-2.5 py-2 text-sm rounded-md transition-colors motion-safe:active:scale-95',
+                'flex items-center gap-1 cursor-pointer pointer-coarse:min-h-11 whitespace-nowrap px-1.5 @min-[80rem]/entete:px-2.5 py-2 text-sm rounded-md transition-colors motion-safe:active:scale-95',
                 isGroupActive(link.children, props.pathname)
                   ? 'text-claude bg-claude/10'
                   : 'text-ink-muted hover:text-ink hover:bg-white/5',
@@ -270,7 +274,7 @@ const panelId = (id: string) => `panneau-${id}`;
           </li>
         </template>
         <!-- L112 : contrôle de langue unique du site. La barre est pleine entre 64em et 80em (mesurée par
-             navbar.e2e et l111-barre-anglaise) : l'icône ne s'y affiche qu'à partir de xl, et chaque entrée
+             navbar.e2e et l111-barre-anglaise) : l'icône ne s'y affiche qu'à partir de 80rem, et chaque entrée
              garde 6 px de retrait au lieu de 8 : la barre garde la même marge à droite qu'à gauche. -->
         <li class="ml-0.5">
           <a
@@ -280,16 +284,16 @@ const panelId = (id: string) => `panneau-${id}`;
             :data-langue="autre.langue"
             data-selecteur-langue
             :aria-label="autreNom"
-            class="inline-flex items-center justify-center gap-1 pointer-coarse:min-h-11 pointer-coarse:min-w-11 whitespace-nowrap px-1.5 xl:px-2 py-2 text-sm rounded-md border border-white/10 text-ink-muted hover:text-ink hover:border-claude/40 hover:bg-white/5 transition-colors motion-safe:active:scale-95"
+            class="inline-flex items-center justify-center gap-1 pointer-coarse:min-h-11 pointer-coarse:min-w-11 whitespace-nowrap px-1.5 @min-[80rem]/entete:px-2 py-2 text-sm rounded-md border border-white/10 text-ink-muted hover:text-ink hover:border-claude/40 hover:bg-white/5 transition-colors motion-safe:active:scale-95"
           >
-            <Languages :size="14" aria-hidden="true" class="hidden xl:block" />
+            <Languages :size="14" aria-hidden="true" class="hidden @min-[80rem]/entete:block" />
             {{ CODES[autre.langue] }}
           </a>
         </li>
       </ul>
 
       <button
-        class="lg:hidden relative shrink-0 grid place-items-center w-11 h-11 rounded-md text-ink hover:bg-white/5 transition-colors"
+        class="@min-[64rem]/entete:hidden relative shrink-0 grid place-items-center w-11 h-11 rounded-md text-ink hover:bg-white/5 transition-colors"
         ref="menuToggle"
         type="button"
         :aria-expanded="open"
@@ -325,7 +329,7 @@ const panelId = (id: string) => `panneau-${id}`;
       <div
         v-if="open"
         id="mobile-menu"
-        class="lg:hidden border-t border-white/5 bg-paper max-h-[calc(100dvh-4rem)] overflow-y-auto overscroll-contain"
+        class="@min-[64rem]/entete:hidden border-t border-white/5 bg-paper max-h-[calc(100dvh-4rem)] overflow-y-auto overscroll-contain"
       >
         <ul class="px-borne-5 py-4 flex flex-col gap-1">
           <!-- L112 : le contrôle de langue en tête du menu, visible dès l'ouverture (pas sous le pli). -->
