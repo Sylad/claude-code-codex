@@ -11,7 +11,7 @@ import {
 } from "@/lib/news-badge";
 import { libelles, lienDans } from "@/lib/libelles-site.mjs";
 import { CODES, NOMS } from "@/lib/langues.mjs";
-import { barreDeborde, suivreBarre } from "@/lib/barre-entete";
+import { useTenueBarre } from "@/lib/barre-entete";
 
 const props = defineProps<{
   pathname: string;
@@ -68,22 +68,13 @@ const scrolled = ref(false);
 
 // L85/t1 — au-delà du seuil 64rem, la barre mesure sa place réelle et cède au menu quand ses entrées
 // ne tiennent pas (espacements de texte WCAG 1.4.12, traduction plus longue) : src/lib/barre-entete.ts.
-const compact = ref(false);
-const navEl = ref<HTMLElement | null>(null);
-const logoEl = ref<HTMLElement | null>(null);
-const barEl = ref<HTMLElement | null>(null);
-let arreterSuivi: (() => void) | null = null;
-
-function mesurerBarre() {
-  if (!navEl.value || !logoEl.value || !barEl.value) return;
-  const c = barreDeborde(navEl.value, logoEl.value, barEl.value);
-  if (c !== compact.value) {
-    compact.value = c;
-    // Retour à la barre : le menu ouvert n'a plus de bouton, on le ferme.
-    if (!c) open.value = false;
-    else openDropdown.value = null;
-  }
-}
+// L123 — dès 80rem, la barre garde ses retraits serrés (data-serree) quand la tenue ample ne tient pas :
+// le choix barre/menu reste monotone avec la largeur ; remesuré à chaque redimensionnement de l'en-tête.
+// Retour à la barre : le menu ouvert n'a plus de bouton, on le ferme ; passage au menu : panneaux fermés.
+const { compact, serree, enteteEl, navEl, logoEl, barEl } = useTenueBarre((versMenu) => {
+  if (versMenu) openDropdown.value = null;
+  else open.value = false;
+});
 
 /** Un seul panneau ouvert à la fois (Guides ou Ressources). */
 const openDropdown = ref<string | null>(null);
@@ -124,6 +115,15 @@ function onFocusOut(label: string, e: FocusEvent) {
   if (openDropdown.value === label) openDropdown.value = null;
 }
 
+/**
+ * L123 (m3, WCAG 2.4.11) — le menu ouvert recouvre la page : quand le focus clavier quitte l'en-tête (Tab
+ * après le dernier lien du menu), on le referme, sinon l'élément focalisé serait caché dessous.
+ */
+function onFocusOutEntete(e: FocusEvent) {
+  const next = e.relatedTarget as Node | null;
+  if (open.value && next && !enteteEl.value?.contains(next)) open.value = false;
+}
+
 /** Après une navigation (routeur des transitions Astro) : panneaux et menu fermés. */
 function closeAll() {
   openDropdown.value = null;
@@ -140,8 +140,6 @@ onMounted(() => {
   document.addEventListener("click", onClickOutside);
   document.addEventListener("keydown", onKeydown);
   document.addEventListener("astro:after-swap", closeAll);
-  mesurerBarre();
-  if (navEl.value && logoEl.value) arreterSuivi = suivreBarre(navEl.value, logoEl.value, mesurerBarre);
 });
 
 onUnmounted(() => {
@@ -151,7 +149,6 @@ onUnmounted(() => {
   document.removeEventListener("click", onClickOutside);
   document.removeEventListener("keydown", onKeydown);
   document.removeEventListener("astro:after-swap", closeAll);
-  arreterSuivi?.();
 });
 
 function isActive(href: string, pathname: string) {
@@ -172,6 +169,8 @@ const panelId = (id: string) => `panneau-${id}`;
 
 <template>
   <header
+    ref="enteteEl"
+    @focusout="onFocusOutEntete"
     :class="[
       '@container/entete fixed top-0 inset-x-0 z-50 transition-colors duration-300 backdrop-blur-md border-b',
       // Fond toujours présent (WCAG 1.4.3) : en haut de page, la barre
@@ -206,14 +205,16 @@ const panelId = (id: string) => `panneau-${id}`;
         <span
           class="grid shrink-0 place-items-center w-8 h-8 rounded-md border border-claude/40 bg-claude/10 text-claude transition-[colors,transform] duration-200 group-hover:bg-claude/20 motion-safe:group-hover:rotate-[-3deg] motion-safe:group-active:scale-95"
         >
-          <BookOpenText :size="16" />
+          <BookOpenText :size="16" class="size-4" />
         </span>
         <span data-wordmark class="min-w-0 truncate font-mono text-sm tracking-tight text-ink @max-[64rem]/entete:@max-[14.75em]:hidden">
           claude-code-codex
         </span>
       </a>
 
-      <ul ref="barEl" :class="['hidden min-w-0 items-center gap-0.5 ml-1', { '@min-[64rem]/entete:flex': !compact }]">
+      <!-- L123 : data-serree (tenue serrée, mesurée par src/lib/barre-entete.ts) retire les retraits et l'icône
+           de 80rem quand ils ne tiennent pas ; ces classes passent par not-in-data-serree. -->
+      <ul ref="barEl" :data-serree="serree ? '' : undefined" :class="['hidden min-w-0 items-center gap-0.5 ml-1', { '@min-[64rem]/entete:flex': !compact }]">
         <template v-for="link in links" :key="link.label">
           <!-- Lien simple -->
           <li v-if="'href' in link">
@@ -223,7 +224,7 @@ const panelId = (id: string) => `panneau-${id}`;
               :aria-current="isActive(link.href, props.pathname) ? 'page' : undefined"
               :class="[
                 // Pointeur grossier (tablette en paysage, barre affichée) : cible de 44 px.
-                'relative inline-flex items-center pointer-coarse:min-h-11 whitespace-nowrap px-1.5 @min-[80rem]/entete:px-2.5 py-2 text-sm rounded-md transition-colors motion-safe:active:scale-95',
+                'relative inline-flex items-center pointer-coarse:min-h-11 whitespace-nowrap px-1.5 @min-[80rem]/entete:not-in-data-serree:px-2.5 py-2 text-sm rounded-md transition-colors motion-safe:active:scale-95',
                 isActive(link.href, props.pathname)
                   ? 'text-claude bg-claude/10'
                   : 'text-ink-muted hover:text-ink hover:bg-white/5',
@@ -254,7 +255,7 @@ const panelId = (id: string) => `panneau-${id}`;
             <button
               type="button"
               :class="[
-                'flex items-center gap-1 cursor-pointer pointer-coarse:min-h-11 whitespace-nowrap px-1.5 @min-[80rem]/entete:px-2.5 py-2 text-sm rounded-md transition-colors motion-safe:active:scale-95',
+                'flex items-center gap-1 cursor-pointer pointer-coarse:min-h-11 whitespace-nowrap px-1.5 @min-[80rem]/entete:not-in-data-serree:px-2.5 py-2 text-sm rounded-md transition-colors motion-safe:active:scale-95',
                 isGroupActive(link.children, props.pathname)
                   ? 'text-claude bg-claude/10'
                   : 'text-ink-muted hover:text-ink hover:bg-white/5',
@@ -269,7 +270,8 @@ const panelId = (id: string) => `panneau-${id}`;
                 :size="14"
                 aria-hidden="true"
                 :class="[
-                  'transition-transform duration-200',
+                  // L123 (m8) : sous prefers-reduced-motion, le chevron change d'état sans tourner.
+                  'motion-safe:transition-transform motion-safe:duration-200',
                   openDropdown === link.id ? 'rotate-180' : '',
                 ]"
               />
@@ -309,9 +311,9 @@ const panelId = (id: string) => `panneau-${id}`;
             :data-langue="autre.langue"
             data-selecteur-langue
             :aria-label="autreNom"
-            class="inline-flex items-center justify-center gap-1 pointer-coarse:min-h-11 pointer-coarse:min-w-11 whitespace-nowrap px-1.5 @min-[80rem]/entete:px-2 py-2 text-sm rounded-md border border-white/10 text-ink-muted hover:text-ink hover:border-claude/40 hover:bg-white/5 transition-colors motion-safe:active:scale-95"
+            class="inline-flex items-center justify-center gap-1 pointer-coarse:min-h-11 pointer-coarse:min-w-11 whitespace-nowrap px-1.5 @min-[80rem]/entete:not-in-data-serree:px-2 py-2 text-sm rounded-md border border-white/10 text-ink-muted hover:text-ink hover:border-claude/40 hover:bg-white/5 transition-colors motion-safe:active:scale-95"
           >
-            <Languages :size="14" aria-hidden="true" class="hidden @min-[80rem]/entete:block" />
+            <Languages :size="14" aria-hidden="true" class="hidden @min-[80rem]/entete:not-in-data-serree:block" />
             {{ CODES[autre.langue] }}
           </a>
         </li>
@@ -332,8 +334,9 @@ const panelId = (id: string) => `panneau-${id}`;
         "
         @click="open = !open"
       >
-        <X v-if="open" :size="20" />
-        <Menu v-else :size="20" />
+        <!-- L123 (m4, WCAG 1.4.4) : icônes en rem (☰ 1,25rem = 20 px ; logo, langue du menu 1rem) : elles suivent le texte agrandi. -->
+        <X v-if="open" :size="20" class="size-5" aria-hidden="true" />
+        <Menu v-else :size="20" class="size-5" aria-hidden="true" />
         <span
           v-if="badge && !open"
           class="news-badge absolute top-0.5 right-0.5 grid place-items-center min-w-[1.125rem] h-[1.125rem] px-1 rounded-full bg-claude text-paper text-[0.6875rem] font-semibold leading-none"
@@ -357,7 +360,8 @@ const panelId = (id: string) => `panneau-${id}`;
         id="mobile-menu"
         :class="['border-t border-white/5 bg-paper max-h-[calc(100dvh-4rem)] overflow-y-auto overscroll-contain', { '@min-[64rem]/entete:hidden': !compact }]"
       >
-        <ul class="px-borne-5 py-4 flex flex-col gap-1">
+        <!-- L123 : mêmes largeur et retraits que la barre (nav) : les liens du menu s'alignent sur le logo. -->
+        <ul class="mx-auto max-w-6xl px-borne-5 sm:px-8 py-4 flex flex-col gap-1">
           <!-- L112 : le contrôle de langue en tête du menu, visible dès l'ouverture (pas sous le pli). -->
           <li class="mb-2 border-b border-white/5 pb-2">
             <div class="px-3 pt-1 pb-1 text-xs uppercase tracking-wider text-ink-muted">{{ L.langue }}</div>
@@ -371,7 +375,7 @@ const panelId = (id: string) => `panneau-${id}`;
               class="flex items-center gap-2 px-3 py-3 rounded-md text-base text-ink-muted hover:text-ink hover:bg-white/5 transition-colors"
               @click="open = false"
             >
-              <Languages :size="16" aria-hidden="true" />
+              <Languages :size="16" aria-hidden="true" class="size-4" />
               {{ NOMS[autre.langue] }}
             </a>
           </li>

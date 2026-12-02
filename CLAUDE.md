@@ -36,7 +36,7 @@ tout texte privé du plan dans tout `dist/`. Le titre de Nouveauté d'un lot vis
 (requête de conteneur `@min-[64rem]/entete:`, L85 ; 1024 px à la police par défaut) : en conteneur, rem suit la police
 par défaut du navigateur ET le texte agrandi par la page (`html { font-size: 200% }`, WCAG 1.4.4), ce que `lg:` ne
 fait pas — ne jamais revenir à `lg:`/`xl:` dans l'en-tête, ni passer en px, ni fixer `html { font-size }` en px
-(`tests/l85-entete-texte-200.e2e.test.mjs`). Au-delà de ce seuil, la barre MESURE sa place réelle (ResizeObserver, `src/lib/barre-entete.ts`) et cède au menu quand ses entrées ne tiennent pas : espacements de texte WCAG 1.4.12, traduction plus longue (`tests/l85-espacements-texte.e2e.test.mjs`). Learning + Vidéos sous
+(`tests/l85-entete-texte-200.e2e.test.mjs`). Au-delà de ce seuil, la barre MESURE sa place réelle (ResizeObserver, `src/lib/barre-entete.ts`) et cède au menu quand ses entrées ne tiennent pas : espacements de texte WCAG 1.4.12, traduction plus longue (`tests/l85-espacements-texte.e2e.test.mjs`). Le choix barre/menu est monotone avec la largeur (L123) : dès 80rem, si la barre « ample » (retraits plus larges, icône de langue) ne tient pas, elle garde ses retraits serrés (`data-serree`, classes `not-in-data-serree:`) au lieu de céder au menu ; mesure refaite à chaque redimensionnement de l'en-tête. Learning + Vidéos sous
 « Ressources ▾ », Guides sous « Guides ▾ » : boutons à divulgation (`aria-expanded`/`aria-controls`,
 jamais `role=menu` ni ouverture au survol, un seul panneau ouvert). « Nouveautés » toujours dans la
 barre avec sa pastille ; « Plan de travail » et « À propos » n'y tiennent pas avec une vraie marge :

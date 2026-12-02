@@ -170,3 +170,100 @@ test('L85/t1 — bouton du menu : curseur main ; avec prefers-reduced-motion, le
   await context.close();
   assert.deepEqual(etat, { duree: '0s', transform: 'none', opacite: '1', animations: 0 });
 });
+
+// ── L123 — suite de la revue UX de L85 (02-12) ─────────────────────────────────────────────────────────────
+// m6 : avec les espacements, le choix barre/menu n'était pas monotone avec la largeur (menu sous 1116 px,
+// barre jusqu'à 1279, menu au-delà : au passage de 80rem, les entrées prennent plus de retrait et l'icône de
+// langue, la barre ne tenait plus). Attendu : une fois la barre affichée à une largeur, elle l'est à toute
+// largeur plus grande.
+const SUITE = [1024, 1080, 1112, 1116, 1120, 1160, 1200, 1240, 1279, 1280, 1281, 1320, 1366, 1440, 1600, 1920];
+
+async function modeA(env, c) {
+  const { context, page } = await ouvrir(env, c);
+  const m = await mesurer(page);
+  await context.close();
+  return m.mode;
+}
+
+test('L123 (m6) — espacements 1.4.12 : le choix barre/menu est monotone avec la largeur, de 1024 à 1920 px (fr et en)', { timeout: 600_000 }, async (t) => {
+  const env = await setupBrowser(t);
+  if (!env) return;
+  const failures = [];
+  for (const p of PAGES) {
+    const suite = [];
+    for (const width of SUITE) suite.push([width, await modeA(env, { ...p, width })]);
+    t.diagnostic(`${p.route} : ${suite.map((x) => x.join(' ')).join(', ')}`);
+    const premiereBarre = suite.findIndex(([, m]) => m === 'barre');
+    if (premiereBarre >= 0) {
+      for (const [w, m] of suite.slice(premiereBarre)) {
+        if (m !== 'barre') failures.push(`${p.route} : barre à ${suite[premiereBarre][0]} px mais ${m} à ${w} px`);
+      }
+    }
+  }
+  assert.deepEqual(failures, []);
+});
+
+/** Après un redimensionnement : ResizeObserver, mise à jour de Vue, puis deux images. */
+async function redimensionner(page, width) {
+  await page.setViewportSize({ width, height: 800 });
+  await page.evaluate(async () => {
+    for (let i = 0; i < 3; i++) await new Promise((r) => requestAnimationFrame(r));
+  });
+}
+
+// m5 : chargée à 1200 px (barre aux retraits serrés) puis élargie au-delà de 80rem, la barre débordait de
+// 66 px (fr) à 85 px (en) : la barre ne change pas de largeur (plafonnée à 72rem), rien ne la remesurait.
+// Attendu : après chaque redimensionnement, aucun débordement, aucun contrôle coupé, et le même choix
+// barre/menu qu'une page chargée directement à cette largeur.
+/** Défauts après chaque étape d'un parcours de largeurs (page chargée à la première, puis redimensionnée). */
+async function ecartsDuParcours(env, c, [depart, ...suite]) {
+  const { context, page } = await ouvrir(env, { ...c, width: depart });
+  const failures = [];
+  for (const width of suite) {
+    await redimensionner(page, width);
+    const m = await mesurer(page);
+    const direct = await modeA(env, { ...c, width });
+    const ou = `${c.route} ${c.avecEspacements ? 'espacements' : 'sans espacements'}, ${depart} → ${width} px`;
+    if (m.nav > 0) failures.push(`${ou} : la barre déborde de ${m.nav} px`);
+    if (m.page > 0) failures.push(`${ou} : la page déborde de ${m.page} px`);
+    failures.push(...m.defauts.map((d) => `${ou} : ${d}`));
+    if (m.mode !== direct) failures.push(`${ou} : ${m.mode}, mais ${direct} chargée directement à ${width} px`);
+  }
+  await context.close();
+  return failures;
+}
+
+test('L123 (m5) — chargée à 1200 px puis élargie (ou l\'inverse) : barre et menu remesurés à chaque redimensionnement (fr et en, avec et sans espacements)', { timeout: 600_000 }, async (t) => {
+  const env = await setupBrowser(t);
+  if (!env) return;
+  const parcours = [[1200, 1279, 1280, 1300, 1440, 1920], [1920, 1440, 1280, 1200, 1100, 1024]];
+  const cas = PAGES.flatMap((p) => [true, false].map((avecEspacements) => ({ ...p, avecEspacements })));
+  const failures = [];
+  for (const c of cas) {
+    for (const largeurs of parcours) failures.push(...await ecartsDuParcours(env, c, largeurs));
+  }
+  assert.deepEqual(failures, []);
+});
+
+// m8 : avec prefers-reduced-motion, le chevron de Guides et de Ressources tournait encore en 200 ms.
+// Attendu : il change d'état d'un coup (aucune transition ni animation), sans mouvement.
+test('L123 (m8) — avec prefers-reduced-motion, le chevron d\'un groupe de la barre change d\'état sans rotation animée', { timeout: 300_000 }, async (t) => {
+  const env = await setupBrowser(t);
+  if (!env) return;
+  const { context, page } = await ouvrir(env, { route: '/', width: 1440, avecEspacements: false, reducedMotion: 'reduce' });
+  const etats = [];
+  for (const id of ['guides', 'ressources']) {
+    await page.click(`[data-dropdown="${id}"] > button`);
+    etats.push(await page.$eval(`[data-dropdown="${id}"] > button svg`, (svg) => ({
+      id: svg.closest('[data-dropdown]').dataset.dropdown,
+      duree: getComputedStyle(svg).transitionDuration,
+      animations: svg.getAnimations().length,
+    })));
+    await page.keyboard.press('Escape');
+  }
+  await context.close();
+  assert.deepEqual(etats, [
+    { id: 'guides', duree: '0s', animations: 0 },
+    { id: 'ressources', duree: '0s', animations: 0 },
+  ]);
+});

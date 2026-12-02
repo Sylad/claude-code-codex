@@ -84,8 +84,21 @@ async function mesurerMenuOuvert(page) {
   await page.click('button[aria-controls="mobile-menu"]');
   await page.waitForSelector('#mobile-menu a');
   await page.waitForFunction(() => document.getElementById('mobile-menu').getAnimations().length === 0);
-  return mesurer(page);
+  const m = await mesurer(page);
+  return { ...m, defauts: [...m.defauts, ...(await alignementMenu(page))] };
 }
+
+// L123 — revue UX de L85 (02-12) : à 1440 px, le menu ouvert collait ses liens au bord gauche de la fenêtre
+// (20 px) quand le logo, centré avec la barre (72rem), est à 176 px. Attendu, à toute largeur : le bord gauche
+// de chaque lien du menu (et de chaque intitulé de groupe) est celui du logo (±1 px), comme sur téléphone.
+const alignementMenu = (page) => page.evaluate(() => {
+  const logo = document.querySelector('header nav > a').getBoundingClientRect().left;
+  const items = [...document.querySelectorAll('#mobile-menu a, #mobile-menu ul > li > div')];
+  return items
+    .map((el) => ({ nom: el.textContent.trim().replace(/\s+/g, ' '), gauche: el.getBoundingClientRect().left }))
+    .filter(({ gauche }) => Math.abs(gauche - logo) > 1)
+    .map(({ nom, gauche }) => `« ${nom} » du menu à ${Math.round(gauche)} px, le logo à ${Math.round(logo)} px`);
+});
 
 /** Barre : chaque groupe s'ouvre et ses liens tiennent dans la fenêtre. */
 async function mesurerPanneaux(page) {
@@ -150,4 +163,91 @@ test('L85 — à 1440 px, texte à 100 % : la barre du bureau reste affichée ; 
     await context.close();
     assert.equal(m.mode, attendu, `1440 px texte ${taille}`);
   }
+});
+
+// L123 (m3) — WCAG 2.4.11 : menu ouvert, Tab après son dernier lien envoyait le focus dans la page, SOUS le
+// menu ouvert (le lien focalisé, recouvert, ne se voyait plus). Attendu : à chaque Tab depuis le bouton du
+// menu, l'élément qui a le focus est dans la fenêtre et rien ne le recouvre à son centre, jusqu'au premier
+// élément de la page après l'en-tête.
+/** Après un Tab : fondu de fermeture du menu (150 ms) fini et menu retiré par Vue, l'état que voit le visiteur. */
+async function apresTab(page) {
+  await page.keyboard.press('Tab');
+  await page.evaluate(() => new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r))));
+  await page.waitForFunction(() => document.getAnimations().length === 0);
+  await page.evaluate(() => new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r))));
+}
+
+/** Élément qui a le focus : nom, hors de l'en-tête ?, dans la fenêtre ?, libre à son centre ? (null : aucun). */
+const focusVu = (page) => page.evaluate(() => {
+  const el = document.activeElement;
+  if (!el || el === document.body) return null;
+  const r = el.getBoundingClientRect();
+  const nom = (el.textContent || el.getAttribute('aria-label') || el.tagName).trim().replace(/\s+/g, ' ').slice(0, 40);
+  const dessus = document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2);
+  return {
+    nom,
+    horsEntete: !el.closest('header'),
+    dedans: r.width > 0 && r.top >= -0.5 && r.bottom <= innerHeight + 0.5,
+    libre: !!dessus && (el.contains(dessus) || dessus.contains(el)),
+  };
+});
+
+const defautDuFocus = (f) => {
+  if (!f.dedans) return `focus sur « ${f.nom} » hors de la fenêtre`;
+  if (!f.libre) return `focus sur « ${f.nom} », recouvert${f.horsEntete ? ' (sous le menu ouvert)' : ''}`;
+  return null;
+};
+
+/** Menu ouvert, Tab depuis le bouton du menu jusqu'au premier élément de la page : défauts du focus. */
+async function parcoursDuFocus(env, cas) {
+  const { context, page } = await ouvrirPage(env, cas);
+  await page.click('button[aria-controls="mobile-menu"]');
+  await page.waitForSelector('#mobile-menu a');
+  const defauts = [];
+  let sorti = false;
+  for (let i = 0; i < 40 && !sorti; i++) {
+    await apresTab(page);
+    const f = await focusVu(page);
+    if (!f) continue;
+    defauts.push(defautDuFocus(f));
+    sorti = f.horsEntete;
+  }
+  await context.close();
+  if (!sorti) defauts.push('le focus n\'a jamais quitté l\'en-tête en 40 Tab');
+  return defauts.filter(Boolean);
+}
+
+test('L123 (m3) — menu ouvert : le focus clavier ne passe jamais sous le menu (390 px texte 100 %, 1440 px texte 200 %, fr et en)', { timeout: 600_000 }, async (t) => {
+  const env = await setupBrowser(t);
+  if (!env) return;
+  const failures = [];
+  const cas = PAGES.flatMap((p) => [[390, '100%'], [1440, '200%']].map(([width, taille]) => ({ ...p, width, taille })));
+  for (const c of cas) {
+    const defauts = await parcoursDuFocus(env, c);
+    failures.push(...defauts.map((d) => `${c.route} ${c.width} px texte ${c.taille} : ${d}`));
+  }
+  assert.deepEqual(failures, []);
+});
+
+// L123 (m4) — WCAG 1.4.4 : l'icône du bouton du menu restait à 20 px quand le texte de la page passait à
+// 200 % (bouton de 88 px, icône de 20 px). Attendu : l'icône (☰ puis ✕) mesure 1,25rem — 20 px à 100 %,
+// 40 px à 200 % ; de même l'icône du logo et celle de la langue dans le menu (1rem : 16 puis 32 px).
+test('L123 (m4) — l\'icône du bouton du menu suit le texte agrandi (20 px à 100 %, 40 px à 200 %)', { timeout: 300_000 }, async (t) => {
+  const env = await setupBrowser(t);
+  if (!env) return;
+  const vus = [];
+  const voulus = [];
+  for (const [width, taille, attendu] of [[390, '100%', 20], [390, '200%', 40], [1440, '200%', 40]]) {
+    const { context, page } = await ouvrirPage(env, { route: '/about/', width, taille });
+    const icone = (sel) => page.$eval(sel, (s) => Math.round(s.getBoundingClientRect().width));
+    const ferme = await icone('button[aria-controls="mobile-menu"] svg');
+    const logo = await icone('header nav > a svg');
+    await page.click('button[aria-controls="mobile-menu"]');
+    const ouvert = await icone('button[aria-controls="mobile-menu"] svg');
+    const langue = await icone('#mobile-menu [data-selecteur-langue] svg');
+    await context.close();
+    vus.push(`${width} px texte ${taille} : ☰ ${ferme} px, ✕ ${ouvert} px, logo ${logo} px, langue ${langue} px`);
+    voulus.push(`${width} px texte ${taille} : ☰ ${attendu} px, ✕ ${attendu} px, logo ${attendu * 0.8} px, langue ${attendu * 0.8} px`);
+  }
+  assert.deepEqual(vus, voulus);
 });
