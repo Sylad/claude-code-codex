@@ -754,9 +754,11 @@ lots:
     estimate: 0.5
     created: 2026-11-13
     started: 2026-12-01
-    review: { date: 2026-12-01, verdict: conforme pour l'étape 1 (tmp/lead/revue-L68.md), commit: 7ba5ecc0116e36b8e35a1499bb7c12e3700040c5 }
+    review: { date: 2026-12-02, verdict: "conforme après 1 correction mineure (239 guides → 214), comptes du scan non rejoués — rapport tmp/lead/revue-codex-L68.md", commit: 7ba5ecc0116e36b8e35a1499bb7c12e3700040c5 }
     notes:
       - { date: 2026-12-01, text: "01-12 : étape 1 faite (6d923c7, docs/etudes/modern-web-guidance-legacy-scan.md) : 9 pistes utiles sur 45 ; conseil : étape 2 /test-tool du skill (version figée 1.0.3, DISABLE_TELEMETRY=1, compter les déclenchements « MANDATORY », surveiller « PROBLEM DETECTED »). Étape 2 = geste du lead (touche ~/.claude)." }
+    tasks:
+      - { id: t1, title: "Corriger « 239 fichiers de guides » en 214 (guides/ du paquet 1.0.3) dans l'étude legacy-scan ; garder la commande exacte et le sha des fronts scannés ; note du lot : 6d923c7 → 7ba5ecc", status: todo }
   - id: L69
     title: "Mise à jour mensuelle des technos et dépendances (D-1 du registre parent) : versions mineures et correctifs, majeures proposées à part ; noter chaque régression trouvée et sa correction"
     status: done
