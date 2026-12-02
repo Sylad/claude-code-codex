@@ -1334,7 +1334,7 @@ lots:
     notes:
       - { date: 2026-12-02, text: "02-12 : ajouter aussi vercel-labs/native (Native SDK 0.11.1, apps de bureau TS/Zig) — banc fait, reject hard : hors de nos besoins, rien installé ; leçon : leur banc d'évaluation d'agents (claude -p, CLAUDE_CONFIG_DIR par essai, juge consultatif, --trials)" }
       - { date: 2026-12-02, text: "02-12 : ajouter aussi vercel-labs/agent-desktop 1.4.0 (computer use par arbre d'accessibilité) — reject + watchlist ; usage plausible : vérifier l'app Windows fonds-ecran" }
-    review: { date: 2026-12-02, verdict: "02-12 12 h 16 : revue non conforme, 1 correctif (majeur : la fiche skills place la copie .agents/skills à add, le rapport de banc la met à install ; 2 mineurs sur la Nouveauté ; tmp/lead/revue-L122.md).", commit: fe0ee22d904b37f26b2a8f91a042e59a6d902218 }
+    review: { date: 2026-12-02, verdict: "02-12 12 h 49, 2e revue par le lead : conforme — c136358 corrige t1 (copie .agents/skills par install, add --dry-run installe quand même) et t2 (Nouveauté), test l122 étendu ; faits recoupés avec tmp/lead/revue-L122.md.", commit: c136358c46511a548c623c119d95d5bccce94f71 }
     tasks:
       - { id: t1, title: "Fiche skills : copie .agents/skills par install, pas par add (banc, étape 1), et ligne ok de verite-site", status: done }
       - { id: t2, title: "Nouveauté vercel-labs : « plus de 75 agents, dont Claude Code » et « chaque fiche testée », puis npm run news", status: done }
