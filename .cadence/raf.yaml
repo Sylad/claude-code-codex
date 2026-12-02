@@ -943,7 +943,7 @@ lots:
     review: { date: 2026-12-02, verdict: "conforme (2 mineurs : seuil décalé par une barre de défilement classique ; commentaire de navbar.e2e périmé) ; rapport tmp/lead/revue-L85.md", commit: c74954f0e92671a4d0d555f0719d54c4551bf3f3 }
     ux: { date: 2026-12-02, verdict: "non conforme : 1 bloquant antérieur au lot — WCAG 1.4.12, barre qui déborde de 1024 à 1112 px avec espacements élargis (76 px fr, 95 px en) ; 1.4.4 à 1440 px tenu, axe 0 violation, 0 débordement aux autres largeurs ; mineurs : glissement du menu sous reduced-motion, cursor default du bouton menu, icônes fixes à 200 %. Rapport tmp/lead/ux-L85.md" }
     tasks:
-      - { id: t1, title: "WCAG 1.4.12 : la barre déborde de 1024 à 1112 px avec espacements élargis (76 px fr, 95 px en) — basculer en menu au débordement ; plus les mineurs : pas de glissement sous prefers-reduced-motion, curseur main sur le bouton du menu", status: todo }
+      - { id: t1, title: "WCAG 1.4.12 : la barre déborde de 1024 à 1112 px avec espacements élargis (76 px fr, 95 px en) — basculer en menu au débordement ; plus les mineurs : pas de glissement sous prefers-reduced-motion, curseur main sur le bouton du menu", status: done }
   - id: L86
     title: "Anglicismes restants hors /videos (QA L82 en prod, 23-11) : /learning/ « curés », « ship », « Filtres de curation » ; /about/ « curés » ; réécrire en français courant comme L82 (le tu/vous de /about reste à L18). /nouveautes garde son historique tel quel."
     status: done
