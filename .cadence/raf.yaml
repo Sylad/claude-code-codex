@@ -785,6 +785,7 @@ lots:
     title: "Fiche catalogue de superpowers (étude L36) : outil en service sans fiche ; signaler sa télémétrie par défaut"
     status: done
     estimate: 0.1
+    delivered: { date: 2026-12-02, sha: 6b4fd2b64e673ef8520db1f8c71626b4b371abc8 }
     created: 2026-11-18
     notes:
       - { date: 2026-12-01, text: "01-12 23 h 30 : revue conforme après 1 correction (tmp/lead/revue-L72.md). Majeur : colonne des guides 37rem → 56ch (−5 % Inter, −13,5 % police de repli) sans lot visible ni revue UX ; branche dark-blue/L72 (7d98b83) gardée hors main, à intégrer après la revue UX des guides." }
