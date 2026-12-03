@@ -60,8 +60,25 @@ test('L89 — noms propres, produits et titres d’œuvres restent tels quels', 
   ]) assert.ok(t.includes(nom), `« ${nom} » a disparu`);
 });
 
-test('L89 — le filtre « Ingénierie » et la recherche par mot-clé trouvent les mêmes sources', () => {
+test('L89 — le filtre s’appelle « Ingénierie » (1 source) et le libellé de la recherche dit « mot-clé »', () => {
   const t = texte();
   assert.match(t, /Ingénierie 1\b/);
   assert.match(t, /Rechercher une source \(auteur, sujet, mot-clé\)/);
+});
+
+// L89, 2e passe (revue UX du 2026-12-03, mineurs m1 à m4) : formulations reprises, et l'encadré vouvoie comme
+// /videos depuis L82 (Nielsen 4). Chaque ancienne tournure est refusée, la nouvelle exigée.
+test('L89 — formulations de la revue UX : « N’est plus », « exécution isolée », « Source primaire », vouvoiement', () => {
+  const t = texte();
+  for (const [ancien, nouveau] of [
+    [/(^|[^'’])Plus mis à jour/, "N'est plus mis à jour, mais reste incontournable"],
+    [/isolation des agents/, 'exécution isolée (bac à sable)'],
+    [/Source première/, 'Source primaire'],
+    [/\bOuvre\b/, 'Une source manque ? Proposez-la par un ticket sur le dépôt'],
+  ]) {
+    assert.doesNotMatch(t, ancien);
+    assert.ok(t.includes(nouveau), `« ${nouveau} » absent`);
+  }
+  // Aucun tutoiement dans le texte de la page (hors articles des flux, textes de tiers).
+  assert.deepEqual(t.match(/(?<!\p{L})(tu|te|toi|ton|ta|tes|Ouvre|Propose)(?!\p{L})/giu) ?? [], []);
 });

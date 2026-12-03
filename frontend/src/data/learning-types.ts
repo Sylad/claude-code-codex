@@ -11,6 +11,9 @@ export interface LearningEntry {
   author: string;
   description: string;
   tags: string[];
+  /** L89 (2e passe) : termes de recherche invisibles (anciens mots anglais de la fiche), en minuscules,
+   *  lus par la recherche de /learning, jamais affichés. */
+  alias: string[];
   url: string;
   feed?: string;
 }

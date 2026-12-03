@@ -1400,9 +1400,12 @@ lots:
     finished: 2026-12-02
   - id: L129
     title: "Recherche de /learning : retrouver une source par son ancien terme anglais (llm, evals, tooling) et sans accent — suite de L89, où la francisation a vidé la recherche « llm »"
-    status: todo
+    status: done
     estimate: 0.25
     created: 2026-12-03
+    finished: 2026-12-03
+    notes:
+      - { date: 2026-12-03, text: "Absorbé par L89 (2e passe, revue UX M1) : alias de recherche invisibles par fiche et recherche sans accent livrés dans le lot L89 ; voir L89." }
 acknowledged:
   - { sha: f826a82bbee8f2dca88b22c5626e7c1ed12ab4d0, subject: "chore(L144): skill sync-site-docs retiré, remplacé par docs.articles de cadence (lot « Article <projet> à rafraîchir »)", date: 2026-10-09, reason: "retrait du skill sync-site-docs fait par la vague cadence 2026-10-09-1303 (lot du dépôt cadence, mécanisme docs.articles) ; l'id cité appartient à cadence" }
   - { sha: ce68cfd54f23613f8c1414916140292e1fb5cd2f, subject: "plan: visible: true sur les lots « Revue UX — » (règle raf check de cadence L271)", date: 2026-10-23, reason: "plan seul : pose visible: true sur les revues UX, cite un lot du dépôt cadence" }

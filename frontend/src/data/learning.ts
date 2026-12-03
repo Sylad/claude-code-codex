@@ -7,8 +7,9 @@ export const learningEntries: LearningEntry[] = [
     kind: "blog",
     author: "Anthropic",
     description:
-      "Source première pour les nouvelles versions de Claude, les lancements de Claude Code, les changements de règles d'usage et les annonces produit — directement chez Anthropic.",
+      "Source primaire pour les nouvelles versions de Claude, les lancements de Claude Code, les changements de règles d'usage et les annonces produit — directement chez Anthropic.",
     tags: ["claude", "anthropic", "versions", "officiel"],
+    alias: ["releases", "news", "launches", "updates", "policy"],
     url: "https://www.anthropic.com/news",
   },
   {
@@ -17,8 +18,9 @@ export const learningEntries: LearningEntry[] = [
     kind: "engineering",
     author: "Équipe Anthropic Engineering",
     description:
-      "Articles techniques fouillés sur le fonctionnement interne : codage agentique, isolation des agents, recherche à plusieurs agents, MCP, ingénierie du contexte, évaluations.",
+      "Articles techniques fouillés sur le fonctionnement interne : codage agentique, exécution isolée (bac à sable), recherche à plusieurs agents, MCP, ingénierie du contexte, évaluations.",
     tags: ["claude-code", "agents", "mcp", "ingénierie", "officiel"],
+    alias: ["engineering", "internals", "agentic coding", "sandboxing", "multi-agent research", "context engineering", "evals", "posts"],
     url: "https://www.anthropic.com/engineering",
   },
   {
@@ -29,6 +31,7 @@ export const learningEntries: LearningEntry[] = [
     description:
       "La référence officielle : installation, ligne de commande, extensions pour IDE, hooks, skills, sous-agents, MCP, Agent SDK, routines, GitHub Actions. Mise à jour en continu.",
     tags: ["claude-code", "documentation", "agent-sdk", "mcp", "officiel"],
+    alias: ["docs", "install", "cli", "ide", "subagents", "sub-agents", "tooling"],
     url: "https://code.claude.com/docs/en/overview",
   },
   {
@@ -39,6 +42,7 @@ export const learningEntries: LearningEntry[] = [
     description:
       "Notes pratiques presque quotidiennes sur Claude, Claude Code et les façons de travailler avec des agents. Le blog de liens de référence pour rester à jour sur l'outillage.",
     tags: ["claude", "agents", "modèles-de-langage", "outils"],
+    alias: ["llm", "tools", "tooling", "patterns", "hands-on", "link-blog"],
     url: "https://simonwillison.net/",
     feed: "https://simonwillison.net/atom/everything/",
   },
@@ -50,6 +54,7 @@ export const learningEntries: LearningEntry[] = [
     description:
       "Podcast et newsletter aux formats longs sur la façon dont les laboratoires construisent agents, modèles et infrastructure. Suit régulièrement Anthropic et Claude Code.",
     tags: ["agents", "podcast", "infrastructure", "entretiens"],
+    alias: ["infra", "interviews", "labs", "long-form"],
     url: "https://www.latent.space/",
     feed: "https://www.latent.space/feed",
   },
@@ -61,6 +66,7 @@ export const learningEntries: LearningEntry[] = [
     description:
       "Essais d'un praticien qui construit avec Claude — Claude Code pour les chefs de produit, entreprises bâties sur des agents, critiques de modèles. Chaque semaine.",
     tags: ["claude", "agents", "pratique", "newsletter"],
+    alias: ["practitioner", "pm", "ai-native", "weekly"],
     url: "https://every.to/chain-of-thought",
   },
   {
@@ -71,6 +77,7 @@ export const learningEntries: LearningEntry[] = [
     description:
       "Culture technique et méthodes de travail d'une entreprise née avec l'IA, qui livre vraiment avec Claude Code au quotidien. À lire avec Anthropic Engineering.",
     tags: ["claude-code", "ingénierie", "pratique"],
+    alias: ["engineering", "patterns", "practitioner", "ai-native"],
     url: "https://every.to/source-code",
   },
   {
@@ -81,6 +88,7 @@ export const learningEntries: LearningEntry[] = [
     description:
       "La référence sur l'évaluation des grands modèles de langage, avec des travaux dédiés aux agents de code — directement applicable aux méthodes de travail avec Claude Code.",
     tags: ["évaluations", "agents", "agents-de-code"],
+    alias: ["evals", "llm", "coding agents", "workflows"],
     url: "https://hamel.dev/",
   },
   {
@@ -91,6 +99,7 @@ export const learningEntries: LearningEntry[] = [
     description:
       "Modèles de conception pour les systèmes à base de grands modèles de langage, bases de la rédaction des consignes, modèle utilisé comme juge. Articles denses, riches en citations, directement applicables.",
     tags: ["modèles-de-langage", "conception", "évaluations"],
+    alias: ["llm", "patterns", "evals", "prompting", "llm-as-judge", "fundamentals"],
     url: "https://eugeneyan.com/",
     feed: "https://eugeneyan.com/rss/",
   },
@@ -102,6 +111,7 @@ export const learningEntries: LearningEntry[] = [
     description:
       "Conception de systèmes d'IA par l'autrice du livre « AI Engineering ». Articles sur les agents, les plateformes d'IA générative et les pièges des applications à base de grands modèles de langage en production.",
     tags: ["ingénierie-ia", "agents", "conception-de-systèmes"],
+    alias: ["ai engineering", "system design", "genai", "llm", "apps"],
     url: "https://huyenchip.com/blog/",
     feed: "https://huyenchip.com/feed.xml",
   },
@@ -113,6 +123,7 @@ export const learningEntries: LearningEntry[] = [
     description:
       "Résumé quotidien des serveurs Discord sur l'IA, de Reddit et de X — le moyen le plus rapide de saisir les nouvelles versions de Claude, les sorties de Claude Code et les réactions de la communauté, en un seul e-mail.",
     tags: ["newsletter", "résumé-quotidien", "claude", "agents"],
+    alias: ["daily digest", "news", "releases"],
     url: "https://news.smol.ai/",
   },
   {
@@ -121,8 +132,9 @@ export const learningEntries: LearningEntry[] = [
     kind: "blog",
     author: "Jay Alammar",
     description:
-      "Plus mis à jour, mais incontournable : The Illustrated Transformer, GPT-2, BERT. La meilleure entrée en matière avant d'approfondir Claude. L'auteur publie désormais sur Substack.",
+      "N'est plus mis à jour, mais reste incontournable : The Illustrated Transformer, GPT-2, BERT. La meilleure entrée en matière avant d'approfondir Claude. L'auteur publie désormais sur Substack.",
     tags: ["fondamentaux", "transformer", "illustré"],
+    alias: ["fundamentals", "illustrated", "llm"],
     url: "https://jalammar.github.io/",
   },
   {
@@ -133,6 +145,7 @@ export const learningEntries: LearningEntry[] = [
     description:
       "Blog francophone d'un développeur qui écrit sur Claude Code en pratique : coût des sous-agents en quota, montage planificateur, générateur et évaluateur, enchaînements de commandes avec RTK. Ajouté à la revue du 22 novembre 2026.",
     tags: ["claude-code", "sous-agents", "quota", "fr"],
+    alias: ["subagents", "workflows", "tooling"],
     url: "https://the-bearded-bear.com/blog",
     feed: "https://the-bearded-bear.com/rss.xml",
   },

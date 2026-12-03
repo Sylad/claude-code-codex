@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { ref, computed } from "vue";
-import { espacesOrdinaires } from "@/lib/jour-mois.mjs";
+import { correspond } from "@/lib/recherche.mjs";
 import { Search, Tag, ExternalLink, Rss } from "lucide-vue-next";
 import type { LearningEntry, LearningKind } from "@/data/learning-types";
 import { KIND_LABELS, KIND_ACCENTS } from "@/data/learning-types";
@@ -25,8 +25,9 @@ const counts = computed(() => {
 });
 
 const filteredEntries = computed(() => {
-  // L87 : le texte rendu lie le jour à son mois par une insécable ; la recherche les lit comme des espaces.
-  const query = espacesOrdinaires(searchQuery.value).trim().toLowerCase();
+  // L87 : le texte rendu lie le jour à son mois par une insécable ; la recherche la lit comme une espace.
+  // L89 (2e passe) : sans accent ni casse (`correspond`), et les alias invisibles de chaque fiche (anciens
+  // termes anglais : llm, evals, patterns…) comptent comme son texte, sans jamais s'afficher.
   return props.entries.filter((entry) => {
     if (
       selectedKinds.value.size > 0 &&
@@ -34,18 +35,14 @@ const filteredEntries = computed(() => {
     ) {
       return false;
     }
-    if (query) {
-      const haystack = [
-        entry.name,
-        entry.author,
-        entry.description,
-        entry.tags.join(" "),
-      ]
-        .join(" ")
-        .toLowerCase();
-      if (!espacesOrdinaires(haystack).includes(query)) return false;
-    }
-    return true;
+    const haystack = [
+      entry.name,
+      entry.author,
+      entry.description,
+      entry.tags.join(" "),
+      entry.alias.join(" "),
+    ].join(" ");
+    return correspond(haystack, searchQuery.value);
   });
 });
 
@@ -128,7 +125,7 @@ function clearFilters() {
       </p>
     </div>
 
-    <ul class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+    <ul data-catalogue-sources class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
       <li
         v-for="entry in filteredEntries"
         :key="entry.id"

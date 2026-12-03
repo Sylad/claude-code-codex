@@ -195,3 +195,10 @@
   Inter chargée (`ouvrir(…, { policesWeb: true })`, même attente que `openPage` de `tests/lib/mesure-barre.mjs`,
   échec si Inter n'est pas chargée) ; m6 passe par `ecartsMonotonie`, qui refuse une suite sans aucune largeur en
   barre (test vide). Les tests L85/t1 gardent les polices bloquées. Rouges sur 2222b70, verts sur L123.
+
+- L89, 2e passe (03-12, revue UX M1, absorbe L129) — recherche de `/learning` : chaque fiche de `src/data/learning.ts`
+  porte des `alias` (anciens termes anglais retirés par la francisation : llm, evals, patterns, tooling…), lus par la
+  recherche, jamais affichés. Comparaison commune `src/lib/recherche.mjs` (`correspond` : sans casse, sans accent,
+  trait d'union = espace, insécables = espace). « repo », « tag », « issue » ne décrivaient aucune fiche (mots de
+  l'encadré et du libellé) : pas d'alias. Liste des cartes : `ul[data-catalogue-sources]`. L'encadré de /learning
+  vouvoie (« Proposez-la par un ticket »), comme /videos. Tests : `l89-recherche-alias(.e2e).test.mjs`.

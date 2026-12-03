@@ -1,7 +1,22 @@
 {
   "project": "claude-code-codex",
-  "generated": "2026-12-03 09:18",
+  "generated": "2026-12-03 09:43",
   "entries": [
+    {
+      "slug": "2026-12-03-page-learning-la-recherche-retrouve-llm-evals-et-les-mots-sans-accent",
+      "title": "Page Learning : la recherche retrouve « llm », « evals » et les mots sans accent",
+      "date": "2026-12-03",
+      "lots": [
+        "L89"
+      ],
+      "captures": [
+        "captures/L89-learning-recherche-llm-390.png"
+      ],
+      "alts": [
+        "Au téléphone, la recherche « llm » sur la page Learning affiche 5 sources sur 13, dont le blog de Simon Willison et celui de Hamel Husain"
+      ],
+      "html": "<p>La francisation de la page <a href=\"/learning/\">Learning</a> avait vidé sa recherche : « llm », « evals » ou « patterns » n'y trouvaient plus aucune source. C'est réparé.</p>\n<ul><li><strong>Anciens termes anglais</strong> : chaque source se retrouve aussi par les mots anglais qui la décrivaient (« llm », « evals », « patterns », « tooling »…), sans qu'ils s'affichent sur sa carte. « llm » trouve 5 sources, « evals » 3, « patterns » 3.</li><li><strong>Sans accent</strong> : « evaluation » trouve les mêmes sources que « évaluation », et un trait d'union se tape comme une espace (« modeles de langage »).</li><li><strong>Formulations</strong> : la fiche de Jay Alammar « n'est plus mis à jour, mais reste incontournable » ; Anthropic Engineering parle d'« exécution isolée (bac à sable) » ; l'Anthropic Newsroom redevient une « source primaire » ; l'encadré du bas vouvoie, comme la page Vidéos : « Une source manque ? Proposez-la par un ticket sur le dépôt. »</li></ul>"
+    },
     {
       "slug": "2026-12-03-page-learning-les-derniers-anglicismes-passent-en-francais",
       "title": "Page Learning : les derniers anglicismes passent en français",
