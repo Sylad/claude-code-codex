@@ -19,7 +19,7 @@ import CaseStudySection from "@/components/site/CaseStudySection.astro";
 
   <section class="mx-auto max-w-3xl px-borne-5 sm:px-8 py-12">
     <div class="space-y-12">
-      <EtudeFraicheur depots={[{ nom: "Sylad/ol-companion", href: "https://github.com/Sylad/ol-companion" }]} date="2026-11-30">État relu d'après son README, ses Nouveautés et son plan le 22 novembre 2026 ; complété le 30 novembre par les livraisons de fin novembre (prochain adversaire au classement, marqueurs de la carte, compositions, Mes carrières).</EtudeFraicheur>
+      <EtudeFraicheur depots={[{ nom: "Sylad/ol-companion", href: "https://github.com/Sylad/ol-companion" }]} date="2026-12-03">État relu d'après son README, ses Nouveautés et son plan le 22 novembre 2026 ; complété le 30 novembre par les livraisons de fin novembre (prochain adversaire au classement, marqueurs de la carte, compositions, Mes carrières), puis le 3 décembre par la page Jeux vidéo de FC Noobz (rangement des blocs, une source par bloc).</EtudeFraicheur>
 
       <CaseStudySection eyebrow="Pourquoi cette app">
         <p>
@@ -352,6 +352,50 @@ import CaseStudySection from "@/components/site/CaseStudySection.astro";
             après un échec de chargement, « Réessayer » ne fait plus perdre sa place au clavier.</span>
           </li>
         </ul>
+      </CaseStudySection>
+
+      <CaseStudySection eyebrow="Début décembre 2026 · page Jeux vidéo de FC Noobz">
+        <p>
+          Depuis octobre, la section FC Noobz a une page <strong>Jeux vidéo</strong> consacrée à
+          Football Manager : dernière sortie, mises à jour, prochaine sortie, éditions précédentes,
+          nouveautés de l'édition et présentation de la série. Ses infos viennent d'un fichier relu à la
+          main sur les sites cités, sans appel à un service en ligne, et la page dit quand elles ont été
+          vérifiées (« Infos vérifiées le … »). Deux livraisons du 2 décembre l'ont reprise :
+        </p>
+        <ul class="space-y-2.5 leading-relaxed">
+          <li class="flex gap-3">
+            <span class="mt-2 inline-block w-1 h-1 rounded-full bg-claude shrink-0"></span>
+            <span><strong>Mieux rangée</strong> : les mises à jour de Football Manager 27 sont juste sous
+            « Dernière sortie », dans la colonne de gauche, qui ne laisse plus de grand vide à côté de la
+            liste des nouveautés ; sur grand écran, les deux colonnes finissent à la même hauteur.</span>
+          </li>
+          <li class="flex gap-3">
+            <span class="mt-2 inline-block w-1 h-1 rounded-full bg-claude shrink-0"></span>
+            <span><strong>Une source par bloc, et dite quand elle manque</strong> : chaque bloc se termine
+            par une seule ligne « Source » au lieu d'une ligne par info ; les huit nouveautés, lues sur la
+            même page, n'affichent plus huit fois « Source : footballmanager.com ». Quand les infos d'un
+            bloc viennent de pages différentes, la ligne dit laquelle vient d'où (« 27.1.1 : fmscout.com ·
+            27.1.0 : footballmanager.sega.com »). Elle ne laisse plus croire qu'une info vient de la page
+            citée quand ce n'est pas le cas : une info dont la source n'a pas été relevée est nommée à
+            part (« Nouveauté B : source non relevée »), et un bloc dont aucune info n'a de source l'écrit
+            (« Source non relevée »). Les liens vers les sources portent une icône de lien externe, et un
+            lecteur d'écran annonce qu'ils s'ouvrent dans un nouvel onglet.</span>
+          </li>
+          <li class="flex gap-3">
+            <span class="mt-2 inline-block w-1 h-1 rounded-full bg-claude shrink-0"></span>
+            <span><strong>Les mots de la source</strong> : les plateformes de Football Manager 27 reprennent
+            ceux de l'article cité, PC/Mac (Steam, Epic Games, Microsoft Store, Xbox Game Pass, PC Game
+            Pass), console (Xbox, PS5), Touch sur Apple Arcade et Mobile sur Netflix. Les deux-points
+            s'écrivent à la française, collés au mot qui les précède par une espace fine :
+            « Touch : Apple Arcade » ne se coupe plus avant le deux-points.</span>
+          </li>
+        </ul>
+      <figure class="my-6">
+        <img src="/case-studies/ol-companion/05-jeux-video.png" alt="Page Jeux vidéo à 1280 px de large : à gauche Dernière sortie, Mises à jour, Prochaine sortie et Éditions précédentes ; à droite les huit nouveautés de Football Manager 27 puis la présentation de la série. Les deux colonnes finissent à la même hauteur. Au pied des blocs, la ligne Source cite footballmanager.com, et celle des mises à jour cite fmscout.com pour 27.1.1 et footballmanager.sega.com pour 27.1.0" class="rounded-lg border border-white/10" loading="lazy" />
+        <figcaption class="text-xs text-ink-muted mt-2 font-mono">
+          Page Jeux vidéo de FC Noobz (L278) — une ligne Source par bloc, colonnes alignées. Capture du 2 décembre 2026.
+        </figcaption>
+      </figure>
       </CaseStudySection>
 
       <article class="space-y-4 pt-2">

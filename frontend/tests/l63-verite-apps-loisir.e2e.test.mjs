@@ -72,9 +72,9 @@ test('R7 — une seule forme de date par page : aucune date numérique aaaa-mm n
   for (const p of PAGES) {
     const t = texte(chemin(p));
     assert.doesNotMatch(t, /\b20\d\d-\d\d(-\d\d)?\b/, `${p} : date numérique affichée`);
-    // Dates de la dernière mise à jour : finance-tracker par L205 (30-11), ol-companion par L271 (30-11, plan d'ol-companion).
+    // Dates de la dernière mise à jour : finance-tracker par L205 (30-11), ol-companion par L271 (30-11) puis L277 (03-12, plan d'ol-companion).
     // L8 : forme unique « Mis à jour le <date> » sur toutes les études.
-    const dates = { 'finance-tracker': /Mis à jour le 30 novembre 2026/, 'ol-companion': /Mis à jour le 30 novembre 2026/ };
+    const dates = { 'finance-tracker': /Mis à jour le 30 novembre 2026/, 'ol-companion': /Mis à jour le 3 décembre 2026/ };
     assert.match(t, dates[p] ?? /Mis à jour le 31 octobre 2026/, p);
   }
 });

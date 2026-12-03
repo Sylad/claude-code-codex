@@ -16,8 +16,9 @@ const sansBalises = (html) => html.split('<').map((morceau, i) => (i === 0 ? mor
 const t = sansBalises(brut).replace(/&amp;/g, '&').replace(/&#39;|&#x27;/g, "'").replace(/&quot;/g, '"')
   .replace(/&nbsp;| | /g, ' ').replace(/’/g, "'").replace(/\s+/g, ' ');
 
-test('R1 — l\'étude est datée du 30 novembre 2026 ; le relevé du 22 novembre reste daté comme tel', () => {
-  assert.match(t, /Mis à jour le 30 novembre 2026/);
+// L277 (3 décembre) : l'étude a été redatée par un rafraîchissement postérieur ; la date courante est vérifiée
+// par tests/l277-ol-companion-jeux-video.e2e.test.mjs. Ici : le complément du 30 novembre reste dit et daté.
+test('R1 — le complément du 30 novembre 2026 reste daté ; le relevé du 22 novembre reste daté comme tel', () => {
   assert.doesNotMatch(t, /Mis à jour le 22 novembre 2026/);
   assert.match(t, /État relu d'après son README, ses Nouveautés et son plan le 22 novembre 2026 ; complété le 30 novembre/);
   assert.match(t, /≈ 1 950 cas de test au 22 novembre 2026/);

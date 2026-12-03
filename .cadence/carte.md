@@ -166,6 +166,14 @@
   compositions (L269), football-data dans le schéma, les sources et « Sources citées » (classement). Date : 30 novembre ;
   la note garde le relevé du 22 novembre (≈ 1 950 cas de test) tel quel. Test :
   `tests/l271-ol-companion-carrieres-classement.e2e.test.mjs` (lit `dist`, balises retirées sans expression régulière).
+- L277 ol-companion (03-12) : `/case-studies/ol-companion/` gagne la section « Début décembre 2026 · page Jeux vidéo
+  de FC Noobz » (présentation de la page d'après la Nouveauté L25 du 11-10, puis L276 et L278 du 02-12 : Mises à jour
+  sous Dernière sortie, colonnes alignées, une ligne Source par bloc, « source non relevée », nouvel onglet annoncé,
+  plateformes dans les mots de la source, espace fine devant « : ») et la capture `05-jeux-video.png` (celle de la
+  Nouveauté L278, son alt repris). Le sha 9ede71f cité par la demande est le rescellement d'un test ; la livraison
+  visible est adb1f0e. Date de l'étude : 3 décembre ; relevés du 22 et du 30 novembre gardés. Dans la section, espaces
+  insécables devant « : » et dans « » (pas de signe seul en bout de ligne à 390 px). Pas de version anglaise (page
+  hors `TRADUITES`). Test : `tests/l277-ol-companion-jeux-video.e2e.test.mjs` ; dates mises à jour dans L37, L63, L271.
 - L41 avatar-pandora (30-11) : `/case-studies/avatar-pandora/` gagne la section « Fin novembre 2026 · images des films,
   Pandora vivante, texte agrandi » (quatre puces par thème : images L17 puis L63/L64, effets L32 à L36 et menu L67,
   texte agrandi L69/L70/L73/L74/L78 et vidéos L47, parcours du codex : retours de fiche d'octobre, L29, L30), d'après
