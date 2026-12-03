@@ -996,6 +996,7 @@ lots:
     created: 2026-11-23
     started: 2026-12-03
     review: { date: 2026-12-03, verdict: "conforme (26eb110) : 0 bloquant, 2 mineurs (recherche « llm » vide, titre du 3e test l89 trop large) — tmp/lead/revue-ccc-L89.md", commit: 26eb110e1be90b71633c5267653ac047073292c9 }
+    ux: { date: 2026-12-03, verdict: "non conforme : 1 majeur (recherche llm/evals/patterns à 0 sur 13, régression du lot) + 4 mineurs de formulation — tmp/lead/ux-ccc-L89.md" }
   - id: L90
     title: "Vidéos, suite de L82 (revue UX m1, m3, m4) : shrink-0 sur les cases à cocher des filtres de /videos (8×13 px à 320 px et 200 %) ; un seul nom pour la même personne (« Sylvain » ou « l'auteur ») ; titre anglais d'origine de la conférence de Boris Cherny avec lang=en (Nielsen 6)"
     status: done
