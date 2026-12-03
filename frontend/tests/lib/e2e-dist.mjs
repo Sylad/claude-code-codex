@@ -46,17 +46,23 @@ function serveDist() {
 // échouer `goto` : la page se mesurait alors sans sa CSS (vu par l106 : pastille de 304 px en Times New Roman,
 // marge de 8 px du <body>, aucune police déclarée). Une requête coupée PENDANT la navigation la fait relancer
 // de même ; une requête qui échoue pour une autre raison ne relance rien (le défaut reste visible).
+// L131 : une feuille de style encore coupée au troisième essai fait échouer `goto` (sinon le test mesurait une
+// page sans CSS) ; une autre requête encore coupée (script, police) laisse la page telle quelle.
 const COUPURE_RESEAU = /net::ERR_NETWORK_CHANGED/;
 /** Relance `page.goto` (deux fois au plus) quand la navigation ou une de ses requêtes est coupée par `coupure`. */
 export function reprendreGoto(page, coupure = COUPURE_RESEAU) {
   const goto = page.goto.bind(page);
   let coupee = false;
+  let feuillesCoupees = [];
   page.on('requestfailed', (requete) => {
-    if (coupure.test(String(requete.failure()?.errorText))) coupee = true;
+    if (!coupure.test(String(requete.failure()?.errorText))) return;
+    coupee = true;
+    if (requete.resourceType() === 'stylesheet') feuillesCoupees.push(requete.url());
   });
   page.goto = async (url, options) => {
     for (let essai = 0; ; essai++) {
       coupee = false;
+      feuillesCoupees = [];
       let reponse;
       try {
         reponse = await goto(url, options);
@@ -68,7 +74,13 @@ export function reprendreGoto(page, coupure = COUPURE_RESEAU) {
         await page.waitForLoadState('load').catch(() => {});
         continue;
       }
-      if (!coupee || essai >= 2) return reponse;
+      if (!coupee) return reponse;
+      if (essai >= 2) {
+        if (feuillesCoupees.length) {
+          throw new Error(`${url} : feuille de style coupée après 3 essais (${feuillesCoupees.join(', ')}) — page non mesurable sans sa CSS`);
+        }
+        return reponse;
+      }
     }
   };
   return page;

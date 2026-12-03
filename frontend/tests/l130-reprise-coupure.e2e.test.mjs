@@ -33,13 +33,31 @@ test('L130 — une feuille de style coupée relance la navigation : la page est 
   await context.close();
 });
 
-test('L130 — coupure persistante : trois essais au plus, puis la page reste telle quelle (défaut visible)', { timeout: 120_000 }, async (t) => {
+// L131 (relecture Codex r2 de L130) : après trois essais, une feuille de style toujours coupée faisait rendre la
+// page sans CSS, mesurée comme si de rien n'était ; `goto` échoue désormais en nommant la feuille.
+test('L131 — feuille de style coupée aux trois essais : la navigation échoue au lieu de rendre une page sans CSS', { timeout: 120_000 }, async (t) => {
   const env = await setupBrowser(t);
   if (!env) return;
   const { context, page, requetes } = await pageCoupee(env, { erreur: 'failed', n: Infinity });
-  await page.goto(`${env.base}/theory/`);
+  await assert.rejects(page.goto(`${env.base}/theory/`), /feuille de style coupée après 3 essais.*\.css/s);
   assert.equal(requetes(), 3);
-  assert.equal(await stylee(page), false);
+  await context.close();
+});
+
+// Une autre requête coupée aux trois essais (script) ne fait pas échouer la navigation : défaut laissé visible.
+test('L131 — script coupé aux trois essais : trois essais, puis la page reste telle quelle', { timeout: 120_000 }, async (t) => {
+  const env = await setupBrowser(t);
+  if (!env) return;
+  const context = await env.browser.newContext({ viewport: { width: 390, height: 800 } });
+  const page = reprendreGoto(await context.newPage(), COUPURE);
+  const scripts = new Set();
+  let requetes = 0;
+  await page.route('**/_astro/*.js', (route) => { requetes++; scripts.add(route.request().url()); return route.abort('failed'); });
+  const reponse = await page.goto(`${env.base}/theory/`);
+  assert.equal(reponse.status(), 200);
+  assert.ok(scripts.size > 0, 'aucun script demandé : le test ne prouve rien');
+  assert.ok(requetes >= 3 && requetes <= 3 * scripts.size, `${requetes} requêtes pour ${scripts.size} scripts`);
+  assert.equal(await stylee(page), true);
   await context.close();
 });
 

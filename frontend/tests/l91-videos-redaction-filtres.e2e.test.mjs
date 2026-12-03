@@ -84,7 +84,9 @@ function deplacements(avant, apres, hauteur, ou) {
 }
 
 // État d'un filtre : coché ou non et, pour une pastille, si sa coche est réellement vue : rendue, visibility
-// « visible », opacité cumulée > 0, au moins 8 × 8 px, dans la pastille, trait d'une autre couleur que le fond.
+// « visible », opacité cumulée > 0, au moins 8 × 8 px, dans la pastille, et au moins un tracé (path, polyline,
+// line) avec un trait (stroke ni « none » ni couleur du fond, épaisseur et opacité > 0), une géométrie non vide
+// et au moins 4 × 4 px à l'écran dans la pastille (L131).
 // (La case « Officiel Anthropic » est une case native : son état coché est dessiné par le navigateur.)
 const etat = (trouver) => trouver().evaluate((e) => {
   if (e.type === 'checkbox') return { coche: e.checked };
@@ -99,9 +101,21 @@ const etat = (trouver) => trouver().evaluate((e) => {
   const r = s.getBoundingClientRect();
   const b = e.getBoundingClientRect();
   const cs = getComputedStyle(s);
+  const fond = getComputedStyle(e).backgroundColor;
+  // L131 : le trait se lit sur les tracés eux-mêmes (stroke calculé, hérité du <svg> ou posé sur le tracé), et
+  // chaque tracé doit avoir une géométrie (getBBox) et une taille à l'écran (transformations comprises).
+  const traceVu = (t) => {
+    const ct = getComputedStyle(t);
+    const g = t.getBBox();
+    const rt = t.getBoundingClientRect();
+    return ct.visibility === 'visible' && ct.stroke !== 'none' && ct.stroke !== fond
+      && parseFloat(ct.strokeWidth) > 0 && Number(ct.strokeOpacity) > 0
+      && Math.max(g.width, g.height) > 0 && rt.width >= 4 && rt.height >= 4
+      && rt.left >= b.left && rt.right <= b.right && rt.top >= b.top && rt.bottom <= b.bottom;
+  };
   const vue = cs.visibility === 'visible' && opacite > 0 && r.width >= 8 && r.height >= 8
     && r.left >= b.left && r.right <= b.right && r.top >= b.top && r.bottom <= b.bottom
-    && cs.stroke !== getComputedStyle(e).backgroundColor;
+    && [...s.querySelectorAll('path, polyline, line')].some(traceVu);
   return { coche, cocheVue: vue };
 });
 
@@ -206,5 +220,36 @@ test('L130 — enchaînement sans rechargement (cocher A, cocher B, décocher A)
     }
     return r;
   });
+  assert.deepEqual(ecarts, []);
+});
+
+// L131 (relecture Codex r2 de L130) — la mesure de la coche doit voir une coche SANS TRACÉ : `stroke: none`
+// (sur le <svg> ou sur son <path>) donnait une coche « vue », la couleur « none » différant du fond ; une boîte
+// <svg> de 14 px dont le <path> est réduit à rien aussi. On casse la coche de « Chaîne » active de quatre façons :
+// chacune doit être vue comme invisible ; intacte, elle doit être vue.
+const COCHES_CASSEES = [
+  ['intacte', () => {}, true],
+  ['stroke: none sur le <svg>', (s) => s.style.setProperty('stroke', 'none'), false],
+  ['stroke: none sur le <path>', (s) => s.querySelector('path').style.setProperty('stroke', 'none'), false],
+  ['<path> réduit à un point', (s) => s.querySelector('path').setAttribute('d', 'M12 12'), false],
+  ['<path> mis à l\'échelle 0', (s) => s.querySelector('path').style.setProperty('transform', 'scale(0)'), false],
+];
+test('L131 — coche sans tracé (stroke: none, path vide ou réduit) : vue comme invisible', { timeout: 120_000 }, async (t) => {
+  const env = await setupBrowser(t);
+  if (!env) return;
+  const context = await env.browser.newContext({ viewport: { width: 1280, height: 800 } });
+  const page = await context.newPage();
+  const ctx = { page, base: env.base, filtres: filtresDe(page) };
+  const chaine = ctx.filtres.find(([n]) => n === 'Chaîne')[1];
+  const ecarts = [];
+  for (const [nom, casser, vueAttendue] of COCHES_CASSEES) {
+    await charger(ctx);
+    await chaine().click();
+    await chaine().evaluate((e, src) => (0, eval)(`(${src})`)(e.querySelector('svg')), casser.toString());
+    const e = await etat(chaine);
+    if (!e.coche) ecarts.push(`${nom} : « Chaîne » non cochée`);
+    if (e.cocheVue !== vueAttendue) ecarts.push(`${nom} : coche ${e.cocheVue ? 'vue' : 'invisible'}`);
+  }
+  await context.close();
   assert.deepEqual(ecarts, []);
 });
