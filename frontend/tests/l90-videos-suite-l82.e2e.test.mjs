@@ -25,7 +25,8 @@ test('L90 (2) — un seul nom pour la personne qui choisit les chaînes : « Syl
   const h = html();
   const main = h.slice(h.indexOf('<main'), h.lastIndexOf('</main>')).replace(/&#39;|&#x27;/g, "'");
   assert.doesNotMatch(main, /\bl'auteur\b/i);
-  assert.match(main, /suivies par Sylvain/);
+  // L91 : l'encadré dit désormais « Sylvain liste celles qu'il regarde ».
+  assert.match(main, /Sylvain liste celles qu'il regarde/);
 });
 
 test('L90 (1) — 320 px, texte 200 % : les cases à cocher des filtres gardent leur taille', { timeout: 120_000 }, async (t) => {

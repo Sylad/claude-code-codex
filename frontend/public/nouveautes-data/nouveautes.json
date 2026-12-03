@@ -1,7 +1,22 @@
 {
   "project": "claude-code-codex",
-  "generated": "2026-12-03 09:43",
+  "generated": "2026-12-03 12:04",
   "entries": [
+    {
+      "slug": "2026-12-03-page-videos-les-recommandations-de-sylvain-dites-une-seule-fois",
+      "title": "Page Vidéos : les recommandations de Sylvain dites une seule fois",
+      "date": "2026-12-03",
+      "lots": [
+        "L91"
+      ],
+      "captures": [
+        "captures/L91-videos-encadre-390.png"
+      ],
+      "alts": [
+        "Au téléphone, l'encadré « Critères de sélection » de la page Vidéos : les chaînes françaises sont des recommandations personnelles, et « Sylvain liste celles qu'il regarde réellement »"
+      ],
+      "html": "<p>Sur la page <a href=\"/videos/\">Vidéos</a>, les chaînes françaises se présentent plus simplement.</p>\n<ul><li><strong>Cartes BenBK et Julien Snsn</strong> : elles disaient à la fois « suivie par Sylvain » et « Recommandation de Sylvain ». Il ne reste que la seconde mention, comme sur les autres chaînes françaises.</li><li><strong>Encadré « Critères de sélection »</strong> : il ne passe plus de « Sylvain » à « on » dans la même phrase. Il dit désormais : « Sylvain liste celles qu'il regarde réellement ».</li></ul>\n<p>Au téléphone, cocher un filtre visible laisse sa case à la même place à l'écran. Un test le mesure en bas, au milieu et en haut de l'écran.</p>"
+    },
     {
       "slug": "2026-12-03-page-learning-la-recherche-retrouve-llm-evals-et-les-mots-sans-accent",
       "title": "Page Learning : la recherche retrouve « llm », « evals » et les mots sans accent",

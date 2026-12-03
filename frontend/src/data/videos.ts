@@ -146,7 +146,7 @@ export const videoEntries: VideoEntry[] = [
     language: "fr",
     author: "BenBK",
     description:
-      "Chaîne française développement et IA suivie par Sylvain. Contenu autour des outils d'IA pour développeurs et de l'écosystème des agents. Recommandation de Sylvain.",
+      "Chaîne française développement et IA. Contenu autour des outils d'IA pour développeurs et de l'écosystème des agents. Recommandation de Sylvain.",
     tags: ["ia-développeurs", "tutoriel", "fr"],
     url: "https://www.youtube.com/@BenBK",
     official: false,
@@ -158,7 +158,7 @@ export const videoEntries: VideoEntry[] = [
     language: "fr",
     author: "Julien Snsn",
     description:
-      "Chaîne française développement et IA suivie par Sylvain. Contenu autour de l'outillage moderne et des grands modèles de langage en pratique. Recommandation de Sylvain.",
+      "Chaîne française développement et IA. Contenu autour de l'outillage moderne et des grands modèles de langage en pratique. Recommandation de Sylvain.",
     tags: ["ia-développeurs", "tutoriel", "fr"],
     url: "https://www.youtube.com/@JulienSnsn",
     official: false,
