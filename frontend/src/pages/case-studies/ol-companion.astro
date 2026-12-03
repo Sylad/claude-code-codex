@@ -19,7 +19,7 @@ import CaseStudySection from "@/components/site/CaseStudySection.astro";
 
   <section class="mx-auto max-w-3xl px-borne-5 sm:px-8 py-12">
     <div class="space-y-12">
-      <EtudeFraicheur depots={[{ nom: "Sylad/ol-companion", href: "https://github.com/Sylad/ol-companion" }]} date="2026-12-03">État relu d'après son README, ses Nouveautés et son plan le 22 novembre 2026 ; complété le 30 novembre par les livraisons de fin novembre (prochain adversaire au classement, marqueurs de la carte, compositions, Mes carrières), puis le 3 décembre par la page Jeux vidéo de FC Noobz (rangement des blocs, une source par bloc).</EtudeFraicheur>
+      <EtudeFraicheur depots={[{ nom: "Sylad/ol-companion", href: "https://github.com/Sylad/ol-companion" }]} date="2026-12-03">État relu d'après son README, ses Nouveautés et son plan le 22 novembre 2026 ; complété le 30 novembre par les livraisons de fin novembre (prochain adversaire au classement, marqueurs de la carte, compositions, Mes carrières), puis le 3 décembre par la page Jeux vidéo de FC Noobz (rangement des blocs, une seule ligne Source par bloc qui cite une source).</EtudeFraicheur>
 
       <CaseStudySection eyebrow="Pourquoi cette app">
         <p>
@@ -371,8 +371,9 @@ import CaseStudySection from "@/components/site/CaseStudySection.astro";
           </li>
           <li class="flex gap-3">
             <span class="mt-2 inline-block w-1 h-1 rounded-full bg-claude shrink-0"></span>
-            <span><strong>Une source par bloc, et dite quand elle manque</strong> : chaque bloc se termine
-            par une seule ligne « Source » au lieu d'une ligne par info ; les huit nouveautés, lues sur la
+            <span><strong>Une source par bloc, et dite quand elle manque</strong> : un bloc qui cite une source se
+            termine par une seule ligne « Source » au lieu d'une ligne par info (« Prochaine sortie »,
+            « Éditions précédentes » et « La série » n'en affichent pas) ; les huit nouveautés, lues sur la
             même page, n'affichent plus huit fois « Source : footballmanager.com ». Quand les infos d'un
             bloc viennent de pages différentes, la ligne dit laquelle vient d'où (« 27.1.1 : fmscout.com ·
             27.1.0 : footballmanager.sega.com »). Elle ne laisse plus croire qu'une info vient de la page
@@ -393,7 +394,7 @@ import CaseStudySection from "@/components/site/CaseStudySection.astro";
       <figure class="my-6">
         <img src="/case-studies/ol-companion/05-jeux-video.png" alt="Page Jeux vidéo à 1280 px de large : à gauche Dernière sortie, Mises à jour, Prochaine sortie et Éditions précédentes ; à droite les huit nouveautés de Football Manager 27 puis la présentation de la série. Les deux colonnes finissent à la même hauteur. Au pied des blocs, la ligne Source cite footballmanager.com, et celle des mises à jour cite fmscout.com pour 27.1.1 et footballmanager.sega.com pour 27.1.0" class="rounded-lg border border-white/10" loading="lazy" />
         <figcaption class="text-xs text-ink-muted mt-2 font-mono">
-          Page Jeux vidéo de FC Noobz (L278) — une ligne Source par bloc, colonnes alignées. Capture du 2 décembre 2026.
+          Page Jeux vidéo de FC Noobz (L278) — une ligne Source par bloc sourcé, colonnes alignées. Capture du 2 décembre 2026.
         </figcaption>
       </figure>
       </CaseStudySection>

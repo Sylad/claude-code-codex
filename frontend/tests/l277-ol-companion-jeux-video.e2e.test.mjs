@@ -39,6 +39,11 @@ test('R4 — L276 : une seule ligne « Source » par bloc, et laquelle vient d\'
   assert.match(t, /une seule ligne « Source »/);
   assert.match(t, /huit fois « Source : footballmanager\.com »/);
   assert.match(t, /« 27\.1\.1 : fmscout\.com · 27\.1\.0 : footballmanager\.sega\.com »/);
+  // Pas tous les blocs : « Prochaine sortie », « Éditions précédentes » et « La série » n'ont aucune ligne Source
+  // dans les données livrées (adb1f0e). La généralisation de la première passe ne doit pas revenir.
+  assert.doesNotMatch(t, /chaque bloc se termine par une seule ligne/i);
+  assert.match(t, /un bloc qui cite une source se termine par une seule ligne « Source »/);
+  assert.match(t, /« Prochaine sortie », « Éditions précédentes » et « La série » n'en affichent pas/);
 });
 
 test('R5 — L278 : une info sans source le dit, un bloc sans aucune source aussi', () => {
