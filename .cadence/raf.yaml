@@ -1417,6 +1417,7 @@ lots:
     title: "/videos : cocher « Chaîne » élargit la pastille (coche de 14 px + écart de 6 px, VideosCatalog.vue:108-118) et décale « Vidéo » de 20 px à droite — réserver la place de la coche à l'état inactif, test qui mesure TOUS les filtres visibles (revue UX de L91, tmp/lead/ux-L91/filtre-chaine-actif-390.png)"
     status: done
     estimate: 1
+    delivered: { date: 2026-12-03, sha: c58d1083aceb18b09c610743550b928bd9a1a2ed }
     created: 2026-12-03
     started: 2026-12-03
     ux: { date: 2026-12-03, verdict: "Verdict UX du lead 03-12 sur capture L130-videos-filtres-390.png et mesures des tests (320/390/1280, cochage, décochage, 12 enchaînements) : aucun voisin ne bouge, pas de débordement, coche visible à l'activation. Vide de 20 px réservé à gauche des pastilles inactives : choix pour éviter le décalage, aucune règle enfreinte, accepté." }
