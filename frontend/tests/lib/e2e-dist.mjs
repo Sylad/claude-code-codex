@@ -42,16 +42,33 @@ function serveDist() {
 // sur cni0), Chromium abandonne la navigation en cours à chaque changement, même vers 127.0.0.1 :
 // `net::ERR_NETWORK_CHANGED` (un ou deux tests au hasard sur quatre passages de la suite le 2026-12-01). Ce n'est pas un défaut du
 // site : on relance alors la même navigation (deux fois au plus) ; toute autre erreur remonte telle quelle.
+// L130 (03-12) : la coupure frappe aussi une requête de la page (feuille de style, script, police) sans faire
+// échouer `goto` : la page se mesurait alors sans sa CSS (vu par l106 : pastille de 304 px en Times New Roman,
+// marge de 8 px du <body>, aucune police déclarée). Une requête coupée PENDANT la navigation la fait relancer
+// de même ; une requête qui échoue pour une autre raison ne relance rien (le défaut reste visible).
 const COUPURE_RESEAU = /net::ERR_NETWORK_CHANGED/;
-function reprendreGoto(page) {
+/** Relance `page.goto` (deux fois au plus) quand la navigation ou une de ses requêtes est coupée par `coupure`. */
+export function reprendreGoto(page, coupure = COUPURE_RESEAU) {
   const goto = page.goto.bind(page);
+  let coupee = false;
+  page.on('requestfailed', (requete) => {
+    if (coupure.test(String(requete.failure()?.errorText))) coupee = true;
+  });
   page.goto = async (url, options) => {
     for (let essai = 0; ; essai++) {
+      coupee = false;
+      let reponse;
       try {
-        return await goto(url, options);
+        reponse = await goto(url, options);
       } catch (e) {
-        if (essai >= 2 || !COUPURE_RESEAU.test(String(e?.message))) throw e;
+        if (essai >= 2 || !coupure.test(String(e?.message))) throw e;
+        // Chromium ouvre alors sa page d'erreur : relancer avant qu'elle ne soit chargée ferait échouer le
+        // nouvel essai (« interrupted by another navigation to chrome-error://chromewebdata/ »).
+        await page.waitForURL(/^chrome-error:/, { timeout: 5_000 }).catch(() => {});
+        await page.waitForLoadState('load').catch(() => {});
+        continue;
       }
+      if (!coupee || essai >= 2) return reponse;
     }
   };
   return page;

@@ -210,3 +210,9 @@
   cocher B, décocher A, les 12 paires) ; à chaque étape : aucun défilement horizontal, et coche vue ⇔ pastille active
   (visibility, opacité cumulée, ≥ 8 px, dans la pastille, trait ≠ fond). Tombe sur : coche en v-if, coche jamais
   visible, coche toujours visible, débordement à 320 px avec un filtre actif.
+- L130, porte rouge (03-12) : sur cette machine (nœud Kubernetes, `veth` qui naissent et meurent), Chromium coupe
+  parfois une REQUÊTE de la page (`net::ERR_NETWORK_CHANGED`) sans faire échouer `goto` : l106 mesurait une page sans
+  CSS (Times New Roman, marge de 8 px). `reprendreGoto` (`tests/lib/e2e-dist.mjs`, exporté) relance aussi la navigation
+  quand une de ses requêtes est coupée (trois essais au plus ; toute autre erreur ne relance rien), et attend la page
+  d'erreur de Chromium avant de relancer une navigation coupée. Test : `tests/l130-reprise-coupure.e2e.test.mjs`
+  (coupure simulée par `route.abort('failed')`, motif passé en paramètre).
