@@ -18,7 +18,7 @@ export interface LearningEntry {
 export const KIND_LABELS: Record<LearningKind, string> = {
   blog: "Blog",
   newsletter: "Newsletter",
-  engineering: "Engineering",
+  engineering: "Ingénierie",
   podcast: "Podcast",
 };
 

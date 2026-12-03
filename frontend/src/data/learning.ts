@@ -7,8 +7,8 @@ export const learningEntries: LearningEntry[] = [
     kind: "blog",
     author: "Anthropic",
     description:
-      "Source primaire pour les releases Claude, les launches Claude Code, les updates de policy et les annonces produit — directement chez Anthropic.",
-    tags: ["claude", "anthropic", "releases", "officiel"],
+      "Source première pour les nouvelles versions de Claude, les lancements de Claude Code, les changements de règles d'usage et les annonces produit — directement chez Anthropic.",
+    tags: ["claude", "anthropic", "versions", "officiel"],
     url: "https://www.anthropic.com/news",
   },
   {
@@ -17,8 +17,8 @@ export const learningEntries: LearningEntry[] = [
     kind: "engineering",
     author: "Équipe Anthropic Engineering",
     description:
-      "Posts techniques en profondeur sur les internals : agentic coding, sandboxing, multi-agent research, MCP, context engineering, evals.",
-    tags: ["claude-code", "agents", "mcp", "engineering", "officiel"],
+      "Articles techniques fouillés sur le fonctionnement interne : codage agentique, isolation des agents, recherche à plusieurs agents, MCP, ingénierie du contexte, évaluations.",
+    tags: ["claude-code", "agents", "mcp", "ingénierie", "officiel"],
     url: "https://www.anthropic.com/engineering",
   },
   {
@@ -27,8 +27,8 @@ export const learningEntries: LearningEntry[] = [
     kind: "blog",
     author: "Anthropic",
     description:
-      "La référence canonique : install, CLI, plugins IDE, hooks, skills, sub-agents, MCP, Agent SDK, routines, GitHub Actions. Mise à jour continue.",
-    tags: ["claude-code", "docs", "agent-sdk", "mcp", "officiel"],
+      "La référence officielle : installation, ligne de commande, extensions pour IDE, hooks, skills, sous-agents, MCP, Agent SDK, routines, GitHub Actions. Mise à jour en continu.",
+    tags: ["claude-code", "documentation", "agent-sdk", "mcp", "officiel"],
     url: "https://code.claude.com/docs/en/overview",
   },
   {
@@ -37,8 +37,8 @@ export const learningEntries: LearningEntry[] = [
     kind: "blog",
     author: "Simon Willison",
     description:
-      "Notes hands-on quasi-quotidiennes sur Claude, Claude Code et les patterns d'agents. Le link-blog de référence pour rester à jour sur le tooling.",
-    tags: ["claude", "agents", "llm", "tools"],
+      "Notes pratiques presque quotidiennes sur Claude, Claude Code et les façons de travailler avec des agents. Le blog de liens de référence pour rester à jour sur l'outillage.",
+    tags: ["claude", "agents", "modèles-de-langage", "outils"],
     url: "https://simonwillison.net/",
     feed: "https://simonwillison.net/atom/everything/",
   },
@@ -48,8 +48,8 @@ export const learningEntries: LearningEntry[] = [
     kind: "podcast",
     author: "swyx & Alessio Fanelli",
     description:
-      "Podcast et newsletter long-form sur la façon dont les labs construisent agents, modèles et infra. Couverture régulière Anthropic / Claude Code.",
-    tags: ["agents", "podcast", "infra", "interviews"],
+      "Podcast et newsletter aux formats longs sur la façon dont les laboratoires construisent agents, modèles et infrastructure. Suit régulièrement Anthropic et Claude Code.",
+    tags: ["agents", "podcast", "infrastructure", "entretiens"],
     url: "https://www.latent.space/",
     feed: "https://www.latent.space/feed",
   },
@@ -59,8 +59,8 @@ export const learningEntries: LearningEntry[] = [
     kind: "newsletter",
     author: "Dan Shipper (Every)",
     description:
-      "Essais de practitioner sur le build avec Claude — Claude Code pour PMs, agent companies, reviews de modèles. Hebdo.",
-    tags: ["claude", "agents", "practitioner", "newsletter"],
+      "Essais d'un praticien qui construit avec Claude — Claude Code pour les chefs de produit, entreprises bâties sur des agents, critiques de modèles. Chaque semaine.",
+    tags: ["claude", "agents", "pratique", "newsletter"],
     url: "https://every.to/chain-of-thought",
   },
   {
@@ -69,8 +69,8 @@ export const learningEntries: LearningEntry[] = [
     kind: "newsletter",
     author: "Équipe Every",
     description:
-      "Culture engineering et patterns d'une boîte AI-native qui livre vraiment avec Claude Code au quotidien. Pair-bien avec Anthropic Engineering.",
-    tags: ["claude-code", "engineering", "practitioner"],
+      "Culture technique et méthodes de travail d'une entreprise née avec l'IA, qui livre vraiment avec Claude Code au quotidien. À lire avec Anthropic Engineering.",
+    tags: ["claude-code", "ingénierie", "pratique"],
     url: "https://every.to/source-code",
   },
   {
@@ -79,8 +79,8 @@ export const learningEntries: LearningEntry[] = [
     kind: "blog",
     author: "Hamel Husain",
     description:
-      "La ref sur les évaluations LLM, avec du travail dédié à l'évaluation des coding agents — directement applicable aux workflows Claude Code.",
-    tags: ["evals", "agents", "coding-agents"],
+      "La référence sur l'évaluation des grands modèles de langage, avec des travaux dédiés aux agents de code — directement applicable aux méthodes de travail avec Claude Code.",
+    tags: ["évaluations", "agents", "agents-de-code"],
     url: "https://hamel.dev/",
   },
   {
@@ -89,8 +89,8 @@ export const learningEntries: LearningEntry[] = [
     kind: "blog",
     author: "Eugene Yan",
     description:
-      "Patterns pour systèmes LLM, prompting fundamentals, LLM-as-judge. Posts denses, lourds en citations, actionnables.",
-    tags: ["llm", "patterns", "evals"],
+      "Modèles de conception pour les systèmes à base de grands modèles de langage, bases de la rédaction des consignes, modèle utilisé comme juge. Articles denses, riches en citations, directement applicables.",
+    tags: ["modèles-de-langage", "conception", "évaluations"],
     url: "https://eugeneyan.com/",
     feed: "https://eugeneyan.com/rss/",
   },
@@ -100,8 +100,8 @@ export const learningEntries: LearningEntry[] = [
     kind: "blog",
     author: "Chip Huyen",
     description:
-      "AI system design par l'autrice de \"AI Engineering\". Posts sur agents, plateformes GenAI, pièges des LLM apps en prod.",
-    tags: ["ai-engineering", "agents", "system-design"],
+      "Conception de systèmes d'IA par l'autrice du livre « AI Engineering ». Articles sur les agents, les plateformes d'IA générative et les pièges des applications à base de grands modèles de langage en production.",
+    tags: ["ingénierie-ia", "agents", "conception-de-systèmes"],
     url: "https://huyenchip.com/blog/",
     feed: "https://huyenchip.com/feed.xml",
   },
@@ -111,8 +111,8 @@ export const learningEntries: LearningEntry[] = [
     kind: "newsletter",
     author: "swyx / Smol AI",
     description:
-      "Digest quotidien des Discords IA, Reddit, X — le moyen le plus rapide de catcher releases Claude, drops Claude Code et réactions communauté en un email.",
-    tags: ["newsletter", "daily-digest", "claude", "agents"],
+      "Résumé quotidien des serveurs Discord sur l'IA, de Reddit et de X — le moyen le plus rapide de saisir les nouvelles versions de Claude, les sorties de Claude Code et les réactions de la communauté, en un seul e-mail.",
+    tags: ["newsletter", "résumé-quotidien", "claude", "agents"],
     url: "https://news.smol.ai/",
   },
   {
@@ -121,8 +121,8 @@ export const learningEntries: LearningEntry[] = [
     kind: "blog",
     author: "Jay Alammar",
     description:
-      "Gelé mais canonique : The Illustrated Transformer / GPT-2 / BERT. Le meilleur on-ramp avant d'aller deep sur Claude. Travail actif désormais sur Substack.",
-    tags: ["fundamentals", "transformer", "illustrated"],
+      "Plus mis à jour, mais incontournable : The Illustrated Transformer, GPT-2, BERT. La meilleure entrée en matière avant d'approfondir Claude. L'auteur publie désormais sur Substack.",
+    tags: ["fondamentaux", "transformer", "illustré"],
     url: "https://jalammar.github.io/",
   },
   {
@@ -131,7 +131,7 @@ export const learningEntries: LearningEntry[] = [
     kind: "blog",
     author: "Flavien Métivier",
     description:
-      "Blog francophone d'un développeur qui écrit sur Claude Code en pratique : coût des sous-agents en quota, harness planificateur / générateur / évaluateur, pipelines RTK. Ajouté à la revue du 22 novembre 2026.",
+      "Blog francophone d'un développeur qui écrit sur Claude Code en pratique : coût des sous-agents en quota, montage planificateur, générateur et évaluateur, enchaînements de commandes avec RTK. Ajouté à la revue du 22 novembre 2026.",
     tags: ["claude-code", "sous-agents", "quota", "fr"],
     url: "https://the-bearded-bear.com/blog",
     feed: "https://the-bearded-bear.com/rss.xml",

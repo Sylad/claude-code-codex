@@ -19,7 +19,7 @@ const html = () => readFileSync(join(DIST, 'learning', 'index.html'), 'utf8');
 test('L78 — le texte du catalogue ne promet ni tri ni filtre de langue', () => {
   const h = html();
   assert.doesNotMatch(h, /triables|par type et langue/);
-  assert.match(h, /filtrables par type, avec une recherche par\s+auteur, sujet ou tag/);
+  assert.match(h, /filtrables par type, avec une recherche par\s+auteur, sujet ou mot-clé/);
 });
 
 test('L78 — le code cité dans un résumé du fil n’est pas effacé', () => {
@@ -46,7 +46,7 @@ test('L78 — /learning à 1440 et 390 px : curseur, état vide, langue des rés
     }
 
     // Point 2 : curseur main sur les filtres, puis sur « Réinitialiser ».
-    for (const name of [/^Blog/, /^Newsletter/, /^Engineering/, /^Podcast/]) {
+    for (const name of [/^Blog/, /^Newsletter/, /^Ingénierie/, /^Podcast/]) {
       const b = page.getByRole('button', { name });
       const c = await b.evaluate((e) => getComputedStyle(e).cursor);
       if (c !== 'pointer') failures.push(`${at} filtre ${name} : cursor ${c}`);

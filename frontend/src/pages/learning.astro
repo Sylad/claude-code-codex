@@ -14,7 +14,7 @@ import { learningEntries } from "@/data/learning";
   <PageHero
     eyebrow="Ressources · Learning"
     title="Sources choisies pour suivre Claude"
-    intro="Une sélection courte de blogs, newsletters et podcasts qui parlent vraiment de Claude Code, des agents et de l'AI engineering — pas des AI-influencers génériques."
+    intro="Une courte sélection de blogs, newsletters et podcasts qui parlent vraiment de Claude Code, des agents et de l'ingénierie de l'IA — pas d'influenceurs IA généralistes."
   />
 
   <div class="mx-auto max-w-6xl px-borne-5 sm:px-8 pt-8">
@@ -31,9 +31,9 @@ import { learningEntries } from "@/data/learning";
       Tous les blogs / newsletters / podcasts sélectionnés
     </h2>
     <p class="text-ink-muted leading-relaxed max-w-2xl mb-8 text-sm sm:text-base">
-      Pour aller au-delà de l'aperçu live au-dessus : la liste complète
+      Pour aller au-delà de l'aperçu ci-dessus : la liste complète
       des sources qu'on suit, filtrables par type, avec une recherche par
-      auteur, sujet ou tag.
+      auteur, sujet ou mot-clé.
     </p>
     <LearningCatalog entries={learningEntries} client:load />
 
@@ -46,18 +46,18 @@ import { learningEntries } from "@/data/learning";
       <p class="text-ink leading-relaxed mb-3">
         Ce qui passe le filtre :
         <strong class="text-ink">contenu original</strong>,
-        <strong class="text-ink">spécifique au tooling Claude / agents IA</strong>
+        <strong class="text-ink">propre à l'outillage de Claude et des agents IA</strong>
         (pas de ML générique 2018), et
         <strong class="text-ink">à jour</strong>.
       </p>
       <p class="text-ink-muted leading-relaxed text-sm">
-        Une source pertinente manquante ? Ouvre une issue
+        Une source pertinente manquante ? Ouvre un ticket
         <a
           href="https://github.com/Sylad/claude-code-codex/issues"
           target="_blank"
           rel="noopener"
           class="text-claude hover:text-claude-soft underline underline-offset-4"
-          >sur le repo</a
+          >sur le dépôt</a
         >.
       </p>
     </div>

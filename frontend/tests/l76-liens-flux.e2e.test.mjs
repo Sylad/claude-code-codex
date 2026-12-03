@@ -40,7 +40,7 @@ test('/learning/ : chaque lien du fil d\'actualités est une URL http(s)', (t) =
   const file = join(DIST, 'learning', 'index.html');
   if (!existsSync(file)) { t.skip('dist absent : lancer astro build'); return; }
   const html = readFileSync(file, 'utf8');
-  const start = html.indexOf('Dernières news');
+  const start = html.indexOf('Derniers articles · flux RSS');
   assert.ok(start > 0, 'section du fil introuvable');
   const section = html.slice(start, html.indexOf('</section>', start));
   const links = [...section.matchAll(/href="([^"]*)"/g)].map((m) => decode(m[1]));

@@ -65,9 +65,10 @@ function clearFilters() {
 <template>
   <div>
     <div class="flex flex-col gap-4 mb-8">
-      <!-- L81 : libellé visible au lieu d'un texte indicatif tronqué au téléphone (comme /videos). -->
+      <!-- L81 : libellé visible au lieu d'un texte indicatif tronqué au téléphone (comme /videos).
+           L89 : « mot-clé » au lieu de « tag », coupé comme sur /videos (L82) pour tenir à 320 px, texte 200 %. -->
       <label for="learning-recherche" class="-mb-2 text-sm text-ink-muted">
-        Rechercher une source <span class="whitespace-nowrap">(auteur, sujet, tag)</span>
+        Rechercher une source <span class="whitespace-nowrap">(auteur, sujet,</span> <span class="whitespace-nowrap">mot-clé)</span>
       </label>
       <div class="relative">
         <Search
