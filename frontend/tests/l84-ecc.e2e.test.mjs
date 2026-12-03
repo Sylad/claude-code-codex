@@ -104,7 +104,7 @@ test('L84 — /case-studies/ecc/ : verdict, chiffres du banc, leçons, condition
   assert.match(h, /href="https:\/\/github\.com\/affaan-m\/ECC"/);
   for (const titre of ['Pourquoi le tester', 'Ce qu\'on a testé', 'Ce que contient ECC', 'Agents : de l\'orchestration sans mesure',
     'Verdict', 'Ce qu\'ECC enseigne (3)', 'Watchlist']) {
-    assert.match(h, new RegExp(`<h2\\b[^>]*>\\s*${titre.replace(/[()+]/g, '\\$&')}\\s*</h2>`), `h2 « ${titre} »`);
+    assert.match(h, new RegExp(`<h2\\b[^>]*>\\s*${titre.replace(/[()+]/g, '\\$&').replace(/ (?=[:;?!])/g, '\\s')}\\s*</h2>`), `h2 « ${titre} »`);
   }
   for (const re of [/72 agents/, /328 skills/, /28 hooks/, /21 k tokens/, /44 k/, /p = 0,21/, /\+37 %/, /\+40 %/,
     /52 % contre 38 %/, /3,8 fois plus lent/, /reject \+ watchlist/, /includeCoAuthoredBy: false/]) {

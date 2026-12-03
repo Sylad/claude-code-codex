@@ -10,10 +10,12 @@ import { ENTRIES } from '../src/data/livre-de-bord.ts';
 import { entryId } from '../src/lib/livre-de-bord.ts';
 import { PRIVATE_PATTERNS } from '../src/lib/livre-de-bord.ts';
 import { formatDayParts } from '../src/lib/format-date.mjs';
+import { espacesOrdinaires } from '../src/lib/jour-mois.mjs';
 
 const PAGE = join(DIST, 'livre-de-bord', 'index.html');
 const html = () => readFileSync(PAGE, 'utf8');
-const unescape = (s) => s.replace(/&#(\d+);/g, (_, n) => String.fromCharCode(Number(n))).replace(/&quot;/g, '"').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&');
+// L92 : les insécables devant « : ; ? ! » (src/lib/ponctuation-haute.mjs) sont lues comme des espaces.
+const unescape = (s) => espacesOrdinaires(s).replace(/&#(\d+);/g, (_, n) => String.fromCharCode(Number(n))).replace(/&quot;/g, '"').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&');
 
 test('R7 — dist/livre-de-bord/index.html est construit, titré, avec un h1', () => {
   assert.ok(existsSync(PAGE), 'page absente : lancer `npx astro build`');

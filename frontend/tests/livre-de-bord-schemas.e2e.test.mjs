@@ -5,10 +5,12 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { DIST, setupBrowser } from './lib/e2e-dist.mjs';
+import { espacesOrdinaires } from '../src/lib/jour-mois.mjs';
 import { ENTRIES } from '../src/data/livre-de-bord.ts';
 import { SCHEMAS } from '../src/data/livre-de-bord-schemas.ts';
 
-const html = () => readFileSync(join(DIST, 'livre-de-bord', 'index.html'), 'utf8');
+// L92 : les insécables devant « : ; ? ! » (src/lib/ponctuation-haute.mjs) sont lues comme des espaces.
+const html = () => espacesOrdinaires(readFileSync(join(DIST, 'livre-de-bord', 'index.html'), 'utf8'));
 const article = () => {
   const m = html().match(/<article[^>]*id="semaine-2026-W44-theme"[^>]*>([\s\S]*?)<\/article>/);
   assert.ok(m, 'entrée thématique absente');

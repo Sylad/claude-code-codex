@@ -54,7 +54,7 @@ test('R4 — chaque chiffre est daté et sourcé dans le dépôt cadence', () =>
     const t = corps.replace(/<[^>]+>/g, ' ');
     // L87 : le jour est lié à son mois par une insécable (src/lib/jour-mois.mjs).
     assert.match(t, /\b\d{1,2}(er)?[ \u00a0](janvier|février|mars|avril|mai|juin|juillet|août|septembre|octobre|novembre|décembre) 20\d\d\b/, `${id} sans date`);
-    assert.match(t, /Source :\s+docs\/[\w./-]+\.md/, `${id} sans source`);
+    assert.match(t, /Source\s:\s+docs\/[\w./-]+\.md/, `${id} sans source`);
   }
 });
 

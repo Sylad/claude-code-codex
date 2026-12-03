@@ -22,7 +22,8 @@
 //     (le tiret reste collé à la dernière lettre du mot), et le mot n'est pas césuré pour autant (L121).
 // Rien n'est écrit dans le texte (aucun U+00AD) : le texte copié et le nom accessible restent ceux de la
 // page (m1). Dans un îlot Vue, qui réécrit son DOM, on ne touche pas aux nœuds : l'élément reçoit
-// l'attribut data-cesure (Vue ne réécrit pas un attribut qu'il ne gère pas).
+// l'attribut data-cesure (Vue ne réécrit pas un attribut qu'il ne gère pas) ; si le mot reste coupé sans trait
+// (navigateur sans dictionnaire de césure, L92), l'îlot une fois hydraté reçoit le même repli qu'ailleurs.
 // Au réglage normal, aucun mot ne déborde : rien n'est posé, le rendu ne change pas.
 //
 // Recalcul à chaque changement de taille du <body> (largeur de fenêtre, taille du texte, contenu filtré
@@ -71,8 +72,10 @@ export function bornesDeNom(texte) {
     else if (/[([{<]/.test(b) && ALNUM.test(a)) out.push(i);
     else if (/\p{Ll}/u.test(a) && /\p{Lu}/u.test(b)) out.push(i);
     // Fin d'un sigle en capitales devant un mot capitalisé : « JDBC|Store », « MCP|Servers » (revue r4),
-    // jamais « UR|Ls » (le mot qui s'ouvre a au moins 2 minuscules).
-    else if (/\p{Lu}/u.test(a) && /\p{Lu}/u.test(b) && /^\p{Ll}{2}/u.test((c[k + 1] ?? '') + (c[k + 2] ?? ''))) out.push(i);
+    // jamais « UR|Ls » (le mot qui s'ouvre a au moins 2 minuscules) ni « O|Auth » (un sigle a au moins
+    // 2 capitales, L92).
+    // Autour de la borne : 2 capitales (le sigle), la capitale qui ouvre le mot, 2 minuscules.
+    else if (/^\p{Lu}{3}\p{Ll}{2}/u.test(c.slice(Math.max(0, k - 2), k + 3).join(''))) out.push(i);
     else if ((/\p{L}/u.test(a) && /\p{N}/u.test(b)) || (/\p{N}/u.test(a) && /\p{L}/u.test(b))) {
       let g = k;
       while (g > 0 && ALNUM.test(c[g - 1])) g--;
@@ -92,11 +95,12 @@ export function bornesDeNom(texte) {
 // et s'il reste une voyelle de chaque côté. Jamais devant une voyelle (« tok|ens », « prot|ocol »).
 // Un sigle sans voyelle (« jdbc », « html ») ne forme pas de syllabe : il se détache d'un bloc, devant la
 // syllabe qui le suit (« jdbc|config », revue r3, M3-ter), jamais en son milieu (pas de voyelle à gauche).
-// Le sigle ne prend pas au mot anglais qui le suit son « s » d'attaque : « jdbc|store », « wms|store »,
-// jamais « jdbcs|tore » (revue r4) ; ces mots-là s'ouvrent sur un groupe « s + consonne ».
+// Le sigle ne prend pas au mot anglais qui le suit son « s » d'attaque : « jdbc|store », « html|span »,
+// jamais « jdbcs|tore », « htmls|pan » (revues r4 et r5) : « s » suivi d'une occlusive (p, t, k, c, q) ouvre la
+// syllabe, avec au plus un l ou un r (« stream »). Une règle de syllabation, plus une liste de mots (L92).
 const VOYELLE = /[aeiouyàâäéèêëîïôöùûüÿæœ]/iu;
 const GROUPE = /^(?:[bcdfgkptv][lr]|[cpst]h|gn|qu)$/iu;
-const EN_S = /^s(?:tores?|tack|tart|tate|tatus|tream|tring|tyle|cripts?|cope|pec|kills?|napshot|witch|plit|print|moke)/iu;
+const S_OCCLUSIVE = /^s[ptkcq][lr]?[aeiouyàâäéèêëîïôöùûüÿæœ]/iu;
 export function frontiereDeSyllabe(mot, p) {
   const a = mot[p - 1];
   const b = mot[p];
@@ -105,8 +109,8 @@ export function frontiereDeSyllabe(mot, p) {
   if (!VOYELLE.test(mot.slice(p))) return false;
   const gauche = mot.slice(0, p);
   if (!VOYELLE.test(gauche)) {
-    if (/s$/iu.test(gauche) && gauche.length > 3 && EN_S.test(`s${mot.slice(p)}`)) return false;
-    if (EN_S.test(mot.slice(p))) return true;
+    if (/s$/iu.test(gauche) && /^[ptkcq]/iu.test(b)) return false;
+    if (S_OCCLUSIVE.test(mot.slice(p))) return true;
   }
   if (VOYELLE.test(b)) return false;
   // Ce qui ouvre la syllabe de droite : une consonne puis une voyelle, ou un groupe insécable.
@@ -406,21 +410,18 @@ function remplacer(node, debut, fin, fabrique) {
   gestes++;
 }
 
+// Le texte dans un <span> qui porte `attribut`.
+const dansUnSpan = (attribut) => (texte) => {
+  const span = document.createElement('span');
+  span.setAttribute(attribut, '');
+  span.textContent = texte;
+  return [span];
+};
 // Ponctuation de tête renvoyée seule en fin de ligne (« -- | dry-run », « (-- | fork-session ») : elle reste
 // collée au caractère qui la suit, dans un <span> insécable (revue r2, m-a).
-function colle(texte) {
-  const span = document.createElement('span');
-  span.setAttribute('data-cesure-colle', '');
-  span.textContent = texte;
-  return [span];
-}
-
-function enveloppe(texte) {
-  const span = document.createElement('span');
-  span.setAttribute('data-cesure', '');
-  span.textContent = texte;
-  return [span];
-}
+const colle = dansUnSpan('data-cesure-colle');
+// Le mot à césurer, seul en `hyphens: auto`.
+const enveloppe = dansUnSpan('data-cesure');
 
 function decoupe(bornes) {
   return (texte) => {
@@ -500,6 +501,21 @@ const NOMBRE = /^[\p{N}.,]+$/u;
 const NOMBRE_SEUL = /^\p{N}+(?:[.,]\p{N}+)?$/u;
 const INSECABLE = /[   ]/;
 
+// Mot d'un îlot Vue coupé de force (`mot` : un mot, pas une ponctuation) : il reçoit d'abord data-cesure, sans
+// toucher aux nœuds. L92 (revue UX de L88 r4, m-d) : déjà marqué et encore coupé de force, le navigateur n'a pas
+// de dictionnaire de césure pour cette langue (« Document|ation » dans le Chrome de la revue) : repli comme hors
+// d'un îlot, le mot doublé avec sa césure conditionnelle. Seulement une fois l'îlot hydraté (Vue relit son DOM à
+// l'hydratation), et hors d'un conteneur flex ou grid (le doublé y ferait de nouveaux éléments de la grille). Vue
+// remplace le texte entier d'un élément dont la valeur change : nos nœuds partent avec l'ancien texte, le calcul
+// suivant les repose. Renvoie vrai si le mot n'a pas de repli.
+function ilotSansRepli(ilot, el, mot) {
+  if (!mot) return true;
+  if (el.hasAttribute('data-cesure')) return ilot.hasAttribute('ssr') || /flex|grid/.test(getComputedStyle(el).display);
+  el.setAttribute('data-cesure', '');
+  gestes++;
+  return true;
+}
+
 function traiter({ node: origine, blocs }, range) {
   const el = origine.parentElement;
   const ilot = el.closest('astro-island');
@@ -509,14 +525,10 @@ function traiter({ node: origine, blocs }, range) {
     const interieur = texte.replace(BORD, '');
     if (!interieur) continue;
     const motPur = MOT.test(interieur) && !CAMEL.test(interieur);
-    if (ilot) {
+    if (ilot && !el.hasAttribute('data-cesure-vu')) {
       // Une ponctuation seule n'est pas un mot à césurer (aucun nœud n'est touché dans un îlot).
       const ponctuation = !ALNUM.test(node.data.slice(debut, coupure)) || !ALNUM.test(node.data.slice(coupure, debut + texte.length));
-      if (motPur && !ponctuation && !el.hasAttribute('data-cesure')) {
-        el.setAttribute('data-cesure', '');
-        gestes++;
-      }
-      continue;
+      if (ilotSansRepli(ilot, el, motPur && !ponctuation)) continue;
     }
     if (el.hasAttribute('data-cesure-vu')) {
       // Mot déjà doublé, encore coupé de force. Un U+00AD voisin dont le trait n'est pas dessiné dit que la
@@ -656,4 +668,7 @@ export function installerCesure() {
     if (document.fonts?.ready) document.fonts.ready.then(lancer);
   };
   document.addEventListener('astro:page-load', brancher);
+  // L92 : un îlot hydraté peut recevoir le repli de césure, refusé avant (voir traiter) ; l'évènement ne
+  // remonte pas, on l'écoute à la capture.
+  document.addEventListener('astro:hydrate', lancer, true);
 }

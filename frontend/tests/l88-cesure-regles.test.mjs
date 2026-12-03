@@ -10,10 +10,11 @@ const coupe = (mot) => mot.indexOf('|');
 const sans = (mot) => mot.replace('|', '');
 
 test('un sigle se détache du mot qui suit, son « s » d\'attaque compris', () => {
-  for (const m of ['jdbc|store', 'JDBC|Store', 'wms|store', 'jdbc|config', 'wms|layer', 'html|stream']) {
+  for (const m of ['jdbc|store', 'JDBC|Store', 'wms|store', 'jdbc|config', 'wms|layer', 'html|stream', 'html|span', 'jdbc|scope']) {
     assert.equal(frontiereDeSyllabe(sans(m), coupe(m)), true, m);
   }
-  for (const m of ['jdbcs|tore', 'JDBCS|tore', 'wmss|tore', 'jd|bcconfig', 'htmls|tream']) {
+  // L92 (revue L88 r5) : « s » + occlusive n'est plus lu dans une liste fermée de mots (« htmls|pan » passait).
+  for (const m of ['jdbcs|tore', 'JDBCS|tore', 'wmss|tore', 'jd|bcconfig', 'htmls|tream', 'htmls|pan', 'jdbcs|cope']) {
     assert.equal(frontiereDeSyllabe(sans(m), coupe(m)), false, m);
   }
 });
@@ -34,4 +35,7 @@ test('un nom se coupe entre un sigle en capitales et le mot capitalisé qui le s
   // Un pluriel de sigle n'ouvre pas de mot : jamais « UR|Ls ».
   assert.deepEqual(bornesDeNom('URLs'), []);
   assert.deepEqual(bornesDeNom('JDBC'), []);
+  // L92 (revue L88 r5) : une seule capitale n'est pas un sigle, jamais « O|Auth ».
+  assert.deepEqual(bornesDeNom('OAuth'), []);
+  assert.deepEqual(bornesDeNom('UIKit'), [2]);
 });

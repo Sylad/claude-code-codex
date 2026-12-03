@@ -12,7 +12,7 @@ import { existsSync, mkdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { DIST, setupBrowser, contexteEntete, contrasteEntete, LARGEURS_ENTETE, ENTETE_NOUVEAUTES } from './lib/e2e-dist.mjs';
 import { badgeLabel } from '../src/lib/news-badge.ts';
-import { lierJourMois } from '../src/lib/jour-mois.mjs';
+import { espacesOrdinaires, lierJourMois } from '../src/lib/jour-mois.mjs';
 
 
 const DATA = JSON.parse(readFileSync(new URL('../public/nouveautes-data/nouveautes.json', import.meta.url), 'utf8'));
@@ -42,10 +42,12 @@ test('une entrée par nouveauté, dans l’ordre du JSON (la plus récente en ha
   assert.deepEqual(ids, DATA.entries.map((e) => e.slug));
   for (const e of DATA.entries) {
     const start = page.indexOf(`id="${e.slug}"`);
-    const block = page.slice(start, page.indexOf('</article>', start));
+    // L92 : insécables devant « : ; ? ! » (src/lib/ponctuation-haute.mjs), attributs compris : lues comme des espaces.
+    const block = espacesOrdinaires(page.slice(start, page.indexOf('</article>', start)));
     assert.ok(block.includes(`<time datetime="${e.date}"`), `${e.slug} : date absente`);
-    assert.ok(block.includes(e.title) || block.includes(e.title.replace(/'/g, '&#39;')), `${e.slug} : titre absent`);
-    assert.ok(block.includes(e.html.slice(0, 60)), `${e.slug} : texte absent`);
+    const titre = espacesOrdinaires(e.title);
+    assert.ok(block.includes(titre) || block.includes(titre.replace(/'/g, '&#39;')), `${e.slug} : titre absent`);
+    assert.ok(block.includes(espacesOrdinaires(e.html.slice(0, 60))), `${e.slug} : texte absent`);
     for (const c of e.captures) {
       assert.ok(block.includes(`src="/nouveautes-data/${c}"`), `${e.slug} : capture ${c} absente`);
       assert.ok(existsSync(join(DIST, 'nouveautes-data', c)), `${c} non servie`);
@@ -727,12 +729,13 @@ test('L31 : chaque capture porte le alt écrit de l’entrée (image et aria-lab
   let vérifiées = 0;
   for (const e of DATA.entries) {
     const start = page.indexOf(`id="${e.slug}"`);
-    const block = page.slice(start, page.indexOf('</article>', start));
+    // L92 : insécables devant « : ; ? ! » (src/lib/ponctuation-haute.mjs), attributs compris : lues comme des espaces.
+    const block = espacesOrdinaires(page.slice(start, page.indexOf('</article>', start)));
     e.captures.forEach((c, i) => {
       const alt = e.alts?.[i];
       if (!alt) return;
       // L87 : la page lie le jour à son mois (src/lib/jour-mois.mjs), attributs compris.
-      const esc = lierJourMois(alt).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+      const esc = espacesOrdinaires(lierJourMois(alt)).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
       const ok = (s) => block.includes(s) || block.includes(s.replace(/&#39;/g, "'"));
       assert.ok(ok(`alt="${esc}"`), `${e.slug} : alt de la capture ${i + 1} non repris`);
       assert.ok(ok(`aria-label="${esc} (agrandir)"`), `${e.slug} : aria-label de la capture ${i + 1} non repris`);

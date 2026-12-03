@@ -103,7 +103,7 @@ async function copyInstall(entry: EcosystemEntry) {
       }
     }, 1500);
   } catch {
-    copiedMessage.value = `Copie impossible : sélectionne la commande de ${entry.name} à la main.`;
+    copiedMessage.value = `Copie impossible\u00a0: sélectionne la commande de ${entry.name} à la main.`;
   }
 }
 </script>

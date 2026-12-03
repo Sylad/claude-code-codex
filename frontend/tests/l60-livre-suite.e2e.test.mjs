@@ -93,7 +93,7 @@ test('R3 — la boucle de reprise part de l’étape QA (elle a sa flèche de re
 
 test('R4 — /case-studies : la date du relevé RTK n’est dite qu’une fois dans le bloc', () => {
   const html = readFileSync(join(DIST, 'case-studies', 'index.html'), 'utf8');
-  const bloc = html.match(/Preuve de collab[\s\S]*?Source : /)[0].replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ');
+  const bloc = html.match(/Preuve de collab[\s\S]*?Source\s: /)[0].replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ');
   assert.equal(bloc.match(/31\/10\/2026/g)?.length, 1, bloc);
 });
 

@@ -25,7 +25,7 @@ test('R1 — theoryBulletHtml : échappe < > &, garde les `code` en <code>, bord
 });
 
 test('R2 — /case-studies : le bloc RTK parle au présent du relevé du 31 octobre (plus « passaient alors »)', () => {
-  const m = brut('case-studies').match(/Preuve de collab[\s\S]*?Source : /);
+  const m = brut('case-studies').match(/Preuve de collab[\s\S]*?Source\s: /);
   assert.ok(m, 'bloc RTK introuvable');
   const bloc = m[0].replace(/<[^>]+>/g, ' ').replace(/[  ]/g, ' ').replace(/\s+/g, ' ');
   assert.match(bloc, /Relevé du 31\/10\/2026/);

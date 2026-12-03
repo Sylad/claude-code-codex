@@ -79,7 +79,7 @@ test('R5 — les décisions de cadence 2 sont là, chacune avec son effet mesur�
 
 test('R6 — chaque chiffre du chapitre garde sa source et sa date', () => {
   const html = chapitre(page());
-  const cartes = [...html.matchAll(/data-v1-chiffre="([^"]+)"[\s\S]*?Source : <a href="([^"]+)"/g)];
+  const cartes = [...html.matchAll(/data-v1-chiffre="([^"]+)"[\s\S]*?Source\s: <a href="([^"]+)"/g)];
   assert.ok(cartes.length >= 3, `${cartes.length} cartes de mesures V1`);
   for (const [bloc, id, href] of cartes) {
     assert.match(href, /^https:\/\/github\.com\/Sylad\/cadence\/blob\/main\//, `${id} : source hors du dépôt cadence`);

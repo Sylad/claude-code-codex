@@ -5,6 +5,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { DIST, setupBrowser } from './lib/e2e-dist.mjs';
+import { espacesOrdinaires } from '../src/lib/jour-mois.mjs';
 
 const ETUDES = {
   'maritime-atlas': ['maritime-atlas'],
@@ -165,7 +166,8 @@ test('R7 — image en échec : message affiché, texte de l\'étude intact', { t
   await page.locator(CADRE).scrollIntoViewIfNeeded();
   const err = page.locator(`${CADRE} [data-message="erreur"]`);
   await err.waitFor({ state: 'visible', timeout: 10_000 });
-  const message = (await err.innerText()).trim();
+  // L92 : insécables devant « : » et « ; » (src/lib/ponctuation-haute.mjs), lues comme des espaces.
+  const message = espacesOrdinaires((await err.innerText()).trim());
   assert.equal(message, 'Capture « Navires AIS live » indisponible : le fichier n\'a pas pu être chargé. Recharge la page pour la réafficher ; sa description reste lisible dans la légende ci-dessous.');
   assert.doesNotMatch(message, /github|dépôt/i);
   assert.equal(await page.locator(`${CADRE} [data-message="chargement"]`).isVisible(), false);
