@@ -1431,6 +1431,7 @@ lots:
     title: "Suites de L130 (relecture Codex r2) : le test des filtres de /videos détecte une coche sans tracé (stroke: none, bbox du path), et la reprise e2e (tests/lib/e2e-dist.mjs) échoue si la feuille de style reste coupée après les 3 essais au lieu de mesurer une page sans CSS"
     status: done
     estimate: 1
+    delivered: { date: 2026-12-03, sha: 16c17ead94fb81046a23fce59c35f5973b0ed788 }
     created: 2026-12-03
     started: 2026-12-03
     notes:
@@ -1441,6 +1442,7 @@ lots:
     title: "Suite L92 (revue Codex 03-12) : ponctuation-haute.mjs n'altère plus les attributs d'URL (href, src, srcset, action) ni les valeurs copiables des îlots (commandes de EcosystemCatalog), protège un <code> imbriqué jusqu'à sa vraie fermeture et lie le signe au mot à travers un commentaire HTML ; oracle et script de césure refusent wmss|lot et acceptent wms|slot (r5) ; tests alt/aria-label exigent le bon insécable. Latent au 03-12 : 0 cas dans les sources."
     status: done
     estimate: 1
+    delivered: { date: 2026-12-03, sha: 16c17ead94fb81046a23fce59c35f5973b0ed788 }
     created: 2026-12-03
     started: 2026-12-03
     review: { date: 2026-12-03, verdict: "conforme — Claude conforme (3 mineurs latents : règle ss refuse csslayout, <code> non fermé saute la fin de page, propriété source d un îlot non protégée) ; Codex conforme (tous ses constats de L92 corrigés et testés). Convergent.", commit: 37bfd0fdd6402e46589e6283516ba488f665a1f6 }
