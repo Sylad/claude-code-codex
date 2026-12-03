@@ -29,37 +29,86 @@ test('L91 (1, 2) — « Sylvain » une fois par carte, encadré à la troisième
   for (const d of descriptions) assert.equal(d.match(/Sylvain/g).length, 1, d);
 });
 
-test('L91 (3) — 390 px : cocher un filtre visible ne déplace pas son libellé', { timeout: 120_000 }, async (t) => {
-  const env = await setupBrowser(t);
-  if (!env) return;
-  const context = await env.browser.newContext({ viewport: { width: 390, height: 844 } });
-  const page = await context.newPage();
-  const ecarts = [];
-  const filtres = [
-    ['Officiel Anthropic', () => page.getByLabel('Officiel Anthropic')],
-    ['En français uniquement', () => page.getByLabel('En français uniquement')],
-    ['Chaîne', () => page.getByRole('button', { name: /^Chaîne/ })],
-    ['Vidéo', () => page.getByRole('button', { name: /^Vidéo/ })],
-  ];
+// L130 — l'espace avant le tiret de l'encadré reste insécable : sans lui, « — pas une couverture… »
+// peut ouvrir une ligne au téléphone. Lu dans le HTML brut (`main()` replie \u00a0 en espace ordinaire).
+test('L130 — encadré : espace insécable avant le tiret après « recommandations personnelles »', () => {
+  const h = readFileSync(join(DIST, 'videos', 'index.html'), 'utf8');
+  assert.match(h, /recommandations personnelles<\/strong>(?:&nbsp;|&#160;|&#xa0;|\u00a0)— pas une couverture/i);
+});
+
+// L91 (3), élargi par L130 : cocher une pastille de type (« Chaîne ») faisait apparaître sa coche (14 px + écart
+// de 6 px) et poussait ses voisines (« Vidéo » +20 px à droite, à 390 et 1280 px). La place de la coche est
+// désormais réservée à l'état inactif. On mesure TOUS les filtres visibles (x et y) avant et après chaque toucher,
+// à 390 px (filtre vu en bas, au milieu et en haut de l'écran) et à 1280 px.
+const LARGEURS = [
+  [390, 844, [760, 400, 90]],
+  [1280, 800, [400]],
+];
+const filtresDe = (page) => [
+  ['Officiel Anthropic', () => page.getByLabel('Officiel Anthropic')],
+  ['En français uniquement', () => page.getByLabel('En français uniquement')],
+  ['Chaîne', () => page.getByRole('button', { name: /^Chaîne/ })],
+  ['Vidéo', () => page.getByRole('button', { name: /^Vidéo/ })],
+];
+
+// Position à l'écran de chaque filtre (pastille, ou libellé qui porte la case).
+async function mesurer(filtres) {
+  const r = {};
   for (const [nom, trouver] of filtres) {
-    // Libellé vu en bas, au milieu et en haut de l'écran.
-    for (const pos of [760, 400, 90]) {
-      await page.goto(`${env.base}/videos/`, { waitUntil: 'networkidle' });
-      await pageReady(page);
-      const h = await trouver().elementHandle();
-      const cible = await h.evaluateHandle((e) => e.closest('label') ?? e);
-      await cible.evaluate((e, pos) => scrollBy(0, e.getBoundingClientRect().top - pos), pos);
-      await settleAfterScroll(page);
-      const avant = await cible.evaluate((e) => e.getBoundingClientRect().top);
-      const [x, y] = await cible.evaluate((e) => { const r = e.getBoundingClientRect(); return [r.x + 12, r.y + r.height / 2]; });
-      await page.mouse.click(x, y);
-      await settleAfterScroll(page);
-      const coche = await h.evaluate((e) => (e.type === 'checkbox' ? e.checked : e.getAttribute('aria-pressed') === 'true'));
-      const apres = await cible.evaluate((e) => e.getBoundingClientRect().top);
-      if (!coche) ecarts.push(`${nom} @${pos} : le toucher n'a pas coché le filtre`);
-      if (Math.abs(apres - avant) > 1) ecarts.push(`${nom} @${pos} : libellé déplacé de ${apres - avant} px`);
+    r[nom] = await trouver().evaluate((e) => {
+      const b = (e.closest('label') ?? e).getBoundingClientRect();
+      return { x: b.x, y: b.y, l: b.width, h: b.height };
+    });
+  }
+  return r;
+}
+
+// Écarts entre deux mesures, pour les filtres visibles (au moins en partie dans la fenêtre) avant le toucher.
+function deplacements(avant, apres, hauteur, ou) {
+  const ecarts = [];
+  for (const [autre, a] of Object.entries(avant)) {
+    if (a.y + a.h <= 0 || a.y >= hauteur) continue;
+    const b = apres[autre];
+    for (const k of ['x', 'y', 'l', 'h']) {
+      if (Math.abs(b[k] - a[k]) > 0.5) ecarts.push(`${ou} : « ${autre} » ${k} ${a[k].toFixed(1)} → ${b[k].toFixed(1)}`);
     }
   }
-  await context.close();
+  return ecarts;
+}
+
+// Place le filtre `nom` à `pos` px du haut de la fenêtre, le touche là où il est vu (souris aux coordonnées,
+// sans défilement automatique) et renvoie les déplacements de tous les filtres visibles.
+async function toucher({ page, base, filtres, hauteur }, nom, pos) {
+  const ou = `${page.viewportSize().width} px, ${nom} coché @${pos}`;
+  await page.goto(`${base}/videos/`, { waitUntil: 'networkidle' });
+  await pageReady(page);
+  const h = await filtres.find(([n]) => n === nom)[1]().elementHandle();
+  const cible = await h.evaluateHandle((e) => e.closest('label') ?? e);
+  await cible.evaluate((e, pos) => scrollBy(0, e.getBoundingClientRect().top - pos), pos);
+  await settleAfterScroll(page);
+  const avant = await mesurer(filtres);
+  const [x, y] = await cible.evaluate((e) => { const r = e.getBoundingClientRect(); return [r.x + 12, r.y + r.height / 2]; });
+  await page.mouse.click(x, y);
+  await settleAfterScroll(page);
+  const coche = await h.evaluate((e) => (e.type === 'checkbox' ? e.checked : e.getAttribute('aria-pressed') === 'true'));
+  const ecarts = deplacements(avant, await mesurer(filtres), hauteur, ou);
+  if (!coche) ecarts.push(`${ou} : le toucher n'a pas coché le filtre`);
+  return ecarts;
+}
+
+test('L91 (3) / L130 — cocher un filtre ne déplace aucun filtre visible (390 et 1280 px)', { timeout: 180_000 }, async (t) => {
+  const env = await setupBrowser(t);
+  if (!env) return;
+  const ecarts = [];
+  for (const [largeur, hauteur, positions] of LARGEURS) {
+    const context = await env.browser.newContext({ viewport: { width: largeur, height: hauteur } });
+    const page = await context.newPage();
+    const filtres = filtresDe(page);
+    const essais = filtres.flatMap(([nom]) => positions.map((pos) => [nom, pos]));
+    for (const [nom, pos] of essais) {
+      ecarts.push(...(await toucher({ page, base: env.base, filtres, hauteur }, nom, pos)));
+    }
+    await context.close();
+  }
   assert.deepEqual(ecarts, []);
 });

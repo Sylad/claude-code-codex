@@ -116,7 +116,13 @@ function clearFilters() {
           ]"
           @click="toggleKind(k)"
         >
-          <Check v-if="selectedKinds.has(k)" :size="14" aria-hidden="true" />
+          <!-- L130 : la coche est toujours rendue, masquée (invisible) à l'état inactif, pour que sa place
+               (14 px + écart) soit réservée et que cocher un filtre ne pousse pas ses voisins. -->
+          <Check
+            :size="14"
+            aria-hidden="true"
+            :class="['shrink-0', selectedKinds.has(k) ? '' : 'invisible']"
+          />
           <span>{{ KIND_LABELS[k] }}</span>
           <span class="font-mono text-xs">{{ counts[k] }}</span>
         </button>

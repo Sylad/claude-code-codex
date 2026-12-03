@@ -1,7 +1,22 @@
 {
   "project": "claude-code-codex",
-  "generated": "2026-12-03 12:04",
+  "generated": "2026-12-03 12:45",
   "entries": [
+    {
+      "slug": "2026-12-03-page-videos-cocher-un-filtre-ne-decale-plus-ses-voisins",
+      "title": "Page Vidéos : cocher un filtre ne décale plus ses voisins",
+      "date": "2026-12-03",
+      "lots": [
+        "L130"
+      ],
+      "captures": [
+        "captures/L130-videos-filtres-390.png"
+      ],
+      "alts": [
+        "Au téléphone, les filtres de la page Vidéos avec « Chaîne » coché : sa coche occupe une place déjà réservée, « Vidéo » et les deux cases restent où elles étaient"
+      ],
+      "html": "<p>Sur la page <a href=\"/videos/\">Vidéos</a>, cocher « Chaîne » ou « Vidéo » faisait apparaître une coche qui élargissait la pastille. Les filtres voisins glissaient alors d'une vingtaine de pixels vers la droite, au téléphone comme sur ordinateur.</p>\n<p>La place de la coche est désormais réservée quand le filtre n'est pas coché. Aucun filtre visible ne bouge plus quand on en coche un. Un test le mesure pour chaque filtre, au téléphone et sur ordinateur.</p>"
+    },
     {
       "slug": "2026-12-03-page-videos-les-recommandations-de-sylvain-dites-une-seule-fois",
       "title": "Page Vidéos : les recommandations de Sylvain dites une seule fois",
