@@ -38,9 +38,15 @@ test('L130 — encadré : espace insécable avant le tiret après « recommandat
 
 // L91 (3), élargi par L130 : cocher une pastille de type (« Chaîne ») faisait apparaître sa coche (14 px + écart
 // de 6 px) et poussait ses voisines (« Vidéo » +20 px à droite, à 390 et 1280 px). La place de la coche est
-// désormais réservée à l'état inactif. On mesure TOUS les filtres visibles (x et y) avant et après chaque toucher,
-// à 390 px (filtre vu en bas, au milieu et en haut de l'écran) et à 1280 px.
+// désormais réservée à l'état inactif. On mesure TOUS les filtres visibles (x, y, largeur, hauteur) avant le
+// premier toucher puis après CHAQUE toucher, cochage comme décochage, à 320 et 390 px (filtre vu en bas, au
+// milieu et en haut de l'écran) et à 1280 px. 2e passe de L130 (relecture du 03-12) : 320 px ajouté, décochage
+// mesuré, enchaînement sans rechargement (cocher A, cocher B, décocher A), aucun défilement horizontal avec des
+// filtres actifs, et la coche d'une pastille visible quand elle est active, invisible sinon (l'état actif ne
+// repose pas sur la seule couleur, WCAG 1.4.1). Mutations essayées : coche en v-if (la pastille s'élargit :
+// échec), coche jamais visible (échec de la coche à l'activation).
 const LARGEURS = [
+  [320, 568, [460, 280, 90]],
   [390, 844, [760, 400, 90]],
   [1280, 800, [400]],
 ];
@@ -50,6 +56,7 @@ const filtresDe = (page) => [
   ['Chaîne', () => page.getByRole('button', { name: /^Chaîne/ })],
   ['Vidéo', () => page.getByRole('button', { name: /^Vidéo/ })],
 ];
+const NOMS = filtresDe(null).map(([n]) => n);
 
 // Position à l'écran de chaque filtre (pastille, ou libellé qui porte la case).
 async function mesurer(filtres) {
@@ -76,39 +83,128 @@ function deplacements(avant, apres, hauteur, ou) {
   return ecarts;
 }
 
-// Place le filtre `nom` à `pos` px du haut de la fenêtre, le touche là où il est vu (souris aux coordonnées,
-// sans défilement automatique) et renvoie les déplacements de tous les filtres visibles.
-async function toucher({ page, base, filtres, hauteur }, nom, pos) {
-  const ou = `${page.viewportSize().width} px, ${nom} coché @${pos}`;
-  await page.goto(`${base}/videos/`, { waitUntil: 'networkidle' });
-  await pageReady(page);
-  const h = await filtres.find(([n]) => n === nom)[1]().elementHandle();
-  const cible = await h.evaluateHandle((e) => e.closest('label') ?? e);
-  await cible.evaluate((e, pos) => scrollBy(0, e.getBoundingClientRect().top - pos), pos);
-  await settleAfterScroll(page);
-  const avant = await mesurer(filtres);
-  const [x, y] = await cible.evaluate((e) => { const r = e.getBoundingClientRect(); return [r.x + 12, r.y + r.height / 2]; });
-  await page.mouse.click(x, y);
-  await settleAfterScroll(page);
-  const coche = await h.evaluate((e) => (e.type === 'checkbox' ? e.checked : e.getAttribute('aria-pressed') === 'true'));
+// État d'un filtre : coché ou non et, pour une pastille, si sa coche est réellement vue : rendue, visibility
+// « visible », opacité cumulée > 0, au moins 8 × 8 px, dans la pastille, trait d'une autre couleur que le fond.
+// (La case « Officiel Anthropic » est une case native : son état coché est dessiné par le navigateur.)
+const etat = (trouver) => trouver().evaluate((e) => {
+  if (e.type === 'checkbox') return { coche: e.checked };
+  const s = e.querySelector('svg');
+  const coche = e.getAttribute('aria-pressed') === 'true';
+  if (!s) return { coche, cocheVue: false };
+  let opacite = 1;
+  for (let p = s; p; p = p.parentElement) {
+    const c = getComputedStyle(p);
+    opacite *= c.display === 'none' ? 0 : Number(c.opacity);
+  }
+  const r = s.getBoundingClientRect();
+  const b = e.getBoundingClientRect();
+  const cs = getComputedStyle(s);
+  const vue = cs.visibility === 'visible' && opacite > 0 && r.width >= 8 && r.height >= 8
+    && r.left >= b.left && r.right <= b.right && r.top >= b.top && r.bottom <= b.bottom
+    && cs.stroke !== getComputedStyle(e).backgroundColor;
+  return { coche, cocheVue: vue };
+});
+
+// Constat après un toucher : états attendus (`coches` : noms cochés), coche vue ⇔ pastille active, aucun filtre
+// visible déplacé ni redimensionné par rapport à l'état initial, aucun défilement horizontal.
+async function constater({ page, filtres, hauteur }, avant, coches, ou) {
   const ecarts = deplacements(avant, await mesurer(filtres), hauteur, ou);
-  if (!coche) ecarts.push(`${ou} : le toucher n'a pas coché le filtre`);
+  for (const [nom, trouver] of filtres) {
+    const e = await etat(trouver);
+    const attendu = coches.includes(nom);
+    if (e.coche !== attendu) ecarts.push(`${ou} : « ${nom} » ${attendu ? 'non coché' : 'resté coché'}`);
+    if ('cocheVue' in e && e.cocheVue !== e.coche) {
+      ecarts.push(`${ou} : coche de « ${nom} » ${e.cocheVue ? 'vue alors que la pastille est inactive' : 'invisible alors que la pastille est active'}`);
+    }
+  }
+  const [sw, cw] = await page.evaluate(() => [document.documentElement.scrollWidth, document.documentElement.clientWidth]);
+  if (sw > cw) ecarts.push(`${ou} : défilement horizontal (${sw} > ${cw} px)`);
   return ecarts;
 }
 
-test('L91 (3) / L130 — cocher un filtre ne déplace aucun filtre visible (390 et 1280 px)', { timeout: 180_000 }, async (t) => {
-  const env = await setupBrowser(t);
-  if (!env) return;
+// Touche le filtre `nom` là où il est vu (souris aux coordonnées, sans défilement automatique).
+async function toucher({ page, filtres }, nom) {
+  const h = await filtres.find(([n]) => n === nom)[1]().elementHandle();
+  const [x, y] = await h.evaluate((e) => {
+    const r = (e.closest('label') ?? e).getBoundingClientRect();
+    return [r.x + 12, r.y + r.height / 2];
+  });
+  await page.mouse.click(x, y);
+  await settleAfterScroll(page);
+}
+
+// Place le haut de l'élément renvoyé par `trouver` à `pos` px du haut de la fenêtre.
+async function placer(page, trouver, pos) {
+  const h = await trouver();
+  await h.evaluate((e, pos) => scrollBy(0, e.getBoundingClientRect().top - pos), pos);
+  await settleAfterScroll(page);
+}
+
+async function charger({ page, base }) {
+  await page.goto(`${base}/videos/`, { waitUntil: 'networkidle' });
+  await pageReady(page);
+}
+
+async function parLargeur(env, corps) {
   const ecarts = [];
   for (const [largeur, hauteur, positions] of LARGEURS) {
     const context = await env.browser.newContext({ viewport: { width: largeur, height: hauteur } });
     const page = await context.newPage();
-    const filtres = filtresDe(page);
-    const essais = filtres.flatMap(([nom]) => positions.map((pos) => [nom, pos]));
-    for (const [nom, pos] of essais) {
-      ecarts.push(...(await toucher({ page, base: env.base, filtres, hauteur }, nom, pos)));
-    }
+    const ctx = { page, base: env.base, filtres: filtresDe(page), hauteur, largeur };
+    ecarts.push(...(await corps(ctx, positions)));
     await context.close();
   }
+  return ecarts;
+}
+
+test('L91 (3) / L130 — cocher puis décocher un filtre ne déplace aucun filtre visible (320, 390 et 1280 px)', { timeout: 240_000 }, async (t) => {
+  const env = await setupBrowser(t);
+  if (!env) return;
+  const ecarts = await parLargeur(env, async (ctx, positions) => {
+    const r = [];
+    for (const [nom, trouver] of ctx.filtres) {
+      for (const pos of positions) {
+        const ou = `${ctx.largeur} px, « ${nom} » @${pos}`;
+        await charger(ctx);
+        await placer(ctx.page, async () => (await trouver().elementHandle()).evaluateHandle((e) => e.closest('label') ?? e), pos);
+        const avant = await mesurer(ctx.filtres);
+        r.push(...(await constater(ctx, avant, [], `${ou}, état initial`)));
+        await toucher(ctx, nom);
+        r.push(...(await constater(ctx, avant, [nom], `${ou}, coché`)));
+        await toucher(ctx, nom);
+        r.push(...(await constater(ctx, avant, [], `${ou}, décoché`)));
+      }
+    }
+    return r;
+  });
+  assert.deepEqual(ecarts, []);
+});
+
+test('L130 — enchaînement sans rechargement (cocher A, cocher B, décocher A) : filtres immobiles, coche vue, pas de défilement horizontal', { timeout: 240_000 }, async (t) => {
+  const env = await setupBrowser(t);
+  if (!env) return;
+  const paires = NOMS.flatMap((a) => NOMS.filter((b) => b !== a).map((b) => [a, b]));
+  const ecarts = await parLargeur(env, async (ctx, positions) => {
+    const r = [];
+    for (const [i, [a, b]] of paires.entries()) {
+      await charger(ctx);
+      // Haut du bloc des filtres à `pos`, ramené pour que tout le bloc tienne dans la fenêtre.
+      const bloc = await ctx.filtres[0][1]().evaluate((e) => e.closest('label').parentElement.getBoundingClientRect().height);
+      const pos = Math.min(positions[i % positions.length], ctx.hauteur - bloc - 8);
+      await placer(ctx.page, async () => (await ctx.filtres[2][1]().elementHandle()).evaluateHandle((e) => e.parentElement), pos);
+      const avant = await mesurer(ctx.filtres);
+      for (const [nom, m] of Object.entries(avant)) {
+        if (m.y < 0 || m.y + m.h > ctx.hauteur) r.push(`${ctx.largeur} px : « ${nom} » hors de la fenêtre avant l'enchaînement`);
+      }
+      const ou = `${ctx.largeur} px, @${pos}, A = « ${a} », B = « ${b} »`;
+      await toucher(ctx, a);
+      r.push(...(await constater(ctx, avant, [a], `${ou}, A coché`)));
+      await toucher(ctx, b);
+      r.push(...(await constater(ctx, avant, [a, b], `${ou}, A et B cochés`)));
+      await toucher(ctx, a);
+      r.push(...(await constater(ctx, avant, [b], `${ou}, A décoché`)));
+    }
+    return r;
+  });
   assert.deepEqual(ecarts, []);
 });

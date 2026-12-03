@@ -202,3 +202,11 @@
   trait d'union = espace, insécables = espace). « repo », « tag », « issue » ne décrivaient aucune fiche (mots de
   l'encadré et du libellé) : pas d'alias. Liste des cartes : `ul[data-catalogue-sources]`. L'encadré de /learning
   vouvoie (« Proposez-la par un ticket »), comme /videos. Tests : `l89-recherche-alias(.e2e).test.mjs`.
+
+- L130 (03-12) — filtres de `/videos` (`VideosCatalog.vue`) : la coche des pastilles « Chaîne »/« Vidéo » est toujours
+  rendue, `invisible` à l'état inactif (sa place est réservée : cocher ne pousse aucun voisin). 2e passe (tests
+  seulement) : `tests/l91-videos-redaction-filtres.e2e.test.mjs` mesure x, y, largeur, hauteur de tous les filtres
+  visibles à 320, 390 et 1280 px, après le cochage ET le décochage, puis en enchaînement sans rechargement (cocher A,
+  cocher B, décocher A, les 12 paires) ; à chaque étape : aucun défilement horizontal, et coche vue ⇔ pastille active
+  (visibility, opacité cumulée, ≥ 8 px, dans la pastille, trait ≠ fond). Tombe sur : coche en v-if, coche jamais
+  visible, coche toujours visible, débordement à 320 px avec un filtre actif.
