@@ -1015,6 +1015,7 @@ lots:
     status: done
     estimate: 1
     visible: true
+    delivered: { date: 2026-12-03, sha: eec879fb80299168f99a6d8ed89a871ac904c1c9 }
     created: 2026-11-23
     started: 2026-12-03
     review: { date: 2026-12-03, verdict: "conforme (Claude Opus ; Codex arrêté par sa limite d'usage) — 2 mineurs : espace insécable avant le tiret sans test (videos.astro:41), test l91 ne mesure que le filtre touché ; rapport tmp/lead/essai-codex/L91-ccc/claude.md", commit: 4f08233c6bf37e7e909bcf1485ca2fbcbe55eda7 }
