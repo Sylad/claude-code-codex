@@ -993,6 +993,7 @@ lots:
     status: done
     estimate: 1
     visible: true
+    delivered: { date: 2026-12-03, sha: c75d62a60ebd5b46225654350797ed07c910bc35 }
     created: 2026-11-23
     started: 2026-12-03
     review: { date: 2026-12-03, verdict: "conforme — 2e passe da02fdf relue par le lead : recherche.mjs pure et testée (NFD, casse, tirets), alias invisibles ; 1re passe de code conforme (tmp/lead/revue-ccc-L89.md)", commit: da02fdf9aa1ce2c9ac23ab3a5554790bcf84478c }
