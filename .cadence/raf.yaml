@@ -990,10 +990,11 @@ lots:
     finished: 2026-11-24
   - id: L89
     title: "Anglicismes restants sur /learning, hors périmètre de L86 : « tooling », « tag », « issue », « repo », « AI engineering », « patterns », « Pair-bien »… — réécrire en français courant comme L82/L86 (relevé du run L86, 23-11)"
-    status: todo
+    status: doing
     estimate: 1
     visible: true
     created: 2026-11-23
+    started: 2026-12-03
   - id: L90
     title: "Vidéos, suite de L82 (revue UX m1, m3, m4) : shrink-0 sur les cases à cocher des filtres de /videos (8×13 px à 320 px et 200 %) ; un seul nom pour la même personne (« Sylvain » ou « l'auteur ») ; titre anglais d'origine de la conférence de Boris Cherny avec lang=en (Nielsen 6)"
     status: done
