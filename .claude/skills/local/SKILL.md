@@ -1,6 +1,6 @@
 ---
 name: local
-description: Délègue une sous-tâche bornée au harness Claude Code LOCAL (claude-local → Ollama sur la RTX 5090) pour ne pas consommer le quota Anthropic. Déclencheurs — "/local", "fais-le en local", "délègue à l'IA locale", "hors quota", ou proactivement quand une tâche est bornée, en lecture, vérifiable et qu'une erreur coûte peu.
+description: Délègue une sous-tâche bornée au harness Claude Code LOCAL (claude-local → Ollama sur la RTX 5090 de Big-Blue ou la 4080 de dark-blue) pour ne pas consommer le quota Anthropic. Déclencheurs — "/local", "fais-le en local", "délègue à l'IA locale", "hors quota", ou proactivement quand une tâche est bornée, en lecture, vérifiable et qu'une erreur coûte peu.
 argument-hint: <tâche à déléguer> [--model qwen3-coder:30b]
 allowed-tools: Bash, Read, Glob, Grep
 ---
@@ -47,8 +47,15 @@ Jamais : bump gitops, SQL de boot, migration, tout ce qui suit un `livrer.sh`.
    ```bash
    cd <projet> && timeout 300 claude-local "<prompt>" --tools "Read,Glob,Grep" 2>/dev/null
    ```
-   Un seul appel à la fois (la VRAM ne tient qu'un modèle 30B + son cache).
-   Modèle par défaut : `qwen3-coder:30b` (12 s à chaud, 2 s en cache, 100 % GPU,
+   **Deux cartes, une place chacune (D-39, 27-11)** : le wrapper prend la 5090
+   de Big-Blue (`qwen3-coder:30b`, contexte 64k) si elle est libre, sinon la 4080
+   de dark-blue (`qwen3:14b`, contexte 16k, sortie 4k, http://192.168.1.38:11434),
+   sinon attend ; il l'annonce sur stderr (« claude-local: dark-blue · … »). Deux
+   délégations peuvent donc tourner en même temps, pas trois. Forcer une carte :
+   `CLAUDE_LOCAL_HOTE=big-blue|dark-blue`. Sur dark-blue, garder les entrées
+   courtes (16k) : un fichier long va sur Big-Blue. Jamais `qwen2.5-coder` :
+   il écrit ses appels d'outils en texte au lieu de les faire (essai du 27-11).
+   Sur Big-Blue, modèle par défaut : `qwen3-coder:30b` (12 s à chaud, 2 s en cache, 100 % GPU,
    mesuré 18/09). `CLAUDE_LOCAL_MODEL=qwen3:32b` si on veut du raisonnement
    plus verbeux (~16 s), `llama3.1:8b` pour du très simple.
 5. **Vérifier avant de s'en servir** — [[feedback_reverifier_apres_un_agent]]
@@ -78,5 +85,5 @@ Puis je vérifie 2 lignes du tableau contre les sources avant de répondre.
   le résultat sera plausible et faux.
 - ❌ Prendre le retour local pour argent comptant, ou l'écrire dans un fichier
   sans relecture.
-- ❌ Plusieurs `claude-local` en parallèle.
+- ❌ Plus de deux `claude-local` en parallèle (une place par carte ; le troisième attend).
 - ❌ Utiliser `gemma3:27b` : pas d'appel d'outils.
