@@ -164,11 +164,12 @@ test('l\'oracle voit une coupure sans trait, une césure trop courte, une césur
   assert.ok(f10.length > 0, `sigle coupé en son milieu : ${f10}`);
   // Revue de code r4 : après un sigle, le mot qui suit garde son « s » d'attaque (« jdbc-store »,
   // « JDBC|Store » à la casse), jamais « jdbcs-tore », « wmss-tore » ni « JDBCS|tore ».
-  for (const texte of ['jdbcs\u00adtore', 'JDBCS\u00adtore', 'wmss\u00adtore']) {
+  // L132 (revue r5) : « wms-slot » est une frontière, « wmss-lot » n'en est pas une.
+  for (const texte of ['jdbcs\u00adtore', 'JDBCS\u00adtore', 'wmss\u00adtore', 'wmss\u00adlot']) {
     const f = await juger(bloc('', texte, await ligne(texte)));
     assert.ok(f.some((x) => /^césure hors syllabe/.test(x)), `${texte} : ${f}`);
   }
-  for (const texte of ['jdbc\u00adstore', 'wms\u00adstore']) {
+  for (const texte of ['jdbc\u00adstore', 'wms\u00adstore', 'wms\u00adslot']) {
     assert.deepEqual(await juger(bloc('', texte, await ligne(texte))), [], `${texte} : sigle détaché du mot suivant`);
   }
   assert.deepEqual(await juger(bloc('', 'JDBC<wbr>Store', await largeur('JDBCSt'))), [], 'JDBC|Store : coupure à la casse');

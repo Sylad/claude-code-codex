@@ -111,7 +111,9 @@ export function releverCoupures() {
   // d'un groupe insécable. Le mot qui suit s'ouvre comme une syllabe, ou sur « s » + occlusive (p, t, k, c, q),
   // l'attaque des mots anglais des noms et identifiants (« store », « span », « stream ») : la coupure ne
   // sépare jamais ce « s » de son occlusive (« jdbcs|tore », « htmls|pan » : revues r4 et r5). Règle de
-  // syllabation, et non liste de mots (L92 : l'oracle recopiait la liste fermée du script).
+  // syllabation, et non liste de mots (L92 : l'oracle recopiait la liste fermée du script). « s » + l, m, n ou
+  // w ouvre aussi le mot qui suit un sigle (« wms|slot ») ; un sigle ne garde pas la moitié d'un « ss » dont
+  // l'autre ouvrirait ce mot (jamais « wmss|lot ») (L132, revue r5).
   const V = 'aeiouyàâäéèêëîïôöùûüÿæœ';
   const groupe = /^(?:[bcdfgkptv][lr]|[cpst]h|gn)/i;
   const syllabe = (gauche, droite) => {
@@ -121,7 +123,8 @@ export function releverCoupures() {
     const sigle = ![...g].some((x) => V.includes(x));
     if (sigle && g.length < 3) return false;
     if (sigle && g.endsWith('s') && /^[ptkcq]/.test(d)) return false;
-    const ouvre = new RegExp(`^(?:${sigle ? 's[ptkcq][lr]?|' : ''}[bcdfgkptv][lr]|[cpst]h|gn|[^${V}])[${V}]`, 'u');
+    const ouvre = new RegExp(`^(?:${sigle ? 's[ptkcq][lr]?|s[lmnw]|' : ''}[bcdfgkptv][lr]|[cpst]h|gn|[^${V}])[${V}]`, 'u');
+    if (sigle && g.endsWith('ss') && ouvre.test(`s${d}`)) return false;
     if (!ouvre.test(d)) return false;
     return !groupe.test(g.slice(-1) + d[0]);
   };

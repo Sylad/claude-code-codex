@@ -71,7 +71,8 @@ test('R8 — la capture de la Nouveauté L278 est publiée, avec son texte alter
   assert.ok(brut.includes(`src="${src}"`), 'capture absente de la page');
   assert.ok(statSync(join(DIST, src)).size > 0);
   // Le texte alternatif est celui de la Nouveauté L278 (attribut alt, hors du texte sans balises).
-  // L92 : insécable devant « : » (src/lib/ponctuation-haute.mjs), attributs compris.
-  assert.match(brut, /alt="Page Jeux vidéo à 1280 px de large\s: [^"]*Les deux colonnes finissent à la même hauteur/);
+  // L92 : insécable devant « : » (src/lib/ponctuation-haute.mjs), attributs compris : U+00A0 exactement
+  // (L132 : une espace ordinaire ou une fine insécable devant « : » est une régression).
+  assert.match(brut, /alt="Page Jeux vidéo à 1280 px de large\u00a0: [^"]*Les deux colonnes finissent à la même hauteur/);
   assert.match(t, /Capture du 2 décembre 2026/);
 });

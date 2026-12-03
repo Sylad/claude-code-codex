@@ -729,13 +729,16 @@ test('L31 : chaque capture porte le alt écrit de l’entrée (image et aria-lab
   let vérifiées = 0;
   for (const e of DATA.entries) {
     const start = page.indexOf(`id="${e.slug}"`);
-    // L92 : insécables devant « : ; ? ! » (src/lib/ponctuation-haute.mjs), attributs compris : lues comme des espaces.
-    const block = espacesOrdinaires(page.slice(start, page.indexOf('</article>', start)));
+    // L92 : insécables devant « : ; ? ! » (src/lib/ponctuation-haute.mjs), attributs compris. L132 : le bon
+    // insécable est exigé — U+00A0 devant « : », U+202F devant « ; ? ! » —, écrit ici d'après la règle typographique
+    // et non par le module : une espace ordinaire ou le mauvais insécable fait échouer le test.
+    const block = page.slice(start, page.indexOf('</article>', start));
     e.captures.forEach((c, i) => {
       const alt = e.alts?.[i];
       if (!alt) return;
       // L87 : la page lie le jour à son mois (src/lib/jour-mois.mjs), attributs compris.
-      const esc = espacesOrdinaires(lierJourMois(alt)).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+      const attendu = lierJourMois(alt).replace(/[ \u00a0\u202f](?=:)/g, '\u00a0').replace(/[ \u00a0\u202f](?=[;?!])/g, '\u202f');
+      const esc = attendu.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
       const ok = (s) => block.includes(s) || block.includes(s.replace(/&#39;/g, "'"));
       assert.ok(ok(`alt="${esc}"`), `${e.slug} : alt de la capture ${i + 1} non repris`);
       assert.ok(ok(`aria-label="${esc} (agrandir)"`), `${e.slug} : aria-label de la capture ${i + 1} non repris`);

@@ -55,3 +55,50 @@ test('le middleware de la construction applique la transformation à toute page 
   const src = readFileSync(new URL('../src/middleware.ts', import.meta.url), 'utf8');
   assert.match(src, /lierPonctuationHauteHtml\(lierJourMoisHtml\(/);
 });
+
+// ── L132 (revue Codex du 03-12 sur L92) ──────────────────────────────────────────────────────────────────
+
+test('L132 : une URL d\'attribut (href, src, srcset, action) garde son espace avant « : » et sa cible', () => {
+  const html = '<p><a href="/plan : étape/">Plan : étape</a><img src="/captures/Plan : étape.png" alt="Plan : étape">'
+    + '<img srcset="/a : b.png 1x, /a : b@2x.png 2x"><form action="/envoi ?x"></form></p>';
+  const out = lierPonctuationHauteHtml(html);
+  for (const intact of ['href="/plan : étape/"', 'src="/captures/Plan : étape.png"', 'srcset="/a : b.png 1x, /a : b@2x.png 2x"',
+    'action="/envoi ?x"']) {
+    assert.ok(out.includes(intact), `${intact} modifié : ${out}`);
+  }
+  // Le texte et le alt, eux, prennent l'insécable.
+  assert.ok(out.includes(`>Plan${NBSP}: étape</a>`), out);
+  assert.ok(out.includes(`alt="Plan${NBSP}: étape"`), out);
+  // La cible demandée au navigateur est celle de la source (%20, jamais %C2%A0).
+  const src = /src="([^"]+)"/.exec(out)[1];
+  assert.equal(new URL(src, 'https://x.dev').pathname, '/captures/Plan%20:%20%C3%A9tape.png');
+});
+
+test('L132 : la commande copiable d\'EcosystemCatalog (propriété install d\'un îlot) reste telle quelle', () => {
+  const props = '{&quot;entries&quot;:[1,[[0,{&quot;name&quot;:[0,&quot;Claude Code : CLI&quot;],'
+    + '&quot;install&quot;:[0,&quot;npm install -g @anthropic-ai/claude-code ; claude --version&quot;]}]]]}';
+  const out = lierPonctuationHauteHtml(`<astro-island props="${props}"></astro-island>`);
+  assert.ok(out.includes('&quot;npm install -g @anthropic-ai/claude-code ; claude --version&quot;'), out);
+  // Le texte affiché à côté reste lié.
+  assert.ok(out.includes(`Claude Code${NBSP}: CLI`), out);
+  // Le composant copie bien entry.install, la valeur que l'on protège.
+  const vue = readFileSync(new URL('../src/components/site/EcosystemCatalog.vue', import.meta.url), 'utf8');
+  assert.match(vue, /clipboard\.writeText\(entry\.install\)/);
+});
+
+test('L132 : un <code> imbriqué ne ferme pas la partie protégée avant la vraie fin', () => {
+  const html = '<p><code>a <code>b</code> ?? c : d</code> suite : oui</p><pre><code>x</code> ; y ?</pre> fin ?';
+  const out = lierPonctuationHauteHtml(html);
+  assert.ok(out.includes('<code>a <code>b</code> ?? c : d</code>'), out);
+  assert.ok(out.includes('<pre><code>x</code> ; y ?</pre>'), out);
+  // Après la vraie fermeture, le texte est traité.
+  assert.ok(out.includes(`suite${NBSP}: oui`), out);
+  assert.ok(out.includes(`fin${FINE}?`), out);
+});
+
+test('L132 : un commentaire HTML entre le mot et le signe n\'empêche pas la liaison', () => {
+  assert.equal(lierPonctuationHauteHtml('<p>Pourquoi<!-- repère --> ?</p>'), `<p>Pourquoi<!-- repère -->${FINE}?</p>`);
+  assert.equal(lierPonctuationHauteHtml('<p><em>Note</em><!-- x --> : oui</p>'), `<p><em>Note</em><!-- x -->${NBSP}: oui</p>`);
+  // En tête de bloc, le commentaire ne crée pas de mot : l'espace reste ordinaire.
+  for (const t of ['<p><!-- x --> ?</p>', '<td>\n<!-- x -->\n : b</td>']) assert.equal(lierPonctuationHauteHtml(t), t);
+});

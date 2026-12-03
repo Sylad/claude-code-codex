@@ -19,6 +19,15 @@ test('un sigle se détache du mot qui suit, son « s » d\'attaque compris', () 
   }
 });
 
+test('L132 (revue r5) : « wms|slot » est une frontière, « wmss|lot » n\'en est pas une', () => {
+  for (const m of ['wms|slot', 'WMS|Slot', 'jdbc|smart', 'wms|lot', 'wms|lambda']) {
+    assert.equal(frontiereDeSyllabe(sans(m), coupe(m)), true, m);
+  }
+  for (const m of ['wmss|lot', 'WMSS|lot', 'wmss|nap', 'wm|sslot']) {
+    assert.equal(frontiereDeSyllabe(sans(m), coupe(m)), false, m);
+  }
+});
+
 test('les frontières de syllabe déjà tenues ne bougent pas', () => {
   for (const m of ['to|kens', 'model|context', 'context|protocol', 'post|gresql', 'proto|col']) {
     assert.equal(frontiereDeSyllabe(sans(m), coupe(m)), true, m);

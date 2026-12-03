@@ -98,9 +98,11 @@ export function bornesDeNom(texte) {
 // Le sigle ne prend pas au mot anglais qui le suit son « s » d'attaque : « jdbc|store », « html|span »,
 // jamais « jdbcs|tore », « htmls|pan » (revues r4 et r5) : « s » suivi d'une occlusive (p, t, k, c, q) ouvre la
 // syllabe, avec au plus un l ou un r (« stream »). Une règle de syllabation, plus une liste de mots (L92).
+// « s » + l, m, n ou w ouvre aussi une syllabe après un sigle (« wms|slot », « jdbc|smart ») ; un sigle ne finit
+// pas sur la moitié d'un « ss » dont l'autre ouvre la syllabe suivante : jamais « wmss|lot » (L132, revue r5).
 const VOYELLE = /[aeiouyàâäéèêëîïôöùûüÿæœ]/iu;
 const GROUPE = /^(?:[bcdfgkptv][lr]|[cpst]h|gn|qu)$/iu;
-const S_OCCLUSIVE = /^s[ptkcq][lr]?[aeiouyàâäéèêëîïôöùûüÿæœ]/iu;
+const S_ATTAQUE = /^s(?:[ptkcq][lr]?|[lmnw])[aeiouyàâäéèêëîïôöùûüÿæœ]/iu;
 export function frontiereDeSyllabe(mot, p) {
   const a = mot[p - 1];
   const b = mot[p];
@@ -110,7 +112,8 @@ export function frontiereDeSyllabe(mot, p) {
   const gauche = mot.slice(0, p);
   if (!VOYELLE.test(gauche)) {
     if (/s$/iu.test(gauche) && /^[ptkcq]/iu.test(b)) return false;
-    if (S_OCCLUSIVE.test(mot.slice(p))) return true;
+    if (/ss$/iu.test(gauche) && S_ATTAQUE.test(`s${mot.slice(p)}`)) return false;
+    if (S_ATTAQUE.test(mot.slice(p))) return true;
   }
   if (VOYELLE.test(b)) return false;
   // Ce qui ouvre la syllabe de droite : une consonne puis une voyelle, ou un groupe insécable.
