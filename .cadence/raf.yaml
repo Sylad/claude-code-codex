@@ -1429,9 +1429,10 @@ lots:
     finished: 2026-12-03
   - id: L131
     title: "Suites de L130 (relecture Codex r2) : le test des filtres de /videos détecte une coche sans tracé (stroke: none, bbox du path), et la reprise e2e (tests/lib/e2e-dist.mjs) échoue si la feuille de style reste coupée après les 3 essais au lieu de mesurer une page sans CSS"
-    status: todo
+    status: doing
     estimate: 1
     created: 2026-12-03
+    started: 2026-12-03
   - id: L132
     title: "Suite L92 (revue Codex 03-12) : ponctuation-haute.mjs n'altère plus les attributs d'URL (href, src, srcset, action) ni les valeurs copiables des îlots (commandes de EcosystemCatalog), protège un <code> imbriqué jusqu'à sa vraie fermeture et lie le signe au mot à travers un commentaire HTML ; oracle et script de césure refusent wmss|lot et acceptent wms|slot (r5) ; tests alt/aria-label exigent le bon insécable. Latent au 03-12 : 0 cas dans les sources."
     status: todo
