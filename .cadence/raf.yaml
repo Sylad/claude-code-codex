@@ -1415,9 +1415,10 @@ lots:
       - { date: 2026-12-03, text: "Absorbé par L89 (2e passe, revue UX M1) : alias de recherche invisibles par fiche et recherche sans accent livrés dans le lot L89 ; voir L89." }
   - id: L130
     title: "/videos : cocher « Chaîne » élargit la pastille (coche de 14 px + écart de 6 px, VideosCatalog.vue:108-118) et décale « Vidéo » de 20 px à droite — réserver la place de la coche à l'état inactif, test qui mesure TOUS les filtres visibles (revue UX de L91, tmp/lead/ux-L91/filtre-chaine-actif-390.png)"
-    status: todo
+    status: doing
     estimate: 1
     created: 2026-12-03
+    started: 2026-12-03
 acknowledged:
   - { sha: f826a82bbee8f2dca88b22c5626e7c1ed12ab4d0, subject: "chore(L144): skill sync-site-docs retiré, remplacé par docs.articles de cadence (lot « Article <projet> à rafraîchir »)", date: 2026-10-09, reason: "retrait du skill sync-site-docs fait par la vague cadence 2026-10-09-1303 (lot du dépôt cadence, mécanisme docs.articles) ; l'id cité appartient à cadence" }
   - { sha: ce68cfd54f23613f8c1414916140292e1fb5cd2f, subject: "plan: visible: true sur les lots « Revue UX — » (règle raf check de cadence L271)", date: 2026-10-23, reason: "plan seul : pose visible: true sur les revues UX, cite un lot du dépôt cadence" }
