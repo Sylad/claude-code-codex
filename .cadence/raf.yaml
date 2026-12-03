@@ -1012,12 +1012,14 @@ lots:
     finished: 2026-11-23
   - id: L91
     title: "/videos, rédaction (revue UX de L90) : retirer « suivie par Sylvain » des cartes BenBK et Julien Snsn qui disent déjà « Recommandation de Sylvain » (Nielsen 8) ; encadré « suivies par Sylvain … on liste celles qu'on regarde » → « Sylvain liste celles qu'il regarde » (Nielsen 4) ; à 390 px cocher un filtre fait remonter le libellé de 435 px, à vérifier"
-    status: doing
+    status: done
     estimate: 1
     visible: true
     created: 2026-11-23
     started: 2026-12-03
     review: { date: 2026-12-03, verdict: "conforme (Claude Opus ; Codex arrêté par sa limite d'usage) — 2 mineurs : espace insécable avant le tiret sans test (videos.astro:41), test l91 ne mesure que le filtre touché ; rapport tmp/lead/essai-codex/L91-ccc/claude.md", commit: 4f08233c6bf37e7e909bcf1485ca2fbcbe55eda7 }
+    ux: { date: 2026-12-03, verdict: "conforme (verdict du lead) : critères de la fiche tenus — 1 carte = 1 mention de Sylvain, encadré à la 3e personne sans tiret en tête de ligne aux 6 tailles, 0 px de déplacement vertical au filtre, axe 0 violation, contraste 6,58 à 8,55:1. Hors périmètre : « Vidéo » glisse de 20 px quand « Chaîne » est coché (composant antérieur) → lot à part ; « ; » en tête de ligne à 320 px → L92. Rapport tmp/lead/ux-L91/rapport.md" }
+    finished: 2026-12-03
   - id: L92
     title: "L92 Espace insécable avant « : ; ? ! » à la construction : 406 cas en local (516 en prod) où le signe passe seul en tête de ligne après une espace ordinaire, dès 100 % à 390 px (revue UX L88 r4, m-g, tmp/ux-codex-L88-r4.md du dossier parent) ; avec m-d : « Document|ation » coupé sans trait dans l'îlot Vue LearningCatalog de /learning à 320 px 175-200 % et 768 px 200 %"
     status: todo
@@ -1410,6 +1412,11 @@ lots:
     finished: 2026-12-03
     notes:
       - { date: 2026-12-03, text: "Absorbé par L89 (2e passe, revue UX M1) : alias de recherche invisibles par fiche et recherche sans accent livrés dans le lot L89 ; voir L89." }
+  - id: L130
+    title: "/videos : cocher « Chaîne » élargit la pastille (coche de 14 px + écart de 6 px, VideosCatalog.vue:108-118) et décale « Vidéo » de 20 px à droite — réserver la place de la coche à l'état inactif, test qui mesure TOUS les filtres visibles (revue UX de L91, tmp/lead/ux-L91/filtre-chaine-actif-390.png)"
+    status: todo
+    estimate: 1
+    created: 2026-12-03
 acknowledged:
   - { sha: f826a82bbee8f2dca88b22c5626e7c1ed12ab4d0, subject: "chore(L144): skill sync-site-docs retiré, remplacé par docs.articles de cadence (lot « Article <projet> à rafraîchir »)", date: 2026-10-09, reason: "retrait du skill sync-site-docs fait par la vague cadence 2026-10-09-1303 (lot du dépôt cadence, mécanisme docs.articles) ; l'id cité appartient à cadence" }
   - { sha: ce68cfd54f23613f8c1414916140292e1fb5cd2f, subject: "plan: visible: true sur les lots « Revue UX — » (règle raf check de cadence L271)", date: 2026-10-23, reason: "plan seul : pose visible: true sur les revues UX, cite un lot du dépôt cadence" }
