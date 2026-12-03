@@ -1025,6 +1025,7 @@ lots:
     title: "L92 Espace insécable avant « : ; ? ! » à la construction : 406 cas en local (516 en prod) où le signe passe seul en tête de ligne après une espace ordinaire, dès 100 % à 390 px (revue UX L88 r4, m-g, tmp/ux-codex-L88-r4.md du dossier parent) ; avec m-d : « Document|ation » coupé sans trait dans l'îlot Vue LearningCatalog de /learning à 320 px 175-200 % et 768 px 200 %"
     status: done
     estimate: 1
+    delivered: { date: 2026-12-03, sha: 25a889aa27cecb13ed4c7126dca76fbc622f8fd5 }
     created: 2026-11-24
     notes:
       - { date: 2026-11-24, text: "Mineurs de la revue L88 r5 (tmp/revue-codex-L88-r5.md) à reprendre ici : règle « s d'attaque » en liste fermée recopiée dans l'oracle (htmls|pan), règle « fin de sigle » trop large ; l'oracle doit juger sans reprendre la règle du script." }
