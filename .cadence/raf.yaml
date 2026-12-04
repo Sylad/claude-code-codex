@@ -1411,6 +1411,8 @@ lots:
     review: { date: 2026-12-04, verdict: "conforme : correction 0947f91 relue — SuperClaude reject-watchlist (Décision de l'étude), claude-token-efficient skip (browsed), relevés du banc d'UI SDK (push 01-12), ECC (23-11), claude-code-setup (dépôt parent nommé), README verdict/releveBanc, étoiles au format de la page, badge après le h4 dans le DOM, test des liens libellé ↔ ancre ; 67/67 verts", commit: 00050f87e3840f35f216880dd438334f88a521af }
     ux: { date: 2026-12-04, verdict: "conforme : revue UX tmp/lead/ccc-L126-ux.md — axe 0 violation de 320 à 1440 et 844×390, FR/EN, texte 100 et 200 % ; ancres 96/96 ; verdict non porté par la couleur seule ; les deux notes mineures (format des étoiles, badge avant le h4) corrigées en 0947f91" }
     finished: 2026-12-04
+    notes:
+      - { date: 2026-12-04, text: "QA prod 04-12 15 h 20 conforme : 6 pages, 47 cartes, badges, étoiles « n,n k », ancres, 236 liens internes en 200 (tmp/lead/qa-L126/rapport.md)" }
   - id: L127
     title: "Migrer codex en cadence 3.0.0 : cadence migrate (orchestrate: devient porte:), le test de porte lit porte: et ne réclame plus le precheck retiré, plan-path.test.mjs sous migrate.keep"
     status: done
@@ -1476,6 +1478,7 @@ lots:
     created: 2026-12-04
     notes:
       - { date: 2026-12-04, text: "Ajouter (revue L102, 04-12) : le détecteur l18 ne voit pas les inversions « Pouvez-vous », « Savez-vous » (vous lié par trait d'union) — à combler avec un test" }
+      - { date: 2026-12-04, text: "QA L126 : les descriptions de cartes écrivent encore « 26.8k », « 2.3k », « 6.2k » — à couvrir aussi" }
     started: 2026-12-04
   - id: L134
     title: "DateLongue.astro:21 : « novembre » et « décembre » sortent de leur boîte à 320 px, police 32 + texte 200 % + espacements (39 px de défilement sur /learning et /videos, équivalent 400 % ; vu en relecture de L124 par Claude et Codex) — à couper proprement si le coût est faible"
