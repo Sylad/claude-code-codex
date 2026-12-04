@@ -86,7 +86,7 @@ function clearFilters() {
            L82 : « mot-clé » (au lieu de « tag ») est plus long ; la parenthèse peut passer à la ligne après « sujet, »
            pour tenir à 320 px avec le texte à 200 %. -->
       <label for="videos-recherche" class="-mb-2 text-sm text-ink-muted">
-        Rechercher une chaîne ou une vidéo <span class="whitespace-nowrap">(auteur, sujet,</span> <span class="whitespace-nowrap">mot-clé)</span>
+        Rechercher une chaîne ou une vidéo (auteur, sujet, <span class="whitespace-nowrap">mot-clé)</span>
       </label>
       <div class="relative">
         <Search
