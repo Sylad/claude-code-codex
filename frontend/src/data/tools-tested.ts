@@ -155,14 +155,14 @@ export const testedTools: TestedTool[] = [
     author: "SuperClaude-Org",
     category: "framework",
     description:
-      "Méta-framework Claude Code : 30 commandes /sc:*, 20 agents, 7 personas, 8 MCPs. Worst-case d'invasion testé : `superclaude install` injecte dans `~/.claude/commands/` + agents + plugin marketplace + SessionStart hook + pytest auto-discovery. Reject + skillify : nos skills/agents custom couvrent déjà 7/8 des features.",
+      "Méta-framework Claude Code : 30 commandes /sc:*, 20 agents, 7 personas, 8 MCPs. Worst-case d'invasion testé : `superclaude install` injecte dans `~/.claude/commands/` + agents + plugin marketplace + SessionStart hook + pytest auto-discovery. Verdict : reject + watchlist, quelques idées reprises en skills (skillify) : nos skills/agents custom couvrent déjà 7/8 des features.",
     tags: ["claude-code", "framework", "personas", "commands", "invasive"],
     url: "https://github.com/SuperClaude-Org/SuperClaude_Framework",
     stars: 23951,
     lastPush: "2026-09-27",
     license: "MIT",
     status: "tested",
-    caseStudyHref: "/case-studies/superclaude", verdict: "skillify",
+    caseStudyHref: "/case-studies/superclaude", verdict: "reject-watchlist",
   },
   {
     id: "ccusage",
@@ -316,14 +316,14 @@ export const testedTools: TestedTool[] = [
     author: "drona23",
     category: "tool",
     description:
-      "Single-file CLAUDE.md copy-paste avec règles anti-verbosity (no preambule, no em-dash, terse). 6.2k stars mais l'output utile = 7 lignes de règles. À piquer comme inspiration pour CLAUDE.md global perso, pas à installer comme outil. Revue radar 2026-09-18 : dormant, règles déjà reprises — clos.",
+      "Single-file CLAUDE.md copy-paste avec règles anti-verbosity (no preambule, no em-dash, terse). 6.2k stars mais l'output utile = 7 lignes de règles. À piquer comme inspiration pour CLAUDE.md global perso, pas à installer comme outil. Revue radar 2026-09-18 : dormant, règles déjà reprises — clos. Verdict : skip, pas passé au banc, pas adopté en l'état.",
     tags: ["claude-code", "claude-md", "anti-verbosity", "rules"],
     url: "https://github.com/drona23/claude-token-efficient",
     stars: 6199,
     lastPush: "2026-06-16",
     license: "MIT",
     status: "browsed",
-    caseStudyHref: "/case-studies/drona23-token-efficient",
+    caseStudyHref: "/case-studies/drona23-token-efficient", verdict: "skip",
   },
   {
     id: "archify",

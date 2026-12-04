@@ -49,7 +49,7 @@ for (const [url, [statut, verdict]] of Object.entries(PLACE)) {
         assert.ok(c, `carte absente de « ${statut} »`);
         assert.ok(c.includes(verdict), `verdict « ${verdict} » absent de la carte`);
         const t = c.split('<').map((m) => m.slice(m.indexOf('>') + 1)).join(' ').replaceAll('&nbsp;', ' ').split(/\s/).filter(Boolean).join(' ');
-        assert.match(t, /★ [\d.]+k étoiles/, 'étoiles du banc absentes');
+        assert.match(t, /★ \d+(?:,\d)?\s?k étoiles/, 'étoiles du banc absentes');
         assert.ok(t.includes('(relevé le 2 décembre 2026)'), 'étoiles sans la date du banc');
         assert.doesNotMatch(c, /Case study/);
       } else {

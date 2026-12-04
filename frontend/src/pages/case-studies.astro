@@ -7,6 +7,8 @@ import RtkStats from "@/components/site/RtkStats.astro";
 import { testedTools, TOOLS_SURVEYED_AT } from "@/data/tools-tested";
 import { formatDay, frenchDatesIn } from "@/lib/format-date.mjs";
 import { inlineCodeHtml } from "@/lib/inline-code.mjs";
+import { formatEtoiles } from "@/lib/format-etoiles.mjs";
+import { langueDuContenu } from "@/lib/langues.mjs";
 import {
   STATUS_LABELS,
   STATUS_ACCENTS,
@@ -24,16 +26,14 @@ const groupedTools = STATUS_ORDER.map((status) => ({
 
 const totalTools = testedTools.length;
 
-function formatStars(n?: number): string {
-  if (!n) return "";
-  if (n >= 1000) return `${(n / 1000).toFixed(1).replace(/\.0$/, "")}k`;
-  return String(n);
-}
+// L126 — étoiles au format de la langue du texte de la page (français aussi sous /en/, page non traduite),
+// le même que les fiches : « 41,8 k ».
+const langue = langueDuContenu(Astro.url.pathname);
 
 /** L126 — étoiles et dernier push d'une carte : relevé du jour du banc s'il existe, sinon relevé commun ; rien sinon. */
 function releveDe(tool: TestedTool) {
   if (tool.releveBanc) return { ...tool.releveBanc, propre: true };
-  return { stars: tool.stars, lastPush: tool.lastPush, le: TOOLS_SURVEYED_AT, propre: false };
+  return { stars: tool.stars, lastPush: tool.lastPush, le: TOOLS_SURVEYED_AT, propre: false, depot: undefined };
 }
 
 ---
@@ -357,10 +357,22 @@ function releveDe(tool: TestedTool) {
                     <div class="flex flex-col gap-3 h-full">
                       <div class="flex items-start justify-between gap-2">
                         <div class="min-w-0 flex-1">
+                          {/* L126 — ordre de lecture (WCAG 1.3.2) : catégorie, nom, puis verdict ; à l'écran, le badge
+                              reste à droite de la catégorie et le nom passe dessous (order-last, basis-full). */}
                           <div class="flex flex-wrap items-center justify-between gap-x-2 gap-y-1">
                             <p class="font-mono text-[0.625rem] uppercase tracking-wider text-claude">
                               {CATEGORY_LABELS[tool.category]}
                             </p>
+                            <h4 class="order-last basis-full min-w-0 text-base font-medium text-ink truncate">
+                              <a
+                                href={primaryHref}
+                                target={isInternal ? undefined : "_blank"}
+                                rel={isInternal ? undefined : "noopener"}
+                                class="hover:text-claude transition-colors"
+                              >
+                                {tool.name}
+                              </a>
+                            </h4>
                             <p
                               data-verdict={tool.verdict ?? "aucun"}
                               class={`inline-flex items-center gap-1 rounded-full border bg-paper px-2 py-0.5 font-mono text-xs leading-tight ${badge.classes}`}
@@ -370,16 +382,6 @@ function releveDe(tool: TestedTool) {
                               <span>{badge.label}</span>
                             </p>
                           </div>
-                          <h4 class="mt-1 text-base font-medium text-ink truncate">
-                            <a
-                              href={primaryHref}
-                              target={isInternal ? undefined : "_blank"}
-                              rel={isInternal ? undefined : "noopener"}
-                              class="hover:text-claude transition-colors"
-                            >
-                              {tool.name}
-                            </a>
-                          </h4>
                           <p class="mt-0.5 text-xs text-ink-muted">
                             {tool.author}
                             {tool.license && (
@@ -388,8 +390,9 @@ function releveDe(tool: TestedTool) {
                           </p>
                           {(releve.stars || releve.lastPush) && (
                             <p data-releve class="mt-1 font-mono text-xs text-ink-muted">
+                              {releve.depot && <span>dépôt {releve.depot} : </span>}
                               {releve.stars && (
-                                <span>★ {formatStars(releve.stars)}<span class="sr-only"> étoiles</span></span>
+                                <span>★ {formatEtoiles(releve.stars, langue)}<span class="sr-only"> étoiles</span></span>
                               )}
                               {releve.stars && releve.lastPush && " · "}
                               {releve.lastPush && <span>dernier push le {formatDay(releve.lastPush)}</span>}

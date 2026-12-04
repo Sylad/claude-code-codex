@@ -36,7 +36,7 @@ test('L101 — carte unslop dans « Testé » seulement, verdict, licence, sans 
       assert.match(t, /heydamir · CC-BY-4\.0/);
       assert.match(t, /Verdict : skillify/);
       assert.match(t, /Testé 25 novembre 2026/);
-      assert.match(t, /★ 21\.6k étoiles · dernier push le 15 novembre 2026 \(relevé le 25 novembre 2026\)/,
+      assert.match(t, /★ 21,6\sk étoiles · dernier push le 15 novembre 2026 \(relevé le 25 novembre 2026\)/,
         'étoiles et push du jour du test, avec leur date');
       assert.doesNotMatch(t, /Case study/);
     } else {

@@ -166,6 +166,8 @@ Always update **all** of these :
 3. **Tools tested catalog** at `claude-code-codex/frontend/src/data/tools-tested.ts` :
    - Set `status` correctly (`tested`, `to-test`, or `browsed`)
    - If verdict is `reject + watchlist` with significant lessons → set `caseStudyHref: "/case-studies/<tool>"`
+   - Set `verdict` (card badge) : `adopt`, `adopt-conditionnel`, `skillify`, `reject-watchlist`, `reject`, `reject-hard` or `skip` — with a case study, the one its « Décision » block states first (`tests/l126-verdicts.test.mjs` checks it)
+   - Stars and last push measured on bench day (GitHub API) : cite them in the description (« 41,8 k étoiles, dernier push le AAAA-MM-JJ ») and set `releveBanc: { le, stars, lastPush, depot? }` (`depot` = parent repo when the tool has none of its own) ; never `stars`/`lastPush`, which belong to the common survey (`TOOLS_SURVEYED_AT`)
 4. **Case study (only if rich lessons)** at `claude-code-codex/frontend/src/pages/case-studies/<tool>.astro` :
    - Use the existing `case-studies/ruflo.astro` as template
    - Sections : Pourquoi tester / Ce qu'on a testé / Verdict (panneau vert + panneau rouge) / Leçons à reprendre / Watchlist conditions

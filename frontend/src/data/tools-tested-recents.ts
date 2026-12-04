@@ -44,6 +44,8 @@ export const recentTools: TestedTool[] = [
     url: "https://github.com/anthropics/claude-plugins-official/tree/main/plugins/claude-code-setup",
     license: "Apache-2.0",
     status: "tested", verdict: "reject",
+    // Le plugin n'a pas de dépôt à lui : relevé du dépôt qui le contient, nommé sur la carte.
+    releveBanc: { le: "2026-12-02", stars: 49000, lastPush: "2026-12-02", depot: "claude-plugins-official" },
   },
   // ─── 4 outils vercel-labs passés au banc 2026-12-02 (bac à sable, dossier personnel isolé) ─────
   // Étoiles et date de push relevées le jour du banc, citées dans la description (même règle que plus bas).
@@ -66,12 +68,12 @@ export const recentTools: TestedTool[] = [
     author: "vercel-labs",
     category: "framework",
     description:
-      "Bibliothèque de comportements d'interface sans style (clavier, focus, sélection, fenêtres surgissantes, ARIA selon les patrons WAI-ARIA APG, moteur maison sans Radix) : une soixantaine de composants, paquets `@ui-sdk/core` et `@ui-sdk/react`, adaptateurs Vue, Svelte, Solid, Web et Angular. Volet agents : une skill, de la documentation `llms.txt` dans chaque paquet et `@ui-sdk/core/agent` pour rendre une interface pilotable par un agent (WebMCP) ; ce n'est pas un outil de Claude Code, la skill n'a pas été installée. Le premier auteur du dépôt est shadcn (919 commits), mais ce n'est pas shadcn/ui : ni registre ni copie des sources, un paquet npm sans style. Testé 2026-12-02 (v0.1.0-beta.23, le tag `latest` est la bêta ; 8,3 k étoiles, Apache 2.0, dépôt créé le 2026-10-26) dans un projet Vite + React 19.3 + Tailwind 4.3 jetable, dossier personnel isolé ; configuration de Claude Code inchangée ; aucune dépendance à l'exécution, aucun postinstall, aucune télémétrie trouvée dans les sources. Ce qui marche : l'exemple du README passe le typage et le build (130 Ko gzip avec Select et Dialog) ; essai fonctionnel : Select au clavier (combobox, options, flèche puis Entrée), Dialog nommé qui se ferme à Échap et rend le focus au déclencheur, aucune erreur console. Pièges : React 19 au minimum (refus d'installation avec React 18) ; sa feuille `web.css` avec Tailwind 4 colle le Dialog en haut à gauche, même en ordonnant les couches CSS ; API annoncée mouvante tant que c'est une bêta. Verdict : reject + watchlist ; finance-tracker (React 19, Tailwind 4) serait compatible, sans besoin aujourd'hui, ol-companion (React 18) est exclu. À revoir à la 1.0, si la compatibilité avec Tailwind 4 est corrigée, si une app a besoin de composants accessibles complexes (combobox, sélecteur de date, arbre) ou doit être pilotée par un agent.",
+      "Bibliothèque de comportements d'interface sans style (clavier, focus, sélection, fenêtres surgissantes, ARIA selon les patrons WAI-ARIA APG, moteur maison sans Radix) : une soixantaine de composants, paquets `@ui-sdk/core` et `@ui-sdk/react`, adaptateurs Vue, Svelte, Solid, Web et Angular. Volet agents : une skill, de la documentation `llms.txt` dans chaque paquet et `@ui-sdk/core/agent` pour rendre une interface pilotable par un agent (WebMCP) ; ce n'est pas un outil de Claude Code, la skill n'a pas été installée. Le premier auteur du dépôt est shadcn (919 commits), mais ce n'est pas shadcn/ui : ni registre ni copie des sources, un paquet npm sans style. Testé 2026-12-02 (v0.1.0-beta.23, le tag `latest` est la bêta ; 8,3 k étoiles, Apache 2.0, dernier push le 2026-12-01, dépôt créé le 2026-10-26) dans un projet Vite + React 19.3 + Tailwind 4.3 jetable, dossier personnel isolé ; configuration de Claude Code inchangée ; aucune dépendance à l'exécution, aucun postinstall, aucune télémétrie trouvée dans les sources. Ce qui marche : l'exemple du README passe le typage et le build (130 Ko gzip avec Select et Dialog) ; essai fonctionnel : Select au clavier (combobox, options, flèche puis Entrée), Dialog nommé qui se ferme à Échap et rend le focus au déclencheur, aucune erreur console. Pièges : React 19 au minimum (refus d'installation avec React 18) ; sa feuille `web.css` avec Tailwind 4 colle le Dialog en haut à gauche, même en ordonnant les couches CSS ; API annoncée mouvante tant que c'est une bêta. Verdict : reject + watchlist ; finance-tracker (React 19, Tailwind 4) serait compatible, sans besoin aujourd'hui, ol-companion (React 18) est exclu. À revoir à la 1.0, si la compatibilité avec Tailwind 4 est corrigée, si une app a besoin de composants accessibles complexes (combobox, sélecteur de date, arbre) ou doit être pilotée par un agent.",
     tags: ["ui-components", "headless", "accessibility", "react", "wai-aria", "tested"],
     url: "https://github.com/vercel-labs/ui",
     license: "Apache-2.0",
     status: "tested", verdict: "reject-watchlist",
-    releveBanc: { le: "2026-12-02", stars: 8300 },
+    releveBanc: { le: "2026-12-02", stars: 8286, lastPush: "2026-12-01" },
   },
   {
     id: "vercel-agent-desktop",
@@ -121,13 +123,13 @@ export const recentTools: TestedTool[] = [
     author: "affaan-m",
     category: "framework",
     description:
-      "Collection tout-en-un pour Claude Code : agents, skills, commandes, règles, hooks, mémoire et un installeur pour une vingtaine d'outils. Testé 2026-11-23 (v2.2.3, 309 k étoiles, MIT) dans un bac à sable, dossier personnel isolé, après lecture de l'installeur ; vraie configuration de Claude Code vérifiée inchangée avant et après. Compté dans le dépôt : 72 agents, 328 skills, 99 commandes, 122 règles et 28 hooks. Une règle toujours chargée fait lancer les agents par le modèle sans demande (planificateur, relecteur après chaque code écrit, TDD, architecte) et des commandes enchaînent des sous-agents en pipeline, mais aucune mesure ne compare ces agents à une session seule. Coût fixe : environ 21 k tokens par session en profil core (44 k en full), avant tout travail. Le hook GateGuard, actif par défaut, refuse le premier Edit ou Write de chaque fichier et le premier Bash de la session ; leur propre évaluation, bien menée (hypothèses écrites avant, bras placebo), le déclare non confirmé : 52 % contre 38 % de réussite, p = 0,21, pour +37 % de tours et +40 % de dépense. L'installeur ajoute `includeCoAuthoredBy: false` aux réglages, ce qui coupe la ligne Co-Authored-By de tous les commits, et la désinstallation la laisse. Bons points : `--dry-run` véridique, hooks existants préservés, désinstallation presque propre. Verdict : reject + watchlist, à revoir s'il publie une comparaison mesurée entre orchestration d'agents et session seule, si GateGuard est confirmé ou désactivé par défaut, si l'installeur cesse de couper l'attribution des commits, ou si un hook peut se prendre seul.",
+      "Collection tout-en-un pour Claude Code : agents, skills, commandes, règles, hooks, mémoire et un installeur pour une vingtaine d'outils. Testé 2026-11-23 (v2.2.3, 309 k étoiles, MIT, dernier push le jour même) dans un bac à sable, dossier personnel isolé, après lecture de l'installeur ; vraie configuration de Claude Code vérifiée inchangée avant et après. Compté dans le dépôt : 72 agents, 328 skills, 99 commandes, 122 règles et 28 hooks. Une règle toujours chargée fait lancer les agents par le modèle sans demande (planificateur, relecteur après chaque code écrit, TDD, architecte) et des commandes enchaînent des sous-agents en pipeline, mais aucune mesure ne compare ces agents à une session seule. Coût fixe : environ 21 k tokens par session en profil core (44 k en full), avant tout travail. Le hook GateGuard, actif par défaut, refuse le premier Edit ou Write de chaque fichier et le premier Bash de la session ; leur propre évaluation, bien menée (hypothèses écrites avant, bras placebo), le déclare non confirmé : 52 % contre 38 % de réussite, p = 0,21, pour +37 % de tours et +40 % de dépense. L'installeur ajoute `includeCoAuthoredBy: false` aux réglages, ce qui coupe la ligne Co-Authored-By de tous les commits, et la désinstallation la laisse. Bons points : `--dry-run` véridique, hooks existants préservés, désinstallation presque propre. Verdict : reject + watchlist, à revoir s'il publie une comparaison mesurée entre orchestration d'agents et session seule, si GateGuard est confirmé ou désactivé par défaut, si l'installeur cesse de couper l'attribution des commits, ou si un hook peut se prendre seul.",
     tags: ["claude-code", "agents", "skills", "hooks", "orchestration", "tested"],
     url: "https://github.com/affaan-m/ECC",
     license: "MIT",
     status: "tested",
     caseStudyHref: "/case-studies/ecc", verdict: "reject-watchlist",
-    releveBanc: { le: "2026-11-23", stars: 309000 },
+    releveBanc: { le: "2026-11-23", stars: 309000, lastPush: "2026-11-23" },
   },
   // ─── Outil en service sans fiche, relu 2026-12-01 (étude Make Time des « meilleurs skills ») ─────
   // Étoiles et date de push relevées le jour de la relecture, citées dans la description (même règle que plus bas).
@@ -145,8 +147,9 @@ export const recentTools: TestedTool[] = [
     releveBanc: { le: "2026-12-01", stars: 330500, lastPush: "2026-11-28" },
   },
   // ─── 3 outils testés 2026-11-27 (design anti-slop + navigateur pour agents) ─────
-  // Étoiles et date de push relevées le jour du test, donc citées dans la description et non dans
-  // `stars` / `lastPush`, que la page date du relevé commun (TOOLS_SURVEYED_AT).
+  // Étoiles et date de push relevées le jour du test : citées dans la description et reprises dans
+  // `releveBanc` (affiché sur la carte avec son jour), jamais dans `stars` / `lastPush`, réservés au
+  // relevé commun (TOOLS_SURVEYED_AT). Date de push non relevée au banc : ni dans la fiche ni sur la carte.
   {
     id: "impeccable",
     name: "impeccable",

@@ -41,15 +41,37 @@ for (const page of ['case-studies/index.html', 'en/case-studies/index.html']) {
   });
 }
 
-test('L126 — chaque lien de Nouveauté vers une carte d’outil vise une ancre qui existe', () => {
-  const ids = new Set(cartes(lire('case-studies/index.html')).map((c) => `outil-${c.id}`));
+// Le libellé d'un lien vers une carte nomme SON outil : le nom de la fiche, ou son début avant une parenthèse
+// (« skills » pour « skills (npx skills) »).
+const nommeOutil = (libelle, t) => libelle === t.name || t.name.startsWith(`${libelle} (`);
+const LIEN_CARTE = /<a[^>]*href="\/case-studies\/#outil-([^"]+)"[^>]*>([\s\S]*?)<\/a>/g;
+
+test('L126 — chaque lien de Nouveauté vers une carte d’outil mène à la carte de l’outil qu’il nomme', () => {
+  const ids = new Set(cartes(lire('case-studies/index.html')).map((c) => c.id));
   const json = JSON.parse(readFileSync(new URL('../public/nouveautes-data/nouveautes.json', import.meta.url), 'utf8'));
-  const liens = json.entries.flatMap((e) => [...e.html.matchAll(/href="\/case-studies\/#(outil-[^"]+)"/g)].map((m) => m[1]));
-  assert.ok(liens.length >= 8);
-  for (const l of liens) assert.ok(ids.has(l), `#${l} : aucune carte`);
-  for (const p of ['nouveautes/index.html', 'en/nouveautes/index.html']) {
-    for (const [, l] of lire(p).matchAll(/href="\/case-studies\/#(outil-[^"]+)"/g)) assert.ok(ids.has(l), `${p} : #${l}`);
+  const sources = [
+    ...json.entries.map((e) => [e.slug, e.html]),
+    ...['nouveautes/index.html', 'en/nouveautes/index.html'].map((p) => [p, lire(p)]),
+  ];
+  let n = 0;
+  for (const [ou, html] of sources) {
+    for (const [, id, corps] of html.matchAll(LIEN_CARTE)) {
+      n += 1;
+      assert.ok(ids.has(id), `${ou} : #outil-${id}, aucune carte`);
+      const t = testedTools.find((x) => x.id === id);
+      const libelle = texte(corps);
+      assert.ok(nommeOutil(libelle, t), `${ou} : « ${libelle} » mène à la carte de ${t.name} (#outil-${id})`);
+    }
   }
+  assert.ok(n >= 8, `${n} liens vers une carte`);
+});
+
+test('L126 — le contrôle libellé ↔ ancre rougit sur un lien qui mène à la carte d’un autre outil', () => {
+  const t = (id) => testedTools.find((x) => x.id === id);
+  assert.ok(nommeOutil('skills', t('vercel-skills')));
+  assert.ok(nommeOutil('harness', t('revfactory-harness')));
+  assert.ok(!nommeOutil('UI SDK', t('vercel-skills')));
+  assert.ok(!nommeOutil('Ponytail', t('elephant-goldfish-model')));
 });
 
 for (const [slug, outils] of Object.entries(CITES)) {
@@ -67,6 +89,8 @@ test('L126 — chaque carte porte un seul badge de verdict, celui de la fiche, a
     const t = testedTools.find((x) => x.id === id);
     const badges = [...html.matchAll(/<p[^>]*data-verdict="([^"]+)"[^>]*>([\s\S]*?)<\/p>/g)];
     assert.equal(badges.length, 1, `${id} : ${badges.length} badges`);
+    // Ordre de lecture (WCAG 1.3.2) : le nom de l'outil, puis son verdict.
+    assert.ok(html.indexOf('<h4') >= 0 && html.indexOf('<h4') < html.indexOf('data-verdict'), `${id} : badge lu avant le nom`);
     const [, v, corps] = badges[0];
     const b = VERDICT_BADGES[t.verdict ?? 'aucun'];
     assert.equal(v, t.verdict ?? 'aucun', id);
@@ -89,7 +113,10 @@ test('L126 — ★ et dernier push sur chaque carte quand la donnée existe, rie
     }
     assert.ok(ligne, `${id} : ★ et push absents`);
     const s = texte(ligne);
-    if (r.stars) assert.match(s, /^★ [\d.]+k? étoiles/, `${id} : ${s}`);
+    // Étoiles au format du texte de la page (français, aussi sous /en/ : page non traduite) : « ★ 41,8 k étoiles ».
+    const depot = t.releveBanc?.depot ? `dépôt ${t.releveBanc.depot} : ` : '';
+    if (r.stars) assert.match(s, new RegExp(`^${depot}★ \\d+(?:,\\d)?(?: k)? étoiles`), `${id} : ${s}`);
+    assert.doesNotMatch(s, /\d\.\dk/, `${id} : étoiles au format anglais`);
     if (r.lastPush) assert.match(s, /dernier push le \d{1,2}(?:er)? \S+ \d{4}/, `${id} : ${s}`);
     if (t.releveBanc) assert.match(s, /\(relevé le \d{1,2}(?:er)? \S+ \d{4}\)$/, `${id} : relevé du banc non daté`);
     else assert.doesNotMatch(s, /relevé le/, id);

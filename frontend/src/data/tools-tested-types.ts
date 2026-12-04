@@ -25,6 +25,11 @@ export interface ReleveBanc {
   le: string;
   stars: number;
   lastPush?: string;
+  /**
+   * Outil livré dans un dépôt qui en contient d'autres (plugin d'une place de marché) : nom de ce dépôt,
+   * dont `stars`/`lastPush` sont le relevé. La carte le nomme, pour ne pas prêter ses étoiles à l'outil.
+   */
+  depot?: string;
 }
 
 export interface TestedTool {
