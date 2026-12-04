@@ -239,3 +239,13 @@
   `/case-studies/` : passé au banc avec un protocole, étude de cas seulement quand le test a appris du durable (unslop,
   impeccable, hallmark n'en ont pas). Tests : verdict en tête, formulation juste exigée et l'ancienne refusée, une seule
   carte unslop dans « Testé », définition de « Testé » (`l101-unslop.e2e.test.mjs`).
+
+- L133, 3e passe (04-12, revue Codex) — typographie des fiches Tools tested (`tests/l133-insecables-fiches.test.mjs`,
+  détecteur `ecartsInsecables`) : le code est découpé comme au rendu (`splitCode` de `src/lib/inline-code.mjs`, une
+  apostrophe « We`re » reste de la prose) et ne doit contenir aucune insécable ; les URL en clair sont masquées et ne
+  doivent pas en contenir. Refusés : unité collée (« 95% », « 5h », « 0.22s »), point décimal quel que soit le suffixe
+  (sauf version : v3.1.1, 3.7-alpha, FSL-1.1, ou après Apache/CC BY/Opus/Sonnet/React/Zig… ; « à la 1.0 » s'écrit
+  « à la v1.0 »), « $ » devant le nombre (« 0,10 $ environ »), milliers sans séparateur dès 4 chiffres (libres : années
+  1900-2099, ports, RTX 5090) ou séparés par U+202F, signe collé au mot qui suit (« Noté:« », « vraiment!) »), espace
+  sécable avant l'insécable. Études drona23 et claude-mem : « 6,1 k étoiles », « 106 k étoiles » (les « 6.1k★ »/
+  « 106k★ » du reste de ces pages, et les pages code-review-graph, token-savior, token-optimizers-2026, hors lot).

@@ -11,7 +11,7 @@ export const testedTools: TestedTool[] = [
     author: "rtk-ai",
     category: "tool",
     description:
-      "CLI proxy Rust qui filtre et résume les sorties de commandes (git, ls, gh, find…) avant qu'elles atteignent le contexte LLM. Économie 60-90% de tokens sur les opérations dev quotidiennes. Adopté en config globale.",
+      "CLI proxy Rust qui filtre et résume les sorties de commandes (git, ls, gh, find…) avant qu'elles atteignent le contexte LLM. Économie 60 à 90\u00a0% de tokens sur les opérations dev quotidiennes. Adopté en config globale.",
     tags: ["claude-code", "tokens", "proxy", "rust", "essential"],
     url: "https://github.com/rtk-ai/rtk",
     stars: 87450,
@@ -98,7 +98,7 @@ export const testedTools: TestedTool[] = [
     author: "jarrodwatts",
     category: "plugin",
     description:
-      "Plugin qui overlay un HUD sur Claude Code\u00a0: jauge de contexte live, quotas 5h/hebdo, tools actifs, sub-agents en cours, progression todos — de la visibilité dans la black box. Testé 2026-09-18 (v0.8.0, 28\u00a0k étoiles)\u00a0: ADOPT. Install par CLI `claude plugin marketplace add` + `install` = diff `settings.json` limité à `enabledPlugins` + marketplace, 0 hook, 0 daemon, 0 port\u202f; rendu 60\u00a0ms / 58\u00a0Mo RSS via l'API `statusLine` native\u202f; stdin vide ou JSON invalide gérés\u202f; lit correctement le transcript réel (tools ×N). Deux caveats\u00a0: (1) `/claude-hud:setup` est un prompt dont l'étape «\u00a0ghost install\u00a0» propose un reset de `installed_plugins.json` qui EFFACE TOUS les plugins — refuser, écrire la clé `statusLine` à la main\u202f; (2) la jauge hebdo n'apparaît qu'au-delà de `display.sevenDayThreshold` (80) — mettre 0 pour la voir en permanence. Terminal/tmux uniquement, pas dans le panneau VS Code.",
+      "Plugin qui overlay un HUD sur Claude Code\u00a0: jauge de contexte live, quotas 5\u00a0h et hebdo, tools actifs, sub-agents en cours, progression todos — de la visibilité dans la black box. Testé 2026-09-18 (v0.8.0, 28\u00a0k étoiles)\u00a0: ADOPT. Install par CLI `claude plugin marketplace add` + `install` = diff `settings.json` limité à `enabledPlugins` + marketplace, 0 hook, 0 daemon, 0 port\u202f; rendu 60\u00a0ms / 58\u00a0Mo RSS via l'API `statusLine` native\u202f; stdin vide ou JSON invalide gérés\u202f; lit correctement le transcript réel (tools ×N). Deux caveats\u00a0: (1) `/claude-hud:setup` est un prompt dont l'étape «\u00a0ghost install\u00a0» propose un reset de `installed_plugins.json` qui EFFACE TOUS les plugins — refuser, écrire la clé `statusLine` à la main\u202f; (2) la jauge hebdo n'apparaît qu'au-delà de `display.sevenDayThreshold` (80) — mettre 0 pour la voir en permanence. Terminal/tmux uniquement, pas dans le panneau VS Code.",
     tags: ["claude-code", "plugin", "hud", "observability", "tested"],
     url: "https://github.com/jarrodwatts/claude-hud",
     stars: 29283,
@@ -126,7 +126,7 @@ export const testedTools: TestedTool[] = [
     author: "NousResearch",
     category: "tool",
     description:
-      "Agent self-improving + messaging gateway (Telegram/Discord/Slack/WhatsApp/Signal/email) + cron natural-language + hub 85\u00a0000 skills (100 official) + MCP first-class. Testé 2026-06-18 puis pilotage live réussi\u00a0: DM Telegram → Anthropic Sonnet 4.6 → skill discovery → `bash scripts/smoke.sh` sur Big-Blue → résumé sur Telegram, le tout en 59\u00a0s pour ~$0.10 (cache 99\u00a0%). ADOPT-CONDITIONAL. Sandbox 100\u00a0% contenu via `--hermes-home`/`--dir`/`--skip-setup`. uninstall.py 39\u00a0KB. 16 providers, zéro vendor lock. Différenciateur clé vs Claude Code Remote\u00a0: tourne sur ta propre infra, accès kubectl/git/ssh full. Skill compat agentskills.io partielle (frontmatter à convertir). Footprint 1.8\u00a0GB.",
+      "Agent self-improving + messaging gateway (Telegram/Discord/Slack/WhatsApp/Signal/email) + cron natural-language + hub 85\u00a0000 skills (100 official) + MCP first-class. Testé 2026-06-18 puis pilotage live réussi\u00a0: DM Telegram → Anthropic Sonnet 4.6 → skill discovery → `bash scripts/smoke.sh` sur Big-Blue → résumé sur Telegram, le tout en 59\u00a0s pour 0,10\u00a0$ environ (cache 99\u00a0%). ADOPT-CONDITIONAL. Sandbox 100\u00a0% contenu via `--hermes-home`/`--dir`/`--skip-setup`. uninstall.py 39\u00a0KB. 16 providers, zéro vendor lock. Différenciateur clé vs Claude Code Remote\u00a0: tourne sur ta propre infra, accès kubectl/git/ssh full. Skill compat agentskills.io partielle (frontmatter à convertir). Footprint 1,8\u00a0Go.",
     tags: ["agent", "messaging-gateway", "telegram", "discord", "self-hosted", "skills", "mcp", "tested"],
     url: "https://github.com/NousResearch/hermes-agent",
     stars: 265282,
@@ -229,7 +229,7 @@ export const testedTools: TestedTool[] = [
     author: "tirth8205",
     category: "mcp",
     description:
-      "MCP server Python + Tree-sitter AST + blast-radius graph SQLite. Testé 2026-05-20 sur maritime-atlas via venv isolé\u00a0: build 4.7s pour 127 files / 929 nodes / 7939 edges / 94 flows. detect-changes sur commit cascade WMS = 11 fns modifiées + 11 test gaps + risk 0.65, output ultra-utile vs re-lire 6000 lignes. Adopt-conditional\u00a0: venv-only, éviter `install --platform claude-code` (modifie config sans dry-run). Pour sprint 0 rebrand maritime→aetherwx, parfait compagnon detect-changes pre-commit.",
+      "MCP server Python + Tree-sitter AST + blast-radius graph SQLite. Testé 2026-05-20 sur maritime-atlas via venv isolé\u00a0: build 4,7\u00a0s pour 127 files / 929 nodes / 7\u00a0939 edges / 94 flows. detect-changes sur commit cascade WMS = 11 fns modifiées + 11 test gaps + risk 0,65, output ultra-utile vs re-lire 6\u00a0000 lignes. Adopt-conditional\u00a0: venv-only, éviter `install --platform claude-code` (modifie config sans dry-run). Pour sprint 0 rebrand maritime→aetherwx, parfait compagnon detect-changes pre-commit.",
     tags: ["claude-code", "mcp", "code-review", "tree-sitter", "ast", "tokens", "tested"],
     url: "https://github.com/tirth8205/code-review-graph",
     stars: 32898,
@@ -259,7 +259,7 @@ export const testedTools: TestedTool[] = [
     author: "ooples",
     category: "mcp",
     description:
-      "MCP server TypeScript cache + compression tool outputs (claim 95% reduction). Jeune projet, promesses floues. Double-up direct avec RTK qui couvre déjà la compaction Bash côté Rust. À surveiller mais pas prioritaire. Revue radar 2026-09-18\u00a0: skip — même levier (compression des sorties) que RTK, dont le benchmark JetBrains a montré qu'il ne réduit pas la facture\u202f; le levier réel est la taille du contexte relu.",
+      "MCP server TypeScript cache + compression tool outputs (claim 95\u00a0% reduction). Jeune projet, promesses floues. Double-up direct avec RTK qui couvre déjà la compaction Bash côté Rust. À surveiller mais pas prioritaire. Revue radar 2026-09-18\u00a0: skip — même levier (compression des sorties) que RTK, dont le benchmark JetBrains a montré qu'il ne réduit pas la facture\u202f; le levier réel est la taille du contexte relu.",
     tags: ["claude-code", "mcp", "tokens", "compression"],
     url: "https://github.com/ooples/token-optimizer-mcp",
     stars: 591,
@@ -287,7 +287,7 @@ export const testedTools: TestedTool[] = [
     author: "Mibayy",
     category: "mcp",
     description:
-      "MCP server Python tree-sitter + bash compaction + persistent memory. Bench 97.9% tsbench à -80% tokens sur Opus 4.7. Testé 2026-05-20 en venv\u00a0: 0 pollution ~/.claude/, index maritime-atlas 196 files / 31363 lignes en 0.22s, `ts init --dry-run` truthful, `ts structure` / `ts git-status` / `ts find-dead-code` clean. Verdict adopt-conditional venv-only (`ts init` à faire manuellement avec dry-run préalable + profile `optimized`). Complémentaire à RTK (nav structurelle ≠ filtrage bash) et à code-review-graph (MCP vs blast-radius graph).",
+      "MCP server Python tree-sitter + bash compaction + persistent memory. Bench 97,9\u00a0% tsbench à -80\u00a0% tokens sur Opus 4.7. Testé 2026-05-20 en venv\u00a0: 0 pollution ~/.claude/, index maritime-atlas 196 files / 31\u00a0363 lignes en 0,22\u00a0s, `ts init --dry-run` truthful, `ts structure` / `ts git-status` / `ts find-dead-code` clean. Verdict adopt-conditional venv-only (`ts init` à faire manuellement avec dry-run préalable + profile `optimized`). Complémentaire à RTK (nav structurelle ≠ filtrage bash) et à code-review-graph (MCP vs blast-radius graph).",
     tags: ["claude-code", "mcp", "tokens", "memory", "navigation", "compaction", "tested"],
     url: "https://github.com/Mibayy/token-savior",
     stars: 1228,
