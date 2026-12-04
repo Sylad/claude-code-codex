@@ -176,7 +176,7 @@ export const FR = {
     eyebrow: "Le problème de la V1",
     essaiTitre: "Un essai perdu, le 7 novembre",
     essai: html`La V1 donnait des lots revus, testés et livrés, mais à un prix que ses
-        propres relevés montraient. Le 7 novembre 2026, la 1.62, dernière version
+        propres relevés montraient. Le 7 novembre 2026, la v1.62, dernière version
         de la V1, a refait 8 vraies demandes déjà livrées, contre Claude Code seul,
         depuis le même commit. Elle a perdu sur le temps et sur les jetons ; ce qu'en
         ont dit le juge à l'aveugle et les tests cachés est sur la page

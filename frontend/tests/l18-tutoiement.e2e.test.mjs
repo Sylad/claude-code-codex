@@ -20,13 +20,22 @@ import { DIST } from './lib/e2e-dist.mjs';
 const VOUS = /(?<![\p{L}\d'’-])(vous|votre|vos|vôtres?)(?![\p{L}\d-])/giu;
 // Verbe à la 2e personne du pluriel : minuscules, éventuellement une capitale en tête (« Utilisez »).
 // L102 : aussi après une élision (« N'hésitez ») et devant un pronom lié par un trait d'union (« Allez-y »,
-// « Notez-le ») ; « rendez-vous » (le nom) reste hors compte.
+// « Notez-le ») ; le nom « rendez-vous » reste hors compte quand un déterminant le précède (voir plus bas).
 const EZ = /(?<![\p{L}\d-])(\p{Lu}?\p{Ll}+i?ez)(?:-(\p{Ll}+))?(?![\p{L}\d])/gu;
 // Pronoms qui suivent un impératif par un trait d'union ; tout autre mot lié n'est pas un verbe.
 // L133 : « vous » aussi, pour l'inversion (« Pouvez-vous », « Savez-vous ») et l'impératif pronominal
-// (« Asseyez-vous ») ; seul le nom « rendez-vous » reste hors compte.
+// (« Asseyez-vous »).
 const PRONOMS_LIES = new Set(['y', 'en', 'le', 'la', 'les', 'lui', 'leur', 'moi', 'nous', 'vous']);
-const NOMS_EN_VOUS = new Set(['rendez']);
+// L133, 4e passe : « rendez-vous » n'est plus exempté d'office. « Rendez-vous sur la page. » est un impératif qui
+// vouvoie ; seul le NOM reste hors compte, et il se reconnaît au déterminant (ou à l'adjectif, à la préposition) qui
+// le précède : « un rendez-vous », « les rendez-vous », « prise de rendez-vous », « sur rendez-vous ». Sans lui —
+// en tête de phrase (« Rendez-vous pris. ») comme ailleurs — la forme est comptée : écrire « Le rendez-vous est pris. ».
+const AVANT_NOM_RENDEZ_VOUS = new Set(['un', 'le', 'les', 'des', 'du', 'de', 'ce', 'ces', 'cet', 'mon', 'ton', 'son', 'mes', 'tes', 'ses',
+  'notre', 'nos', 'leur', 'leurs', 'au', 'aux', 'quel', 'quels', 'chaque', 'aucun', 'premier', 'prochain', 'dernier', 'nouveau',
+  'nouveaux', 'autre', 'autres', 'seul', 'sur', 'sans', 'par', 'deux', 'trois']);
+const MOT_AVANT = /(?<![\p{L}\d'’-])(\p{L}+)[ \u00a0]$/u;
+const estNomRendezVous = (texte, m) => m[1].toLowerCase() === 'rendez' && m[2] === 'vous'
+  && AVANT_NOM_RENDEZ_VOUS.has(MOT_AVANT.exec(texte.slice(Math.max(0, m.index - 12), m.index))?.[1].toLowerCase());
 // L133 : les trois verbes dont la 2e personne du pluriel ne finit pas en -ez, en inversion (« Êtes-vous »).
 const INVERSION_IRREGULIERE = /(?<![\p{L}\d-])(êtes|faites|dites)-vous(?![\p{L}\d])/giu;
 // Mots en -ez qui ne sont pas des verbes conjugués.
@@ -87,8 +96,7 @@ export function texteAdresse(html) {
 
 export function vouvoiements(texte) {
   const ez = [...texte.matchAll(EZ)]
-    .filter(([, verbe, lie]) => !PAS_VERBES.has(verbe.toLowerCase()) && (!lie || PRONOMS_LIES.has(lie))
-      && !(lie === 'vous' && NOMS_EN_VOUS.has(verbe.toLowerCase())))
+    .filter((m) => !PAS_VERBES.has(m[1].toLowerCase()) && (!m[2] || PRONOMS_LIES.has(m[2])) && !estNomRendezVous(texte, m))
     .map(([, verbe]) => verbe);
   const irreguliers = [...texte.matchAll(INVERSION_IRREGULIERE)].map(([, verbe]) => verbe);
   return [...(texte.match(VOUS) ?? []), ...ez, ...irreguliers];
@@ -109,7 +117,7 @@ test('L102 — le détecteur voit l\'élision, l\'impératif lié à un pronom e
   assert.deepEqual(vouvoiements(texteAdresse('<p>N&#39;hésitez pas.</p>')), ['hésitez']);
   // Un libellé d'interface du site cité entre guillemets reste le site qui parle.
   assert.deepEqual(vouvoiements(texteAdresse('<p>Clique sur « Envoyez votre avis ».</p>')), ['votre', 'Envoyez']);
-  // Faux amis : le nom « rendez-vous », « chez-soi », « rez-de-chaussée ».
+  // Faux amis : le nom « rendez-vous » après son déterminant, « chez-soi », « rez-de-chaussée ».
   assert.deepEqual(vouvoiements(texteAdresse('<p>Un rendez-vous chez-soi au rez-de-chaussée.</p>')), []);
 });
 
@@ -119,8 +127,19 @@ test('L133 — le détecteur voit l\'inversion du sujet « vous » lié par un t
   assert.deepEqual(vouvoiements(texteAdresse('<p>Asseyez-vous. Allez-vous-en.</p>')), ['Asseyez', 'Allez']);
   assert.deepEqual(vouvoiements(texteAdresse('<p>Êtes-vous prêt ? Que faites-vous ? Dites-vous bien ceci.</p>')),
     ['Êtes', 'faites', 'Dites']);
-  // Faux ami : le nom « rendez-vous », aussi en tête de phrase.
-  assert.deepEqual(vouvoiements(texteAdresse('<p>Rendez-vous pris, un rendez-vous, les rendez-vous.</p>')), []);
+});
+
+test('L133 — « rendez-vous » : le nom passe après son déterminant, l\'impératif est compté', () => {
+  // L'impératif vouvoie, en tête de phrase comme au milieu.
+  assert.deepEqual(vouvoiements(texteAdresse('<p>Rendez-vous sur la page.</p>')), ['Rendez']);
+  assert.deepEqual(vouvoiements(texteAdresse('<p>Puis rendez-vous sur la page, et rendez-vous compte.</p>')), ['rendez', 'rendez']);
+  // Sans déterminant, rien ne distingue le nom de l'impératif : compté (l'ancienne exemption passait « Rendez-vous pris »).
+  assert.deepEqual(vouvoiements(texteAdresse('<p>Rendez-vous pris.</p>')), ['Rendez']);
+  // Le nom, précédé de son déterminant, d'un adjectif ou d'une préposition.
+  assert.deepEqual(vouvoiements(texteAdresse('<p>Le rendez-vous est pris, un rendez-vous, les rendez-vous, le prochain rendez-vous, une prise de rendez-vous, sur rendez-vous, Un rendez-vous.</p>')), []);
+  assert.deepEqual(vouvoiements(texteAdresse('<p>Les&nbsp;rendez-vous, puis rendez-vous là-bas.</p>')), ['rendez']);
+  // Le déterminant ne couvre que « rendez-vous » : un autre verbe lié à « vous » reste compté.
+  assert.deepEqual(vouvoiements(texteAdresse('<p>Un asseyez-vous, le rendez-le.</p>')), ['asseyez', 'rendez']);
 });
 
 test('L102 — /learning : seuls les titres des articles sont des textes de tiers, les résumés du batch sont contrôlés', () => {

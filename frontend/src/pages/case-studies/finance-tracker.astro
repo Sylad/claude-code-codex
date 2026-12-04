@@ -14,7 +14,7 @@ import CaseStudySection from "@/components/site/CaseStudySection.astro";
   <PageHero
     eyebrow="Case study · finance-tracker"
     title="Analyse de relevés bancaires PDF en two-phase tool_use"
-    intro="Une app perso qui ingère des relevés PDF, les fait catégoriser par Claude, calcule un score de santé financière, et propose une démo publique verrouillée pour montrer sans rien fuiter. Stack : React 18 + NestJS 11 + Anthropic SDK, code 100% écrit avec Claude Code."
+    intro="Une app perso qui ingère des relevés PDF, les fait catégoriser par Claude, calcule un score de santé financière, et propose une démo publique verrouillée pour montrer sans rien fuiter. Stack : React 18 + NestJS 11 + Anthropic SDK, code 100 % écrit avec Claude Code."
   />
 
   <section class="mx-auto max-w-3xl px-borne-5 sm:px-8 py-12 space-y-12">
@@ -34,7 +34,7 @@ import CaseStudySection from "@/components/site/CaseStudySection.astro";
       <figure class="my-6">
         <img src="/case-studies/finance-tracker/02-health.png" alt="Santé financière — 4 indicateurs à seuils + conseils IA locale" class="rounded-lg border border-white/10" loading="lazy" />
         <figcaption class="text-xs text-ink-muted mt-2 font-mono">
-          Santé financière — reste à vivre, charge de dette, dépendance aux tirages, trajectoire d'encours 6 mois. Verdicts calculés en code (seuils configurables) ; les conseils rédigés, eux, viennent d'un LLM 100% local (Ollama).
+          Santé financière — reste à vivre, charge de dette, dépendance aux tirages, trajectoire d'encours 6 mois. Verdicts calculés en code (seuils configurables) ; les conseils rédigés, eux, viennent d'un LLM 100 % local (Ollama).
         </figcaption>
       </figure>
       <figure class="my-6">
@@ -128,7 +128,7 @@ import CaseStudySection from "@/components/site/CaseStudySection.astro";
         <li class="flex gap-3">
           <span class="mt-2 inline-block w-1 h-1 rounded-full bg-claude shrink-0"></span>
           <span><strong>Backend</strong> : NestJS 11 + Anthropic SDK 0.91 +
-          Multer pour l'upload + Zod pour la validation. Stockage 100% JSON
+          Multer pour l'upload + Zod pour la validation. Stockage 100 % JSON
           local — pas de DB. Un fichier par mois sous
           <code>data/finance/statements/&lt;YYYY-MM&gt;.json</code>, archivage
           automatique en sous-dossier <code>archive/&lt;YYYY&gt;/</code> pour
@@ -230,7 +230,7 @@ import CaseStudySection from "@/components/site/CaseStudySection.astro";
           Deux fonctions, <code>monthLabel</code> et <code>monthAxisLabel</code>, portent ces deux
           formes, et un test vérifie qu'aucun écran de la page n'en écrit une troisième. Les montants
           de l'infobulle sont en euros entiers, comme la courbe, et l'axe affiche « 6 000 € » au lieu
-          de « 6k ».</span>
+          de <span data-texte-tiers>« 6k »</span>.</span>
         </li>
       </ul>
       <p>
@@ -310,7 +310,7 @@ import CaseStudySection from "@/components/site/CaseStudySection.astro";
           <span><strong>Heuristiques de split sub-credits</strong> — sur un
           créancier qui porte plusieurs prêts simultanés, on ne peut pas se
           contenter du nom. Le code cluster les débits par
-          <em>montant ±5%</em> (absorbe les variations d'intérêts), ne garde
+          <em>montant ±5 %</em> (absorbe les variations d'intérêts), ne garde
           que les références à <em>≥ 8 chiffres</em> qui reviennent ≥ 2 fois,
           et ne retient un cluster que s'il couvre <em>≥ 3 mois distincts</em>
           avec ≤ 1 occurrence par mois. Sans ces filtres, le bruit cartes
@@ -338,7 +338,7 @@ import CaseStudySection from "@/components/site/CaseStudySection.astro";
       </ul>
     </CaseStudySection>
 
-    <CaseStudySection eyebrow="Depuis août 2026 · santé financière & IA 100% locale">
+    <CaseStudySection eyebrow="Depuis août 2026 · santé financière & IA 100 % locale">
       <p>
         Trois mois de vie réelle plus tard, l'app a changé de nature : d'un
         <em>visualiseur</em> de relevés, elle est devenue un <em>outil de

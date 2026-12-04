@@ -41,7 +41,7 @@ const lessons = [
   <PageHero
     eyebrow="Test bench"
     title="ccproxy (starbased-co)"
-    intro="Proxy programmable LiteLLM-based qui intercepte les requêtes Claude Code et les route vers d'autres providers (Gemini 2M context, Perplexity WebSearch). v1.2.0 stable, 400★, AGPL-3.0-or-later."
+    intro="Proxy programmable LiteLLM-based qui intercepte les requêtes Claude Code et les route vers d'autres providers (Gemini 2 M context, Perplexity WebSearch). v1.2.0 stable, 400 étoiles, AGPL-3.0-or-later."
   />
 
   <section class="mx-auto max-w-3xl px-borne-5 sm:px-8 py-12">
@@ -53,7 +53,7 @@ const lessons = [
           L'idée est intelligente : garder le harness Claude Code intact, mais
           rerouter certaines requêtes vers d'autres LLMs sur des règles
           (token count, tool used, model name, thinking mode). Pour notre
-          stack, ça ouvrirait la porte à Gemini 2M tokens sur les gros
+          stack, ça ouvrirait la porte à Gemini 2 M tokens sur les gros
           codebases ou Perplexity sur les <code class="font-mono text-claude-soft text-[0.9em] px-1 py-0.5 rounded bg-white/5">WebSearch</code>.
           Architecture solide en façade — d'où le test.
         </p>
@@ -106,7 +106,7 @@ const lessons = [
               <li>• PAS un plugin Claude Code (pas de marketplace pollution)</li>
               <li>• Architecture hook pipeline + rule evaluator solide</li>
               <li>• OAuth forwarding depuis <code class="font-mono text-positive text-[0.9em]">~/.claude/.credentials.json</code></li>
-              <li>• v1.2.0 stable, 400★, push aujourd'hui — actif</li>
+              <li>• v1.2.0 stable, 400 étoiles, push aujourd'hui — actif</li>
             </ul>
           </div>
           <div class="rounded-xl border border-rose-500/20 bg-rose-500/5 p-borne-5">
@@ -162,7 +162,7 @@ const lessons = [
           Conditions de re-évaluation pour une future adoption :
         </p>
         <ul class="list-none space-y-1.5 text-sm text-ink-muted">
-          <li>✓ Cas d'usage concret apparaît : router vers Gemini 2M sur gros codebases OU vers Perplexity sur <code class="font-mono text-claude-soft text-[0.9em] px-1 py-0.5 rounded bg-white/5">WebSearch</code></li>
+          <li>✓ Cas d'usage concret apparaît : router vers Gemini 2 M sur gros codebases OU vers Perplexity sur <code class="font-mono text-claude-soft text-[0.9em] px-1 py-0.5 rounded bg-white/5">WebSearch</code></li>
           <li>✓ Budget API keys multi-providers débloqué</li>
           <li>✓ Commande <code class="font-mono text-claude-soft text-[0.9em] px-1 py-0.5 rounded bg-white/5">ccproxy uninstall</code> documentée</li>
           <li>✓ Flag <code class="font-mono text-claude-soft text-[0.9em] px-1 py-0.5 rounded bg-white/5">--dry-run</code> sur <code class="font-mono text-claude-soft text-[0.9em] px-1 py-0.5 rounded bg-white/5">ccproxy install</code></li>

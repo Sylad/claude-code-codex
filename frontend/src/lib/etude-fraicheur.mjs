@@ -61,6 +61,14 @@ export function legendeCapture({ date, description, carte2d, nature, langue = 'f
   return `${TETE[langue][nature]} ${quand}${mention} — ${description.trim()}`;
 }
 
+/** Entier écrit à la française : milliers groupés par une espace insécable (« 16 692 », L133). */
+export function milliers(n) {
+  const chiffres = String(n);
+  const groupes = [];
+  for (let fin = chiffres.length; fin > 0; fin -= 3) groupes.unshift(chiffres.slice(Math.max(0, fin - 3), fin));
+  return groupes.join('\u00a0');
+}
+
 /**
  * Chiffre repris de l'état réel : valeur + date du relevé + source dans la même phrase. Un entier ≥ 0
  * est un relevé ; tout le reste (absent, NaN, texte…) donne le message « non relevé », jamais une valeur devinée.
@@ -68,7 +76,7 @@ export function legendeCapture({ date, description, carte2d, nature, langue = 'f
  */
 export function chiffreDate({ valeur, unite, libelleAbsent, date, source, pourquoi }) {
   const quand = jour(date);
-  if (Number.isInteger(valeur) && valeur >= 0) return `${valeur} ${unite} au ${quand} (${source})`;
+  if (Number.isInteger(valeur) && valeur >= 0) return `${milliers(valeur)} ${unite} au ${quand} (${source})`;
   if (typeof pourquoi !== 'string' || !pourquoi.trim()) throw new Error('chiffre non relevé : pourquoi absent');
   return `${libelleAbsent} non relevé au ${quand} : ${pourquoi.trim()}. Il sera ajouté à la prochaine mise à jour.`;
 }

@@ -52,7 +52,7 @@ export const v1Mesures = [
   {
     id: "essai",
     valeur: "×3,8 · ×4,5",
-    quand: "7 novembre 2026 · la 1.62, dernière de la V1",
+    quand: "7 novembre 2026 · la v1.62, dernière de la V1",
     legende:
       "Contre Claude seul, sur les mêmes 8 vraies demandes : 199 min contre 52 min, et 5,7 M de jetons contre 1,27 M. Le lead a dû intervenir 12 fois, contre 0 pour Claude seul.",
     nombres: "3,8 4,5 8 199 52 5,7 1,27 12 1.62",
@@ -68,7 +68,7 @@ export const v1Mesures = [
   {
     id: "lot",
     valeur: "25 min · 266 k",
-    quand: "1er novembre 2026 · vagues des versions 1.8 à 1.36",
+    quand: "1er novembre 2026 · vagues des versions v1.8 à v1.36",
     legende:
       "Le coût moyen d'un lot, sur 721 lots des vagues du 17 octobre au 1er novembre : 25 minutes de temps écoulé dans la vague et 266 k jetons comptés, plus 19 minutes en moyenne où le lot attendait le lead, le budget ou la nuit.",
     nombres: "25 266 721 19",

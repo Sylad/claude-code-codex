@@ -48,7 +48,7 @@ export const v1Mesures = [
   {
     id: "essai",
     valeur: "×3.8 · ×4.5",
-    quand: "November 7, 2026 · 1.62, the last V1 release",
+    quand: "November 7, 2026 · v1.62, the last V1 release",
     legende:
       "Against Claude alone, on the same 8 real requests: 199 min against 52 min, and 5.7 M tokens against 1.27 M. The lead had to step in 12 times, against 0 for Claude alone.",
     source: DESIGN,
@@ -56,7 +56,7 @@ export const v1Mesures = [
   {
     id: "lot",
     valeur: "25 min · 266 k",
-    quand: "November 1, 2026 · waves of releases 1.8 to 1.36",
+    quand: "November 1, 2026 · waves of releases v1.8 to v1.36",
     legende:
       "The average cost of a lot, over 721 lots of the waves from October 17 to November 1: 25 minutes of elapsed time in the wave and 266 k counted tokens, plus 19 minutes on average where the lot was waiting for the lead, the budget or the night.",
     source: TEMPS_LOT,

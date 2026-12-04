@@ -14,7 +14,7 @@ import CaseStudySection from "@/components/site/CaseStudySection.astro";
   <PageHero
     eyebrow="Case study · warhammer40k"
     title="Warhammer 40K Codex"
-    intro="Codex numérique fan, lore-first et image-dominant. Angular 19 custom gothique, NestJS 11, stockage JSON, Anthropic SDK pour quelques générations narratives. 100% du code écrit en pair-programming avec Claude Code."
+    intro="Codex numérique fan, lore-first et image-dominant. Angular 19 custom gothique, NestJS 11, stockage JSON, Anthropic SDK pour quelques générations narratives. 100 % du code écrit en pair-programming avec Claude Code."
   />
 
   <section class="mx-auto max-w-3xl px-borne-5 sm:px-8 py-12 space-y-12">
@@ -89,7 +89,7 @@ import CaseStudySection from "@/components/site/CaseStudySection.astro";
         </li>
         <li>
           <strong>Backend</strong> — NestJS 11, Anthropic SDK 0.91 pour
-          générer les descriptions narratives unités/séries (max 1024 tokens,
+          générer les descriptions narratives unités/séries (max 1 024 tokens,
           <code>claude-sonnet-4-6</code>). Endpoint <code>POST
           /api/units/:id/description</code> avec PIN guard.
         </li>
@@ -160,7 +160,7 @@ import CaseStudySection from "@/components/site/CaseStudySection.astro";
           fusion multi-lignes avec contraintes strictes
           (<code>vertical_gap_max=6</code>, <code>x_overlap_min=0.65</code>),
           OCR Tesseract <code>--psm 6</code> avec upscale 4×, plus détection
-          des battle markers rouges via circularité &gt; 0.55 pour caler les
+          des battle markers rouges via circularité &gt; 0,55 pour caler les
           coords canon de Cadia, Vigilus, Pisina. 24 markers placés au pixel
           près par OCR.
         </li>
@@ -217,7 +217,7 @@ import CaseStudySection from "@/components/site/CaseStudySection.astro";
         </li>
         <li>
           <strong>Filtres Material 19 retirés</strong> — les pills custom
-          gothiques (border doré 28% alpha, fond noir 42%, font-weight 900,
+          gothiques (border doré 28 % alpha, fond noir 42 %, font-weight 900,
           uppercase letter-spacing .08em) battent <code>mat-select</code> sur
           ce design. Material reste pour les composants utilitaires (snackbar,
           dialog) mais a disparu des filtres.

@@ -56,3 +56,12 @@ test('R6 — R7 — les messages d\'une capture la nomment', () => {
   assert.equal(m.erreur, 'Capture « Navires AIS live » indisponible : le fichier n\'a pas pu être chargé. Recharge la page pour la réafficher ; sa description reste lisible dans la légende ci-dessous.');
   assert.throws(() => messageCapture(''), /nom/);
 });
+
+// L133 (4e passe) : un relevé de quatre chiffres ou plus s'écrit à la française, milliers groupés par U+00A0.
+test('L133 — chiffreDate groupe les milliers par une espace insécable', async () => {
+  const { milliers } = await import('../src/lib/etude-fraicheur.mjs');
+  assert.deepEqual([0, 999, 1000, 16692, 100000, 1234567].map(milliers), ['0', '999', '1 000', '16 692', '100 000', '1 234 567']);
+  const base = { unite: 'lignes', libelleAbsent: 'N', date: '2026-11-03', source: 'wc -l', pourquoi: 'x' };
+  assert.ok(chiffreDate({ ...base, valeur: 16692 }).startsWith('16 692 lignes au '));
+  assert.ok(chiffreDate({ ...base, valeur: 999 }).startsWith('999 lignes au '));
+});

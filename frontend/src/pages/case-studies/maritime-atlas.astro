@@ -18,7 +18,7 @@ const DESC_PLATEFORME =
   "État de la prod dark-blue au 17 septembre 2026. Diagramme — cliquer pour la version interactive (vues guidées Ingestion / Stockage / Publication, trace amont-aval, export). Le frontend n'attaque que GeoServer (WMS-T) et l'API ; toute l'ingestion est en amont.";
 const DESC_LIVRAISON =
   "La chaîne de livraison : un seul levier déploie, le tag sha-… dans le values.yaml du chart. ArgoCD lit le dépôt GitOps en SSH lecture seule ; aucun port ouvert, tout passe par le tunnel Cloudflare.";
-const DESC_PARTICULES = "Particules vent style windy.com — à l'époque 1500 particules canvas 2D, advectées par interpolation IDW sur les 4 plus proches voisins de la grille GFS. Depuis le passage au globe, elles sont portées en WebGL (custom layer MapLibre, 3000 particules par défaut, port du webgl-wind de Mapbox sous licence ISC).";
+const DESC_PARTICULES = "Particules vent style windy.com — à l'époque 1 500 particules canvas 2D, advectées par interpolation IDW sur les 4 plus proches voisins de la grille GFS. Depuis le passage au globe, elles sont portées en WebGL (custom layer MapLibre, 3 000 particules par défaut, port du webgl-wind de Mapbox sous licence ISC).";
 ---
 
 <BaseLayout
@@ -115,7 +115,7 @@ const DESC_PARTICULES = "Particules vent style windy.com — à l'époque 1500 p
         capture a été prise et si elle montre encore l'ancienne carte 2D.
       </p>
       <Capture id="01-vessels" nature="capture" src="/case-studies/maritime-atlas/01-vessels.jpg" alt="Navires AIS live + trajets daily aggregés" nom="Navires AIS live" date="2026-05-11" carte2d={true}
-        description="Navires AIS live (2500+ positions) + trajets daily agrégés. Chaque couleur = catégorie de bateau (cargo bleu, tanker rose, pêche jaune, passenger vert)." />
+        description="Navires AIS live (plus de 2 500 positions) + trajets daily agrégés. Chaque couleur = catégorie de bateau (cargo bleu, tanker rose, pêche jaune, passenger vert)." />
       <Capture id="02-sst" nature="capture" src="/case-studies/maritime-atlas/02-sst.jpg" alt="SST — température mer NOAA OISST" nom="SST" date="2026-05-11" carte2d={true}
         description="SST (température de surface de la mer) — NOAA OISST quotidien, gradient bleu→cyan→vert→jaune→rouge (-2°C → 30°C)." />
       <Capture id="03-wind" nature="capture" src="/case-studies/maritime-atlas/03-wind.jpg" alt="Vent raster + flèches directionnelles" nom="Vent" date="2026-05-11" carte2d={true}
@@ -123,7 +123,7 @@ const DESC_PARTICULES = "Particules vent style windy.com — à l'époque 1500 p
       <Capture id="04-waves" nature="capture" src="/case-studies/maritime-atlas/04-waves.jpg" alt="Vagues hauteur + direction (WaveWatch III)" nom="Vagues" date="2026-05-11" carte2d={true}
         description="Vagues — NOAA WaveWatch III. Raster hauteur sig. + flèches direction primaire DIRPW. Land mask = pas de flèches sur la terre." />
       <Capture id="05-rain-lightning" nature="capture" src="/case-studies/maritime-atlas/05-rain-lightning.jpg" alt="Radar pluie + foudre live" nom="Radar pluie et foudre" date="2026-05-11" carte2d={true}
-        description="Radar pluie (RainViewer, XYZ tiles time-aware) + Foudre live (Blitzortung WSS, ~30 strikes/30s en bbox FR pendant un orage). Yellow halos = strikes <5min, ambre = <30min." />
+        description="Radar pluie (RainViewer, XYZ tiles time-aware) + Foudre live (Blitzortung WSS, ~30 strikes/30 s en bbox FR pendant un orage). Yellow halos = strikes < 5 min, ambre = < 30 min." />
       <Capture id="06-alerts" nature="capture" src="/case-studies/maritime-atlas/06-alerts.jpg" alt="Panel alertes maritimes — Vent fort sur cargos / tankers" nom="Alertes maritimes" date="2026-05-11" carte2d={true}
         description={`Alerts engine — règles RMQ qui croisent ais.positions + wind grid + lightning.strike. Ici : 17 alertes "Vent fort" sur cargos / tankers (MSC CALYPSO, MSC ALIYA, etc. à 10-16 m/s).`} />
       <figure class="my-6">
@@ -281,7 +281,7 @@ const DESC_PARTICULES = "Particules vent style windy.com — à l'époque 1500 p
         une ligne (URL, parser, sink, expression cron) ; la couper, c'est basculer
         un booléen. Chaque cycle écrit systématiquement une ligne dans
         <code>data_jobs</code>, y compris en échec — c'est là qu'on voit qu'Hub'eau
-        renvoie 2000 mesures par quart d'heure dont un bon millier sont rejetées à
+        renvoie 2 000 mesures par quart d'heure dont un bon millier sont rejetées à
         l'insertion.
       </p>
       <p>
@@ -384,17 +384,17 @@ const DESC_PARTICULES = "Particules vent style windy.com — à l'époque 1500 p
           2 règles (high-wind sur cargo/tanker dans zone &gt;10 m/s, lightning à
           &lt;10 km d'un navire actif), publie sur exchange
           <code>alerts.maritime</code> avec routing key
-          <code>&lt;severity&gt;.&lt;kind&gt;</code>. Cooldown 30min par
+          <code>&lt;severity&gt;.&lt;kind&gt;</code>. Cooldown 30 min par
           (mmsi, kind) pour éviter le spam.
         </li>
         <li>
           <strong>Vent particules</strong> style windy.com / Earth
-          Nullschool : d'abord 1500 particules en canvas 2D advectées par
+          Nullschool : d'abord 1 500 particules en canvas 2D advectées par
           interpolation IDW sur les 4 plus proches voisins du grid GFS,
           puis — au passage sur le globe MapLibre — un
           <strong>custom layer WebGL</strong> (port du webgl-wind de Mapbox,
           licence ISC) où l'advection se fait dans un shader sur une texture
-          de positions. 3000 particules par défaut.
+          de positions. 3 000 particules par défaut.
         </li>
         <li>
           <strong>Exposition publique HTTPS</strong> via Cloudflare Tunnel
@@ -402,7 +402,7 @@ const DESC_PARTICULES = "Particules vent style windy.com — à l'époque 1500 p
           ouvert sur la box, SSL auto, CDN devant les tuiles WMS (une Cache
           Rule sur les GetMap fait passer les tuiles chaudes de DYNAMIC à
           HIT et soulage la machine). Domaine <code>sladoire.dev</code> chez
-          Cloudflare Registrar (~12$/an), la carte est sur
+          Cloudflare Registrar (~12 $/an), la carte est sur
           <code>aetherwx.sladoire.dev</code>.
         </li>
       </ul>
@@ -413,7 +413,7 @@ const DESC_PARTICULES = "Particules vent style windy.com — à l'époque 1500 p
         Démarrage en pair sur du dialogue : "je veux un truc avec OL + cluster
         GeoServer + RMQ comme au boulot, mais pas en météo aviation". Choix
         domaine maritime collectif, scope initial Bretagne, première étape
-        scaffold sprint 1 en 2h. À partir de là, ~3 sprints/jour pendant 2
+        scaffold sprint 1 en 2 h. À partir de là, ~3 sprints/jour pendant 2
         jours, le slider temporel ayant débloqué la vision (sprint 3.5) :
         "tout pilote le temps, on ajoute des sources qui ont du sens à
         timeshifter".
@@ -424,7 +424,7 @@ const DESC_PARTICULES = "Particules vent style windy.com — à l'époque 1500 p
         GeoServer JDBCConfig) + 11 (AROME Météo-France) + un fix
         ol-companion 2e jaune→rouge dérivé ont été livrés en parallèle par 3
         agents pendant que je codais sprint 8 (particules vent) en main —
-        ~1h wall-clock pour 4 livrables. Ça demande de bien briefer chaque
+        ~1 h wall-clock pour 4 livrables. Ça demande de bien briefer chaque
         agent sur les fichiers à éviter (conflits possibles sur
         <code>map.component.ts</code>) et de <code>git status</code> avant
         commit, mais c'est une vraie multiplication.
@@ -442,13 +442,13 @@ const DESC_PARTICULES = "Particules vent style windy.com — à l'époque 1500 p
 
     <CaseStudySection eyebrow="Sprint Auth refonte — du minimal au full-featured">
       <p>
-        Le sprint 5 livrait un auth minimal (email + password + JWT 24h)
+        Le sprint 5 livrait un auth minimal (email + password + JWT 24 h)
         suffisant pour le CRUD palettes user. Quelques sessions plus tard,
         besoin d'élargir : <strong>RBAC admin</strong> pour gérer les
         comptes, <strong>vérification email</strong> pour limiter le spam,
         <strong>Google OAuth</strong> en complément du mdp,
         <strong>suppression auto des comptes dormants</strong>. 5 phases
-        livrées en une grosse session (~6h pair-coding), brique par brique,
+        livrées en une grosse session (~6 h pair-coding), brique par brique,
         chaque phase poussée séparément.
       </p>
       <ul>
@@ -467,9 +467,9 @@ const DESC_PARTICULES = "Particules vent style windy.com — à l'époque 1500 p
         </li>
         <li>
           <strong>P2 — Vérification email Resend</strong> : SDK Resend
-          (free 3000 mails/mois, signup sans CB). <code>MailService</code>
+          (free 3 000 mails/mois, signup sans CB). <code>MailService</code>
           avec mode dégradé "log only" si <code>RESEND_API_KEY</code> vide
-          (utile en dev). Token UUID 24h, endpoint <code>GET /auth/verify</code>
+          (utile en dev). Token UUID 24 h, endpoint <code>GET /auth/verify</code>
           idempotent. Frontend register affiche un écran "vérifie ton email"
           + bouton "Renvoyer le mail".
         </li>
@@ -519,14 +519,14 @@ const DESC_PARTICULES = "Particules vent style windy.com — à l'époque 1500 p
         Suite du sprint Auth refonte. Sylvain ouvre la legend et constate
         12 toggles à plat, sans hiérarchie ; il propose un regroupement par
         catégorie de data. Cinq phases livrées en 1 session de pair-coding
-        (~6h), même pattern « 1 phase = 1 commit isolé » que l'auth refonte.
+        (~6 h), même pattern « 1 phase = 1 commit isolé » que l'auth refonte.
       </p>
       <ul>
         <li>
           <strong>Phase A — Layer groups + opacity slider</strong> : refactor
           de la legend en 5 groupes (Info maritimes, Modèles océano,
           Modèles atmo, Radar, Foudre) + un placeholder "Satellite à venir".
-          Chaque layer reçoit un slider d'opacité 0-100% visible quand le
+          Chaque layer reçoit un slider d'opacité 0-100 % visible quand le
           toggle est actif (<code class="font-mono text-claude-soft text-[0.9em] px-1 py-0.5 rounded bg-white/5">@if (showXXX())</code> dans le template). Bind sur
           <code>layer.setOpacity()</code> côté OL. Particules vent =
           opacity CSS sur le canvas overlay (signal séparé du rAF loop).
@@ -537,7 +537,7 @@ const DESC_PARTICULES = "Particules vent style windy.com — à l'époque 1500 p
         <li>
           <strong>Phase B — Forgot/reset password (Resend)</strong> : termine
           l'auth refonte avec la P5 manquante. Schema <code>password_reset_token</code>
-          + <code>password_reset_expires_at</code>. Token UUID v4 TTL 1h.
+          + <code>password_reset_expires_at</code>. Token UUID v4 TTL 1 h.
           <code>AuthService.forgotPassword(email)</code> renvoie un message
           générique (anti-énumération OWASP) quoi qu'il arrive. Bonus dans
           <code>resetPassword</code> : si l'email n'était pas vérifié, on
@@ -548,7 +548,7 @@ const DESC_PARTICULES = "Particules vent style windy.com — à l'époque 1500 p
           <strong>Phase C — Backend prefs étendu</strong> : <code>user_layer_preferences</code>
           gagne 2 colonnes <code>visible BOOLEAN</code> + <code>opacity REAL</code>
           (nullable — NULL = défaut app). Endpoints <code>PUT /me/layer-state</code>
-          (single layer, pour debounce 500ms du slider) et
+          (single layer, pour debounce 500 ms du slider) et
           <code>PUT /me/layer-states</code> (batch sync au login depuis le
           localStorage anonymous). Le <code>layerKind</code> accepte
           n'importe quel string (visible/opacity pour TOUTES les layers),
@@ -562,7 +562,7 @@ const DESC_PARTICULES = "Particules vent style windy.com — à l'époque 1500 p
         pour les connected. Au login, le frontend merge le localStorage
         (state actuel browser) avec la DB (state cross-device). C'est l'inverse
         du pattern « DB first, localStorage cache » classique — ici
-        l'anonymous a 100% des features sans backend, le DB devient une
+        l'anonymous a 100 % des features sans backend, le DB devient une
         couche optionnelle pour la portabilité.
       </p>
     </CaseStudySection>
@@ -570,7 +570,7 @@ const DESC_PARTICULES = "Particules vent style windy.com — à l'époque 1500 p
     <CaseStudySection eyebrow="Pivots & lessons learned">
       <ul>
         <li>
-          <strong>Bug orientation GeoTIFF</strong> : 1h de débug sur SST avant
+          <strong>Bug orientation GeoTIFF</strong> : 1 h de débug sur SST avant
           de comprendre que xarray défaut lat ascending → rio.to_raster écrit
           Origin = coin sud-ouest. Fix
           <code>sortby('lat', ascending=False)</code> avant
@@ -631,7 +631,7 @@ const DESC_PARTICULES = "Particules vent style windy.com — à l'époque 1500 p
           exposition publique. Le serveur reste sur le LAN sans port ouvert,
           mais <code>https://aetherwx.sladoire.dev</code> est accessible
           mondialement avec SSL + DDoS protection + CDN cache des tuiles,
-          0€/mois (juste ~12$/an le domaine). Pattern réutilisable pour les
+          0 €/mois (juste ~12 $/an le domaine). Pattern réutilisable pour les
           autres apps de la maison — avec un revers découvert plus tard : le
           connecteur du tunnel vit <em>dans</em> le cluster, donc quand le
           cluster gèle, le site répond « Cloudflare error 1033 » et rien
@@ -729,7 +729,7 @@ const DESC_PARTICULES = "Particules vent style windy.com — à l'époque 1500 p
           <code>DispatcherCallback.operationDispatched()</code> qui stash <code>TIME</code>
           du KVP dans un ThreadLocal et un décorateur <code>HTTPClient.get(URL)</code>
           qui réécrit l'URL upstream avec <code>&amp;TIME=...</code>. 11 commits
-          de marathon dont 4h coincées sur le pitfall <em>"<code>init()</code>
+          de marathon dont 4 h coincées sur le pitfall <em>"<code>init()</code>
           fire AVANT parse KVP donc <code>request.getService()</code> est null"</em>.
           Validation prod : HRV à 08:00/10:00/12:00/14:00 UTC → 4 md5 distincts
           (avant 1 seul). Le pattern « <em>wrap cache via réflexion</em> » est
@@ -741,8 +741,8 @@ const DESC_PARTICULES = "Particules vent style windy.com — à l'époque 1500 p
 
     <CaseStudySection eyebrow="Plugin WPS custom — densification IDW (13 mai 2026)">
       <p>
-        Les rasters source météo / océano sont sur grille grossière : GFS 0.25°
-        (~28km), OISST 0.25°, WW3 0.5°. Au rendu, on voit les pixels — pas joli,
+        Les rasters source météo / océano sont sur grille grossière : GFS 0,25°
+        (~28 km), OISST 0,25°, WW3 0,5°. Au rendu, on voit les pixels — pas joli,
         et les isolignes <code>ras:Contour</code> sortent en escaliers. La solution
         classique = densifier le raster côté serveur avant la color map. Mais
         <strong>il ne faut surtout pas pré-sampler les données</strong> (les
@@ -801,7 +801,7 @@ const DESC_PARTICULES = "Particules vent style windy.com — à l'époque 1500 p
         les 2 étapes — un seul process, plus de chaining, plus de bug.
       </p>
 
-      <h3 class="font-bold text-lg mt-6">Le piège JDBCConfig — 1h perdue avant de comprendre</h3>
+      <h3 class="font-bold text-lg mt-6">Le piège JDBCConfig — 1 h perdue avant de comprendre</h3>
       <p>
         Le cluster GeoServer utilise JDBCConfig (catalog Postgres-backed) pour que
         les replicas partagent le même état. Quand on PUT un SLD via REST API
@@ -856,7 +856,7 @@ const DESC_PARTICULES = "Particules vent style windy.com — à l'époque 1500 p
       </p>
       <p>
         Burst test validé : 30 requêtes WMS concurrentes → 30/30 réponses 200,
-        P95 = 6s (sous le timeout 30s), zéro 502, zéro effondrement.
+        P95 = 6 s (sous le timeout 30 s), zéro 502, zéro effondrement.
       </p>
     </CaseStudySection>
 
@@ -878,7 +878,7 @@ const DESC_PARTICULES = "Particules vent style windy.com — à l'époque 1500 p
         entre containerd, kubelet, les operators et les sidecars, un cluster
         k3s complet passe cette barre sans effort. Le symptôme visible était
         une erreur 1033 ; le vrai message était dix couches plus bas. Fix
-        <code>sysctl.d</code> → 1024, mais la leçon a surtout servi à trancher
+        <code>sysctl.d</code> → <code>1024</code>, mais la leçon a surtout servi à trancher
         une question de fond : une prod ne devrait pas vivre dans un
         sous-système Linux d'un poste de travail.
       </p>
@@ -946,7 +946,7 @@ const DESC_PARTICULES = "Particules vent style windy.com — à l'époque 1500 p
         À la place : un schéma PostgreSQL neuf (<code>geoserver3</code>) et un
         volume neuf, rebootstrappés par les mêmes jobs idempotents qui
         recréent déjà workspaces, stores, layers et styles au démarrage. Le
-        catalog 2.28 et son volume ne sont jamais touchés, donc le rollback
+        catalog v2.28 et son volume ne sont jamais touchés, donc le rollback
         est un <code>git revert</code> du commit de values (tag + schéma +
         volume) — pas une restauration de sauvegarde. Le tout derrière un
         drapeau Helm, répété d'abord dans un namespace jetable avec une copie
@@ -962,21 +962,21 @@ const DESC_PARTICULES = "Particules vent style windy.com — à l'époque 1500 p
           que les process vecteur.
         </li>
         <li>
-          <strong>Boot ~2 min par pod</strong> contre 10 à 20 min en 2.28. Le
+          <strong>Boot ~2 min par pod</strong> contre 10 à 20 min en v2.28. Le
           startup probe hérité (20 min de grâce) a été ramené à 5, et une
           readiness probe a été ajoutée — les trois replicas n'en avaient
           aucune, ce qui veut dire qu'un pod en cours de boot recevait du
           trafic.
         </li>
         <li>
-          <strong>Rendu identique au pixel près</strong> entre 2.28 et 3.0.1
+          <strong>Rendu identique au pixel près</strong> entre v2.28 et v3.0.1
           sur les rasters IDW et les isolignes : la comparaison a été faite
           image par image, pas à l'œil.
         </li>
       </ul>
       <p>
         Les deux pièges les plus coûteux étaient invisibles depuis
-        l'application. Le premier : le catalog « 2.28 » ne vivait pas dans le
+        l'application. Le premier : le catalog « v2.28 » ne vivait pas dans le
         schéma <code>geoserver</code> qu'on croyait, mais dans
         <code>public</code> — le script d'init tournait en superutilisateur,
         le schéma appartenait donc à <code>postgres</code>, l'utilisateur

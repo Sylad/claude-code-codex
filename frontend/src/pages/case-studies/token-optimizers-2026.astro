@@ -22,7 +22,7 @@ const tools: Array<{
     name: "RTK (Rust Token Killer)",
     author: "syladoire",
     approach: "CLI proxy Rust + hook Bash automatique",
-    claim: "60-90% sur dev ops",
+    claim: "60-90 % sur dev ops",
     verdict: "adopt",
     verdictLabel: "Adopt",
     reason: "Construit maison, intercepte Bash via hook PreToolUse, filtre les outputs git/ls/grep/find. Mesuré, observable via `rtk gain`.",
@@ -32,10 +32,10 @@ const tools: Array<{
     name: "code-review-graph",
     author: "tirth8205",
     approach: "MCP Tree-sitter + blast-radius graph SQLite",
-    claim: "8.2× moins de tokens vs ingestion brute",
+    claim: "8,2× moins de tokens vs ingestion brute",
     verdict: "adopt-conditional",
     verdictLabel: "Adopt-conditional",
-    reason: "Build 4.7s sur maritime-atlas (929 nodes), detect-changes ultra-utile. Conditional : venv-only, éviter `install --platform claude-code` (modifie ~/.claude/ sans dry-run).",
+    reason: "Build 4,7 s sur maritime-atlas (929 nodes), detect-changes ultra-utile. Conditional : venv-only, éviter `install --platform claude-code` (modifie ~/.claude/ sans dry-run).",
     caseStudyHref: "/case-studies/code-review-graph",
     repoHref: "https://github.com/tirth8205/code-review-graph",
   },
@@ -43,10 +43,10 @@ const tools: Array<{
     name: "drona23/claude-token-efficient",
     author: "drona23",
     approach: "Fichier CLAUDE.md de 7 règles anti-verbosity",
-    claim: "17% cost reduction (bench Sonnet)",
+    claim: "17 % cost reduction (bench Sonnet)",
     verdict: "browsed",
     verdictLabel: "Browsed, piqué 7 règles",
-    reason: "6.1k★ pour 7 lignes de texte = signal fort. On a consolidé les 7 règles + 5 variantes maison dans un memo référencé depuis CLAUDE.md projet.",
+    reason: "6,1 k étoiles pour 7 lignes de texte = signal fort. On a consolidé les 7 règles + 5 variantes maison dans un memo référencé depuis CLAUDE.md projet.",
     caseStudyHref: "/case-studies/drona23-token-efficient",
     repoHref: "https://github.com/drona23/claude-token-efficient",
   },
@@ -64,10 +64,10 @@ const tools: Array<{
     name: "token-savior",
     author: "Mibayy",
     approach: "MCP server Python : tree-sitter nav + bash compaction + memory",
-    claim: "97.9% tsbench à -80% tokens sur Opus 4.7",
+    claim: "97,9 % tsbench à -80 % tokens sur Opus 4.7",
     verdict: "adopt-conditional",
     verdictLabel: "Adopt-conditional",
-    reason: "Testé le 20 mai 2026 en venv. Zéro pollution ~/.claude/, index maritime-atlas 196 files / 31363 lignes en 0.22s. `ts init --dry-run` truthful. Adopt-conditional : venv-only + profile `optimized` + `ts init` à appliquer manuellement après inspection diff (Self-Modification hook). Complémentaire à RTK + code-review-graph.",
+    reason: "Testé le 20 mai 2026 en venv. Zéro pollution ~/.claude/, index maritime-atlas 196 files / 31 363 lignes en 0,22 s. `ts init --dry-run` truthful. Adopt-conditional : venv-only + profile `optimized` + `ts init` à appliquer manuellement après inspection diff (Self-Modification hook). Complémentaire à RTK + code-review-graph.",
     caseStudyHref: "/case-studies/token-savior",
     repoHref: "https://github.com/Mibayy/token-savior",
   },
@@ -78,14 +78,14 @@ const tools: Array<{
     claim: "Analytics usage par jour/semaine/mois/session",
     verdict: "adopt",
     verdictLabel: "Adopt (le plus propre)",
-    reason: "Testé le 29 mai 2026 via `npx ccusage@latest`. ZÉRO pollution (md5 CLAUDE.md + settings.json inchangés, aucun marketplace, rien dans ~/.config|~/.cache). Pur read-only, MIT, 19.3k étoiles (au 31 octobre 2026), v20 pushé le jour même, multi-agent (Claude/Codex/Gemini/Copilot). N'est PAS un optimizer mais le complément : RTK/token-savior réduisent les tokens, ccusage les mesure. Caveat : coût = pricing API public × tokens, donc proxy de volume (sur-estime sous abonnement Max/Team).",
+    reason: "Testé le 29 mai 2026 via `npx ccusage@latest`. ZÉRO pollution (md5 CLAUDE.md + settings.json inchangés, aucun marketplace, rien dans ~/.config|~/.cache). Pur read-only, MIT, 19,3 k étoiles (au 31 octobre 2026), v20 pushé le jour même, multi-agent (Claude/Codex/Gemini/Copilot). N'est PAS un optimizer mais le complément : RTK/token-savior réduisent les tokens, ccusage les mesure. Caveat : coût = pricing API public × tokens, donc proxy de volume (sur-estime sous abonnement Max/Team).",
     repoHref: "https://github.com/ryoppippi/ccusage",
   },
   {
     name: "ooples/token-optimizer-mcp",
     author: "ooples",
     approach: "MCP server TypeScript cache + compression tool outputs",
-    claim: "95% reduction",
+    claim: "95 % reduction",
     verdict: "browsed",
     verdictLabel: "Skip (double-up RTK)",
     reason: "Promesses floues. Double-up direct avec RTK qui couvre déjà la compaction Bash côté Rust. À surveiller mais pas prioritaire.",
@@ -136,7 +136,7 @@ const lessons = [
   },
   {
     title: "Texte > daemon : drona23 prouve le ROI rules-only",
-    body: "6.1k★ pour 7 lignes de CLAUDE.md = la communauté valide qu'écrire des règles claires marche aussi bien (souvent mieux) qu'un binaire. Tester rules-only avant binaire pour tout besoin \"verbosity\".",
+    body: "6,1 k étoiles pour 7 lignes de CLAUDE.md = la communauté valide qu'écrire des règles claires marche aussi bien (souvent mieux) qu'un binaire. Tester rules-only avant binaire pour tout besoin \"verbosity\".",
   },
   {
     title: ".claudeignore pattern à propager",
@@ -241,7 +241,7 @@ const lessons = [
             <li>• <strong>3 écartés</strong> : ooples (double-up RTK), zilliztech (deps payantes externes), alexgreensh (license PolyForm)</li>
           </ul>
           <p class="text-ink leading-relaxed mt-4 text-sm">
-            Le ROI du bench global : ~3h pour écarter 4 candidats, valider 2
+            Le ROI du bench global : ~3 h pour écarter 4 candidats, valider 2
             adoptions, et piquer 2 patterns sans payer le coût d'install. Sans le
             screening, on aurait probablement adopté 1-2 outils invasifs qui
             auraient pollué <code class="font-mono text-claude-soft text-[0.9em] px-1 py-0.5 rounded bg-white/5">~/.claude/</code>

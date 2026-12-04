@@ -189,12 +189,12 @@ const tokenFlow = `flowchart LR
 
 <BaseLayout
   title="L'encyclopédie AetherWX — comment Claude a kubernetisé tout ça"
-  description="Encyclopédie pour développeurs Java qui débarquent sur K8s : architecture AetherWX, une vingtaine de services, 6 tokens expliqués, GitOps complet, 5 leçons. Écrite après un marathon de 14h en mai 2026, tenue à jour depuis (prod bare-metal dark-blue, GeoServer 3.0.1)."
+  description="Encyclopédie pour développeurs Java qui débarquent sur K8s : architecture AetherWX, une vingtaine de services, 6 tokens expliqués, GitOps complet, 5 leçons. Écrite après un marathon de 14 h en mai 2026, tenue à jour depuis (prod bare-metal dark-blue, GeoServer 3.0.1)."
 >
   <PageHero
     eyebrow="Case study · encyclopédie aetherwx"
     title="L'encyclopédie AetherWX"
-    intro="« 12 ans que je fais du GeoServer et de l'OpenLayers, je ne comprends rien aux technos que tu utilises. » — Sylvain, 14 mai 2026, 22h, juste avant que la tour Big-Blue arrête de clignoter. Cette page part de ce qui a été déployé pendant 14h de marathon — une vingtaine de services, GitOps complet, et pourquoi des dizaines de tokens ont été générés — et décrit l'infrastructure telle qu'elle tourne au 3 novembre 2026, après deux déménagements depuis ce marathon."
+    intro="« 12 ans que je fais du GeoServer et de l'OpenLayers, je ne comprends rien aux technos que tu utilises. » — Sylvain, 14 mai 2026, 22 h, juste avant que la tour Big-Blue arrête de clignoter. Cette page part de ce qui a été déployé pendant 14 h de marathon — une vingtaine de services, GitOps complet, et pourquoi des dizaines de tokens ont été générés — et décrit l'infrastructure telle qu'elle tourne au 3 novembre 2026, après deux déménagements depuis ce marathon."
   />
 
   <section class="mx-auto max-w-3xl px-borne-5 sm:px-8 py-12 space-y-12">
@@ -241,7 +241,7 @@ const tokenFlow = `flowchart LR
       <p>
         Au départ, une <strong>tour gaming RGB watercooled</strong> (et non
         pas un laptop comme je l'ai écrit par erreur) — c'est
-        <strong>Big-Blue</strong>. Pendant 14h, un cluster k3s a tourné dans
+        <strong>Big-Blue</strong>. Pendant 14 h, un cluster k3s a tourné dans
         son WSL2 Ubuntu et servi publiquement l'atlas AetherWX ; un second PC,
         <strong>Mini-Blue</strong>, a ensuite répliqué la même stack en
         miroir (c'est aujourd'hui un PC Windows d'outillage, sans app depuis
@@ -315,7 +315,7 @@ const tokenFlow = `flowchart LR
           « deux clusters en miroir » a tenu quelques mois avant de montrer
           son coût réel : deux états à garder synchrones, deux fois les
           incidents, et une prod qui dépendait d'un poste de travail. Le
-          jour où le cluster sous WSL2 s'est mis à geler toutes les 48h, la
+          jour où le cluster sous WSL2 s'est mis à geler toutes les 48 h, la
           redondance n'a rien sauvé — les deux moitiés partageaient le même
           point de défaillance, le connecteur de tunnel vivant
           <em>dans</em> le cluster. Symptôme côté visiteur :
@@ -357,7 +357,7 @@ const tokenFlow = `flowchart LR
       </div>
 
       <p>
-        Une fois ces 11 mots intégrés, 80% du jargon K8s devient
+        Une fois ces 11 mots intégrés, 80 % du jargon K8s devient
         respirable. Le reste (StatefulSet, DaemonSet, Operator, CRD…)
         sont des variations qu'on rencontre quand on tape sur des cas
         spécifiques.
@@ -382,7 +382,7 @@ const tokenFlow = `flowchart LR
           </thead>
           <tbody class="divide-y divide-white/5 text-ink-muted">
             <tr class="bg-claude/[0.04]"><td colspan="3" class="py-2 px-3 font-mono text-[0.6875rem] uppercase text-claude">Ingestion data temps réel</td></tr>
-            <tr><td class="py-2 pr-3 font-mono">ais-ingester</td><td class="py-2 pr-3">Reçoit le flux AIS TCP brut (11k msg/min)</td><td class="py-2">1</td></tr>
+            <tr><td class="py-2 pr-3 font-mono">ais-ingester</td><td class="py-2 pr-3">Reçoit le flux AIS TCP brut (11 k msg/min)</td><td class="py-2">1</td></tr>
             <tr><td class="py-2 pr-3 font-mono">ais-decoder</td><td class="py-2 pr-3">Décode NMEA → JSON → Postgres</td><td class="py-2">1</td></tr>
             <tr><td class="py-2 pr-3 font-mono">lightning-fetcher</td><td class="py-2 pr-3">WebSocket Blitzortung (foudre live)</td><td class="py-2">1</td></tr>
             <tr class="bg-claude/[0.04]"><td colspan="3" class="py-2 px-3 font-mono text-[0.6875rem] uppercase text-claude">Ingestion data périodique (cron)</td></tr>
@@ -511,7 +511,7 @@ const tokenFlow = `flowchart LR
             (envoi d'emails transactionnels).
             <br/><strong class="text-ink">Pourquoi :</strong> envoyer le
             mail de reset password dans le flux « Mot de passe oublié ».
-            Plan gratuit suffit (3000 mails/mois).
+            Plan gratuit suffit (3 000 mails/mois).
             <br/><strong class="text-ink">Où vit-il :</strong> Secret K8s
             <code>maritime-shared-env</code>, key <code>RESEND_API_KEY</code>.
             <br/><strong class="text-ink">Rotation :</strong> dashboard
@@ -675,7 +675,7 @@ const tokenFlow = `flowchart LR
             <br/><strong class="text-ink mt-2 block">Fix :</strong>
             <code>projection: 'EPSG:3857'</code> sur toutes les sources
             WMS (stable, GS sait servir natif), et la View peut être en
-            EPSG:3035 Lambert ou 4326 sans souci. OL reprojete côté
+            EPSG:3035 Lambert ou EPSG:4326 sans souci. OL reprojete côté
             client via proj4js.
             <br/><strong class="text-ink mt-2 block">Leçon meta :</strong>
             sur une API spécialisée que je ne maîtrise pas, lire la doc
@@ -728,8 +728,8 @@ const tokenFlow = `flowchart LR
       <div class="my-6 grid grid-cols-1 sm:grid-cols-2 gap-4 font-mono text-sm">
         <div class="rounded-lg border border-white/10 bg-paper-elevated p-borne-4">
           <p class="text-claude text-xs uppercase tracking-wider mb-2">dark-blue (always-on)</p>
-          <p class="text-ink"><strong>~60-90 W</strong> · 24h/24, prod + Plex</p>
-          <p class="text-ink-muted text-xs mt-1">≈ 50 kWh/mois → ~€10</p>
+          <p class="text-ink"><strong>~60-90 W</strong> · 24 h/24, prod + Plex</p>
+          <p class="text-ink-muted text-xs mt-1">≈ 50 kWh/mois → ~10 €</p>
         </div>
         <div class="rounded-lg border border-white/10 bg-paper-elevated p-borne-4">
           <p class="text-claude text-xs uppercase tracking-wider mb-2">Big-Blue (dev, intermittent)</p>
@@ -739,9 +739,9 @@ const tokenFlow = `flowchart LR
       </div>
 
       <p>
-        <strong>Coût récurrent : l'électricité, un domaine (~12$/an), et
+        <strong>Coût récurrent : l'électricité, un domaine (~12 $/an), et
         rien d'autre.</strong> Compare avec un cluster managé équivalent
-        (3 nodes, cluster GeoServer, Postgres managé) : ~€80-120/mois. Le
+        (3 nodes, cluster GeoServer, Postgres managé) : ~80-120 €/mois. Le
         coût du bare-metal maison est en revanche un investissement initial
         et du temps d'exploitation — quand le serveur ne redémarre pas seul
         après une coupure de courant, personne ne vient le rallumer.
@@ -769,7 +769,7 @@ const tokenFlow = `flowchart LR
           <strong class="text-ink">ArgoCD Image Updater</strong> — pour
           aller <em>vraiment</em> zero-touch : ne plus bumper le tag à la
           main dans values.yaml. Image Updater scan GHCR et commit le
-          bump tout seul. ~1h d'install.
+          bump tout seul. ~1 h d'install.
         </li>
         <li>
           <strong class="text-ink">SealedSecrets</strong> — chiffrer

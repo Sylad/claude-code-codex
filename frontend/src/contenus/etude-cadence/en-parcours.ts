@@ -119,7 +119,7 @@ export const pieces = [
   {
     nom: "The delegated deliverer",
     corps:
-      "Since 1.26, the lead hands the delivery of a ready lot to the `livreur` agent: test gate on the sha, UX verdict, lot closing, push, delivery, then a single line back (`L84 livré 3d6edf4, QA à lancer <url>`) or a single question. The lead keeps its context for deciding, not for executing.",
+      "Since v1.26, the lead hands the delivery of a ready lot to the `livreur` agent: test gate on the sha, UX verdict, lot closing, push, delivery, then a single line back (`L84 livré 3d6edf4, QA à lancer <url>`) or a single question. The lead keeps its context for deciding, not for executing.",
     doc: "docs/lead.md",
   },
 ];
@@ -134,7 +134,7 @@ export const chiffres: { valeur: string; legende: string; source: string }[] = [
   {
     valeur: "136 passes",
     legende:
-      "caused by a “code bug” out of 201 classifiable passes from October 24 to 30; 96 of them are edge cases. The weakest link is therefore the implementation brief, which since 1.27 asks for the list of edge cases before the first line of code.",
+      "caused by a “code bug” out of 201 classifiable passes from October 24 to 30; 96 of them are edge cases. The weakest link is therefore the implementation brief, which since v1.27 asks for the list of edge cases before the first line of code.",
     source: "docs/mesures/bug-code-2026-10-30.md",
   },
   {

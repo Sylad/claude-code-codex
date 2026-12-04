@@ -126,7 +126,7 @@ export const pieces = [
   {
     nom: "Le livreur délégué",
     corps:
-      "Depuis la 1.26, le lead confie la livraison d'un lot prêt à l'agent `livreur` : porte de tests sur le sha, verdict UX, clôture du lot, push, livraison, puis une seule ligne rendue (`L84 livré 3d6edf4, QA à lancer <url>`) ou une seule question. Le lead garde son contexte pour décider, pas pour exécuter.",
+      "Depuis la v1.26, le lead confie la livraison d'un lot prêt à l'agent `livreur` : porte de tests sur le sha, verdict UX, clôture du lot, push, livraison, puis une seule ligne rendue (`L84 livré 3d6edf4, QA à lancer <url>`) ou une seule question. Le lead garde son contexte pour décider, pas pour exécuter.",
     doc: "docs/lead.md",
   },
 ];
@@ -141,7 +141,7 @@ export const chiffres: { valeur: string; legende: string; source: string }[] = [
   {
     valeur: "136 passes",
     legende:
-      "de cause « bug de code » sur 201 passes classables du 24 au 30 octobre ; 96 d'entre elles sont des cas limites. Le maillon dominant est donc le brief d'implémentation, qui demande depuis la 1.27 la liste des cas limites avant la première ligne de code.",
+      "de cause « bug de code » sur 201 passes classables du 24 au 30 octobre ; 96 d'entre elles sont des cas limites. Le maillon dominant est donc le brief d'implémentation, qui demande depuis la v1.27 la liste des cas limites avant la première ligne de code.",
     source: "docs/mesures/bug-code-2026-10-30.md",
   },
   {

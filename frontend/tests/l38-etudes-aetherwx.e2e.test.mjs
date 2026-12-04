@@ -98,7 +98,8 @@ test('R3 — aucun chiffre de l\'état réel (pods, lignes, scripts) sans date d
 });
 
 test('R4 — chaque image des études touchées a une légende « Capture du <date> — <description existante> » (« Photo du » pour une photo, L117 ; « Capture vidéo du » pour un enregistrement d’écran, L119)', () => {
-  const attendues = ['Navires AIS live (2500+ positions)', 'SST (température de surface de la mer)', 'Vent (GFS)', 'Vagues — NOAA WaveWatch III',
+  const attendues = ['Navires AIS live (plus de 2 500 positions)', // L133 : nombre à la française (insécable rendue en espace par `marques`)
+    'SST (température de surface de la mer)', 'Vent (GFS)', 'Vagues — NOAA WaveWatch III',
     'Radar pluie (RainViewer', 'Alerts engine', 'Particules vent style windy.com'];
   for (const e of Object.keys(ETUDES)) {
     const figures = [...html(e).matchAll(/<figure[\s\S]*?<\/figure>/g)].map((m) => m[0]).filter((f) => /<(img|video)\b/.test(f));
@@ -117,7 +118,7 @@ test('R4 — chaque image des études touchées a une légende « Capture du <da
       for (const l of legendes.slice(0, 6)) assert.match(l, /^Capture du 11 mai 2026 \(carte 2D, avant le globe\) — /);
       // la vidéo des particules est un enregistrement d'écran (L119)
       assert.match(legendes[6], /^Capture vidéo du 11 mai 2026 \(carte 2D, avant le globe\) — Particules vent/);
-      assert.equal(legendes[0], 'Capture du 11 mai 2026 (carte 2D, avant le globe) — Navires AIS live (2500+ positions) + trajets daily agrégés. Chaque couleur = catégorie de bateau (cargo bleu, tanker rose, pêche jaune, passenger vert).');
+      assert.equal(legendes[0], 'Capture du 11 mai 2026 (carte 2D, avant le globe) — Navires AIS live (plus de 2 500 positions) + trajets daily agrégés. Chaque couleur = catégorie de bateau (cargo bleu, tanker rose, pêche jaune, passenger vert).');
     }
   }
 });
@@ -172,7 +173,7 @@ test('R7 — image en échec : message affiché, texte de l\'étude intact', { t
   assert.doesNotMatch(message, /github|dépôt/i);
   assert.equal(await page.locator(`${CADRE} [data-message="chargement"]`).isVisible(), false);
   const legende = await page.locator('figure:has(' + CADRE + ') figcaption').innerText();
-  assert.match(legende.replace(/\s+/g, ' '), /Capture du 11 mai 2026 \(carte 2D, avant le globe\) — Navires AIS live \(2500\+ positions\)/);
+  assert.match(legende.replace(/\s+/g, ' '), /Capture du 11 mai 2026 \(carte 2D, avant le globe\) — Navires AIS live \(plus de 2 500 positions\)/);
   const cadre = await page.locator(CADRE).boundingBox();
   assert.ok(cadre.height > 100, 'cadre toujours réservé');
   const corps = await page.locator('main').innerText();

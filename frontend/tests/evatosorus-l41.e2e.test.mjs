@@ -13,7 +13,7 @@ const texte = brut.replace(/<[^>]+>/g, ' ').replace(/&amp;/g, '&').replace(/&lt;
 
 test('R1 — date de mise à jour et relevé de pages du 22 novembre 2026 (build : 1 536 pages, 1 513 fiches)', () => {
   assert.match(texte, /Mis à jour le 22 novembre 2026/);
-  assert.match(texte, /1536 pages HTML au 22 novembre 2026/);
+  assert.match(texte, /1 536 pages HTML au 22 novembre 2026/);
   assert.match(texte, /1 513 fiches d'espèces au 22 novembre 2026/);
   assert.doesNotMatch(texte, /1533 pages/);
 });

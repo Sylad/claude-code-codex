@@ -77,7 +77,7 @@ test('R5 — evatosorus : Astro 7, 1 500 espèces enrichies en local, pages dat�
   const t = texte('case-studies/evatosorus');
   assert.match(t, /Astro 7/);
   assert.doesNotMatch(t, /astro@6|vite@7|Astro 6 \+/);
-  assert.match(t, /1536 pages HTML au 22 novembre 2026/); // relevé de L41
+  assert.match(t, /1 536 pages HTML au 22 novembre 2026/); // relevé de L41
   assert.match(t, /llama 3\.1/);
   assert.match(t, /1 422 fiches enrichies/);
   assert.doesNotMatch(t, /GBIF|CARTO/);

@@ -17,7 +17,7 @@ const lessons = [
   },
   {
     title: "Pas de uninstall = pas d'adoption",
-    body: "Critère minimal d'adoption : le tool doit fournir une commande `uninstall` qui retire 100% des artefacts. Sinon on accumule la pollution dans `~/.claude/` au fil des tests. claude-mem n'a pas de uninstall — donc reject par défaut.",
+    body: "Critère minimal d'adoption : le tool doit fournir une commande `uninstall` qui retire 100 % des artefacts. Sinon on accumule la pollution dans `~/.claude/` au fil des tests. claude-mem n'a pas de uninstall — donc reject par défaut.",
   },
   {
     title: "Bun comme runtime requis = friction",
@@ -28,8 +28,8 @@ const lessons = [
     body: "Quand l'install plante mid-way (ici sur Bun), aucun rollback automatique. Settings.json déjà modifié, plugin enabled, marketplace registrée — mais le runtime ne fonctionne pas. L'utilisateur se retrouve avec un environnement à moitié pollué qu'il faut nettoyer manuellement.",
   },
   {
-    title: "106k★ ≠ adoptable",
-    body: "Stars + activité (push aujourd'hui) sont nécessaires mais pas suffisants. Notre filtre original sur `/ecosystem` (\"actively maintained, ≥200 stars\") aurait validé claude-mem. Le test bench réel révèle ce que la métrique GitHub ne capture pas : l'expérience d'install et les garde-fous opérationnels.",
+    title: "106 k étoiles ≠ adoptable",
+    body: "Étoiles + activité (push aujourd'hui) sont nécessaires mais pas suffisants. Notre filtre original sur `/ecosystem` (« activement maintenu, au moins 200 étoiles ») aurait validé claude-mem. Le test bench réel révèle ce que la métrique GitHub ne capture pas : l'expérience d'install et les garde-fous opérationnels.",
   },
 ];
 ---
@@ -41,7 +41,7 @@ const lessons = [
   <PageHero
     eyebrow="Test bench"
     title="claude-mem (thedotmack)"
-    intro="Plugin de mémoire persistante pour Claude Code — capture l'activité des sessions, génère des résumés sémantiques via l'agent SDK, et réinjecte le contexte pertinent à la session suivante. v13.0.1 stable au test (v15.7.0 au 31 octobre 2026), 106k★, Apache-2.0."
+    intro="Plugin de mémoire persistante pour Claude Code — capture l'activité des sessions, génère des résumés sémantiques via l'agent SDK, et réinjecte le contexte pertinent à la session suivante. v13.0.1 stable au test (v15.7.0 au 31 octobre 2026), 106 k étoiles, Apache-2.0."
   />
 
   <section class="mx-auto max-w-3xl px-borne-5 sm:px-8 py-12">
@@ -96,7 +96,7 @@ const lessons = [
             <ul class="text-sm text-ink-muted leading-relaxed space-y-1.5">
               <li>• Concept réel et utile (mémoire persistante automatique)</li>
               <li>• Stable v13.0.1 au test (v15.7.0 au 31 octobre 2026)</li>
-              <li>• 106k★ + Apache-2.0 + push récent</li>
+              <li>• 106 k étoiles + Apache-2.0 + push récent</li>
               <li>• Site dédié <a href="https://claude-mem.ai" target="_blank" rel="noopener" class="text-emerald-300 hover:text-emerald-200 underline">claude-mem.ai</a> + 30+ traductions README</li>
               <li>• Multi-IDE (Claude Code / Gemini CLI / OpenCode)</li>
             </ul>
@@ -120,7 +120,7 @@ const lessons = [
             Décision
           </p>
           <p class="text-ink leading-relaxed">
-            <strong>Reject + watchlist.</strong> 106 mille stars ne suffisent pas
+            <strong>Reject + watchlist.</strong> 106 000 étoiles ne suffisent pas
             quand l'install ne respecte pas les garde-fous opérationnels minimums
             (dry-run, uninstall, atomicité). À reconsidérer quand un changelog
             mentionnera explicitement ces fixes.

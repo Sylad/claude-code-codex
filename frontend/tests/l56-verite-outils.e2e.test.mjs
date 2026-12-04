@@ -97,14 +97,16 @@ test('R5 — /case-studies : étoile affichée = valeur du relevé (ccproxy 362,
   assert.doesNotMatch(t, /★ 400(?!\d)/);
 });
 
+// L133 (4e passe) : les études écrivent leurs étoiles à la française (« 106 k étoiles ») ; les anciennes valeurs
+// restent refusées sous les deux écritures. `texte` remplace l'insécable par une espace.
 const PAGES = {
-  'case-studies/claude-code-templates': { oui: [/v1\.29\.7/, /33k★/], non: [/v1\.28\.16 stable,/, /27k★/] },
-  'case-studies/claude-mem': { oui: [/v15\.7\.0/, /106k★/], non: [/v13\.0\.1 stable,/, /\b74k★/] },
-  'case-studies/code-review-graph': { oui: [/32\.5k★/], non: [/16\.9k/] },
-  'case-studies/drona23-token-efficient': { oui: [/6\.1k★/], non: [/5\.4k/] },
-  'case-studies/superclaude': { oui: [/23\.9k★/, /v5\.0/], non: [/22\.7k★/] },
-  'case-studies/token-optimizers-2026': { oui: [/19\.3k étoiles/, /v20/], non: [/15k(⭐| étoiles)/] },
-  'case-studies/token-savior': { oui: [/v4\.24\.0/, /1\.2k★/], non: [/891★/] },
+  'case-studies/claude-code-templates': { oui: [/v1\.29\.7/, /33 k étoiles/], non: [/v1\.28\.16 stable,/, /27 ?k(★| étoiles)/] },
+  'case-studies/claude-mem': { oui: [/v15\.7\.0/, /106 k étoiles/], non: [/v13\.0\.1 stable,/, /\b74 ?k(★| étoiles)/] },
+  'case-studies/code-review-graph': { oui: [/32,5 k étoiles/], non: [/16[.,]9 ?k/] },
+  'case-studies/drona23-token-efficient': { oui: [/6,1 k étoiles/], non: [/5[.,]4 ?k/] },
+  'case-studies/superclaude': { oui: [/23,9 k étoiles/, /v5\.0/], non: [/22[.,]7 ?k(★| étoiles)/] },
+  'case-studies/token-optimizers-2026': { oui: [/19,3 k étoiles/, /v20/], non: [/15 ?k(⭐| étoiles)/] },
+  'case-studies/token-savior': { oui: [/v4\.24\.0/, /1,2 k étoiles/], non: [/891(★| étoiles)/] },
 };
 for (const [p, { oui, non }] of Object.entries(PAGES)) {
   test(`R6 — /${p} : valeurs du relevé présentes, anciennes absentes`, () => {

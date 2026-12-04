@@ -8,7 +8,7 @@ import EtudeFraicheur from "@/components/site/EtudeFraicheur.astro";
 const lessons = [
   {
     title: "detect-changes en pre-commit, sur tout gros monorepo",
-    body: "4.7s pour parser 127 fichiers et sortir test gaps + risk score sur le delta HEAD~1. Plus rapide qu'un eslint sur les mêmes fichiers, et infiniment plus utile pour prioriser ce qu'on va vraiment relire. À skillifier en hook pre-commit sur maritime-atlas.",
+    body: "4,7 s pour parser 127 fichiers et sortir test gaps + risk score sur le delta HEAD~1. Plus rapide qu'un eslint sur les mêmes fichiers, et infiniment plus utile pour prioriser ce qu'on va vraiment relire. À skillifier en hook pre-commit sur maritime-atlas.",
   },
   {
     title: "Garde-fou wrapper script pour outils mutants",
@@ -20,7 +20,7 @@ const lessons = [
   },
   {
     title: "Tree-sitter AST > LSP pour analyse cross-files rapide",
-    body: "127 fichiers TS + Python + SQL + Bash en 4.7s, c'est 27 fichiers/s. Tree-sitter est suffisamment rapide pour tourner avant chaque commit sans douleur — là où des linters LSP-based prendraient 10× plus. Bon à savoir pour nos propres outils d'analyse internes.",
+    body: "127 fichiers TS + Python + SQL + Bash en 4,7 s, c'est 27 fichiers/s. Tree-sitter est suffisamment rapide pour tourner avant chaque commit sans douleur — là où des linters LSP-based prendraient 10× plus. Bon à savoir pour nos propres outils d'analyse internes.",
   },
 ];
 ---
@@ -32,7 +32,7 @@ const lessons = [
   <PageHero
     eyebrow="Test bench"
     title="code-review-graph"
-    intro="Serveur MCP Python qui construit un graphe de dépendances code (Tree-sitter AST + blast-radius SQLite) pour servir des extraits ciblés aux agents Claude — au lieu de leur faire ingérer tout le repo. Annonce 8.2× moins de tokens vs ingestion brute. Testé en sandbox venv sur maritime-atlas (Angular + NestJS + Python)."
+    intro="Serveur MCP Python qui construit un graphe de dépendances code (Tree-sitter AST + blast-radius SQLite) pour servir des extraits ciblés aux agents Claude — au lieu de leur faire ingérer tout le repo. Annonce 8,2× moins de tokens vs ingestion brute. Testé en sandbox venv sur maritime-atlas (Angular + NestJS + Python)."
   />
 
   <section class="mx-auto max-w-3xl px-borne-5 sm:px-8 py-12">
@@ -50,11 +50,11 @@ const lessons = [
              target="_blank" rel="noopener"
              class="text-claude hover:text-claude-soft underline underline-offset-4"
             >tirth8205/code-review-graph</a>
-          (32.5k★, MIT, push très récent) propose de remplacer le pattern
-          "lis 3000 lignes pour comprendre l'impact d'un changement" par un graphe
+          (32,5 k étoiles, MIT, push très récent) propose de remplacer le pattern
+          "lis 3 000 lignes pour comprendre l'impact d'un changement" par un graphe
           précalculé : Tree-sitter parse le repo, écrit nodes + edges + flows dans
           SQLite, et le serveur MCP sert à l'agent juste les bouts pertinents pour
-          la question posée. La promesse <em>"8.2× moins de tokens"</em> méritait
+          la question posée. La promesse <em>"8,2× moins de tokens"</em> méritait
           vérification, surtout pour <code class="font-mono text-claude-soft text-[0.9em] px-1 py-0.5 rounded bg-white/5">maritime-atlas</code>
           (monorepo Angular 19 + NestJS 11 + sidecars Python) où l'ingestion brute
           coûte cher.
@@ -106,12 +106,12 @@ const lessons = [
               Ce qui fonctionne
             </p>
             <ul class="text-sm text-ink-muted leading-relaxed space-y-1.5">
-              <li>• Build <strong>4.7s</strong> sur maritime-atlas (127 fichiers → 929 nodes, 7939 edges, 94 flows)</li>
+              <li>• Build <strong>4,7 s</strong> sur maritime-atlas (127 fichiers → 929 nodes, 7 939 edges, 94 flows)</li>
               <li>• <strong>Zéro pollution</strong> <code class="font-mono text-positive text-[0.9em]">~/.claude/</code> tant qu'on saute <code class="font-mono text-positive text-[0.9em]">install --platform</code></li>
-              <li>• <code class="font-mono text-positive text-[0.9em]">detect-changes</code> donne <strong>11 test gaps + risk 0.65</strong> sur commit cascade WMS, signal actionnable immédiat</li>
+              <li>• <code class="font-mono text-positive text-[0.9em]">detect-changes</code> donne <strong>11 test gaps + risk 0,65</strong> sur commit cascade WMS, signal actionnable immédiat</li>
               <li>• 24 langages supportés (TS, Python, Vue, Go, Rust, Solidity…) + Jupyter <code class="font-mono text-positive text-[0.9em]">.ipynb</code></li>
               <li>• Flag <code class="font-mono text-positive text-[0.9em]">--data-dir</code> permet SQLite externe (pas de pollution dans le repo target)</li>
-              <li>• License MIT, 32.5k★, push fréquent — projet sain</li>
+              <li>• License MIT, 32,5 k étoiles, push fréquent — projet sain</li>
             </ul>
           </div>
           <div class="rounded-xl border border-amber-500/20 bg-amber-500/5 p-borne-5">
@@ -121,7 +121,7 @@ const lessons = [
             <ul class="text-sm text-ink-muted leading-relaxed space-y-1.5">
               <li>• <code class="font-mono text-caution text-[0.9em]">install --platform claude-code</code> non testé — modifie probablement <code class="font-mono text-caution text-[0.9em]">settings.json</code> + injecte du CLAUDE.md, pas de <code class="font-mono text-caution text-[0.9em]">--dry-run</code></li>
               <li>• Pas de <code class="font-mono text-caution text-[0.9em]">uninstall</code> standalone — rollback = <code class="font-mono text-caution text-[0.9em]">rm -rf sandbox/</code> (335 MB)</li>
-              <li>• Claim <strong>8.2×</strong> tokens benché sur 6 repos publics, pas mesuré chez nous (à confirmer par usage prolongé)</li>
+              <li>• Claim <strong>8,2×</strong> tokens benché sur 6 repos publics, pas mesuré chez nous (à confirmer par usage prolongé)</li>
               <li>• Stockage SQLite des signatures + embeddings → ne pas builder sur des repos privés sensibles tant qu'on n'a pas inspecté le contenu</li>
             </ul>
           </div>
@@ -193,7 +193,7 @@ const lessons = [
       </article>
 
       <p class="text-center text-xs text-ink-muted font-mono pt-4">
-        Test mené le 20 mai 2026 · version 2.3.3 · cible maritime-atlas (929 nodes / 7939 edges).
+        Test mené le 20 mai 2026 · version 2.3.3 · cible maritime-atlas (929 nodes / 7 939 edges).
       </p>
     </div>
   </section>

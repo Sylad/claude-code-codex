@@ -26,7 +26,7 @@ const before_after = {
     "PVC SSD dédié par stateful workload",
     "ingress-nginx + cert-manager + mkcert TLS dual (WSL + Windows)",
     "5 operators K8s : CloudNativePG, RabbitMQ Cluster Operator, KEDA, cert-manager, sealed-secrets",
-    "Plan Phase 2 : Scaleway Kapsule (~€47/mo) prêt à activer",
+    "Plan Phase 2 : Scaleway Kapsule (~47 €/mois) prêt à activer",
   ],
 };
 
@@ -59,7 +59,7 @@ const pitfalls = [
     n: 5,
     title: "GeoServer healthcheck — le bon endpoint n'est pas /geoserver/web/",
     cause: "/geoserver/web/ = 302 (redirect). /geoserver/web/index.html = 404. Seul /geoserver/index.html retourne 200 strict.",
-    fix: "startupProbe.httpGet.path: /geoserver/index.html. failureThreshold: 60 × 15s = 15 min de grâce pour le boot Java + Spring + JDBCConfig.",
+    fix: "startupProbe.httpGet.path: /geoserver/index.html. failureThreshold: 60 × 15 s = 15 min de grâce pour le boot Java + Spring + JDBCConfig.",
   },
   {
     n: 6,
@@ -78,7 +78,7 @@ const pitfalls = [
 const lessons = [
   {
     title: "K8s local-first vs cloud direct",
-    body: "Commencer par k3s sur poste de dev WSL2 économise 6h de bootstrap cloud + €40/mo pour la phase d'apprentissage. Le cluster local est suffisant pour valider 100% de l'archi (operators, GitOps, observability). Le cloud devient un kubectl apply de la même config quand on veut publier.",
+    body: "Commencer par k3s sur poste de dev WSL2 économise 6 h de bootstrap cloud + 40 €/mois pour la phase d'apprentissage. Le cluster local est suffisant pour valider 100 % de l'archi (operators, GitOps, observability). Le cloud devient un kubectl apply de la même config quand on veut publier.",
   },
   {
     title: "Le dual-DB pattern n'est pas optionnel",
@@ -106,7 +106,7 @@ const lessons = [
   <PageHero
     eyebrow="Case study · migration K8s overnight"
     title="La nuit où on est passé de Swarm à K8s"
-    intro="13 mai 2026, 22h. Confirmation : la boîte ferme, recherche d'emploi en cours. Le portfolio doit rester debout quand un recruteur clique. 14 mai, 00h30 : 5 apps en K8s, 5 ArgoCD Applications Synced + Healthy, 1 repo GitOps public. ~24 commits, ~10 builds Docker, 0 ligne de code humaine. Voici le récit, les pièges, et les leçons."
+    intro="13 mai 2026, 22 h. Confirmation : la boîte ferme, recherche d'emploi en cours. Le portfolio doit rester debout quand un recruteur clique. 14 mai, 0 h 30 : 5 apps en K8s, 5 ArgoCD Applications Synced + Healthy, 1 repo GitOps public. ~24 commits, ~10 builds Docker, 0 ligne de code humaine. Voici le récit, les pièges, et les leçons."
   />
 
   <section class="mx-auto max-w-3xl px-borne-5 sm:px-8 py-12 space-y-12">
@@ -135,7 +135,7 @@ const lessons = [
 
     <CaseStudySection eyebrow="Le déclencheur">
       <p>
-        Le 13 mai 2026 vers 18h, ma boîte annonce qu'elle ferme. Dans
+        Le 13 mai 2026 vers 18 h, ma boîte annonce qu'elle ferme. Dans
         les 4 heures qui suivent, ma préoccupation passe de
         <em>"je continue les sprints maritime"</em> à
         <em>"mon portfolio doit fonctionner quand un recruteur clique"</em>.
@@ -150,7 +150,7 @@ const lessons = [
         chaque clic compte.
       </p>
       <p>
-        La décision est prise vers 22h : migration K8s, plan local-first
+        La décision est prise vers 22 h : migration K8s, plan local-first
         (cluster k3s sur Big-Blue, mon poste WSL2), puis phase 2 vers
         Scaleway Kapsule quand tout sera stable. Objectif explicite :
         <strong>maximiser la vendabilité CV</strong> (Kubernetes, GitOps,
@@ -189,8 +189,8 @@ const lessons = [
     <CaseStudySection eyebrow="Architecture cible">
       <p>
         Plan en deux phases : valider toute l'archi en local sur Big-Blue
-        (€0, itération à la seconde), puis pousser sur Scaleway Kapsule
-        managé (~€47/mois) seulement quand tout est stable. C'est le
+        (0 €, itération à la seconde), puis pousser sur Scaleway Kapsule
+        managé (~47 €/mois) seulement quand tout est stable. C'est le
         workflow standard "Platform Engineering / Internal Developer Platform"
         qu'utilisent les équipes mid-sized en 2026.
       </p>
@@ -271,7 +271,7 @@ const lessons = [
 
       <div class="space-y-4 my-6">
         <div class="border-l-2 border-emerald-500/40 pl-4">
-          <h3 class="text-sm font-mono uppercase text-emerald-400">Sprint 0 — Bootstrap cluster · 22h00 → 22h45</h3>
+          <h3 class="text-sm font-mono uppercase text-emerald-400">Sprint 0 — Bootstrap cluster · 22 h 00 → 22 h 45</h3>
           <p class="text-sm mt-1">
             k3s install + helm + mkcert. Création 3 namespaces (preprod,
             argocd, infra). Install ingress-nginx
@@ -285,7 +285,7 @@ const lessons = [
         </div>
 
         <div class="border-l-2 border-emerald-500/40 pl-4">
-          <h3 class="text-sm font-mono uppercase text-emerald-400">Sprint 1 — ol-companion · 22h45 → 23h15</h3>
+          <h3 class="text-sm font-mono uppercase text-emerald-400">Sprint 1 — ol-companion · 22 h 45 → 23 h 15</h3>
           <p class="text-sm mt-1">
             La plus simple des apps personnelles. Premier Helm chart
             générique (backend NestJS + frontend nginx + Ingress + PVC).
@@ -297,19 +297,19 @@ const lessons = [
         </div>
 
         <div class="border-l-2 border-emerald-500/40 pl-4">
-          <h3 class="text-sm font-mono uppercase text-emerald-400">Sprint 2 — finance + warhammer · 23h15 → 23h45</h3>
+          <h3 class="text-sm font-mono uppercase text-emerald-400">Sprint 2 — finance + warhammer · 23 h 15 → 23 h 45</h3>
           <p class="text-sm mt-1">
             Cherry-pick du chart ol-companion. Build des 4 images en
             parallèle (2 backends + 2 frontends). Sed pour ajuster
             ports/hostnames/env. Warhammer-backend crash sur seeds
             JSON manquants — pattern <em>"helper pod busybox monte le
-            PVC + kubectl cp + restart app"</em> pour pré-populer (1.6 MB
+            PVC + kubectl cp + restart app"</em> pour pré-populer (1,6 MB
             seeds). 2 nouvelles URLs HTTPS en ligne.
           </p>
         </div>
 
         <div class="border-l-2 border-cyan-500/40 pl-4">
-          <h3 class="text-sm font-mono uppercase text-cyan-400">Maritime stateful · 23h45 → 00h05</h3>
+          <h3 class="text-sm font-mono uppercase text-cyan-400">Maritime stateful · 23 h 45 → 0 h 05</h3>
           <p class="text-sm mt-1">
             Install 3 operators : CloudNativePG (Postgres HA), RabbitMQ
             Cluster Operator, KEDA (event-driven autoscaling, remplace
@@ -322,7 +322,7 @@ const lessons = [
         </div>
 
         <div class="border-l-2 border-cyan-500/40 pl-4">
-          <h3 class="text-sm font-mono uppercase text-cyan-400">Maritime stateless · 00h05 → 00h20</h3>
+          <h3 class="text-sm font-mono uppercase text-cyan-400">Maritime stateless · 0 h 05 → 0 h 20</h3>
           <p class="text-sm mt-1">
             Build des 5 images stateless (api, ais-decoder, alerts-engine,
             track-builder, frontend Angular). Helm chart umbrella avec
@@ -338,7 +338,7 @@ const lessons = [
         </div>
 
         <div class="border-l-2 border-amber-500/40 pl-4">
-          <h3 class="text-sm font-mono uppercase text-amber-400">GeoServer · 00h20 → 00h35</h3>
+          <h3 class="text-sm font-mono uppercase text-amber-400">GeoServer · 0 h 20 → 0 h 35</h3>
           <p class="text-sm mt-1">
             Le plus tordu. Build image custom GeoServer 2.28.3 + plugins
             (WPS, control-flow, JDBCConfig, JDBCStore, gwc-s3) + JAR
@@ -356,7 +356,7 @@ const lessons = [
         </div>
 
         <div class="border-l-2 border-violet-500/40 pl-4">
-          <h3 class="text-sm font-mono uppercase text-violet-400">GitOps closure · 00h35</h3>
+          <h3 class="text-sm font-mono uppercase text-violet-400">GitOps closure · 0 h 35</h3>
           <p class="text-sm mt-1">
             <code class="text-xs font-mono">gh repo create developpeur-gitops --public</code> +
             push initial du chart ol-companion. Création de 5 ArgoCD
@@ -554,18 +554,18 @@ HTTP/2 200</pre>
         <li>
           <strong>Phase 6 — Timescale custom image</strong>. Debug le
           piège CNPG specific. Image PG-PostGIS-Timescale UID 26.
-          Restore les hypertables depuis le dump NAS. (~2-3h)
+          Restore les hypertables depuis le dump NAS. (~2-3 h)
         </li>
         <li>
           <strong>Phase 7 — SeaweedFS K8s</strong>. Helm chart officiel,
           bucket gwc-tiles, ré-activer GWC S3 et JDBCStore, scale
-          GeoServer à 2-3 replicas avec sticky session. (~3-4h)
+          GeoServer à 2-3 replicas avec sticky session. (~3-4 h)
         </li>
         <li>
           <strong>Phase 8 — Observability</strong>. kube-prometheus-stack
           + Grafana dashboards (vessel rate, queue depth, decoder
           throughput, GS p95 latency) + Loki logs + AlertManager →
-          Telegram. (~4-6h)
+          Telegram. (~4-6 h)
         </li>
         <li>
           <strong>Phase 9 — Scaleway Kapsule</strong>. Provisioner le
@@ -604,7 +604,7 @@ HTTP/2 200</pre>
         seconde instance via <code class="text-xs font-mono">kubectl
         cp + psql -f</code> (méthode binary-safe — un
         <code class="text-xs font-mono">| psql</code> avait corrompu
-        un COPY plus tôt dans la nuit). En 1h30, Mini-Blue a le même
+        un COPY plus tôt dans la nuit). En 1 h 30, Mini-Blue a le même
         état que Big-Blue.
       </p>
       <p>
@@ -707,7 +707,7 @@ HTTP/2 200</pre>
         <li><strong>Vague 1 (45 min)</strong> : ais-ingester (image
           rebuild Debian, Secret AISSTREAM_API_KEY), lightning-fetcher
           (websocket continu), buoy-fetcher (EMODnet WFS, Python 3.12).</li>
-        <li><strong>Vague 2 (1h30)</strong> : grib-parser (sidecar
+        <li><strong>Vague 2 (1 h 30)</strong> : grib-parser (sidecar
           Python GDAL/cfgrib), weather-fetcher (GFS), weather-fetcher-arpege
           (Météo-France ARPEGE), weather-fetcher-arome (AROME),
           sst-fetcher (NOAA OISST). Ces 5 services partagent un volume
@@ -769,14 +769,14 @@ HTTP/2 200</pre>
           fetchers météo dans <code class="text-xs font-mono">/coverage/</code></li>
         <li>Auth Google OAuth opérationnelle, NAS docker-compose
           dépréciable</li>
-        <li>Coût mensuel : <strong>€0</strong>. Économie vs
-          Scaleway Kapsule équivalent : ~€47/mo</li>
+        <li>Coût mensuel : <strong>0 €</strong>. Économie vs
+          Scaleway Kapsule équivalent : ~47 €/mois</li>
       </ul>
       <p>
         Ce que ces 14 heures m'ont surtout appris : <strong>une fois
         la base solide, les déploiements suivants sont gratuits</strong>.
         La friction des premières migrations est ce qui force à
-        construire un workflow propre. Le jour 3 (cette nuit, 24h
+        construire un workflow propre. Le jour 3 (cette nuit, 24 h
         plus tard) je pousse une image en 2 commandes et tout est en
         ligne.
       </p>

@@ -173,7 +173,7 @@ export const EN = {
     eyebrow: "The problem with V1",
     essaiTitre: "A lost trial, on November 7",
     essai: html`V1 delivered reviewed, tested and shipped lots, but at a price its
-        own measurements showed. On November 7, 2026, 1.62, the last release
+        own measurements showed. On November 7, 2026, v1.62, the last release
         of V1, redid 8 real requests already delivered, against Claude Code alone,
         from the same commit. It lost on time and on tokens; what the blind
         judge and the hidden tests said about it is on the page

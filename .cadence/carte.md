@@ -247,5 +247,23 @@
   (sauf version : v3.1.1, 3.7-alpha, FSL-1.1, ou après Apache/CC BY/Opus/Sonnet/React/Zig… ; « à la 1.0 » s'écrit
   « à la v1.0 »), « $ » devant le nombre (« 0,10 $ environ »), milliers sans séparateur dès 4 chiffres (libres : années
   1900-2099, ports, RTX 5090) ou séparés par U+202F, signe collé au mot qui suit (« Noté:« », « vraiment!) »), espace
-  sécable avant l'insécable. Études drona23 et claude-mem : « 6,1 k étoiles », « 106 k étoiles » (les « 6.1k★ »/
-  « 106k★ » du reste de ces pages, et les pages code-review-graph, token-savior, token-optimizers-2026, hors lot).
+  sécable avant l'insécable. Études drona23 et claude-mem : « 6,1 k étoiles », « 106 k étoiles » (voir la 4e passe).
+- L133, 4e passe (04-12, revues Claude r3 et Codex) — nombres à la française dans TOUTES les études de cas
+  (`/case-studies/` et ses 25 pages) : « 6,1 k étoiles », « 106 k étoiles », « ~10 000 $/an », « 10 $ / mois », « 47 €/mois »,
+  « 4,7 s », « 97,9 % », « 14 h », « 22 h 45 » (comme `format-date`), « 31 363 lignes » ; plus de « ★ » ni de « stars » dans
+  la prose (evatosorus : « espèces vedettes »). `chiffreDate` groupe les milliers (`milliers` d'`etude-fraicheur.mjs` :
+  « 16 692 lignes », « 1 536 pages »). Étude cadence : « la v1.62 », « versions v1.8 à v1.36 », en français ET en anglais.
+  Décisions : le détecteur vit dans `tests/lib/typo-fr.mjs` (`ecartsInsecables` pour les fiches, `ecartsFormatAnglais`
+  pour les pages, `prosePage` = titre + description + `<main>` sans code ni schéma) ; les pages ne sont gardées que sur
+  le FORMAT des nombres — leurs insécables de guillemets, de « : » et d'unités (≈ 450 écarts relevés) restent hors lot ;
+  les diagrammes Mermaid ne sont pas touchés ; une citation littérale d'un tiers se marque `<span data-texte-tiers>`
+  (trois sur ces pages, liste fermée par le test) ; une valeur de configuration va dans `<code>`. Restent libres :
+  versions après un nom de produit listé (`VERSIONNES`, sinon écrire « v3.5 »), ports et codes (« TCP 5701 »,
+  « erreur 1033 »), références de matériel, largeurs en pixels (« 1440 px »), années reconnues à leur contexte
+  (« 2026 lignes » est une quantité). Trous de la garde fermés, un cas chacun : « 0.65. », « 0.65-0.75 », « Vue 3.5 »,
+  « 6,000 », « 2026 lignes », deux espaces avant l'unité, insécable au bord d'un extrait de code, URL altérée (avec ou
+  sans schéma), ponctuation après une URL, « «⍽ oui ⍽» », « €0,10 » ; injections rejouées sur les vraies fiches.
+  L18 : « rendez-vous » n'est plus exempté d'office — seul le nom précédé d'un déterminant passe (« un rendez-vous ») ;
+  « Rendez-vous sur la page. » et « Rendez-vous pris. » sont comptés. Tests : `l133-insecables-fiches.test.mjs`,
+  `l133-etudes-format.e2e.test.mjs` (lit `dist`) ; mis à jour pour les nouvelles formes : l56 (R6), l38 (légende AIS),
+  l39, l57, evatosorus-l41 (« 1 536 pages »).
