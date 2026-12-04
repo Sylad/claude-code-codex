@@ -52,9 +52,9 @@ test('L84 — fiche ECC : source, licence, statut, étude de cas, verdict', () =
   assert.equal(t.license, 'MIT');
   assert.equal(t.status, 'tested');
   assert.equal(t.caseStudyHref, '/case-studies/ecc');
-  assert.match(t.description, /Testé 2026-11-23 \(v2\.2\.3, 309 k étoiles, MIT, dernier push le jour même\)/); // push du 23-11 (revue de L126)
-  assert.match(t.description, /Verdict : reject \+ watchlist/);
-  for (const re of [/72 agents/, /328 skills/, /28 hooks/, /21 k tokens/, /p = 0,21/, /\+37 %/, /\+40 %/,
+  assert.match(t.description, /Testé 2026-11-23 \(v2\.2\.3, 309\u00a0k étoiles, MIT, dernier push le jour même\)/); // push du 23-11 (revue de L126)
+  assert.match(t.description, /Verdict\u00a0: reject \+ watchlist/);
+  for (const re of [/72 agents/, /328 skills/, /28 hooks/, /21\u00a0k tokens/, /p = 0,21/, /\+37\u00a0%/, /\+40\u00a0%/,
     /`includeCoAuthoredBy: false`/, /Co-Authored-By/, /aucune mesure/i]) {
     assert.match(t.description, re, String(re));
   }

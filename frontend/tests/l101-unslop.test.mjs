@@ -31,7 +31,7 @@ test('L101 — unslop : date du test, relevé du dépôt et verdict', () => {
   assert.match(d, /CC BY 4\.0/);
   assert.match(d, /créé le 2026-10-29/);
   assert.match(d, /dernier push le 2026-11-15/);
-  assert.match(d, /Verdict : skillify/);
+  assert.match(d, /Verdict\u00a0: skillify/);
 });
 
 test('L101 — unslop : ce qui marche (liste de signes mesurée sur nos fronts, faux positifs)', () => {
@@ -52,8 +52,8 @@ test('L101 — unslop : ce qui contredit nos règles (mode refonte = goût)', ()
 
 test('L101 — unslop : la décision en tête de fiche, en une phrase', () => {
   const d = fiche().description;
-  assert.match(d, /^Verdict : skillify\b[^.]*\./, 'la fiche commence par le verdict');
-  assert.equal(d.match(/Verdict :/g).length, 1, 'un seul verdict, en tête');
+  assert.match(d, /^Verdict\u00a0: skillify\b[^.]*\./, 'la fiche commence par le verdict');
+  assert.equal(d.match(/Verdict\u00a0:/g).length, 1, 'un seul verdict, en tête');
 });
 
 // Revue r1 : la note du 25-11 PROPOSAIT de reprendre 4 signes dans la revue UX de cadence ; la reprise a été

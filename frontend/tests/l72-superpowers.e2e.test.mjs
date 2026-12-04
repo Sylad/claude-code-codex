@@ -21,7 +21,7 @@ test('L72 — fiche Superpowers : source, licence, statut, sans étude de cas', 
   assert.match(t.description, /v7\.0\.2/);
   assert.match(t.description, /2026-12-01/);
   assert.match(t.description, /en service/i);
-  assert.match(t.description, /Verdict : adopt/);
+  assert.match(t.description, /Verdict\u00a0: adopt/);
 });
 
 test('L72 — télémétrie par défaut signalée, avec les trois variables qui la coupent', () => {

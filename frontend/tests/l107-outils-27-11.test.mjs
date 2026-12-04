@@ -48,9 +48,11 @@ for (const [id, a] of Object.entries(ATTENDU)) {
     assert.equal(t.url, a.url);
     assert.equal(t.license, a.license);
     assert.equal(t.caseStudyHref, undefined, 'pas d’étude de cas');
-    assert.match(t.description, /2026-11-27/);
-    assert.match(t.description, a.verdict);
-    for (const re of a.mesures) assert.match(t.description, re, `${id} : ${re}`);
+    // L133 : les fiches portent leurs insécables (vérifiées par l133-insecables-fiches) ; ici, le contenu.
+    const lu = t.description.replace(/[\u00a0\u202f]/g, ' ');
+    assert.match(lu, /2026-11-27/);
+    assert.match(lu, a.verdict);
+    for (const re of a.mesures) assert.match(lu, re, `${id} : ${re}`);
   });
 
   test(`L107 — ${id} : rien de privé dans la fiche`, () => {

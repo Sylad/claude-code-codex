@@ -67,9 +67,11 @@ for (const [id, a] of Object.entries(ATTENDU)) {
     // Étoiles relevées le jour du banc : dans la description, pas dans le badge daté du relevé commun.
     assert.equal(t.stars, undefined);
     assert.equal(t.lastPush, undefined);
-    assert.match(t.description, /2026-12-02/);
-    assert.match(t.description, a.verdict);
-    for (const re of a.mesures) assert.match(t.description, re, `${id} : ${re}`);
+    // L133 : les fiches portent leurs insécables (vérifiées par l133-insecables-fiches) ; ici, le contenu.
+    const lu = t.description.replace(/[\u00a0\u202f]/g, ' ');
+    assert.match(lu, /2026-12-02/);
+    assert.match(lu, a.verdict);
+    for (const re of a.mesures) assert.match(lu, re, `${id} : ${re}`);
   });
 
   test(`L122 — ${id} : rien de privé dans la fiche`, () => {

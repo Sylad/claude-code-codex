@@ -22,8 +22,13 @@ const VOUS = /(?<![\p{L}\d'’-])(vous|votre|vos|vôtres?)(?![\p{L}\d-])/giu;
 // L102 : aussi après une élision (« N'hésitez ») et devant un pronom lié par un trait d'union (« Allez-y »,
 // « Notez-le ») ; « rendez-vous » (le nom) reste hors compte.
 const EZ = /(?<![\p{L}\d-])(\p{Lu}?\p{Ll}+i?ez)(?:-(\p{Ll}+))?(?![\p{L}\d])/gu;
-// Pronoms qui suivent un impératif par un trait d'union ; tout autre mot lié (« rendez-vous ») n'est pas un verbe.
-const PRONOMS_LIES = new Set(['y', 'en', 'le', 'la', 'les', 'lui', 'leur', 'moi', 'nous']);
+// Pronoms qui suivent un impératif par un trait d'union ; tout autre mot lié n'est pas un verbe.
+// L133 : « vous » aussi, pour l'inversion (« Pouvez-vous », « Savez-vous ») et l'impératif pronominal
+// (« Asseyez-vous ») ; seul le nom « rendez-vous » reste hors compte.
+const PRONOMS_LIES = new Set(['y', 'en', 'le', 'la', 'les', 'lui', 'leur', 'moi', 'nous', 'vous']);
+const NOMS_EN_VOUS = new Set(['rendez']);
+// L133 : les trois verbes dont la 2e personne du pluriel ne finit pas en -ez, en inversion (« Êtes-vous »).
+const INVERSION_IRREGULIERE = /(?<![\p{L}\d-])(êtes|faites|dites)-vous(?![\p{L}\d])/giu;
 // Mots en -ez qui ne sont pas des verbes conjugués.
 const PAS_VERBES = new Set(['chez', 'assez', 'nez', 'rez', 'lez', 'sez']);
 
@@ -82,9 +87,11 @@ export function texteAdresse(html) {
 
 export function vouvoiements(texte) {
   const ez = [...texte.matchAll(EZ)]
-    .filter(([, verbe, lie]) => !PAS_VERBES.has(verbe.toLowerCase()) && (!lie || PRONOMS_LIES.has(lie)))
+    .filter(([, verbe, lie]) => !PAS_VERBES.has(verbe.toLowerCase()) && (!lie || PRONOMS_LIES.has(lie))
+      && !(lie === 'vous' && NOMS_EN_VOUS.has(verbe.toLowerCase())))
     .map(([, verbe]) => verbe);
-  return [...(texte.match(VOUS) ?? []), ...ez];
+  const irreguliers = [...texte.matchAll(INVERSION_IRREGULIERE)].map(([, verbe]) => verbe);
+  return [...(texte.match(VOUS) ?? []), ...ez, ...irreguliers];
 }
 
 test('L18 — le détecteur voit le vouvoiement et laisse passer citations, tiers et faux amis', () => {
@@ -104,6 +111,16 @@ test('L102 — le détecteur voit l\'élision, l\'impératif lié à un pronom e
   assert.deepEqual(vouvoiements(texteAdresse('<p>Clique sur « Envoyez votre avis ».</p>')), ['votre', 'Envoyez']);
   // Faux amis : le nom « rendez-vous », « chez-soi », « rez-de-chaussée ».
   assert.deepEqual(vouvoiements(texteAdresse('<p>Un rendez-vous chez-soi au rez-de-chaussée.</p>')), []);
+});
+
+test('L133 — le détecteur voit l\'inversion du sujet « vous » lié par un trait d\'union', () => {
+  assert.deepEqual(vouvoiements(texteAdresse('<p>Pouvez-vous relire ? Savez-vous pourquoi ? Pourriez-vous essayer ?</p>')),
+    ['Pouvez', 'Savez', 'Pourriez']);
+  assert.deepEqual(vouvoiements(texteAdresse('<p>Asseyez-vous. Allez-vous-en.</p>')), ['Asseyez', 'Allez']);
+  assert.deepEqual(vouvoiements(texteAdresse('<p>Êtes-vous prêt ? Que faites-vous ? Dites-vous bien ceci.</p>')),
+    ['Êtes', 'faites', 'Dites']);
+  // Faux ami : le nom « rendez-vous », aussi en tête de phrase.
+  assert.deepEqual(vouvoiements(texteAdresse('<p>Rendez-vous pris, un rendez-vous, les rendez-vous.</p>')), []);
 });
 
 test('L102 — /learning : seuls les titres des articles sont des textes de tiers, les résumés du batch sont contrôlés', () => {
