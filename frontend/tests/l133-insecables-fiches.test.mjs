@@ -5,6 +5,8 @@
 //   - devant « : » : U+00A0 ; devant « ; ? ! » : fine insécable U+202F (mêmes signes que le middleware) ;
 //   - après « et avant » : U+00A0 ;
 //   - un nombre et son unité (k, Ko, Mo, %, s, px, $…), et les milliers (« 85 000 ») : U+00A0.
+//   - les nombres au format français, comme les étoiles des cartes (formatEtoiles) : « 26,8 k étoiles », jamais
+//     « 26.8k », « 28k » ni « stars » (suite du 04-12 : trois descriptions écrivaient encore à l'anglaise).
 // Le code entre `…` (rendu en <code>) reste tel quel : il se copie comme il est écrit.
 import test from 'node:test';
 import assert from 'node:assert/strict';
@@ -12,7 +14,7 @@ import { testedTools } from '../src/data/tools-tested.ts';
 
 const NBSP = '\u00a0';
 const FINE = '\u202f';
-const UNITE = '(?:k|Ko|Mo|Go|KB|MB|GB|%|s|ms|min|h|px|\\$|€|★)(?![\\p{L}\\d])';
+const UNITE = '(?:k|Ko|Mo|Go|KB|MB|GB|M|%|s|ms|min|h|px|\\$|€|★)(?![\\p{L}\\d])';
 
 /** Écarts typographiques d'un texte de fiche, hors code entre `…` ; chaque écart est cité avec son contexte. */
 export function ecartsInsecables(texte) {
@@ -25,6 +27,9 @@ export function ecartsInsecables(texte) {
     [/[^\u00a0]»/gu, 'pas de U+00A0 avant « » »'],
     [new RegExp(`\\d[ \\t\\u202f]${UNITE}`, 'gu'), 'nombre séparé de son unité par une espace sécable'],
     [/(?<![\d,.])\d{1,3}[ \t]\d{3}(?!\d)/gu, 'milliers séparés par une espace sécable'],
+    [/\d[kKM](?![\p{L}\d])/gu, 'nombre collé à « k » ou « M » (format anglais)'],
+    [/(?<![\d.])\d+\.\d+(?=\s?(?:k|K|M|étoiles|stars)(?![\p{L}\d]))/gu, 'point décimal à l\'anglaise (virgule attendue)'],
+    [/\bstars\b/gu, '« stars » au lieu de « étoiles »'],
   ];
   return regles.flatMap(([re, quoi]) => [...prose.matchAll(re)].map((m) => {
     const ctx = prose.slice(Math.max(0, m.index - 15), m.index + m[0].length + 10).replace(/\u00a0/g, '⍽').replace(/\u202f/g, '·');
@@ -50,6 +55,15 @@ test('L133 — le détecteur voit chaque espace sécable et laisse passer le cod
   assert.equal(un('40 %'), 1);
   assert.equal(un('0,51 $'), 1);
   assert.equal(un('85 000 skills'), 1);
+  // Nombres à l'anglaise (suite L133 du 04-12).
+  assert.equal(un('26.8k étoiles'), 2, 'point décimal et « k » collé');
+  assert.equal(un('28k étoiles'), 1);
+  assert.equal(un('Gemini 2M'), 1);
+  assert.equal(un(`6,2${NBSP}k stars`), 1, '« stars »');
+  assert.equal(un(`2.3${NBSP}k étoiles`), 1);
+  assert.equal(un('32k tokens'), 1);
+  // Versions et noms de modèle ne sont pas des nombres : rien à signaler.
+  assert.deepEqual(ecartsInsecables(`v0.8.0, 3.7-alpha, llama3.1:8b, qwen3:32b, 26,8${NBSP}k étoiles, 2${NBSP}M`), []);
 });
 
 test('L133 — toutes les fiches du catalogue Tools tested portent leurs espaces insécables', () => {

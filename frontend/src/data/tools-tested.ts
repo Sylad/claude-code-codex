@@ -55,7 +55,7 @@ export const testedTools: TestedTool[] = [
     author: "musistudio",
     category: "tool",
     description:
-      "Évalué 2026-09-18 sans installation\u00a0: verdict SKILLIFY. En mai c'était un routeur léger\u202f; la v3.1.1 est devenue un control plane multi-agents (Claude Code, Codex, Kimi…)\u00a0: service persistant (ports 3456/3458), config SQLite éditable uniquement via UI web, `app-data/` qui journalise les corps de requêtes, wrappers de lancement générés, scope «\u00a0System default\u00a0» qui réécrit un fichier de settings sans commande de retour, bandeau sponsor Kimi + affiliation, option d'import du login OAuth Claude Code (à ne jamais utiliser avec un abonnement Max). Le besoin visé — faire tourner le harness Claude Code sur un modèle Ollama local (RTX 5090) hors quota — est couvert NATIVEMENT\u00a0: Ollama expose l'API Anthropic Messages, donc `ANTHROPIC_BASE_URL=http://127.0.0.1:11434 ANTHROPIC_API_KEY=ollama claude --bare --strict-mcp-config --model qwen3:32b`. Validé\u00a0: lecture de 2 fichiers + analyse de bug en 16\u00a0s, 0 token Anthropic. Piège clé\u00a0: sans `--bare`, le prompt système complet (plugins, MCP, skills) dépasse 32k tokens et Ollama tronque silencieusement. Résultat livré\u00a0: `scripts/claude-local.sh`. CCR ne vaudrait le coup que pour du multi-fournisseur avec bascule automatique.",
+      "Évalué 2026-09-18 sans installation\u00a0: verdict SKILLIFY. En mai c'était un routeur léger\u202f; la v3.1.1 est devenue un control plane multi-agents (Claude Code, Codex, Kimi…)\u00a0: service persistant (ports 3456/3458), config SQLite éditable uniquement via UI web, `app-data/` qui journalise les corps de requêtes, wrappers de lancement générés, scope «\u00a0System default\u00a0» qui réécrit un fichier de settings sans commande de retour, bandeau sponsor Kimi + affiliation, option d'import du login OAuth Claude Code (à ne jamais utiliser avec un abonnement Max). Le besoin visé — faire tourner le harness Claude Code sur un modèle Ollama local (RTX 5090) hors quota — est couvert NATIVEMENT\u00a0: Ollama expose l'API Anthropic Messages, donc `ANTHROPIC_BASE_URL=http://127.0.0.1:11434 ANTHROPIC_API_KEY=ollama claude --bare --strict-mcp-config --model qwen3:32b`. Validé\u00a0: lecture de 2 fichiers + analyse de bug en 16\u00a0s, 0 token Anthropic. Piège clé\u00a0: sans `--bare`, le prompt système complet (plugins, MCP, skills) dépasse 32\u00a0k tokens et Ollama tronque silencieusement. Résultat livré\u00a0: `scripts/claude-local.sh`. CCR ne vaudrait le coup que pour du multi-fournisseur avec bascule automatique.",
     tags: ["claude-code", "routing", "model-proxy", "ollama", "local-llm", "skillify"],
     url: "https://github.com/musistudio/claude-code-router",
     stars: 38301,
@@ -69,7 +69,7 @@ export const testedTools: TestedTool[] = [
     author: "BloopAI",
     category: "tool",
     description:
-      "UI Kanban pour dispatcher et superviser plusieurs agents Claude Code (ou Codex) en parallèle — orchestration visuelle des workflows branch/worktree. Testé 2026-06-04\u00a0: REJECT HARD. License Apache 2.0 et 26.8k étoiles OK, mais `npx vibe-kanban` ressemble à un wrapper inoffensif (pattern ccusage) tandis qu'il installe en réalité 188\u00a0MB de binaire dans `~/.vibe-kanban/`, ouvre un serveur persistant sur port 8181 et touche `~/.config/opencode/` — sans rien déclarer dans le README \"Quick Start\". Pas de flag `--check` / `--dry-run`, pas de `uninstall` command. Faux ami du pattern NPX read-only. À re-tester si le README documente l'install footprint avant le `npx` + ajoute `--check` + fournit `vibe-kanban uninstall`.",
+      "UI Kanban pour dispatcher et superviser plusieurs agents Claude Code (ou Codex) en parallèle — orchestration visuelle des workflows branch/worktree. Testé 2026-06-04\u00a0: REJECT HARD. License Apache 2.0 et 26,8\u00a0k étoiles OK, mais `npx vibe-kanban` ressemble à un wrapper inoffensif (pattern ccusage) tandis qu'il installe en réalité 188\u00a0MB de binaire dans `~/.vibe-kanban/`, ouvre un serveur persistant sur port 8181 et touche `~/.config/opencode/` — sans rien déclarer dans le README \"Quick Start\". Pas de flag `--check` / `--dry-run`, pas de `uninstall` command. Faux ami du pattern NPX read-only. À re-tester si le README documente l'install footprint avant le `npx` + ajoute `--check` + fournit `vibe-kanban uninstall`.",
     tags: ["claude-code", "kanban", "orchestration", "parallel", "tested"],
     url: "https://github.com/BloopAI/vibe-kanban",
     stars: 28778,
@@ -98,7 +98,7 @@ export const testedTools: TestedTool[] = [
     author: "jarrodwatts",
     category: "plugin",
     description:
-      "Plugin qui overlay un HUD sur Claude Code\u00a0: jauge de contexte live, quotas 5h/hebdo, tools actifs, sub-agents en cours, progression todos — de la visibilité dans la black box. Testé 2026-09-18 (v0.8.0, 28k étoiles)\u00a0: ADOPT. Install par CLI `claude plugin marketplace add` + `install` = diff `settings.json` limité à `enabledPlugins` + marketplace, 0 hook, 0 daemon, 0 port\u202f; rendu 60\u00a0ms / 58\u00a0Mo RSS via l'API `statusLine` native\u202f; stdin vide ou JSON invalide gérés\u202f; lit correctement le transcript réel (tools ×N). Deux caveats\u00a0: (1) `/claude-hud:setup` est un prompt dont l'étape «\u00a0ghost install\u00a0» propose un reset de `installed_plugins.json` qui EFFACE TOUS les plugins — refuser, écrire la clé `statusLine` à la main\u202f; (2) la jauge hebdo n'apparaît qu'au-delà de `display.sevenDayThreshold` (80) — mettre 0 pour la voir en permanence. Terminal/tmux uniquement, pas dans le panneau VS Code.",
+      "Plugin qui overlay un HUD sur Claude Code\u00a0: jauge de contexte live, quotas 5h/hebdo, tools actifs, sub-agents en cours, progression todos — de la visibilité dans la black box. Testé 2026-09-18 (v0.8.0, 28\u00a0k étoiles)\u00a0: ADOPT. Install par CLI `claude plugin marketplace add` + `install` = diff `settings.json` limité à `enabledPlugins` + marketplace, 0 hook, 0 daemon, 0 port\u202f; rendu 60\u00a0ms / 58\u00a0Mo RSS via l'API `statusLine` native\u202f; stdin vide ou JSON invalide gérés\u202f; lit correctement le transcript réel (tools ×N). Deux caveats\u00a0: (1) `/claude-hud:setup` est un prompt dont l'étape «\u00a0ghost install\u00a0» propose un reset de `installed_plugins.json` qui EFFACE TOUS les plugins — refuser, écrire la clé `statusLine` à la main\u202f; (2) la jauge hebdo n'apparaît qu'au-delà de `display.sevenDayThreshold` (80) — mettre 0 pour la voir en permanence. Terminal/tmux uniquement, pas dans le panneau VS Code.",
     tags: ["claude-code", "plugin", "hud", "observability", "tested"],
     url: "https://github.com/jarrodwatts/claude-hud",
     stars: 29283,
@@ -112,7 +112,7 @@ export const testedTools: TestedTool[] = [
     author: "winfunc",
     category: "tool",
     description:
-      "Application de bureau Tauri pour Claude Code\u00a0: navigateur de projets et de sessions (`~/.claude/projects`), historique, tableau de bord de consommation, éditeurs CLAUDE.md / hooks / MCP, «\u00a0CC Agents\u00a0» maison. Testé 2026-09-26 (v0.2.0, 22k étoiles) sous WSL via WSLg — AppImage Linux extraite sans installation, empreinte SHA-256 vérifiée, aucune écriture dans `~/.claude` au lancement (données dans `~/.local/share/opcode*`). REJECT + watchlist\u00a0: dernière version publiée en août 2025 (dépôt actif, aucune release depuis 13 mois) → liste de modèles codée en dur (Sonnet 4 / Opus 4 seulement, ni Fable 5.1 ni Opus 5.5)\u202f; «\u00a0CC Agents\u00a0» lancés avec `--dangerously-skip-permissions`\u202f; télémétrie PostHog autorisée dans sa CSP\u202f; et surtout il ne montre ni les sous-agents d'une session, ni les skills, ni les mémoires en cours — seulement sessions et historique. Pas de build Windows\u202f; sous WSL c'est au contraire la bonne place (il lit les sessions WSL).",
+      "Application de bureau Tauri pour Claude Code\u00a0: navigateur de projets et de sessions (`~/.claude/projects`), historique, tableau de bord de consommation, éditeurs CLAUDE.md / hooks / MCP, «\u00a0CC Agents\u00a0» maison. Testé 2026-09-26 (v0.2.0, 22\u00a0k étoiles) sous WSL via WSLg — AppImage Linux extraite sans installation, empreinte SHA-256 vérifiée, aucune écriture dans `~/.claude` au lancement (données dans `~/.local/share/opcode*`). REJECT + watchlist\u00a0: dernière version publiée en août 2025 (dépôt actif, aucune release depuis 13 mois) → liste de modèles codée en dur (Sonnet 4 / Opus 4 seulement, ni Fable 5.1 ni Opus 5.5)\u202f; «\u00a0CC Agents\u00a0» lancés avec `--dangerously-skip-permissions`\u202f; télémétrie PostHog autorisée dans sa CSP\u202f; et surtout il ne montre ni les sous-agents d'une session, ni les skills, ni les mémoires en cours — seulement sessions et historique. Pas de build Windows\u202f; sous WSL c'est au contraire la bonne place (il lit les sessions WSL).",
     tags: ["claude-code", "gui", "desktop", "tauri", "sessions", "usage", "tested"],
     url: "https://github.com/winfunc/opcode",
     stars: 22455,
@@ -170,7 +170,7 @@ export const testedTools: TestedTool[] = [
     author: "ryoppippi",
     category: "tool",
     description:
-      "CLI qui parse les logs JSONL locaux de Claude Code (+ Codex, Gemini CLI, Copilot CLI — 15 agents au total) pour calculer consommation tokens, coût USD et tendances par jour/semaine/mois/session. Testé 2026-05-29 via `npx -y ccusage@latest claude daily/monthly/session --json`\u00a0: ZÉRO pollution (md5 CLAUDE.md + settings.json inchangés, aucun marketplace, rien dans ~/.config|~/.cache), pur read-only. Verdict ADOPT — le test-tool le plus propre du catalogue\u00a0: aucun install, MIT, mature (15k étoiles, v20 pushé le jour même), multi-agent. Complément de RTK/token-savior\u00a0: ceux-ci réduisent les tokens, ccusage les mesure. Caveat\u00a0: coût affiché = pricing API public × tokens loggés, donc proxy de volume (sur-estime sous abonnement Max/Team).",
+      "CLI qui parse les logs JSONL locaux de Claude Code (+ Codex, Gemini CLI, Copilot CLI — 15 agents au total) pour calculer consommation tokens, coût USD et tendances par jour/semaine/mois/session. Testé 2026-05-29 via `npx -y ccusage@latest claude daily/monthly/session --json`\u00a0: ZÉRO pollution (md5 CLAUDE.md + settings.json inchangés, aucun marketplace, rien dans ~/.config|~/.cache), pur read-only. Verdict ADOPT — le test-tool le plus propre du catalogue\u00a0: aucun install, MIT, mature (15\u00a0k étoiles, v20 pushé le jour même), multi-agent. Complément de RTK/token-savior\u00a0: ceux-ci réduisent les tokens, ccusage les mesure. Caveat\u00a0: coût affiché = pricing API public × tokens loggés, donc proxy de volume (sur-estime sous abonnement Max/Team).",
     tags: ["claude-code", "cli", "usage", "cost-tracking", "tested"],
     url: "https://github.com/ccusage/ccusage",
     stars: 19540,
@@ -185,7 +185,7 @@ export const testedTools: TestedTool[] = [
     author: "starbased-co",
     category: "tool",
     description:
-      "Proxy LiteLLM-based qui intercepte les requêtes Claude Code et les route vers d'autres providers (Gemini 2M context, Perplexity WebSearch). Footprint propre dans `~/.ccproxy/` — pas un plugin Claude Code. Reject + watchlist\u00a0: uv requis, AGPL-3.0, value gating sur API keys multi-providers.",
+      "Proxy LiteLLM-based qui intercepte les requêtes Claude Code et les route vers d'autres providers (Gemini et ses 2\u00a0M de contexte, Perplexity WebSearch). Footprint propre dans `~/.ccproxy/` — pas un plugin Claude Code. Reject + watchlist\u00a0: uv requis, AGPL-3.0, value gating sur API keys multi-providers.",
     tags: ["claude-code", "proxy", "middleware", "litellm", "multi-provider"],
     url: "https://github.com/starbaser/ccproxy",
     stars: 362,
@@ -244,7 +244,7 @@ export const testedTools: TestedTool[] = [
     author: "alexgreensh",
     category: "plugin",
     description:
-      "Plugin marketplace Claude Code avec compaction-survival, dashboard live, hooks SessionStart, daemon port 24843. Concept intéressant mais license **PolyForm Noncommercial** bloque tout usage pro futur + pattern d'install invasive (cf Ruflo/SuperClaude déjà rejetés). Skip. Revue radar 2026-09-18\u00a0: 2.3k étoiles mais licence toujours PolyForm NC — skip confirmé.",
+      "Plugin marketplace Claude Code avec compaction-survival, dashboard live, hooks SessionStart, daemon port 24843. Concept intéressant mais license **PolyForm Noncommercial** bloque tout usage pro futur + pattern d'install invasive (cf Ruflo/SuperClaude déjà rejetés). Skip. Revue radar 2026-09-18\u00a0: 2,3\u00a0k étoiles mais licence toujours PolyForm NC — skip confirmé.",
     tags: ["claude-code", "plugin", "tokens", "dashboard", "polyform"],
     url: "https://github.com/alexgreensh/token-optimizer",
     stars: 3043,
@@ -316,7 +316,7 @@ export const testedTools: TestedTool[] = [
     author: "drona23",
     category: "tool",
     description:
-      "Single-file CLAUDE.md copy-paste avec règles anti-verbosity (no preambule, no em-dash, terse). 6.2k stars mais l'output utile = 7 lignes de règles. À piquer comme inspiration pour CLAUDE.md global perso, pas à installer comme outil. Revue radar 2026-09-18\u00a0: dormant, règles déjà reprises — clos. Verdict\u00a0: skip, pas passé au banc, pas adopté en l'état.",
+      "Single-file CLAUDE.md copy-paste avec règles anti-verbosity (no preambule, no em-dash, terse). 6,2\u00a0k étoiles mais l'output utile = 7 lignes de règles. À piquer comme inspiration pour CLAUDE.md global perso, pas à installer comme outil. Revue radar 2026-09-18\u00a0: dormant, règles déjà reprises — clos. Verdict\u00a0: skip, pas passé au banc, pas adopté en l'état.",
     tags: ["claude-code", "claude-md", "anti-verbosity", "rules"],
     url: "https://github.com/drona23/claude-token-efficient",
     stars: 6199,
