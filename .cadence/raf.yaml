@@ -1381,11 +1381,13 @@ lots:
     finished: 2026-12-02
   - id: L124
     title: "/learning/ à 320 px, texte 200 % et espacements WCAG 1.4.12 : 18 px de défilement horizontal, « (auteur, sujet, tag) » ne se coupe pas (revue UX de L85 du 02-12)"
-    status: doing
+    status: done
     estimate: 0.1
     created: 2026-12-02
     started: 2026-12-04
-    review: { date: 2026-12-04, verdict: "r1 b9e3aa3 non conforme (lead) : code juste (288 cas, libellé dans sa colonne partout, objectif tenu) mais /videos sans test — remettre whitespace-nowrap dans VideosCatalog.vue:89 ne rougit rien (Claude majeur, Codex mineur) ; commentaire L82 périmé VideosCatalog.vue:85-86. Écarté du lot : 38-39 px à 320 px police 32 + 200 % + espacements (équivalent 400 %, DateLongue « novembre/décembre ») — vu par les deux, cas cumulé hors des règles, préexistant → lot à part", commit: b9e3aa3525637880738feedccb8e93e5566f8eb1 }
+    review: { date: 2026-12-04, verdict: "conforme (r2) : test étendu à /videos et /en/videos, rouge avec l'ancien nowrap (14 px), commentaire à jour — tmp/lead/essai-codex/ccc-L124/claude-r2.md", commit: 84e8808063248e41bc722f59bcf0de2025f0b00c }
+    ux: { date: 2026-12-04, verdict: "conforme : libellés de recherche dans leur colonne de 320 à 1280 px, police 16/20, texte 200 %, espacements (cas 400 % sorti en L134)" }
+    finished: 2026-12-04
   - id: L125
     title: "Étude ECC : renommer « Leçons à reprendre (3) », contredit par les leçons 02 et 03 (retenues puis écartées), et redater « Mis à jour le » au dernier changement du texte (QA L84, 02-12, tmp/lead/qa-codex-L84-L85.md)"
     status: done
