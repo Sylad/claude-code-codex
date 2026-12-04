@@ -1135,10 +1135,12 @@ lots:
       - { date: 2026-12-04, text: "QA prod 04-12 10 h 27 : /case-studies/ 200, fiche unslop présente avec verdict skillify en tête (curl, version 7fb659d)" }
   - id: L102
     title: "Tutoiement, suites de la revue de L18 : le prompt du batch Learning (scripts/lib/claude.ts:15-36) tutoie ou reste impersonnel et data-texte-tiers ne couvre que les titres (LatestNews.astro:103, « vos données » publié sur /learning) ; le test l18 attrape « N'hésitez », « Allez-y », « Notez-le » (l.22) et n'exempte plus un libellé d'interface entre « » (l.72)"
-    status: doing
+    status: done
     estimate: 1
     created: 2026-11-25
     started: 2026-12-04
+    review: { date: 2026-12-04, verdict: "conforme (04-12, Claude Sonnet) : aucun texte tiers réécrit à tort, détecteur testé ; e2e à rejouer sur build (porte). Mineurs : inversions « Pouvez-vous », « Savez-vous » non vues (préexistant) ; noms propres en -ez possibles faux positifs", commit: 74e37e47c1bc64170c8e7dc1b3bd45c43c6ecc15 }
+    finished: 2026-12-04
   - id: L103
     title: "Étude de cas cadence : le schéma des six étapes (case-studies/cadence.astro:31, livre-de-bord-schemas.ts:29) décrit la V1 (vague orchestrate : spec-writer, code Sonnet, relecteur neuf, correction Fable, ux-reviewer). Le redessiner pour la V2 (cadence run : une session Opus fait le lot, porte, puis revues de code et UX lancées par le lead, passe de correction par un nouveau run, Fable dès la 3e passe) et garder la V1 comme historique daté. Vu par Sylvain dans le bilan du 25-11"
     status: done
@@ -1461,6 +1463,8 @@ lots:
     status: todo
     estimate: 1
     created: 2026-12-04
+    notes:
+      - { date: 2026-12-04, text: "Ajouter (revue L102, 04-12) : le détecteur l18 ne voit pas les inversions « Pouvez-vous », « Savez-vous » (vous lié par trait d'union) — à combler avec un test" }
 acknowledged:
   - { sha: f826a82bbee8f2dca88b22c5626e7c1ed12ab4d0, subject: "chore(L144): skill sync-site-docs retiré, remplacé par docs.articles de cadence (lot « Article <projet> à rafraîchir »)", date: 2026-10-09, reason: "retrait du skill sync-site-docs fait par la vague cadence 2026-10-09-1303 (lot du dépôt cadence, mécanisme docs.articles) ; l'id cité appartient à cadence" }
   - { sha: ce68cfd54f23613f8c1414916140292e1fb5cd2f, subject: "plan: visible: true sur les lots « Revue UX — » (règle raf check de cadence L271)", date: 2026-10-23, reason: "plan seul : pose visible: true sur les revues UX, cite un lot du dépôt cadence" }
