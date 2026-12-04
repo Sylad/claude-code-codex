@@ -1480,6 +1480,8 @@ lots:
     started: 2026-12-04
     review: { date: 2026-12-04, verdict: "conforme (relecture Claude) : DateLongue isole le mois (.date-mois, overflow-wrap:anywhere) et cesure.mjs le coupe à la syllabe ; capture 320 px police 32 px 200 % WCAG : « novem- / bre » lisible. Sonde Codex rouge en A2 à 32 px = faux positif (Range du « b » à la coupure renvoie un rect sur deux lignes, tmp/lead/essai-codex-specs/ccc-L134/apres-32px.png)", commit: 8d15c3460d6b11ed06bd8c6551d4d51df6b1dd46 }
     finished: 2026-12-04
+    notes:
+      - { date: 2026-12-04, text: "QA prod 04-12 13 h 37 : 4 routes à 320 px, police 32 px, texte 200 %, espacements 1.4.12 : scrollWidth 320 partout (39 px avant), « décem- / bre » lisible (capture /en/videos/)" }
   - id: L135
     title: 'Pages /en/learning/ et /en/videos/ : le libellé du champ de recherche reste en français (« Rechercher une source (auteur, sujet, mot-clé) », « Rechercher une chaîne ou une vidéo… ») dans <html lang="en"> (LearningCatalog.vue, VideosCatalog.vue). Trouvé par la QA en prod de L124 le 04-12 (tmp/lead/qa-L124/). Libellé anglais sur /en/, attente QA never: Rechercher sur /en/*.'
     status: todo
