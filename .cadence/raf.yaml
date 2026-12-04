@@ -1137,6 +1137,7 @@ lots:
     title: "Tutoiement, suites de la revue de L18 : le prompt du batch Learning (scripts/lib/claude.ts:15-36) tutoie ou reste impersonnel et data-texte-tiers ne couvre que les titres (LatestNews.astro:103, « vos données » publié sur /learning) ; le test l18 attrape « N'hésitez », « Allez-y », « Notez-le » (l.22) et n'exempte plus un libellé d'interface entre « » (l.72)"
     status: done
     estimate: 1
+    delivered: { date: 2026-12-04, sha: 7038ef6d37a13bcdf96ea18b65dd88f3e626cb85 }
     created: 2026-11-25
     started: 2026-12-04
     review: { date: 2026-12-04, verdict: "conforme (04-12, Claude Sonnet) : aucun texte tiers réécrit à tort, détecteur testé ; e2e à rejouer sur build (porte). Mineurs : inversions « Pouvez-vous », « Savez-vous » non vues (préexistant) ; noms propres en -ez possibles faux positifs", commit: 74e37e47c1bc64170c8e7dc1b3bd45c43c6ecc15 }
