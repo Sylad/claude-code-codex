@@ -1135,9 +1135,10 @@ lots:
       - { date: 2026-12-04, text: "QA prod 04-12 10 h 27 : /case-studies/ 200, fiche unslop présente avec verdict skillify en tête (curl, version 7fb659d)" }
   - id: L102
     title: "Tutoiement, suites de la revue de L18 : le prompt du batch Learning (scripts/lib/claude.ts:15-36) tutoie ou reste impersonnel et data-texte-tiers ne couvre que les titres (LatestNews.astro:103, « vos données » publié sur /learning) ; le test l18 attrape « N'hésitez », « Allez-y », « Notez-le » (l.22) et n'exempte plus un libellé d'interface entre « » (l.72)"
-    status: todo
+    status: doing
     estimate: 1
     created: 2026-11-25
+    started: 2026-12-04
   - id: L103
     title: "Étude de cas cadence : le schéma des six étapes (case-studies/cadence.astro:31, livre-de-bord-schemas.ts:29) décrit la V1 (vague orchestrate : spec-writer, code Sonnet, relecteur neuf, correction Fable, ux-reviewer). Le redessiner pour la V2 (cadence run : une session Opus fait le lot, porte, puis revues de code et UX lancées par le lead, passe de correction par un nouveau run, Fable dès la 3e passe) et garder la V1 comme historique daté. Vu par Sylvain dans le bilan du 25-11"
     status: done
