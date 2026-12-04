@@ -1126,6 +1126,7 @@ lots:
     title: "Tools tested : ajouter unslop (heydamir/unslop, 21,6 k étoiles, CC BY 4.0) — verdict skillify le 25-11 : skill seul, propre (aucun hook, aucun MCP, aucun réglage touché), mais son mode refonte (« direction », « monde », un élément brillant) est du goût et contredit la règle « jamais un style de catalogue sur une app à charte » ; 4 signes mesurables repris dans les tics d'IA de cadence"
     status: done
     estimate: 1
+    delivered: { date: 2026-12-04, sha: 7fb659d9ddc6a83f6fddaf5718272b12918c7225 }
     created: 2026-11-25
     started: 2026-12-04
     review: { date: 2026-12-04, verdict: "conforme r2 : Claude conforme ; Codex sans majeur (2 mineurs notés : condition de réouverture non verrouillée par le test, intro « on installe les outils » ambiguë)", commit: 63be1e2ddf5ad8ca000e98a73f55a3890662d58f }
