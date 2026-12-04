@@ -7,6 +7,9 @@
 // sur une ligne entière (jamais hors du bloc, jamais un nombre coupé). Texte : src/lib/format-date.mjs.
 // L87 : insécable entre le jour et le mois, comme dans tout le texte rendu (src/lib/jour-mois.mjs), suivie
 // de <wbr>, seule coupure possible dans la boîte : elle ne sert que quand la boîte est plus large que la ligne.
+// L134 : le mois seul plus large que la ligne (« novembre », « décembre » à 320 px, police 32 px, texte 200 %
+// et espacements 1.4.12) se coupe (.date-mois, global.css) au lieu de sortir de sa boîte ; src/lib/cesure.mjs
+// porte alors la coupure à une syllabe, avec un trait. Le jour et l'année ne se coupent jamais.
 import { formatDayParts } from "@/lib/format-date.mjs";
 
 interface Props {
@@ -18,4 +21,4 @@ const { day, class: classe } = Astro.props;
 const { jour, mois, annee } = formatDayParts(day);
 ---
 
-<time datetime={day} class={classe}><span class="date-jour-mois">{jour + '\u00a0'}<wbr />{mois}</span> {annee}</time>
+<time datetime={day} class={classe}><span class="date-jour-mois">{jour + '\u00a0'}<wbr /><span class="date-mois">{mois}</span></span> {annee}</time>

@@ -209,6 +209,12 @@
     display: inline-block;
     max-width: 100%;
   }
+  /* L134 — le mois seul, plus large que sa ligne (320 px, police 32 px, texte 200 %, espacements 1.4.12) :
+     il se coupe plutôt que de sortir de la boîte ; cesure.mjs reprend la coupure (syllabe et trait).
+     Aux tailles courantes il tient : rien ne change. */
+  .date-mois {
+    overflow-wrap: anywhere;
+  }
   /* L88 — un mot plus large que sa ligne (320 px, texte 200 %) se coupe à une syllabe, avec un trait,
      plutôt qu'au hasard par overflow-wrap. `data-cesure` n'est posé (src/lib/cesure.mjs) que sur le mot
      qui déborde (un <span>), ou sur l'élément dans un îlot Vue : au réglage normal, rien n'est césuré.
