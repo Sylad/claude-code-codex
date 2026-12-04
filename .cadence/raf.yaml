@@ -1405,6 +1405,7 @@ lots:
     status: done
     estimate: 0.5
     visible: true
+    delivered: { date: 2026-12-04, sha: 563066424eaefb3b3c010547511b30d2606ac2e8 }
     created: 2026-12-02
     started: 2026-12-04
     review: { date: 2026-12-04, verdict: "conforme : correction 0947f91 relue — SuperClaude reject-watchlist (Décision de l'étude), claude-token-efficient skip (browsed), relevés du banc d'UI SDK (push 01-12), ECC (23-11), claude-code-setup (dépôt parent nommé), README verdict/releveBanc, étoiles au format de la page, badge après le h4 dans le DOM, test des liens libellé ↔ ancre ; 67/67 verts", commit: 00050f87e3840f35f216880dd438334f88a521af }
