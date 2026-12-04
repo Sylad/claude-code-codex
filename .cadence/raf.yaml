@@ -1383,6 +1383,7 @@ lots:
     title: "/learning/ à 320 px, texte 200 % et espacements WCAG 1.4.12 : 18 px de défilement horizontal, « (auteur, sujet, tag) » ne se coupe pas (revue UX de L85 du 02-12)"
     status: done
     estimate: 0.1
+    delivered: { date: 2026-12-04, sha: c582d9ac30c5e8d4513cd235e6b37f86e278ffb0 }
     created: 2026-12-02
     started: 2026-12-04
     review: { date: 2026-12-04, verdict: "conforme (r2) : test étendu à /videos et /en/videos, rouge avec l'ancien nowrap (14 px), commentaire à jour — tmp/lead/essai-codex/ccc-L124/claude-r2.md", commit: 84e8808063248e41bc722f59bcf0de2025f0b00c }
