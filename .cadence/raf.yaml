@@ -1475,6 +1475,7 @@ lots:
     title: "DateLongue.astro:21 : « novembre » et « décembre » sortent de leur boîte à 320 px, police 32 + texte 200 % + espacements (39 px de défilement sur /learning et /videos, équivalent 400 % ; vu en relecture de L124 par Claude et Codex) — à couper proprement si le coût est faible"
     status: done
     estimate: 0.25
+    delivered: { date: 2026-12-04, sha: 70059b35670675437e20be4fc691a906c76794d0 }
     created: 2026-12-04
     started: 2026-12-04
     review: { date: 2026-12-04, verdict: "conforme (relecture Claude) : DateLongue isole le mois (.date-mois, overflow-wrap:anywhere) et cesure.mjs le coupe à la syllabe ; capture 320 px police 32 px 200 % WCAG : « novem- / bre » lisible. Sonde Codex rouge en A2 à 32 px = faux positif (Range du « b » à la coupure renvoie un rect sur deux lignes, tmp/lead/essai-codex-specs/ccc-L134/apres-32px.png)", commit: 8d15c3460d6b11ed06bd8c6551d4d51df6b1dd46 }
