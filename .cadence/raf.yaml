@@ -1402,10 +1402,11 @@ lots:
     finished: 2026-12-02
   - id: L126
     title: "Tools tested : une ancre par carte (le lien d'une Nouveauté mène à la fiche, pas 5 900 px plus haut), un badge de verdict lisible d'un coup d'œil (adopt / skillify / reject + watchlist / reject hard) et ★ + dernier push sur chaque carte — constats de la revue UX de L122 (Nielsen 6, 7, 8)"
-    status: todo
+    status: doing
     estimate: 0.5
     visible: true
     created: 2026-12-02
+    started: 2026-12-04
   - id: L127
     title: "Migrer codex en cadence 3.0.0 : cadence migrate (orchestrate: devient porte:), le test de porte lit porte: et ne réclame plus le precheck retiré, plan-path.test.mjs sous migrate.keep"
     status: done
