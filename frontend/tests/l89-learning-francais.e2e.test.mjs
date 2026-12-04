@@ -1,7 +1,7 @@
 // L89 — /learning en français courant, suite de L82 (/videos) et L86 (« curés », « ship ») : anglicismes
 // relevés au run de L86 (« tooling », « tag », « issue », « repo », « AI engineering », « patterns »,
 // « Pair-bien »…). Mesuré sur le site CONSTRUIT (`npx astro build` avant) : texte visible du <main> hors
-// articles des flux (data-texte-tiers, textes de tiers), plus le <title> et la description. Les noms
+// articles des flux (data-articles-flux : titres de tiers et résumés du batch), plus le <title> et la description. Les noms
 // propres (sources, produits, titres d'œuvres comme le livre « AI Engineering ») restent tels quels.
 import test from 'node:test';
 import assert from 'node:assert/strict';
@@ -14,7 +14,7 @@ function texte() {
   const tete = [...h.matchAll(/<title>([^<]*)<\/title>|<meta[^>]+(?:name|property)="(?:description|og:description)"[^>]+content="([^"]*)"/g)]
     .map((m) => m[1] ?? m[2]).join(' ');
   let main = h.slice(h.indexOf('<main'), h.lastIndexOf('</main>'));
-  main = main.replace(/<ul\b[^>]*\bdata-texte-tiers\b[^>]*>[\s\S]*?<\/ul>/g, ' '); // articles des flux, sans liste imbriquée
+  main = main.replace(/<ul\b[^>]*\bdata-articles-flux\b[^>]*>[\s\S]*?<\/ul>/g, ' '); // articles des flux, sans liste imbriquée
   // Balises retirées sans expression régulière (sonarjs/super-linear-regex) : chaque morceau après « < »
   // perd ce qui précède son « > ».
   const sansBalises = main.replace(/<(script|style)\b[\s\S]*?<\/\1>/g, ' ')
@@ -66,19 +66,19 @@ test('L89 — le filtre s’appelle « Ingénierie » (1 source) et le libellé 
   assert.match(t, /Rechercher une source \(auteur, sujet, mot-clé\)/);
 });
 
-// L89, 2e passe (revue UX du 2026-12-03, mineurs m1 à m4) : formulations reprises, et l'encadré vouvoie comme
-// /videos depuis L82 (Nielsen 4). Chaque ancienne tournure est refusée, la nouvelle exigée.
-test('L89 — formulations de la revue UX : « N’est plus », « exécution isolée », « Source primaire », vouvoiement', () => {
+// L89, 2e passe (revue UX du 2026-12-03, mineurs m1 à m4) : formulations reprises. Chaque ancienne tournure est
+// refusée, la nouvelle exigée. L102 : l'encadré passé au vouvoiement (« Proposez-la ») tutoie, comme tout le site (L18).
+test('L89 — formulations de la revue UX : « N’est plus », « exécution isolée », « Source primaire », tutoiement', () => {
   const t = texte();
   for (const [ancien, nouveau] of [
     [/(^|[^'’])Plus mis à jour/, "N'est plus mis à jour, mais reste incontournable"],
     [/isolation des agents/, 'exécution isolée (bac à sable)'],
     [/Source première/, 'Source primaire'],
-    [/\bOuvre\b/, 'Une source manque ? Proposez-la par un ticket sur le dépôt'],
+    [/\bOuvre\b|Proposez/, 'Une source manque ? Propose-la par un ticket sur le dépôt'],
   ]) {
     assert.doesNotMatch(t, ancien);
     assert.ok(t.includes(nouveau), `« ${nouveau} » absent`);
   }
-  // Aucun tutoiement dans le texte de la page (hors articles des flux, textes de tiers).
-  assert.deepEqual(t.match(/(?<!\p{L})(tu|te|toi|ton|ta|tes|Ouvre|Propose)(?!\p{L})/giu) ?? [], []);
+  // L102 : aucun vouvoiement dans le texte de la page (le site tutoie, L18 ; détecteur complet : l18-tutoiement).
+  assert.deepEqual(t.match(/(?<!\p{L})(vous|votre|vos|Proposez)(?!\p{L})/giu) ?? [], []);
 });

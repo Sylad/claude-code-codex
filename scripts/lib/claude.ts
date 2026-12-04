@@ -12,10 +12,12 @@ function getClient(): Anthropic {
 }
 
 const MODEL = "claude-haiku-4-5-20251001";
-const SYSTEM =
-  "Tu es un curateur de contenu pour un codex Claude Code. Tu écris des résumés concis et factuels en FR pour des devs qui utilisent Claude Code au quotidien.";
+// L102 : les résumés sont publiés sur /learning, où le site parle au lecteur. Le site tutoie (L18) :
+// le prompt demande le tutoiement, jamais le vouvoiement ni une tournure impersonnelle pour l'éviter.
+export const SYSTEM =
+  "Tu es un curateur de contenu pour un codex Claude Code. Tu écris des résumés concis et factuels en FR pour des devs qui utilisent Claude Code au quotidien. Le site tutoie son lecteur : quand tu t'adresses à lui, c'est toujours par « tu » (ton, ta, tes, impératif en « tu »), jamais par « vous ».";
 
-const PROMPT_TEMPLATE = (
+export const PROMPT_TEMPLATE = (
   title: string,
   source: string,
   content: string,
@@ -32,6 +34,7 @@ Critères :
 - Si le contenu n'est pas lié à Claude / agents IA / Claude Code / LLM tooling, retourne exactement "[off-topic]"
 - Pas de blabla "ce post explique…", aller direct au point
 - Pas de markdown, pas de guillemets externes
+- Tutoiement : si le résumé s'adresse au lecteur, il le tutoie (« tes données », « ton code », « Utilise… », « Note-le »), jamais « vous », « votre », « vos » ni un verbe en -ez (« Utilisez », « N'hésitez pas »). Si l'article vouvoie, reformule au tutoiement.
 
 Résumé :`;
 

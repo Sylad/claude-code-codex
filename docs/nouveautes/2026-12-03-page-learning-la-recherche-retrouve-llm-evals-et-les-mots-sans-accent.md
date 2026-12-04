@@ -10,4 +10,4 @@ La francisation de la page [Learning](/learning/) avait vidé sa recherche : «�
 
 - **Anciens termes anglais** : chaque source se retrouve aussi par les mots anglais qui la décrivaient (« llm », « evals », « patterns », « tooling »…), sans qu'ils s'affichent sur sa carte. « llm » trouve 5 sources, « evals » 3, « patterns » 3.
 - **Sans accent** : « evaluation » trouve les mêmes sources que « évaluation », et un trait d'union se tape comme une espace (« modeles de langage »).
-- **Formulations** : la fiche de Jay Alammar « n'est plus mis à jour, mais reste incontournable » ; Anthropic Engineering parle d'« exécution isolée (bac à sable) » ; l'Anthropic Newsroom redevient une « source primaire » ; l'encadré du bas vouvoie, comme la page Vidéos : « Une source manque ? Proposez-la par un ticket sur le dépôt. »
+- **Formulations** : la fiche de Jay Alammar « n'est plus mis à jour, mais reste incontournable » ; Anthropic Engineering parle d'« exécution isolée (bac à sable) » ; l'Anthropic Newsroom redevient une « source primaire » ; l'encadré du bas tutoie, comme le reste du site : « Une source manque ? Propose-la par un ticket sur le dépôt. »

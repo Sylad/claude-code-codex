@@ -67,7 +67,7 @@
     "source": "simon-willison",
     "url": "https://simonwillison.net/2026/Nov/15/datasette-agent/",
     "title": "datasette-agent 0.6a0",
-    "summary": "datasette-agent 0.6a0 ajoute un prompt agent sur la homepage Datasette avec autocomplete pour interroger vos données en langage naturel.",
+    "summary": "datasette-agent 0.6a0 ajoute un prompt agent sur la homepage Datasette avec autocomplete pour interroger tes données en langage naturel.",
     "publishedAt": "2026-11-15T03:49:47+00:00",
     "fetchedAt": "2026-11-16T14:39:55.952Z"
   },
@@ -112,7 +112,7 @@
     "source": "simon-willison",
     "url": "https://simonwillison.net/2026/Nov/9/details-summary/",
     "title": "Hide your slop PR descriptions behind <details><summary>",
-    "summary": "Utilisez `<details><summary>` en HTML pour masquer les descriptions de PR générées par IA, gardant une intro humaine lisible en avant.",
+    "summary": "Utilise `<details><summary>` en HTML pour masquer les descriptions de PR générées par IA, gardant une intro humaine lisible en avant.",
     "publishedAt": "2026-11-09T04:25:05+00:00",
     "fetchedAt": "2026-11-09T15:03:40.204Z"
   },
@@ -157,7 +157,7 @@
     "source": "simon-willison",
     "url": "https://simonwillison.net/2026/Nov/1/kyle-kingsbury/",
     "title": "Quoting Kyle Kingsbury",
-    "summary": "Les LLMs érodent la confiance en docs et logiciels : comment démontreriez-vous la qualité de votre code dorénavant ?",
+    "summary": "Les LLMs érodent la confiance en docs et logiciels : comment démontrer désormais la qualité de ton code ?",
     "publishedAt": "2026-11-01T16:49:04+00:00",
     "fetchedAt": "2026-11-02T14:41:14.926Z"
   },
@@ -220,7 +220,7 @@
     "source": "simon-willison",
     "url": "https://simonwillison.net/2026/Oct/28/terk-terkowitz/",
     "title": "Quoting Terk Terkowitz",
-    "summary": "Documenter où l'IA n'aide pas encore votre travail démontre du jugement et crée de la valeur pour votre équipe.",
+    "summary": "Documenter où l'IA n'aide pas encore ton travail démontre du jugement et crée de la valeur pour ton équipe.",
     "publishedAt": "2026-10-28T10:09:07+00:00",
     "fetchedAt": "2026-11-02T14:41:14.926Z"
   },

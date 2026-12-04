@@ -4,8 +4,10 @@
 // (À propos, Nouveautés, une étude de cas…), contre ~460 marques du tutoiement ; après : 0.
 //
 // Hors contrôle, parce que ce n'est pas le site qui parle au lecteur :
-//  - les citations entre guillemets français « … » (libellé d'un relevé bancaire, mot cité) ;
-//  - les éléments marqués `data-texte-tiers` (titres et résumés des flux RSS de /learning) ;
+//  - les éléments marqués `data-texte-tiers` : titres des articles des flux RSS de /learning, et toute citation
+//    d'un texte écrit par un autre (libellé d'un relevé bancaire…). L102 : les résumés de /learning, écrits par le
+//    batch du site, ne sont plus exemptés, et une citation entre « » non plus : un libellé d'interface du site
+//    cité entre guillemets reste le site qui parle ; une vraie citation de tiers se marque `data-texte-tiers`.
 //  - le code (<pre>, <code>), les scripts, les styles, et le texte en anglais (lang="en").
 // Les libellés écrits dans la page par le navigateur (séparateur et annonce des Nouveautés) sont vérifiés
 // dans les scripts servis (dist/_astro/*.js).
@@ -17,7 +19,11 @@ import { DIST } from './lib/e2e-dist.mjs';
 
 const VOUS = /(?<![\p{L}\d'’-])(vous|votre|vos|vôtres?)(?![\p{L}\d-])/giu;
 // Verbe à la 2e personne du pluriel : minuscules, éventuellement une capitale en tête (« Utilisez »).
-const EZ = /(?<![\p{L}\d'’-])\p{Lu}?\p{Ll}+i?ez(?![\p{L}\d-])/gu;
+// L102 : aussi après une élision (« N'hésitez ») et devant un pronom lié par un trait d'union (« Allez-y »,
+// « Notez-le ») ; « rendez-vous » (le nom) reste hors compte.
+const EZ = /(?<![\p{L}\d-])(\p{Lu}?\p{Ll}+i?ez)(?:-(\p{Ll}+))?(?![\p{L}\d])/gu;
+// Pronoms qui suivent un impératif par un trait d'union ; tout autre mot lié (« rendez-vous ») n'est pas un verbe.
+const PRONOMS_LIES = new Set(['y', 'en', 'le', 'la', 'les', 'lui', 'leur', 'moi', 'nous']);
 // Mots en -ez qui ne sont pas des verbes conjugués.
 const PAS_VERBES = new Set(['chez', 'assez', 'nez', 'rez', 'lez', 'sez']);
 
@@ -71,21 +77,46 @@ export function texteAdresse(html) {
     .replace(/&#39;|&#x27;/g, "'")
     .replace(/&nbsp;|&#160;|&#x202f;/gi, ' ')
     .replace(/&amp;/g, '&');
-  return remplacerEntre(texte, '«', '»', ' « » ').replace(/\s+/g, ' ');
+  return texte.replace(/\s+/g, ' ');
 }
 
 export function vouvoiements(texte) {
-  const ez = (texte.match(EZ) ?? []).filter((m) => !PAS_VERBES.has(m.toLowerCase()));
+  const ez = [...texte.matchAll(EZ)]
+    .filter(([, verbe, lie]) => !PAS_VERBES.has(verbe.toLowerCase()) && (!lie || PRONOMS_LIES.has(lie)))
+    .map(([, verbe]) => verbe);
   return [...(texte.match(VOUS) ?? []), ...ez];
 }
 
 test('L18 — le détecteur voit le vouvoiement et laisse passer citations, tiers et faux amis', () => {
   assert.deepEqual(vouvoiements(texteAdresse('<p>Si vous trouvez une typo, passez par GitHub.</p>')), ['vous', 'trouvez', 'passez']);
   assert.deepEqual(vouvoiements(texteAdresse('<p>Utilisez votre appareil.</p>')), ['votre', 'Utilisez']);
-  assert.deepEqual(vouvoiements(texteAdresse('<p>La section « vos autres comptes » du relevé, chez moi, assez court.</p>')), []);
+  assert.deepEqual(vouvoiements(texteAdresse('<p>La section <span data-texte-tiers>« vos autres comptes »</span> du relevé, chez moi, assez court.</p>')), []);
   assert.deepEqual(vouvoiements(texteAdresse('<ul data-texte-tiers><li><ul><li>x</li></ul>vos données</li></ul><p>Tu lis.</p>')), []);
   assert.deepEqual(vouvoiements(texteAdresse('<ul data-texte-tiers><li>x</li></ul><p>Vous lisez.</p>')), ['Vous', 'lisez']);
   assert.deepEqual(vouvoiements(texteAdresse('<code>chmod --vous</code><p lang="en">Vous</p>')), []);
+});
+
+test('L102 — le détecteur voit l\'élision, l\'impératif lié à un pronom et le libellé cité entre « »', () => {
+  assert.deepEqual(vouvoiements(texteAdresse("<p>N'hésitez pas, Allez-y, Notez-le, Proposez-la, Envoyez-le-moi.</p>")),
+    ['hésitez', 'Allez', 'Notez', 'Proposez', 'Envoyez']);
+  assert.deepEqual(vouvoiements(texteAdresse('<p>N&#39;hésitez pas.</p>')), ['hésitez']);
+  // Un libellé d'interface du site cité entre guillemets reste le site qui parle.
+  assert.deepEqual(vouvoiements(texteAdresse('<p>Clique sur « Envoyez votre avis ».</p>')), ['votre', 'Envoyez']);
+  // Faux amis : le nom « rendez-vous », « chez-soi », « rez-de-chaussée ».
+  assert.deepEqual(vouvoiements(texteAdresse('<p>Un rendez-vous chez-soi au rez-de-chaussée.</p>')), []);
+});
+
+test('L102 — /learning : seuls les titres des articles sont des textes de tiers, les résumés du batch sont contrôlés', () => {
+  const html = readFileSync(join(DIST, 'learning', 'index.html'), 'utf8');
+  const tiers = [...html.matchAll(/<([a-z][\w-]*)\b[^>]*\sdata-texte-tiers\b[^>]*>/gi)].map((m) => m[1].toLowerCase());
+  assert.ok(tiers.length >= 5, `seulement ${tiers.length} titres marqués`);
+  assert.deepEqual([...new Set(tiers)], ['h3'], 'data-texte-tiers posé ailleurs que sur un titre d\'article');
+  // Chaque résumé affiché reste dans le texte contrôlé.
+  const RESUME = /<p class="text-sm text-ink-muted leading-relaxed \[overflow-wrap:anywhere\]"/g;
+  const resumes = (html.match(RESUME) ?? []).length;
+  assert.ok(resumes >= 5, `seulement ${resumes} résumés trouvés`);
+  const controle = retirerElements(html, /<([a-z][\w-]*)\b[^>]*\sdata-texte-tiers\b[^>]*>/i);
+  assert.equal((controle.match(RESUME) ?? []).length, resumes, 'un résumé est retiré du contrôle avec les titres');
 });
 
 test('L18 — aucune page du site construit ne vouvoie le lecteur', () => {

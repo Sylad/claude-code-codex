@@ -16,4 +16,4 @@ Sur la page [Vidéos](/videos/), les descriptions mêlaient l'anglais et le fran
 - **Mots-clés et filtres** : les étiquettes des cartes passent en français (« tutoriel », « conférence », « entretien »…), la case « FR uniquement » devient « En français uniquement » et le champ de recherche cite un « mot-clé » au lieu d'un « tag ».
 - **Critères de sélection** : l'encadré ne tutoie plus le lecteur ; on peut proposer une autre chaîne française par un ticket sur le dépôt.
 
-Un test relit la page construite et échoue si l'un des anglicismes relevés revient, ou si le texte s'adresse au lecteur par « tu » ou « vous » ; il échouait sur l'ancienne version.
+Un test relit la page construite et échoue si l'un des anglicismes relevés revient, ou si le texte s'adresse au lecteur à la deuxième personne, en le tutoyant ou en le vouvoyant ; il échouait sur l'ancienne version.
