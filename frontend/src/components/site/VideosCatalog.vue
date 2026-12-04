@@ -83,8 +83,8 @@ function clearFilters() {
     <div class="flex flex-col gap-4 mb-8">
       <!-- L81 : l'exemple de recherche était un texte indicatif, tronqué au téléphone (« Rechercher ( »)
            et effacé à la saisie (WCAG 3.3.2, Nielsen 6) : c'est désormais un libellé visible, qui passe à la ligne.
-           L82 : « mot-clé » (au lieu de « tag ») est plus long ; la parenthèse peut passer à la ligne après « sujet, »
-           pour tenir à 320 px avec le texte à 200 %. -->
+           L82 : « mot-clé » au lieu de « tag ». L124 : seul « mot-clé) » reste insécable (pas de coupure au trait
+           d'union) ; « (auteur, sujet, » passe à la ligne, sinon il sort de la colonne à 320 px, texte 200 %, espacements 1.4.12. -->
       <label for="videos-recherche" class="-mb-2 text-sm text-ink-muted">
         Rechercher une chaîne ou une vidéo (auteur, sujet, <span class="whitespace-nowrap">mot-clé)</span>
       </label>
