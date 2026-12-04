@@ -224,3 +224,12 @@
   quand une de ses requêtes est coupée (trois essais au plus ; toute autre erreur ne relance rien), et attend la page
   d'erreur de Chromium avant de relancer une navigation coupée. Test : `tests/l130-reprise-coupure.e2e.test.mjs`
   (coupure simulée par `route.abort('failed')`, motif passé en paramètre).
+
+- L101 (04-12) — Tools tested : fiche unslop (heydamir/unslop) dans `src/data/tools-tested-recents.ts`, après
+  OpenJarvis, groupe « Testé », d'après la note de test du 25-11 (date, ce qui marche, ce qui contredit nos règles,
+  4 signes repris, verdict skillify). Comme tout outil testé après le relevé commun du 22-11 : étoiles et dates du jour
+  du test dans la description, ni `stars` ni `lastPush` (pas de badge ★ / « Dernier push » daté du 22-11 ; R2 de
+  `tests/l56-verite-outils.e2e.test.mjs` la liste à `[undefined, undefined]`). Pas d'étude de cas (rien installé, la
+  note n'en justifie pas). Insécables ` ` dans la fiche entre nombre et « k » et dans les guillemets : le site ne
+  lie globalement que la ponctuation haute (L92) ; guillemets et unités ne le sont pas ailleurs (hors lot).
+  Tests : `tests/l101-unslop.test.mjs`, `tests/l101-unslop.e2e.test.mjs`.

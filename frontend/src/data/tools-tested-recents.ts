@@ -198,6 +198,20 @@ export const recentTools: TestedTool[] = [
     license: "Apache-2.0",
     status: "tested",
   },
+  // ─── Testé 2026-11-25 (skill anti-« look IA »), après le relevé commun du 22-11 ─────
+  // Étoiles et date de push relevées le jour du test, citées dans la description (même règle que plus haut).
+  {
+    id: "unslop",
+    name: "unslop",
+    author: "heydamir",
+    category: "skill",
+    description:
+      "Skill contre le «\u00a0look IA\u00a0» des interfaces : une liste de signes qui trahissent une page faite sans soin par une IA, avec le correctif de chacun, un mode refonte et 3 scripts Playwright et ffmpeg (instantané d'un site, vidéo «\u00a0story\u00a0») lancés seulement sur demande. Testé 2026-11-25 (21,6\u00a0k étoiles, CC BY 4.0, créé le 2026-10-29, dernier push le 2026-11-15) sans rien installer : dépôt cloné dans un bac à sable, lu, puis supprimé. Un skill seul (SKILL.md de 5,7\u00a0k mots, 6 références), aucun hook, aucun MCP ; configuration de Claude Code inchangée (empreintes identiques avant et après) ; s'installerait en plugin local (`claude plugin install … --scope local`). Ce qui marche : `signs.md` (1,6\u00a0k mots), des signes concrets qu'une recherche dans le code trouve, chacun avec son correctif. Mesuré sur nos fronts : ol-companion, 75 espacements arbitraires en px et 16 `transition-all` ou `hover:scale` ; finance-tracker, 26 et 10 ; un troisième, 0. Mais les `animate-pulse` d'ol-companion sont surtout des indicateurs «\u00a0en direct\u00a0» et des squelettes de chargement, légitimes : un signe brut donne des faux positifs, chaque constat se juge. Ce qui contredit nos règles : le mode refonte («\u00a0direction\u00a0», «\u00a0monde\u00a0», «\u00a0un élément brillant\u00a0», palette teintée) relève du goût ; il va contre la règle de cadence «\u00a0jamais un style de catalogue sur une app à charte\u00a0» et contre nos revues d'interface, où chaque écart s'appuie sur une règle ou une mesure. Avant ce test, cadence avait déjà 7 tics d'IA repris d'un détecteur (`detect.mjs`) et en avait écarté 9 pour goût. Verdict : skillify, rien d'installé. 4 signes mesurables repris dans les tics d'IA de la revue UX de cadence : formats de nombres mêlés, variation sans référence, emoji porteur de statut, animation en boucle sur un élément qui n'est pas en direct. Mesure de l'apport : constats confirmés contre constats écartés sur les 10 revues UX suivantes. À revoir si une version publie une détection outillée (script de signes) avec un taux de faux positifs mesuré.",
+    tags: ["claude-code", "skill", "design", "anti-slop", "ux-review", "skillify", "tested"],
+    url: "https://github.com/heydamir/unslop",
+    license: "CC-BY-4.0",
+    status: "tested",
+  },
   {
     id: "omnara",
     name: "Omnara",
