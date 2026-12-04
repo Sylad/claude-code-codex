@@ -1486,6 +1486,7 @@ lots:
     title: 'Pages /en/learning/ et /en/videos/ : le libellé du champ de recherche reste en français (« Rechercher une source (auteur, sujet, mot-clé) », « Rechercher une chaîne ou une vidéo… ») dans <html lang="en"> (LearningCatalog.vue, VideosCatalog.vue). Trouvé par la QA en prod de L124 le 04-12 (tmp/lead/qa-L124/). Libellé anglais sur /en/, attente QA never: Rechercher sur /en/*.'
     status: done
     estimate: 1
+    delivered: { date: 2026-12-04, sha: 48bf0fa3f7c9e7cee4f76badf0d9ef59a98f693d }
     created: 2026-12-04
     started: 2026-12-04
     review: { date: 2026-12-04, verdict: "conforme (relecture Claude) : libellés par langue dans recherche-catalogues.mjs, FR inchangés, lang=en sur le libellé anglais ; insécable « keyword) » gardé ; test rouge avant ; tenue 320 px 200 % couverte par le test de L124 sur les routes /en/ ; attente QA never: Rechercher", commit: ee6b45953db051f3b69f68cba62ac2a629ae8cf7 }
