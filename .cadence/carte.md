@@ -227,9 +227,15 @@
 
 - L101 (04-12) — Tools tested : fiche unslop (heydamir/unslop) dans `src/data/tools-tested-recents.ts`, après
   OpenJarvis, groupe « Testé », d'après la note de test du 25-11 (date, ce qui marche, ce qui contredit nos règles,
-  4 signes repris, verdict skillify). Comme tout outil testé après le relevé commun du 22-11 : étoiles et dates du jour
+  4 signes jugés intéressants, verdict skillify). Comme tout outil testé après le relevé commun du 22-11 : étoiles et dates du jour
   du test dans la description, ni `stars` ni `lastPush` (pas de badge ★ / « Dernier push » daté du 22-11 ; R2 de
   `tests/l56-verite-outils.e2e.test.mjs` la liste à `[undefined, undefined]`). Pas d'étude de cas (rien installé, la
   note n'en justifie pas). Insécables ` ` dans la fiche entre nombre et « k » et dans les guillemets : le site ne
   lie globalement que la ponctuation haute (L92) ; guillemets et unités ne le sont pas ailleurs (hors lot).
   Tests : `tests/l101-unslop.test.mjs`, `tests/l101-unslop.e2e.test.mjs`.
+- L101, 2e passe (04-12, revue r1) : la fiche ne dit plus les 4 signes « repris » dans cadence ni une mesure en cours :
+  leur reprise a été proposée le 25-11 puis écartée le 29-11 faute de gain mesuré, rouverte si le problème se présente
+  (aucun numéro de lot cité). Décision en tête de fiche (« Verdict : skillify : … »). Définition de « Testé » sur
+  `/case-studies/` : passé au banc avec un protocole, étude de cas seulement quand le test a appris du durable (unslop,
+  impeccable, hallmark n'en ont pas). Tests : verdict en tête, formulation juste exigée et l'ancienne refusée, une seule
+  carte unslop dans « Testé », définition de « Testé » (`l101-unslop.e2e.test.mjs`).

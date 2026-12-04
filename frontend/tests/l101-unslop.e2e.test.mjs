@@ -1,4 +1,4 @@
-// L101 — sur /case-studies/ (dist) : la carte unslop est dans le groupe « Testé » et nulle part ailleurs, avec son
+// L101 — sur /case-studies/ (dist) : la carte unslop est dans le groupe « Testé », une seule fois, et nulle part ailleurs, avec son
 // verdict, sa licence, le lien GitHub, sans badge d'étoiles ni « Dernier push » datés du relevé commun, sans
 // « Case study ». Les dates ISO de la description sont rendues en français. Lit dist : build avant.
 import test from 'node:test';
@@ -26,9 +26,10 @@ test('L101 — carte unslop dans « Testé » seulement, verdict, licence, sans 
   const g = groupes();
   assert.ok(g.length >= 2);
   for (const x of g) {
-    const c = cartes(x.corps).find((a) => a.includes(`href="${URL}"`));
+    const toutes = cartes(x.corps).filter((a) => a.includes(`href="${URL}"`));
+    const c = toutes[0];
     if (x.statut === 'Testé') {
-      assert.ok(c, 'carte unslop absente de « Testé »');
+      assert.equal(toutes.length, 1, `exactement une carte unslop dans « Testé » (${toutes.length})`);
       const t = texte(c);
       assert.match(t, /unslop/);
       assert.match(t, /heydamir · CC-BY-4\.0/);
@@ -38,7 +39,19 @@ test('L101 — carte unslop dans « Testé » seulement, verdict, licence, sans 
       assert.doesNotMatch(t, /Dernier push le/);
       assert.doesNotMatch(t, /Case study/);
     } else {
-      assert.equal(c, undefined, `carte aussi dans « ${x.statut} »`);
+      assert.equal(toutes.length, 0, `carte aussi dans « ${x.statut} »`);
     }
   }
+});
+
+// Revue r1 (mineur) : unslop, impeccable, hallmark sont « Testé » sans étude de cas ; la définition du statut ne
+// doit donc pas en promettre une à chaque outil testé.
+test('L101 — définition de « Testé » : protocole de test, étude de cas seulement quand le test a appris du durable', () => {
+  const i = html.indexOf('id="outils-testes"');
+  const p = html.slice(i).match(/<p[^>]*>((?:(?!<\/p>)[\s\S])*?<strong[^>]*>Testé<\/strong>[\s\S]*?)<\/p>/);
+  assert.ok(p, 'définition de « Testé » absente');
+  const t = texte(p[1]);
+  assert.doesNotMatch(t, /case study écrit|\+ case study/, 'promet une étude de cas à chaque outil testé');
+  assert.match(t, /Testé = [^.]*protocole/);
+  assert.match(t, /étude de cas quand le test a appris quelque chose de durable/);
 });

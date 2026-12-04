@@ -1,6 +1,6 @@
 // L101 — unslop (heydamir/unslop) ajouté au catalogue Tools tested d'après la note de test du 25-11 : statut testé,
-// verdict skillify, ce qui marche, ce qui contredit nos règles, les 4 signes mesurables repris. Pas d'étude de cas
-// (la note ne la justifie pas : rien installé, une liste de signes reprise). Étoiles du jour du test dans la
+// verdict skillify, ce qui marche, ce qui contredit nos règles, les 4 signes jugés intéressants (reprise proposée puis
+// écartée le 29-11, revue r1). Pas d'étude de cas (rien installé). Étoiles du jour du test dans la
 // description, pas de badge daté du relevé commun du 22-11. Rien de privé.
 import test from 'node:test';
 import assert from 'node:assert/strict';
@@ -50,14 +50,27 @@ test('L101 — unslop : ce qui contredit nos règles (mode refonte = goût)', ()
   assert.match(d, /règle ou (une )?mesure/);
 });
 
-test('L101 — unslop : les 4 signes mesurables repris, et seulement 4', () => {
+test('L101 — unslop : la décision en tête de fiche, en une phrase', () => {
+  const d = fiche().description;
+  assert.match(d, /^Verdict : skillify\b[^.]*\./, 'la fiche commence par le verdict');
+  assert.equal(d.match(/Verdict :/g).length, 1, 'un seul verdict, en tête');
+});
+
+// Revue r1 : la note du 25-11 PROPOSAIT de reprendre 4 signes dans la revue UX de cadence ; la reprise a été
+// écartée le 29-11 (ajout sans gain mesuré). La fiche dit les 4 signes jugés intéressants, la proposition, son
+// abandon et la condition de réouverture ; jamais qu'ils sont repris ni qu'une mesure court.
+test('L101 — unslop : 4 signes jugés intéressants, reprise proposée puis écartée faute de gain mesuré', () => {
   const d = fiche().description;
   assert.match(d, /4 signes mesurables/);
   for (const re of [/formats de nombres mêlés/, /variation sans référence/, /emoji porteur de statut/,
     /animation en boucle sur un élément qui n'est pas en direct/]) {
     assert.match(d, re, String(re));
   }
-  assert.match(d, /10 revues UX/);
+  assert.match(d, /jugés intéressants/);
+  assert.match(d, /reprise[^.]*proposée[^.]*puis écartée faute de gain mesuré/);
+  assert.match(d, /rouverte si/);
+  assert.doesNotMatch(d, /signes (mesurables )?repris|repris dans les tics|sont repris/, 'reprise présentée comme faite');
+  assert.doesNotMatch(d, /10 revues UX|Mesure de l'apport|revues UX suivantes/, 'mesure présentée comme en cours');
   assert.match(d, /À revoir si/);
 });
 
