@@ -1124,11 +1124,12 @@ lots:
     finished: 2026-11-25
   - id: L101
     title: "Tools tested : ajouter unslop (heydamir/unslop, 21,6 k étoiles, CC BY 4.0) — verdict skillify le 25-11 : skill seul, propre (aucun hook, aucun MCP, aucun réglage touché), mais son mode refonte (« direction », « monde », un élément brillant) est du goût et contredit la règle « jamais un style de catalogue sur une app à charte » ; 4 signes mesurables repris dans les tics d'IA de cadence"
-    status: doing
+    status: done
     estimate: 1
     created: 2026-11-25
     started: 2026-12-04
-    review: { date: 2026-12-04, verdict: "non conforme r1 (Claude + Codex) : la fiche dit les 4 signes repris dans cadence alors que L869 a été abandonné le 29-11 ; mineurs : verdict trop bas, définition de « Testé », test d'unicité ; 2e passe", commit: 08aa875dfbc76a7b1df4909fdd130d23191077d7 }
+    review: { date: 2026-12-04, verdict: "conforme r2 : Claude conforme ; Codex sans majeur (2 mineurs notés : condition de réouverture non verrouillée par le test, intro « on installe les outils » ambiguë)", commit: 63be1e2ddf5ad8ca000e98a73f55a3890662d58f }
+    finished: 2026-12-04
   - id: L102
     title: "Tutoiement, suites de la revue de L18 : le prompt du batch Learning (scripts/lib/claude.ts:15-36) tutoie ou reste impersonnel et data-texte-tiers ne couvre que les titres (LatestNews.astro:103, « vos données » publié sur /learning) ; le test l18 attrape « N'hésitez », « Allez-y », « Notez-le » (l.22) et n'exempte plus un libellé d'interface entre « » (l.72)"
     status: todo
