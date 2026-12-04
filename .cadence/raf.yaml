@@ -1475,6 +1475,7 @@ lots:
     title: "Espaces insécables des autres fiches du catalogue Tools tested (vu en relecture de L101 le 04-12 : avant « : », « ; », « ? », « ! » et dans les nombres « 21,6 k ») — corriger d'un coup, avec un test qui les vérifie sur toutes les fiches"
     status: done
     estimate: 1
+    delivered: { date: 2026-12-04, sha: b9a272c670cdf51a5ea027bc5a19cc64ffeb0a4b }
     created: 2026-12-04
     notes:
       - { date: 2026-12-04, text: "Ajouter (revue L102, 04-12) : le détecteur l18 ne voit pas les inversions « Pouvez-vous », « Savez-vous » (vous lié par trait d'union) — à combler avec un test" }
