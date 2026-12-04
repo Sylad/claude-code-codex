@@ -8,7 +8,7 @@ import { setupBrowser, worstPixelContrast } from './lib/e2e-dist.mjs';
 
 // [page, description, sélection de l'élément dans la page (renvoie un Element ou null)]
 const CIBLES = [
-  ['/case-studies/', 'date de push', () => [...document.querySelectorAll('main span')].find((e) => /^Dernier push le /.test(e.textContent.trim()))],
+  ['/case-studies/', 'date de push', () => [...document.querySelectorAll('main span')].find((e) => /^dernier push le /i.test(e.textContent.trim()))],
   ['/case-studies/', 'licence', () => [...document.querySelectorAll('main p span')].find((e) => /^· (MIT|Apache)/.test(e.textContent.trim()))],
   ['/case-studies/', '« Suggestion ? »', () => [...document.querySelectorAll('main p')].find((e) => e.textContent.trim().replace(/[\u00a0\u202f]/g, ' ') === 'Suggestion ?')],
   ['/case-studies/ccproxy/', 'ligne « Test mené »', () => [...document.querySelectorAll('main p')].find((e) => /^Test mené/.test(e.textContent.trim()))],

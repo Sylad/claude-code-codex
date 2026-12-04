@@ -1,6 +1,7 @@
 // L101 — sur /case-studies/ (dist) : la carte unslop est dans le groupe « Testé », une seule fois, et nulle part ailleurs, avec son
-// verdict, sa licence, le lien GitHub, sans badge d'étoiles ni « Dernier push » datés du relevé commun, sans
-// « Case study ». Les dates ISO de la description sont rendues en français. Lit dist : build avant.
+// verdict, sa licence, le lien GitHub, sans « Case study ». L126 : ses étoiles et son dernier push sont ceux du
+// jour du test, datés sur la carte (« relevé le 25 novembre 2026 »), jamais ceux du relevé commun du 22-11.
+// Les dates ISO de la description sont rendues en français. Lit dist : build avant.
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
@@ -35,8 +36,8 @@ test('L101 — carte unslop dans « Testé » seulement, verdict, licence, sans 
       assert.match(t, /heydamir · CC-BY-4\.0/);
       assert.match(t, /Verdict : skillify/);
       assert.match(t, /Testé 25 novembre 2026/);
-      assert.doesNotMatch(c, /★/, 'badge d’étoiles daté du relevé commun');
-      assert.doesNotMatch(t, /Dernier push le/);
+      assert.match(t, /★ 21\.6k étoiles · dernier push le 15 novembre 2026 \(relevé le 25 novembre 2026\)/,
+        'étoiles et push du jour du test, avec leur date');
       assert.doesNotMatch(t, /Case study/);
     } else {
       assert.equal(toutes.length, 0, `carte aussi dans « ${x.statut} »`);

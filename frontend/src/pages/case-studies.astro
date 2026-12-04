@@ -12,8 +12,9 @@ import {
   STATUS_ACCENTS,
   STATUS_DOTS,
   CATEGORY_LABELS,
+  VERDICT_BADGES,
 } from "@/data/tools-tested-types";
-import type { ToolStatus } from "@/data/tools-tested-types";
+import type { TestedTool, ToolStatus } from "@/data/tools-tested-types";
 
 const STATUS_ORDER: ToolStatus[] = ["tested", "to-test", "browsed"];
 const groupedTools = STATUS_ORDER.map((status) => ({
@@ -25,8 +26,14 @@ const totalTools = testedTools.length;
 
 function formatStars(n?: number): string {
   if (!n) return "";
-  if (n >= 1000) return `${(n / 1000).toFixed(1)}k`;
+  if (n >= 1000) return `${(n / 1000).toFixed(1).replace(/\.0$/, "")}k`;
   return String(n);
+}
+
+/** L126 — étoiles et dernier push d'une carte : relevé du jour du banc s'il existe, sinon relevé commun ; rien sinon. */
+function releveDe(tool: TestedTool) {
+  if (tool.releveBanc) return { ...tool.releveBanc, propre: true };
+  return { stars: tool.stars, lastPush: tool.lastPush, le: TOOLS_SURVEYED_AT, propre: false };
 }
 
 ---
@@ -311,7 +318,17 @@ function formatStars(n?: number): string {
         explorer si pertinent.
       </p>
       <p class="font-mono text-xs text-ink-muted -mt-5 mb-8">
-        Étoiles, licences et dates de push relevées le {formatDay(TOOLS_SURVEYED_AT)}.
+        Étoiles, licences et dates de push relevées le {formatDay(TOOLS_SURVEYED_AT)},
+        sauf date de relevé indiquée sur la carte.
+      </p>
+      <p class="text-ink-muted text-sm leading-relaxed max-w-2xl -mt-4 mb-8">
+        Chaque carte porte le verdict du banc : <strong class="text-ink">adopt</strong>
+        (conditionnel quand il est soumis à des réserves), <strong class="text-ink">skillify</strong>
+        (l'idée reprise dans une skill, pas l'outil), <strong class="text-ink">reject + watchlist</strong>
+        (à revoir sous conditions), <strong class="text-ink">reject</strong>,
+        <strong class="text-ink">reject hard</strong> (sans retour prévu) ou
+        <strong class="text-ink">skip</strong> (écarté sans test) ; un outil seulement repéré
+        est marqué « sans verdict ».
       </p>
       <RevueContenu page="outils" class="-mt-4 mb-8" />
 
@@ -330,21 +347,29 @@ function formatStars(n?: number): string {
               {tools.map((tool) => {
                 const primaryHref = tool.caseStudyHref ?? tool.url;
                 const isInternal = !!tool.caseStudyHref;
+                const badge = VERDICT_BADGES[tool.verdict ?? "aucun"];
+                const releve = releveDe(tool);
                 return (
                   <article
-                    class={`relative overflow-hidden rounded-xl border ${STATUS_ACCENTS[status]} p-borne-5 transition-colors hover:border-claude/40 motion-safe:hover:-translate-y-0.5 motion-safe:hover:shadow-lg motion-safe:hover:shadow-claude/10`}
+                    id={`outil-${tool.id}`}
+                    class={`relative overflow-hidden rounded-xl border ${STATUS_ACCENTS[status]} p-borne-5 transition-colors hover:border-claude/40 motion-safe:hover:-translate-y-0.5 motion-safe:hover:shadow-lg motion-safe:hover:shadow-claude/10 target:ring-2 target:ring-claude target:ring-offset-2 target:ring-offset-paper`}
                   >
                     <div class="flex flex-col gap-3 h-full">
                       <div class="flex items-start justify-between gap-2">
                         <div class="min-w-0 flex-1">
-                          <p class="font-mono text-[0.625rem] uppercase tracking-wider text-claude">
-                            {CATEGORY_LABELS[tool.category]}
-                            {tool.stars && (
-                              <span class="text-ink-muted ml-2">
-                                ★ {formatStars(tool.stars)}
-                              </span>
-                            )}
-                          </p>
+                          <div class="flex flex-wrap items-center justify-between gap-x-2 gap-y-1">
+                            <p class="font-mono text-[0.625rem] uppercase tracking-wider text-claude">
+                              {CATEGORY_LABELS[tool.category]}
+                            </p>
+                            <p
+                              data-verdict={tool.verdict ?? "aucun"}
+                              class={`inline-flex items-center gap-1 rounded-full border bg-paper px-2 py-0.5 font-mono text-xs leading-tight ${badge.classes}`}
+                            >
+                              <span class="sr-only">Verdict : </span>
+                              <span aria-hidden="true">{badge.glyphe}</span>
+                              <span>{badge.label}</span>
+                            </p>
+                          </div>
                           <h4 class="mt-1 text-base font-medium text-ink truncate">
                             <a
                               href={primaryHref}
@@ -361,6 +386,16 @@ function formatStars(n?: number): string {
                               <span class="text-ink-muted"> · {tool.license}</span>
                             )}
                           </p>
+                          {(releve.stars || releve.lastPush) && (
+                            <p data-releve class="mt-1 font-mono text-xs text-ink-muted">
+                              {releve.stars && (
+                                <span>★ {formatStars(releve.stars)}<span class="sr-only"> étoiles</span></span>
+                              )}
+                              {releve.stars && releve.lastPush && " · "}
+                              {releve.lastPush && <span>dernier push le {formatDay(releve.lastPush)}</span>}
+                              {releve.propre && <span> (relevé le {formatDay(releve.le)})</span>}
+                            </p>
+                          )}
                         </div>
                       </div>
 
@@ -370,17 +405,13 @@ function formatStars(n?: number): string {
                       />
 
                       <div class="flex flex-wrap items-center gap-2 pt-1">
-                        {tool.caseStudyHref ? (
+                        {tool.caseStudyHref && (
                           <a
                             href={tool.caseStudyHref}
                             class="font-mono text-[0.625rem] uppercase tracking-wider text-claude hover:underline underline-offset-4"
                           >
                             → Case study
                           </a>
-                        ) : tool.lastPush && (
-                          <span class="font-mono text-xs text-ink-muted">
-                            Dernier push le {formatDay(tool.lastPush)}
-                          </span>
                         )}
                         <a
                           href={tool.url}

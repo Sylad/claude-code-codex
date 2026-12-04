@@ -17,7 +17,7 @@ export const testedTools: TestedTool[] = [
     stars: 87450,
     lastPush: "2026-11-21",
     license: "Apache-2.0",
-    status: "tested",
+    status: "tested", verdict: "adopt",
   },
   {
     id: "ruflo",
@@ -32,7 +32,7 @@ export const testedTools: TestedTool[] = [
     lastPush: "2026-11-21",
     license: "MIT",
     status: "tested",
-    caseStudyHref: "/case-studies/ruflo",
+    caseStudyHref: "/case-studies/ruflo", verdict: "reject-watchlist",
   },
   {
     id: "claude-mem",
@@ -47,7 +47,7 @@ export const testedTools: TestedTool[] = [
     lastPush: "2026-11-22",
     license: "Apache-2.0",
     status: "tested",
-    caseStudyHref: "/case-studies/claude-mem",
+    caseStudyHref: "/case-studies/claude-mem", verdict: "reject-watchlist",
   },
   {
     id: "claude-code-router",
@@ -61,7 +61,7 @@ export const testedTools: TestedTool[] = [
     stars: 38301,
     lastPush: "2026-11-21",
     license: "MIT",
-    status: "tested",
+    status: "tested", verdict: "skillify",
   },
   {
     id: "vibe-kanban",
@@ -75,7 +75,7 @@ export const testedTools: TestedTool[] = [
     stars: 28778,
     lastPush: "2026-11-15",
     license: "Apache-2.0",
-    status: "tested",
+    status: "tested", verdict: "reject-hard",
   },
   {
     id: "claude-code-templates",
@@ -90,7 +90,7 @@ export const testedTools: TestedTool[] = [
     lastPush: "2026-11-22",
     license: "MIT",
     status: "tested",
-    caseStudyHref: "/case-studies/claude-code-templates",
+    caseStudyHref: "/case-studies/claude-code-templates", verdict: "adopt",
   },
   {
     id: "claude-hud",
@@ -104,7 +104,7 @@ export const testedTools: TestedTool[] = [
     stars: 29283,
     lastPush: "2026-11-20",
     license: "MIT",
-    status: "tested",
+    status: "tested", verdict: "adopt",
   },
   {
     id: "opcode",
@@ -118,7 +118,7 @@ export const testedTools: TestedTool[] = [
     stars: 22455,
     lastPush: "2026-11-06",
     license: "AGPL-3.0",
-    status: "tested",
+    status: "tested", verdict: "reject-watchlist",
   },
   {
     id: "hermes-agent",
@@ -133,7 +133,7 @@ export const testedTools: TestedTool[] = [
     lastPush: "2026-11-22",
     license: "MIT",
     status: "tested",
-    caseStudyHref: "/case-studies/hermes-agent",
+    caseStudyHref: "/case-studies/hermes-agent", verdict: "adopt-conditionnel",
   },
   {
     id: "fable-mode",
@@ -147,7 +147,7 @@ export const testedTools: TestedTool[] = [
     stars: 889,
     lastPush: "2026-11-15",
     license: "unlicensed",
-    status: "tested",
+    status: "tested", verdict: "adopt",
   },
   {
     id: "superclaude-framework",
@@ -162,7 +162,7 @@ export const testedTools: TestedTool[] = [
     lastPush: "2026-09-27",
     license: "MIT",
     status: "tested",
-    caseStudyHref: "/case-studies/superclaude",
+    caseStudyHref: "/case-studies/superclaude", verdict: "skillify",
   },
   {
     id: "ccusage",
@@ -177,7 +177,7 @@ export const testedTools: TestedTool[] = [
     lastPush: "2026-11-22",
     license: "MIT",
     status: "tested",
-    caseStudyHref: "/case-studies/token-optimizers-2026",
+    caseStudyHref: "/case-studies/token-optimizers-2026", verdict: "adopt",
   },
   {
     id: "ccproxy",
@@ -192,7 +192,7 @@ export const testedTools: TestedTool[] = [
     lastPush: "2026-08-10",
     license: "AGPL-3.0",
     status: "tested",
-    caseStudyHref: "/case-studies/ccproxy",
+    caseStudyHref: "/case-studies/ccproxy", verdict: "reject-watchlist",
   },
   {
     id: "tanstack-start",
@@ -206,7 +206,7 @@ export const testedTools: TestedTool[] = [
     stars: 15341,
     lastPush: "2026-11-22",
     license: "MIT",
-    status: "tested",
+    status: "tested", verdict: "adopt-conditionnel",
   },
   {
     id: "convex",
@@ -220,7 +220,7 @@ export const testedTools: TestedTool[] = [
     stars: 12808,
     lastPush: "2026-11-21",
     license: "FSL-1.1-Apache-2.0",
-    status: "browsed",
+    status: "browsed", verdict: "reject-watchlist",
   },
   // ─── 7 outils évalués 2026-05-20 (token optimizers + code review) ─────
   {
@@ -236,7 +236,7 @@ export const testedTools: TestedTool[] = [
     lastPush: "2026-11-16",
     license: "MIT",
     status: "tested",
-    caseStudyHref: "/case-studies/code-review-graph",
+    caseStudyHref: "/case-studies/code-review-graph", verdict: "adopt-conditionnel",
   },
   {
     id: "alexgreensh-token-optimizer",
@@ -251,7 +251,7 @@ export const testedTools: TestedTool[] = [
     lastPush: "2026-11-21",
     license: "PolyForm-Noncommercial-1.0.0",
     status: "browsed",
-    caseStudyHref: "/case-studies/alexgreensh-polyform",
+    caseStudyHref: "/case-studies/alexgreensh-polyform", verdict: "skip",
   },
   {
     id: "ooples-token-optimizer-mcp",
@@ -265,7 +265,7 @@ export const testedTools: TestedTool[] = [
     stars: 591,
     lastPush: "2026-11-18",
     license: "MIT",
-    status: "browsed",
+    status: "browsed", verdict: "skip",
   },
   {
     id: "claude-context",
@@ -279,7 +279,7 @@ export const testedTools: TestedTool[] = [
     stars: 12716,
     lastPush: "2026-11-12",
     license: "MIT",
-    status: "browsed",
+    status: "browsed", verdict: "skip",
   },
   {
     id: "token-savior",
@@ -294,7 +294,7 @@ export const testedTools: TestedTool[] = [
     lastPush: "2026-10-15",
     license: "MIT",
     status: "tested",
-    caseStudyHref: "/case-studies/token-savior",
+    caseStudyHref: "/case-studies/token-savior", verdict: "adopt-conditionnel",
   },
   {
     id: "nadimtuhin-claude-token-optimizer",
@@ -308,7 +308,7 @@ export const testedTools: TestedTool[] = [
     stars: 661,
     lastPush: "2026-11-16",
     license: "MIT",
-    status: "browsed",
+    status: "browsed", verdict: "skip",
   },
   {
     id: "claude-token-efficient",
@@ -337,7 +337,7 @@ export const testedTools: TestedTool[] = [
     stars: 98676,
     lastPush: "2026-11-22",
     license: "Apache-2.0",
-    status: "tested",
+    status: "tested", verdict: "adopt",
   },
   {
     id: "ui-ux-pro-max-skill",
@@ -351,7 +351,7 @@ export const testedTools: TestedTool[] = [
     stars: 152626,
     lastPush: "2026-11-22",
     license: "MIT",
-    status: "tested",
+    status: "tested", verdict: "skillify",
   },
   {
     id: "design-for-ai",
@@ -365,7 +365,7 @@ export const testedTools: TestedTool[] = [
     stars: 336,
     lastPush: "2026-07-02",
     license: "MIT",
-    status: "tested",
+    status: "tested", verdict: "skillify",
   },
   {
     id: "apple-design-skill",
@@ -379,7 +379,7 @@ export const testedTools: TestedTool[] = [
     stars: 3688,
     lastPush: "2026-11-13",
     license: "unlicensed",
-    status: "tested",
+    status: "tested", verdict: "reject",
   },
   {
     id: "emilkowalski-apple-design",
@@ -393,7 +393,7 @@ export const testedTools: TestedTool[] = [
     stars: 58728,
     lastPush: "2026-11-15",
     license: "MIT",
-    status: "tested",
+    status: "tested", verdict: "adopt",
   },
   {
     id: "claude-design-styles",
@@ -407,7 +407,7 @@ export const testedTools: TestedTool[] = [
     stars: 44,
     lastPush: "2026-07-30",
     license: "unlicensed",
-    status: "tested",
+    status: "tested", verdict: "reject",
   },
   {
     id: "kodza",
@@ -421,7 +421,7 @@ export const testedTools: TestedTool[] = [
     stars: 15,
     lastPush: "2026-11-20",
     license: "proprietary",
-    status: "tested",
+    status: "tested", verdict: "reject-watchlist",
   },
   {
     id: "cloudflare-security-audit",
@@ -435,7 +435,7 @@ export const testedTools: TestedTool[] = [
     stars: 76841,
     lastPush: "2026-09-14",
     license: "MIT",
-    status: "tested",
+    status: "tested", verdict: "adopt",
   },
   ...recentTools,
 ];

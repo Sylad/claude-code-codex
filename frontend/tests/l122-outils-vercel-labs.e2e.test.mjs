@@ -1,5 +1,6 @@
 // L122 — sur /case-studies/ (dist) : les trois outils testés sont dans le groupe « Testé », Native SDK dans
-// « Sur le radar », chacun avec son verdict, sans badge d'étoiles daté du relevé commun. Lit dist : build avant.
+// « Sur le radar », chacun avec son verdict ; L126 : ses étoiles sont celles du jour du banc, datées sur la carte
+// (« relevé le 2 décembre 2026 »), jamais celles du relevé commun. Lit dist : build avant.
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
@@ -40,14 +41,16 @@ test('L122 — chaque groupe annonce le nombre de cartes qu’il contient, d’a
 });
 
 for (const [url, [statut, verdict]] of Object.entries(PLACE)) {
-  test(`L122 — ${url} : carte dans « ${statut} » seulement, avec son verdict, sans badge d’étoiles`, () => {
+  test(`L122 — ${url} : carte dans « ${statut} » seulement, avec son verdict, étoiles datées du banc`, () => {
     const g = groupes();
     for (const x of g) {
       const c = carteDe(x.corps, url);
       if (x.statut === statut) {
         assert.ok(c, `carte absente de « ${statut} »`);
         assert.ok(c.includes(verdict), `verdict « ${verdict} » absent de la carte`);
-        assert.doesNotMatch(c, /★/, 'badge d’étoiles daté du relevé commun');
+        const t = c.split('<').map((m) => m.slice(m.indexOf('>') + 1)).join(' ').replaceAll('&nbsp;', ' ').split(/\s/).filter(Boolean).join(' ');
+        assert.match(t, /★ [\d.]+k étoiles/, 'étoiles du banc absentes');
+        assert.ok(t.includes('(relevé le 2 décembre 2026)'), 'étoiles sans la date du banc');
         assert.doesNotMatch(c, /Case study/);
       } else {
         assert.equal(c, undefined, `carte aussi dans « ${x.statut} »`);

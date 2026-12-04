@@ -17,7 +17,8 @@ export const recentTools: TestedTool[] = [
     tags: ["claude-code", "plugin", "review", "specification", "fresh-context", "skillify", "tested"],
     url: "https://github.com/google/elephant-goldfish-model",
     license: "Apache-2.0",
-    status: "tested",
+    status: "tested", verdict: "skillify",
+    releveBanc: { le: "2026-12-02", stars: 24500, lastPush: "2026-12-02" },
   },
   {
     id: "ponytail",
@@ -29,7 +30,8 @@ export const recentTools: TestedTool[] = [
     tags: ["claude-code", "skill", "yagni", "code-size", "skillify", "tested"],
     url: "https://github.com/DietrichGebert/ponytail",
     license: "MIT",
-    status: "tested",
+    status: "tested", verdict: "skillify",
+    releveBanc: { le: "2026-12-02", stars: 203000, lastPush: "2026-11-22" },
   },
   {
     id: "claude-code-setup",
@@ -41,7 +43,7 @@ export const recentTools: TestedTool[] = [
     tags: ["claude-code", "plugin", "official", "automation", "hooks", "tested"],
     url: "https://github.com/anthropics/claude-plugins-official/tree/main/plugins/claude-code-setup",
     license: "Apache-2.0",
-    status: "tested",
+    status: "tested", verdict: "reject",
   },
   // ─── 4 outils vercel-labs passés au banc 2026-12-02 (bac à sable, dossier personnel isolé) ─────
   // Étoiles et date de push relevées le jour du banc, citées dans la description (même règle que plus bas).
@@ -55,7 +57,8 @@ export const recentTools: TestedTool[] = [
     tags: ["claude-code", "cli", "skills", "registry", "multi-agents", "telemetry", "tested"],
     url: "https://github.com/vercel-labs/skills",
     license: "MIT",
-    status: "tested",
+    status: "tested", verdict: "adopt-conditionnel",
+    releveBanc: { le: "2026-12-02", stars: 41800, lastPush: "2026-12-02" },
   },
   {
     id: "vercel-ui",
@@ -67,7 +70,8 @@ export const recentTools: TestedTool[] = [
     tags: ["ui-components", "headless", "accessibility", "react", "wai-aria", "tested"],
     url: "https://github.com/vercel-labs/ui",
     license: "Apache-2.0",
-    status: "tested",
+    status: "tested", verdict: "reject-watchlist",
+    releveBanc: { le: "2026-12-02", stars: 8300 },
   },
   {
     id: "vercel-agent-desktop",
@@ -79,7 +83,8 @@ export const recentTools: TestedTool[] = [
     tags: ["computer-use", "accessibility", "desktop", "rust", "cli", "mcp", "tested"],
     url: "https://github.com/vercel-labs/agent-desktop",
     license: "Apache-2.0",
-    status: "tested",
+    status: "tested", verdict: "reject-watchlist",
+    releveBanc: { le: "2026-12-02", stars: 27700, lastPush: "2026-12-02" },
   },
   {
     id: "vercel-native",
@@ -91,7 +96,8 @@ export const recentTools: TestedTool[] = [
     tags: ["desktop", "native-apps", "typescript", "zig", "evals"],
     url: "https://github.com/vercel-labs/native",
     license: "Apache-2.0",
-    status: "browsed",
+    status: "browsed", verdict: "reject-hard",
+    releveBanc: { le: "2026-12-02", stars: 7900 },
   },
   // harness (revfactory) : banc du 02-12, rangé après les outils vercel-labs pour ne pas décaler leurs cartes.
   {
@@ -104,7 +110,8 @@ export const recentTools: TestedTool[] = [
     tags: ["claude-code", "plugin", "meta-skill", "agent-team", "orchestration", "tested"],
     url: "https://github.com/revfactory/harness",
     license: "Apache-2.0",
-    status: "tested",
+    status: "tested", verdict: "reject-hard",
+    releveBanc: { le: "2026-12-02", stars: 9400, lastPush: "2026-09-28" },
   },
   // ─── Testé 2026-11-23 au banc d'essai (bac à sable, profils core et full) ─────
   // Étoiles et date de push relevées le jour du test, citées dans la description (même règle que plus bas).
@@ -119,7 +126,8 @@ export const recentTools: TestedTool[] = [
     url: "https://github.com/affaan-m/ECC",
     license: "MIT",
     status: "tested",
-    caseStudyHref: "/case-studies/ecc",
+    caseStudyHref: "/case-studies/ecc", verdict: "reject-watchlist",
+    releveBanc: { le: "2026-11-23", stars: 309000 },
   },
   // ─── Outil en service sans fiche, relu 2026-12-01 (étude Make Time des « meilleurs skills ») ─────
   // Étoiles et date de push relevées le jour de la relecture, citées dans la description (même règle que plus bas).
@@ -133,7 +141,8 @@ export const recentTools: TestedTool[] = [
     tags: ["claude-code", "plugin", "skills", "methodology", "tdd", "telemetry", "tested"],
     url: "https://github.com/obra/superpowers",
     license: "MIT",
-    status: "tested",
+    status: "tested", verdict: "adopt",
+    releveBanc: { le: "2026-12-01", stars: 330500, lastPush: "2026-11-28" },
   },
   // ─── 3 outils testés 2026-11-27 (design anti-slop + navigateur pour agents) ─────
   // Étoiles et date de push relevées le jour du test, donc citées dans la description et non dans
@@ -148,7 +157,8 @@ export const recentTools: TestedTool[] = [
     tags: ["claude-code", "skill", "design", "anti-slop", "lint", "hooks", "tested"],
     url: "https://github.com/pbakaus/impeccable",
     license: "Apache-2.0",
-    status: "tested",
+    status: "tested", verdict: "reject-watchlist",
+    releveBanc: { le: "2026-11-27", stars: 117700 },
   },
   {
     id: "hallmark",
@@ -160,7 +170,8 @@ export const recentTools: TestedTool[] = [
     tags: ["claude-code", "skill", "design", "anti-slop", "themes", "refactoring", "skillify", "tested"],
     url: "https://github.com/Nutlope/hallmark",
     license: "MIT",
-    status: "tested",
+    status: "tested", verdict: "skillify",
+    releveBanc: { le: "2026-11-27", stars: 61800 },
   },
   {
     id: "agent-browser",
@@ -172,7 +183,8 @@ export const recentTools: TestedTool[] = [
     tags: ["claude-code", "browser", "automation", "accessibility", "rust", "cli", "mcp", "tested"],
     url: "https://github.com/vercel-labs/agent-browser",
     license: "Apache-2.0",
-    status: "tested",
+    status: "tested", verdict: "reject-watchlist",
+    releveBanc: { le: "2026-11-27", stars: 54200 },
   },
   {
     id: "treg",
@@ -184,7 +196,8 @@ export const recentTools: TestedTool[] = [
     tags: ["claude-code", "mcp", "marketplace", "paid-api", "tested"],
     url: "https://github.com/superdesigndev/treg",
     license: "proprietary",
-    status: "tested",
+    status: "tested", verdict: "reject",
+    releveBanc: { le: "2026-11-27", stars: 9700 },
   },
   {
     id: "openjarvis",
@@ -196,7 +209,8 @@ export const recentTools: TestedTool[] = [
     tags: ["local-llm", "ollama", "agents", "framework", "python", "tested"],
     url: "https://github.com/open-jarvis/openjarvis",
     license: "Apache-2.0",
-    status: "tested",
+    status: "tested", verdict: "reject-watchlist",
+    releveBanc: { le: "2026-11-27", stars: 19100 },
   },
   // ─── Testé 2026-11-25 (skill anti-« look IA »), après le relevé commun du 22-11 ─────
   // Verdict en tête. Les 4 signes : reprise dans cadence proposée le 25-11 puis écartée le 29-11 (sans gain mesuré).
@@ -211,7 +225,8 @@ export const recentTools: TestedTool[] = [
     tags: ["claude-code", "skill", "design", "anti-slop", "ux-review", "skillify", "tested"],
     url: "https://github.com/heydamir/unslop",
     license: "CC-BY-4.0",
-    status: "tested",
+    status: "tested", verdict: "skillify",
+    releveBanc: { le: "2026-11-25", stars: 21600, lastPush: "2026-11-15" },
   },
   {
     id: "omnara",
