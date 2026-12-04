@@ -1473,10 +1473,12 @@ lots:
       - { date: 2026-12-04, text: "Ajouter (revue L102, 04-12) : le détecteur l18 ne voit pas les inversions « Pouvez-vous », « Savez-vous » (vous lié par trait d'union) — à combler avec un test" }
   - id: L134
     title: "DateLongue.astro:21 : « novembre » et « décembre » sortent de leur boîte à 320 px, police 32 + texte 200 % + espacements (39 px de défilement sur /learning et /videos, équivalent 400 % ; vu en relecture de L124 par Claude et Codex) — à couper proprement si le coût est faible"
-    status: doing
+    status: done
     estimate: 0.25
     created: 2026-12-04
     started: 2026-12-04
+    review: { date: 2026-12-04, verdict: "conforme (relecture Claude) : DateLongue isole le mois (.date-mois, overflow-wrap:anywhere) et cesure.mjs le coupe à la syllabe ; capture 320 px police 32 px 200 % WCAG : « novem- / bre » lisible. Sonde Codex rouge en A2 à 32 px = faux positif (Range du « b » à la coupure renvoie un rect sur deux lignes, tmp/lead/essai-codex-specs/ccc-L134/apres-32px.png)", commit: 8d15c3460d6b11ed06bd8c6551d4d51df6b1dd46 }
+    finished: 2026-12-04
   - id: L135
     title: 'Pages /en/learning/ et /en/videos/ : le libellé du champ de recherche reste en français (« Rechercher une source (auteur, sujet, mot-clé) », « Rechercher une chaîne ou une vidéo… ») dans <html lang="en"> (LearningCatalog.vue, VideosCatalog.vue). Trouvé par la QA en prod de L124 le 04-12 (tmp/lead/qa-L124/). Libellé anglais sur /en/, attente QA never: Rechercher sur /en/*.'
     status: todo
