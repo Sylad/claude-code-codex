@@ -1128,6 +1128,7 @@ lots:
     estimate: 1
     created: 2026-11-25
     started: 2026-12-04
+    review: { date: 2026-12-04, verdict: "non conforme r1 (Claude + Codex) : la fiche dit les 4 signes repris dans cadence alors que L869 a été abandonné le 29-11 ; mineurs : verdict trop bas, définition de « Testé », test d'unicité ; 2e passe", commit: 08aa875dfbc76a7b1df4909fdd130d23191077d7 }
   - id: L102
     title: "Tutoiement, suites de la revue de L18 : le prompt du batch Learning (scripts/lib/claude.ts:15-36) tutoie ou reste impersonnel et data-texte-tiers ne couvre que les titres (LatestNews.astro:103, « vos données » publié sur /learning) ; le test l18 attrape « N'hésitez », « Allez-y », « Notez-le » (l.22) et n'exempte plus un libellé d'interface entre « » (l.72)"
     status: todo
