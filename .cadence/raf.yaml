@@ -1473,14 +1473,15 @@ lots:
     finished: 2026-12-03
   - id: L133
     title: "Espaces insécables des autres fiches du catalogue Tools tested (vu en relecture de L101 le 04-12 : avant « : », « ; », « ? », « ! » et dans les nombres « 21,6 k ») — corriger d'un coup, avec un test qui les vérifie sur toutes les fiches"
-    status: doing
+    status: done
     estimate: 1
     created: 2026-12-04
     notes:
       - { date: 2026-12-04, text: "Ajouter (revue L102, 04-12) : le détecteur l18 ne voit pas les inversions « Pouvez-vous », « Savez-vous » (vous lié par trait d'union) — à combler avec un test" }
       - { date: 2026-12-04, text: "QA L126 : les descriptions de cartes écrivent encore « 26.8k », « 2.3k », « 6.2k » — à couvrir aussi" }
     started: 2026-12-04
-    review: { date: 2026-12-04, verdict: "non conforme (r3) : études de cas encore en format anglais (Claude) ; garde L133 trouée, 8 cas prouvés par injection (Codex) — 4e passe en Fable", commit: e8e13dfdf7b30417fa824eb578ebc3d699be9b65 }
+    review: { date: 2026-12-04, verdict: "conforme sur son périmètre (fiches du catalogue + nombres français des études) — r4 Claude : défauts r3 et Codex r2 corrigés, 84 tests ciblés verts, mutation 26.8k rougit ; r4 Codex : défauts r1/r2 corrigés preuve par preuve. Restes (insécables des études, trous et faux positifs de la garde, L18 élision) = hors lot ou robustesse de la garde, aucun défaut affiché sur les fiches → L138. Arbitrage du lead après 4 passes.", commit: 43905e274f3136063f9802fa3e4d7d125304768b }
+    finished: 2026-12-04
   - id: L134
     title: "DateLongue.astro:21 : « novembre » et « décembre » sortent de leur boîte à 320 px, police 32 + texte 200 % + espacements (39 px de défilement sur /learning et /videos, équivalent 400 % ; vu en relecture de L124 par Claude et Codex) — à couper proprement si le coût est faible"
     status: done
@@ -1510,6 +1511,11 @@ lots:
     title: "Passe qualité de décembre 2026 (D-31 du registre parent) : lancer cadence analyse, prendre les 2 ou 3 fichiers qui portent le plus de messages (complexité, doublons, code mort, longueur, bonnes pratiques), les nettoyer sans changer le comportement (tests verts avant et après), puis abaisser la base du cliquet (cadence analyse --ecrire) pour figer le gain. Mesure : le total du projet dans qualite/releve.csv baisse en S50 par rapport à S49, aucune règle ne remonte"
     status: todo
     estimate: 0.5
+    created: 2026-12-04
+  - id: L138
+    title: "Études de cas : espaces insécables et garde de typographie complète (suite de L133, revues r4 du 04-12 : tmp/lead/ccc-L133-r4-claude.md et tmp/lead/essai-codex/ccc-L133/codex.md) — appliquer ecartsInsecables aux 26 études (116 « « », 116 « » », 120 unités, 29 milliers sans insécable, ex. « 1,3 MB » token-savior:132) ; combler les trous de typo-fr.mjs (« risk .65 », « 6,000, puis », « Résultat!2 », « €  0,10 », URL à deux U+00A0, x2.5, 2 TB) et ses faux positifs (« 2,125 secondes », kodza.dev/api/stars, URL finissant par !, attributs HTML, HTTP/1.1, ISO 8601) ; L18 : « d'un rendez-vous » n'est pas un impératif. Mesure : chaque mutation listée rougit, aucun faux positif sur les pages construites"
+    status: todo
+    estimate: 1
     created: 2026-12-04
 acknowledged:
   - { sha: f826a82bbee8f2dca88b22c5626e7c1ed12ab4d0, subject: "chore(L144): skill sync-site-docs retiré, remplacé par docs.articles de cadence (lot « Article <projet> à rafraîchir »)", date: 2026-10-09, reason: "retrait du skill sync-site-docs fait par la vague cadence 2026-10-09-1303 (lot du dépôt cadence, mécanisme docs.articles) ; l'id cité appartient à cadence" }
