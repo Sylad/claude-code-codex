@@ -1131,6 +1131,8 @@ lots:
     started: 2026-12-04
     review: { date: 2026-12-04, verdict: "conforme r2 : Claude conforme ; Codex sans majeur (2 mineurs notés : condition de réouverture non verrouillée par le test, intro « on installe les outils » ambiguë)", commit: 63be1e2ddf5ad8ca000e98a73f55a3890662d58f }
     finished: 2026-12-04
+    notes:
+      - { date: 2026-12-04, text: "QA prod 04-12 10 h 27 : /case-studies/ 200, fiche unslop présente avec verdict skillify en tête (curl, version 7fb659d)" }
   - id: L102
     title: "Tutoiement, suites de la revue de L18 : le prompt du batch Learning (scripts/lib/claude.ts:15-36) tutoie ou reste impersonnel et data-texte-tiers ne couvre que les titres (LatestNews.astro:103, « vos données » publié sur /learning) ; le test l18 attrape « N'hésitez », « Allez-y », « Notez-le » (l.22) et n'exempte plus un libellé d'interface entre « » (l.72)"
     status: todo
@@ -1453,6 +1455,11 @@ lots:
     notes:
       - { date: 2026-12-03, text: "Mineurs latents de la revue Claude 03-12 (0 cas dans les sources) : cesure.mjs:115 et tests/lib/coupures.mjs:127 refusent csslayout ; ponctuation-haute.mjs:152-160 un <code> non fermé fait sauter la suite de la page ; :47 seules definition et install sont protégées dans les îlots" }
     finished: 2026-12-03
+  - id: L133
+    title: "Espaces insécables des autres fiches du catalogue Tools tested (vu en relecture de L101 le 04-12 : avant « : », « ; », « ? », « ! » et dans les nombres « 21,6 k ») — corriger d'un coup, avec un test qui les vérifie sur toutes les fiches"
+    status: todo
+    estimate: 1
+    created: 2026-12-04
 acknowledged:
   - { sha: f826a82bbee8f2dca88b22c5626e7c1ed12ab4d0, subject: "chore(L144): skill sync-site-docs retiré, remplacé par docs.articles de cadence (lot « Article <projet> à rafraîchir »)", date: 2026-10-09, reason: "retrait du skill sync-site-docs fait par la vague cadence 2026-10-09-1303 (lot du dépôt cadence, mécanisme docs.articles) ; l'id cité appartient à cadence" }
   - { sha: ce68cfd54f23613f8c1414916140292e1fb5cd2f, subject: "plan: visible: true sur les lots « Revue UX — » (règle raf check de cadence L271)", date: 2026-10-23, reason: "plan seul : pose visible: true sur les revues UX, cite un lot du dépôt cadence" }
