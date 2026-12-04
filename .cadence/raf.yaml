@@ -1480,7 +1480,7 @@ lots:
       - { date: 2026-12-04, text: "Ajouter (revue L102, 04-12) : le détecteur l18 ne voit pas les inversions « Pouvez-vous », « Savez-vous » (vous lié par trait d'union) — à combler avec un test" }
       - { date: 2026-12-04, text: "QA L126 : les descriptions de cartes écrivent encore « 26.8k », « 2.3k », « 6.2k » — à couvrir aussi" }
     started: 2026-12-04
-    review: { date: 2026-12-04, verdict: "non conforme (Codex, tmp/lead/essai-codex/ccc-L133/codex.md : 6 fiches gardent des formats anglais — %, h, s collés, points décimaux 0.65/1.8/4.7/97.9, milliers 7939/31363 ; test trop étroit) ; Claude conforme (tmp/lead/ccc-L133-claude.md)", commit: 892781afcbf8142f5b1885a9ece9b57cceaddd10 }
+    review: { date: 2026-12-04, verdict: "non conforme (r3) : études de cas encore en format anglais (Claude) ; garde L133 trouée, 8 cas prouvés par injection (Codex) — 4e passe en Fable", commit: e8e13dfdf7b30417fa824eb578ebc3d699be9b65 }
   - id: L134
     title: "DateLongue.astro:21 : « novembre » et « décembre » sortent de leur boîte à 320 px, police 32 + texte 200 % + espacements (39 px de défilement sur /learning et /videos, équivalent 400 % ; vu en relecture de L124 par Claude et Codex) — à couper proprement si le coût est faible"
     status: done
