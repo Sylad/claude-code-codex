@@ -1,5 +1,6 @@
 ---
 import BaseLayout from "@/layouts/BaseLayout.astro";
+import { langueDe } from "@/lib/langues.mjs";
 import PageHero from "@/components/site/PageHero.astro";
 import RevueContenu from "@/components/site/RevueContenu.astro";
 import LearningCatalog from "@/components/site/LearningCatalog.vue";
@@ -35,7 +36,7 @@ import { learningEntries } from "@/data/learning";
       des sources qu'on suit, filtrables par type, avec une recherche par
       auteur, sujet ou mot-clé.
     </p>
-    <LearningCatalog entries={learningEntries} client:load />
+    <LearningCatalog entries={learningEntries} langue={langueDe(Astro.url.pathname)} client:load />
 
     <div
       class="mt-12 rounded-xl border border-claude/20 bg-claude/5 p-borne-6 sm:p-8"

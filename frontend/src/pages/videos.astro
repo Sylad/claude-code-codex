@@ -1,5 +1,6 @@
 ---
 import BaseLayout from "@/layouts/BaseLayout.astro";
+import { langueDe } from "@/lib/langues.mjs";
 import PageHero from "@/components/site/PageHero.astro";
 import RevueContenu from "@/components/site/RevueContenu.astro";
 import VideosCatalog from "@/components/site/VideosCatalog.vue";
@@ -21,7 +22,7 @@ import { videoEntries } from "@/data/videos";
   </div>
 
   <section class="mx-auto max-w-6xl px-borne-5 sm:px-8 py-12">
-    <VideosCatalog entries={videoEntries} client:load />
+    <VideosCatalog entries={videoEntries} langue={langueDe(Astro.url.pathname)} client:load />
 
     <div
       class="mt-12 rounded-xl border border-claude/20 bg-claude/5 p-borne-6 sm:p-8"

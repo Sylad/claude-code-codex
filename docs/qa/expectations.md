@@ -61,6 +61,11 @@ shows: statut 200 pour la jumelle /en/ de chaque page française construite ; `<
 never: un sélecteur de langue dans main ou dans le corps d'une page ; un second contrôle de langue visible ; un lien /en/ de la barre, du pied ou du contrôle de langue en 4xx ; un lien de la barre ou du pied qui ramène hors de /en/ ; le bandeau « Not translated yet. » sur une page française ou sur une page traduite ; une page /en/ qui redirige vers la page française au lieu d'être servie
 Tests : `tests/l112-langue-globale.e2e.test.mjs`, `tests/l108-langues.e2e.test.mjs`, `tests/l111-barre-anglaise.e2e.test.mjs`, `tests/l118-attendus-en.test.mjs` (cette section). Vécu : QA de L112 (28-11), 82/82 pages conformes aux deux largeurs.
 
+## /en/learning/ /en/videos/
+shows: libellé du champ de recherche en anglais, marqué `lang="en"` (« Search sources (author, topic, keyword) », « Search channels or videos (author, topic, keyword) ») ; sur /learning/ et /videos/, le libellé français inchangé ; à 320 px, texte à 200 %, le libellé tient dans sa colonne
+never: Rechercher
+Le reste de /en/* peut citer « Rechercher » : /en/ecosystem/ (ses champs, page non traduite) et /en/nouveautes/ (texte des entrées). Tests : `tests/l135-recherche-anglaise.e2e.test.mjs`, `tests/l124-learning-320.e2e.test.mjs` (L135).
+
 ## /en/<route inexistante>/
 shows: statut 404 (dist/en/404.html, servi par Cloudflare Pages sous /en/) ; `<html lang="en">` ; h1 « This page does not exist » ; un lien « Back to the home page » vers /en/ ; le contrôle de langue de la barre mène à l'accueil français /
 never: la 404 française servie sous /en/ ; la page d'accueil servie à la place

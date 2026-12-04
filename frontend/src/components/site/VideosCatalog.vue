@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { ref, computed } from "vue";
 import { espacesOrdinaires } from "@/lib/jour-mois.mjs";
+import { libelleRecherche } from "@/contenus/recherche-catalogues.mjs";
 import { Search, Tag, ExternalLink, PlaySquare, Check } from "lucide-vue-next";
 import type {
   VideoEntry,
@@ -13,7 +14,9 @@ import {
   LANGUAGE_LABELS,
 } from "@/data/videos-types";
 
-const props = defineProps<{ entries: VideoEntry[] }>();
+// L135 : « en » sous /en/ (src/pages/videos.astro) : libellé de recherche en anglais ; la page reste en français.
+const props = defineProps<{ entries: VideoEntry[]; langue?: "fr" | "en" }>();
+const libelle = libelleRecherche("videos", props.langue ?? "fr");
 
 const ALL_KINDS: VideoKind[] = ["channel", "video", "playlist"];
 const selectedKinds = ref<Set<VideoKind>>(new Set());
@@ -85,8 +88,8 @@ function clearFilters() {
            et effacé à la saisie (WCAG 3.3.2, Nielsen 6) : c'est désormais un libellé visible, qui passe à la ligne.
            L82 : « mot-clé » au lieu de « tag ». L124 : seul « mot-clé) » reste insécable (pas de coupure au trait
            d'union) ; « (auteur, sujet, » passe à la ligne, sinon il sort de la colonne à 320 px, texte 200 %, espacements 1.4.12. -->
-      <label for="videos-recherche" class="-mb-2 text-sm text-ink-muted">
-        Rechercher une chaîne ou une vidéo (auteur, sujet, <span class="whitespace-nowrap">mot-clé)</span>
+      <label for="videos-recherche" :lang="langue === 'en' ? 'en' : undefined" class="-mb-2 text-sm text-ink-muted">
+        {{ libelle.debut }}<span class="whitespace-nowrap">{{ libelle.fin }}</span>
       </label>
       <div class="relative">
         <Search

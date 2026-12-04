@@ -1,11 +1,14 @@
 <script setup lang="ts">
 import { ref, computed } from "vue";
 import { correspond } from "@/lib/recherche.mjs";
+import { libelleRecherche } from "@/contenus/recherche-catalogues.mjs";
 import { Search, Tag, ExternalLink, Rss } from "lucide-vue-next";
 import type { LearningEntry, LearningKind } from "@/data/learning-types";
 import { KIND_LABELS, KIND_ACCENTS } from "@/data/learning-types";
 
-const props = defineProps<{ entries: LearningEntry[] }>();
+// L135 : « en » sous /en/ (src/pages/learning.astro) : libellé de recherche en anglais ; la page reste en français.
+const props = defineProps<{ entries: LearningEntry[]; langue?: "fr" | "en" }>();
+const libelle = libelleRecherche("learning", props.langue ?? "fr");
 
 const kinds: LearningKind[] = ["blog", "newsletter", "engineering", "podcast"];
 const selectedKinds = ref<Set<LearningKind>>(new Set());
@@ -65,8 +68,8 @@ function clearFilters() {
       <!-- L81 : libellé visible au lieu d'un texte indicatif tronqué au téléphone (comme /videos).
            L89 : « mot-clé » au lieu de « tag ». L124 : seul « mot-clé) » reste insécable (pas de coupure au trait
            d'union) ; « (auteur, sujet, » passe à la ligne, sinon 14 px hors colonne à 320 px, texte 200 %, espacements 1.4.12. -->
-      <label for="learning-recherche" class="-mb-2 text-sm text-ink-muted">
-        Rechercher une source (auteur, sujet, <span class="whitespace-nowrap">mot-clé)</span>
+      <label for="learning-recherche" :lang="langue === 'en' ? 'en' : undefined" class="-mb-2 text-sm text-ink-muted">
+        {{ libelle.debut }}<span class="whitespace-nowrap">{{ libelle.fin }}</span>
       </label>
       <div class="relative">
         <Search
