@@ -1381,9 +1381,10 @@ lots:
     finished: 2026-12-02
   - id: L124
     title: "/learning/ à 320 px, texte 200 % et espacements WCAG 1.4.12 : 18 px de défilement horizontal, « (auteur, sujet, tag) » ne se coupe pas (revue UX de L85 du 02-12)"
-    status: todo
+    status: doing
     estimate: 0.1
     created: 2026-12-02
+    started: 2026-12-04
   - id: L125
     title: "Étude ECC : renommer « Leçons à reprendre (3) », contredit par les leçons 02 et 03 (retenues puis écartées), et redater « Mis à jour le » au dernier changement du texte (QA L84, 02-12, tmp/lead/qa-codex-L84-L85.md)"
     status: done
