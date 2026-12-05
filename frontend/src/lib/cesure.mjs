@@ -30,105 +30,13 @@
 // par un catalogue, <details> ouvert) et après chaque navigation interne (transitions Astro) ; tout ce qui
 // a été posé est défait avant chaque calcul.
 // Mesure : tests/l88-cesure.e2e.test.mjs (oracle indépendant : tests/lib/coupures.mjs).
+// Règles sur le texte seul : cesure-texte.mjs ; relevé des signes seuls sur une ligne : cesure-signes.mjs.
 
-const EXCLUS = 'code, pre, kbd, samp, script, style, noscript, template, svg, textarea, [aria-hidden="true"]';
-const BORD = /^[^\p{L}\p{M}\p{N}]+|[^\p{L}\p{M}\p{N}]+$/gu;
-// Un mot : lettres seulement (apostrophes et traits d'union compris).
-const MOT = /^[\p{L}\p{M}'’\-‐]+$/u;
-const CAMEL = /\p{Ll}\p{Lu}/u;
-const LETTRE = /[\p{L}\p{M}]/u;
-// Une coupure dans une suite de signes (« »…). ») ne coupe aucun mot.
-const ALNUM = /[\p{L}\p{N}]/u;
-// Coupure déjà permise sans trait de césure : après un trait d'union écrit, une barre oblique ou un tiret
-// (L121 : « solved—|now »).
-const APRES_PERMIS = /[-‐‑/–—―]/u;
-// Tiret demi-cadratin ou cadratin collé au mot qui le précède (« solved—now », « sécurité—restent ») :
-// Chromium peut couper la ligne AVANT lui (UAX #14, classe B2), ce qui détache le mot de son tiret sans trait.
-const TIRET = /[–—―]/u;
-const SHY = '­';
-// Espace où une ligne peut se couper (une insécable soude ses voisins : elle n'en est pas une).
-const ESPACE = /[ \t\n\r\f]/;
-
-// Bornes naturelles d'un nom : indices i (0 < i < longueur) avant lesquels un <wbr> peut se poser —
-// après un signe de ponctuation ou un symbole (/ _ . : = → …), sauf une apostrophe, un guillemet ou un signe
-// ouvrant ; avant une parenthèse ou un crochet ouvrant ; entre minuscule et majuscule ; entre lettres et
-// chiffres.
-const SIGNE = /[\p{P}\p{S}]/u;
-const PAS_APRES = /['’«“‘([{<\-‐]/u;
-// Une borne ne laisse jamais un morceau sans lettre ni chiffre (« / » seul en fin de ligne, « ) » seul en
-// début : revue r2, m-a) ; entre lettres et chiffres, au moins 3 caractères de chaque côté dans la suite
-// de lettres et de chiffres (« warhammer|40k », jamais « warhammer40|k » : revue r2, M3-bis).
-const MIN_CHIFFRES = 3;
-export function bornesDeNom(texte) {
-  const c = [...texte];
-  const out = [];
-  let i = 0;
-  for (let k = 1; k < c.length; k++) {
-    i += c[k - 1].length;
-    const a = c[k - 1];
-    const b = c[k];
-    if (!c.slice(0, k).some((x) => ALNUM.test(x)) || !c.slice(k).some((x) => ALNUM.test(x))) continue;
-    if (SIGNE.test(a) && !PAS_APRES.test(a) && (ALNUM.test(b) || /[([{<]/.test(b))) out.push(i);
-    else if (/[([{<]/.test(b) && ALNUM.test(a)) out.push(i);
-    else if (/\p{Ll}/u.test(a) && /\p{Lu}/u.test(b)) out.push(i);
-    // Fin d'un sigle en capitales devant un mot capitalisé : « JDBC|Store », « MCP|Servers » (revue r4),
-    // jamais « UR|Ls » (le mot qui s'ouvre a au moins 2 minuscules) ni « O|Auth » (un sigle a au moins
-    // 2 capitales, L92).
-    // Autour de la borne : 2 capitales (le sigle), la capitale qui ouvre le mot, 2 minuscules.
-    else if (/^\p{Lu}{3}\p{Ll}{2}/u.test(c.slice(Math.max(0, k - 2), k + 3).join(''))) out.push(i);
-    else if ((/\p{L}/u.test(a) && /\p{N}/u.test(b)) || (/\p{N}/u.test(a) && /\p{L}/u.test(b))) {
-      let g = k;
-      while (g > 0 && ALNUM.test(c[g - 1])) g--;
-      let d = k;
-      while (d < c.length && ALNUM.test(c[d])) d++;
-      if (k - g >= MIN_CHIFFRES && d - k >= MIN_CHIFFRES) out.push(i);
-    }
-  }
-  return out;
-}
-
-// Frontière de syllabe dans un mot sans dictionnaire (un nom : « postgresql », « modelcontextprotocol »,
-// « tokens ») : la coupure p sépare deux syllabes si
-//   - voyelle | consonne suivie d'une voyelle ou d'un groupe insécable (« to|kens », « proto|col ») ;
-//   - consonne | consonne, sauf au milieu d'un groupe insécable (« con|text », « context|protocol »,
-//     « post|gresql », jamais « contextp|rotocol ») ;
-// et s'il reste une voyelle de chaque côté. Jamais devant une voyelle (« tok|ens », « prot|ocol »).
-// Un sigle sans voyelle (« jdbc », « html ») ne forme pas de syllabe : il se détache d'un bloc, devant la
-// syllabe qui le suit (« jdbc|config », revue r3, M3-ter), jamais en son milieu (pas de voyelle à gauche).
-// Le sigle ne prend pas au mot anglais qui le suit son « s » d'attaque : « jdbc|store », « html|span »,
-// jamais « jdbcs|tore », « htmls|pan » (revues r4 et r5) : « s » suivi d'une occlusive (p, t, k, c, q) ouvre la
-// syllabe, avec au plus un l ou un r (« stream »). Une règle de syllabation, plus une liste de mots (L92).
-// « s » + l, m, n ou w ouvre aussi une syllabe après un sigle (« wms|slot », « jdbc|smart ») ; un sigle ne finit
-// pas sur la moitié d'un « ss » dont l'autre ouvre la syllabe suivante : jamais « wmss|lot » (L132, revue r5).
-const VOYELLE = /[aeiouyàâäéèêëîïôöùûüÿæœ]/iu;
-const GROUPE = /^(?:[bcdfgkptv][lr]|[cpst]h|gn|qu)$/iu;
-const S_ATTAQUE = /^s(?:[ptkcq][lr]?|[lmnw])[aeiouyàâäéèêëîïôöùûüÿæœ]/iu;
-export function frontiereDeSyllabe(mot, p) {
-  const a = mot[p - 1];
-  const b = mot[p];
-  const c = mot[p + 1] ?? '';
-  if (!a || !b || !LETTRE.test(a) || !LETTRE.test(b)) return false;
-  if (!VOYELLE.test(mot.slice(p))) return false;
-  const gauche = mot.slice(0, p);
-  if (!VOYELLE.test(gauche)) {
-    if (/s$/iu.test(gauche) && /^[ptkcq]/iu.test(b)) return false;
-    if (/ss$/iu.test(gauche) && S_ATTAQUE.test(`s${mot.slice(p)}`)) return false;
-    if (S_ATTAQUE.test(mot.slice(p))) return true;
-  }
-  if (VOYELLE.test(b)) return false;
-  // Ce qui ouvre la syllabe de droite : une consonne puis une voyelle, ou un groupe insécable.
-  const attaque = VOYELLE.test(c) || (GROUPE.test(b + c) && VOYELLE.test(mot[p + 2] ?? ''));
-  if (!attaque) return false;
-  return VOYELLE.test(a) || !GROUPE.test(a + b);
-}
-
-// Rectangles non vides du caractère i du nœud ; le dernier dit sa ligne (Chromium rattache parfois le trait
-// qu'il dessine au caractère suivant).
-function rectsDe(range, node, i) {
-  range.setStart(node, i);
-  range.setEnd(node, i + 1);
-  return [...range.getClientRects()].filter((x) => x.width > 0.1 || x.height > 0);
-}
+import {
+  ALNUM, APRES_PERMIS, CAMEL, ELISION, INSECABLE, LETTRE, MOT, NOMBRE, NOMBRE_SEUL, SHY, TIRET,
+  bornesDeNom, finDeTexte, positionDeRepli, sansBords,
+} from './cesure-texte.mjs';
+import { EXCLUS, rectsDe, signesSeuls } from './cesure-signes.mjs';
 
 function surPlusieursLignes(rects) {
   let premier = null;
@@ -178,36 +86,48 @@ function coupeDeForce(range, node, debut, fin) {
 
 // Blocs (suites sans espace) coupés de force, par nœud de texte. Le texte visible d'un mot doublé (repli,
 // plus bas) est masqué aux aides techniques mais compte ; sa copie pour elles ne compte pas.
+function texteAMesurer(n) {
+  const el = n.parentElement;
+  if (!el || el.closest('[data-cesure-copie]')) return false;
+  if (el.closest('[data-cesure-vu]')) return !el.closest('code, pre, kbd, samp');
+  return !el.closest(EXCLUS);
+}
+
+// Blocs du nœud de texte n coupés de force (le nœud est déjà sur plusieurs lignes).
+function blocsDuNoeud(n, range) {
+  const blocs = [];
+  for (const b of n.data.matchAll(/\S{2,}/g)) {
+    range.setStart(n, b.index);
+    range.setEnd(n, b.index + b[0].length);
+    if (!surPlusieursLignes(range.getClientRects())) continue;
+    const k = coupeDeForce(range, n, b.index, b.index + b[0].length);
+    if (k >= 0) blocs.push({ debut: b.index, texte: b[0], coupure: k });
+  }
+  return blocs;
+}
+
+// Ajoute le bloc `p.bloc` du nœud `p.node`, sauf s'il y est déjà.
+function ajouterBloc(out, p) {
+  const deja = out.find((o) => o.node === p.node);
+  if (!deja) out.push({ node: p.node, blocs: [p.bloc] });
+  else if (!deja.blocs.some((b) => b.debut === p.bloc.debut)) deja.blocs.push(p.bloc);
+}
+
 function blocsCoupes(racine, range, signes = []) {
   const out = [];
   const walker = document.createTreeWalker(racine, NodeFilter.SHOW_TEXT, {
-    acceptNode: (n) => {
-      const el = n.parentElement;
-      if (!el || el.closest('[data-cesure-copie]')) return NodeFilter.FILTER_REJECT;
-      if (el.closest('[data-cesure-vu]')) return el.closest('code, pre, kbd, samp') ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT;
-      return el.closest(EXCLUS) ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT;
-    },
+    acceptNode: (n) => (texteAMesurer(n) ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_REJECT),
   });
   for (let n = walker.nextNode(); n; n = walker.nextNode()) {
     if (n.data.length < 2) continue;
     range.selectNodeContents(n);
     if (!surPlusieursLignes(range.getClientRects())) continue;
-    const blocs = [];
-    for (const b of n.data.matchAll(/\S{2,}/g)) {
-      range.setStart(n, b.index);
-      range.setEnd(n, b.index + b[0].length);
-      if (!surPlusieursLignes(range.getClientRects())) continue;
-      const k = coupeDeForce(range, n, b.index, b.index + b[0].length);
-      if (k >= 0) blocs.push({ debut: b.index, texte: b[0], coupure: k });
-    }
+    const blocs = blocsDuNoeud(n, range);
     if (blocs.length) out.push({ node: n, blocs });
   }
   // Ponctuation renvoyée seule à la ligne quand elle est dans le nœud qui suit le mot (« <a>…/evatosorus</a>. »,
   // « <span>comprendre</span>, ») : le mot est coupé « de force » à sa fin (revue r2, m-a).
-  for (const p of [...ponctuationsOrphelines(racine, range), ...signes]) {
-    const deja = out.find((o) => o.node === p.node);
-    if (deja) { if (!deja.blocs.some((b) => b.debut === p.bloc.debut)) deja.blocs.push(p.bloc); } else out.push({ node: p.node, blocs: [p.bloc] });
-  }
+  for (const p of [...ponctuationsOrphelines(racine, range), ...signes]) ajouterBloc(out, p);
   for (const o of out) o.blocs.sort((a, b) => a.debut - b.debut);
   return out;
 }
@@ -223,7 +143,8 @@ function ponctuationsOrphelines(racine, range) {
   for (let n = walker.nextNode(); n; prec = n, n = walker.nextNode()) {
     if (!prec || !n.data) continue;
     const tete = /^[^\s\p{L}\p{N}]+(?=\s|$)/u.exec(n.data);
-    if (!tete || !prec.data || /\s$/.test(prec.data) || !ALNUM.test(/\S+$/.exec(prec.data)[0])) continue;
+    const m = finDeTexte(prec.data);
+    if (!tete || !m || !ALNUM.test(m.texte)) continue;
     if (prec.parentElement?.closest('[data-cesure-vu]')) continue;
     range.setStart(prec, prec.data.length - 1);
     range.setEnd(prec, prec.data.length);
@@ -232,138 +153,8 @@ function ponctuationsOrphelines(racine, range) {
     range.setEnd(n, 1);
     const b = [...range.getClientRects()].at(-1);
     if (!a || !b || b.top - a.top < a.height / 2) continue;
-    const m = /\S+$/.exec(prec.data);
-    out.push({ node: prec, bloc: { debut: m.index, texte: m[0], coupure: prec.data.length } });
+    out.push({ node: prec, bloc: { debut: m.index, texte: m.texte, coupure: prec.data.length } });
   }
-  return out;
-}
-
-// Signes renvoyés seuls sur une ligne (revue r3, m-a-bis). Une unité est ce qu'aucune espace sécable ne
-// sépare, d'un nœud à l'autre d'un même bloc, insécables et code en ligne compris (« « Réinitialiser », »,
-// « <code>~/.claude/skills/</code>, », « --dry-run »). Si un de ses morceaux de ligne n'a ni lettre ni
-// chiffre :
-//   - signes de tête d'un mot de code (« -- | dry-run », « - | -dry-run », « ? | qa=1 ») : collés au
-//     caractère qui suit (`colles`) ;
-//   - signe après un nom de code (« ~/.claude/skills/ | , », « opcode | *). ») : le nom reçoit des <wbr> à
-//     ses bornes naturelles (`bornes`), la ligne se coupe alors avant son dernier morceau ; sans borne,
-//     ses signes de fin restent collés à ses dernières lettres (`colles`) ;
-//   - ailleurs (« Réinitialiser | », », « « | Réinitialiser ») : rendu comme un bloc coupé de force à cet
-//     endroit (`blocs`), traité comme les autres — mot césuré, ou signe de tête collé.
-// Rien dans un îlot Vue, rien dans un <pre>.
-const HORS_UNITES = 'pre, script, style, noscript, template, svg, textarea, [data-cesure-copie]';
-const CODE = 'code, kbd, samp';
-// Longueur au-delà de laquelle un morceau insécable risquerait de dépasser la ligne.
-const COLLE_MAX = 16;
-
-function signesSeuls(racine, range) {
-  const out = { blocs: [], colles: [], bornes: [] };
-  const vus = new Map();
-  const visible = (el) => {
-    if (!vus.has(el)) {
-      const b = el.getBoundingClientRect();
-      vus.set(el, el.getClientRects().length > 0 && b.width > 1 && b.height > 1);
-    }
-    return vus.get(el);
-  };
-  const blocs = new Map();
-  const blocDe = (el) => {
-    const chemin = [];
-    let b = document.body;
-    for (let e = el; e; e = e.parentElement) {
-      if (blocs.has(e)) { b = blocs.get(e); break; }
-      chemin.push(e);
-      const d = getComputedStyle(e).display;
-      if (d !== 'inline' && d !== 'contents') { b = e; break; }
-    }
-    for (const e of chemin) blocs.set(e, b);
-    return b;
-  };
-  const rect = (m) => rectsDe(range, m.n, m.i).at(-1);
-  const alnum = (m) => ALNUM.test(m.c);
-  const juger = (u) => {
-    if (u.length < 2 || !u.some(alnum) || u.every(alnum)) return;
-    if (u[0].n.parentElement.closest('astro-island')) return;
-    const [a, z] = [rect(u[0]), rect(u.at(-1))];
-    if (!a || !z || z.top - a.top < a.height / 2) return;
-    const sauts = [];
-    let prec = a;
-    for (let j = 1; j < u.length; j++) {
-      const r = rect(u[j]);
-      if (!r) continue;
-      if (r.top - prec.top >= prec.height / 2) sauts.push(j);
-      prec = r;
-    }
-    const lignes = [0, ...sauts, u.length];
-    const s = lignes.findIndex((l, x) => x + 1 < lignes.length && !u.slice(l, lignes[x + 1]).some(alnum));
-    if (s < 0) return;
-    const enCode = (m) => Boolean(m.n.parentElement.closest(CODE));
-    if (s === 0) {
-      // Signes de tête : jusqu'au premier caractère qui porte une lettre ou un chiffre.
-      const j = lignes[1];
-      const premier = u.slice(j).find(alnum);
-      if (enCode(premier)) {
-        let d = premier.i;
-        while (d > 0 && !ALNUM.test(premier.n.data[d - 1]) && !/\s/.test(premier.n.data[d - 1])) d--;
-        if (d < premier.i && !premier.n.parentElement.hasAttribute('data-cesure-colle')) {
-          out.colles.push({ node: premier.n, debut: d, fin: premier.i + String.fromCodePoint(premier.n.data.codePointAt(premier.i)).length });
-        }
-        return;
-      }
-      const tete = u[0];
-      if (u[j].n !== tete.n || tete.n.parentElement.closest(EXCLUS)) return;
-      let f = u[j].i;
-      while (f < tete.n.data.length && !ESPACE.test(tete.n.data[f])) f++;
-      out.blocs.push({ node: tete.n, bloc: { debut: tete.i, texte: tete.n.data.slice(tete.i, f), coupure: u[j].i } });
-      return;
-    }
-    // Signe après un mot : le dernier caractère à lettre ou chiffre avant la coupure dit quoi couper.
-    const j = lignes[s];
-    const dernier = u.slice(0, j).findLast(alnum);
-    const { n, i } = dernier;
-    let d = i;
-    while (d > 0 && !/\s/.test(n.data[d - 1])) d--;
-    if (enCode(dernier)) {
-      let f = i;
-      while (f < n.data.length && !/\s/.test(n.data[f])) f++;
-      const bornes = bornesDeNom(n.data.slice(d, f));
-      if (bornes.length) out.bornes.push({ node: n, debut: d, fin: f, bornes });
-      else if (!n.parentElement.hasAttribute('data-cesure-colle')) {
-        // Rien où couper le nom (« *.test | .* ») : ses signes de fin restent collés à sa dernière suite de
-        // lettres et de chiffres — au nom entier si rien ne la précède, à sa dernière lettre si elle est longue.
-        let g = i;
-        while (g > d && ALNUM.test(n.data[g - 1])) g--;
-        if (!ALNUM.test(n.data.slice(d, g))) g = d;
-        if (f - g > COLLE_MAX) g = i;
-        if (i + 1 < f) out.colles.push({ node: n, debut: g, fin: f });
-      }
-      return;
-    }
-    const el = n.parentElement;
-    if (el.closest(EXCLUS) && !el.closest('[data-cesure-vu]')) return;
-    let f = i;
-    while (f < n.data.length && !ESPACE.test(n.data[f])) f++;
-    out.blocs.push({ node: n, bloc: { debut: d, texte: n.data.slice(d, f), coupure: u[j].n === n ? u[j].i : n.data.length } });
-  };
-  let unite = [];
-  let blocPrec = null;
-  const clore = () => {
-    juger(unite);
-    unite = [];
-  };
-  const walker = document.createTreeWalker(racine, NodeFilter.SHOW_TEXT);
-  for (let n = walker.nextNode(); n; n = walker.nextNode()) {
-    const el = n.parentElement;
-    if (!el || el.closest(HORS_UNITES) || !visible(el)) { clore(); continue; }
-    const bloc = blocDe(el);
-    if (bloc !== blocPrec) clore();
-    blocPrec = bloc;
-    for (let i = 0; i < n.data.length; i++) {
-      const c = n.data[i];
-      if (ESPACE.test(c)) clore();
-      else if (c !== SHY) unite.push({ n, i, c });
-    }
-  }
-  clore();
   return out;
 }
 
@@ -457,28 +248,6 @@ function double(position) {
   };
 }
 
-// Où poser la césure de repli : à la frontière de syllabe la plus proche de la coupure forcée, sans la
-// dépasser ni dépasser `plafond`, avec au moins 3 lettres de chaque côté dans la suite de lettres coupée
-// (revue r2, M3-bis : plus de « modelcontextp-rotocol » ni de « tok-ens »). -1 si aucune : le mot reste
-// alors à la coupure du navigateur, que la mise en page doit éviter (une colonne assez large).
-// Le trait peut être plus large que la lettre dont il prend la place (« - » contre « f ») : si la ligne ne
-// le tient pas, Chromium coupe de nouveau de force, et la passe suivante cherche plus tôt (`plafond`).
-// Une coupure qui laisse de la ponctuation seule (k au bout de la suite de lettres, insécables comprises)
-// se cherche dans la suite qui la précède.
-function positionDeRepli(texte, k, plafond = k) {
-  let d = k;
-  while (d > 0 && !LETTRE.test(texte[d - 1]) && !ESPACE.test(texte[d - 1]) && texte[d - 1] !== SHY) d--;
-  let g = d;
-  while (g > 0 && LETTRE.test(texte[g - 1])) g--;
-  while (d < texte.length && LETTRE.test(texte[d])) d++;
-  if (d - g < 6) return -1;
-  const mot = texte.slice(g, d);
-  for (let p = Math.min(k, plafond, d - 3); p >= g + 3; p--) {
-    if (frontiereDeSyllabe(mot, p - g)) return p;
-  }
-  return -1;
-}
-
 // Le trait d'un U+00AD est-il dessiné (la ligne se coupe là) ? Sa boîte a alors une largeur.
 const traitDessine = (range, node, i) => rectsDe(range, node, i).some((x) => x.width > 0.1);
 
@@ -496,14 +265,6 @@ function horsDeLaGrille(node) {
   return span.firstChild;
 }
 
-// Élision (« d'implémentation », « l'encyclopédie ») : seul le mot qui suit l'apostrophe est césuré, pour
-// que ses 3 lettres minimales soient les siennes (« d'im-plémentation » en laissait 2).
-const ELISION = /^(\p{L}{1,5}['’])(?=\p{L})/u;
-
-const NOMBRE = /^[\p{N}.,]+$/u;
-const NOMBRE_SEUL = /^\p{N}+(?:[.,]\p{N}+)?$/u;
-const INSECABLE = /[   ]/;
-
 // Mot d'un îlot Vue coupé de force (`mot` : un mot, pas une ponctuation) : il reçoit d'abord data-cesure, sans
 // toucher aux nœuds. L92 (revue UX de L88 r4, m-d) : déjà marqué et encore coupé de force, le navigateur n'a pas
 // de dictionnaire de césure pour cette langue (« Document|ation » dans le Chrome de la revue) : repli comme hors
@@ -519,89 +280,105 @@ function ilotSansRepli(ilot, el, mot) {
   return true;
 }
 
+// Mot déjà doublé, encore coupé de force en `coupure`. Un U+00AD voisin dont le trait n'est pas dessiné dit que la
+// ligne ne tient pas ce trait (« jdbccon- » est plus large que « jdbcconf » : la ligne se coupe alors
+// de force juste avant ou une lettre ou deux après lui) : on le retire et on cherche plus tôt que lui.
+// Sinon, une césure de plus dans la suite de lettres coupée (revue r3, M3-ter).
+// Le texte vu est un ajout du mot doublé : il part avec lui, rien à défaire ici.
+function recesurerDouble(node, coupure, range) {
+  let data = node.data;
+  let k = coupure;
+  let plafond = k;
+  let g = k;
+  while (g > 0 && LETTRE.test(data[g - 1])) g--;
+  let f = k;
+  while (f < data.length && LETTRE.test(data[f])) f++;
+  const apres = data[f] === SHY && !traitDessine(range, node, f);
+  const avant = g > 0 && k - g <= 2 && data[g - 1] === SHY && !traitDessine(range, node, g - 1);
+  if (apres) {
+    data = data.slice(0, f) + data.slice(f + 1);
+    plafond = f - 1;
+  }
+  if (avant) {
+    data = data.slice(0, g - 1) + data.slice(g);
+    k -= 1;
+    plafond = g - 2;
+  }
+  const p = positionDeRepli(data, k, plafond);
+  if (p > 0) data = data.slice(0, p) + SHY + data.slice(p);
+  if (data !== node.data) {
+    node.data = data;
+    gestes++;
+  }
+}
+
+// Nombre ou ponctuation de tête coupés de force : posé ici (vrai), sinon le bloc est un mot ou un nom (faux).
+function nombreOuSigne(node, { debut, texte, coupure }, interieur) {
+  // Un nombre soudé à son voisin par une insécable (« 149 888 ») qui tient seul : il passe entier à la
+  // ligne suivante plutôt que d'être coupé entre deux chiffres.
+  if (NOMBRE.test(interieur) && INSECABLE.test(node.data[debut - 1] ?? '')) {
+    remplacer(node, debut, debut, () => [document.createElement('wbr')]);
+    return true;
+  }
+  // Un nombre et son unité (« 46,9 % ») plus larges que la ligne : rien à couper dans le nombre.
+  if (NOMBRE_SEUL.test(interieur) && coupure >= debut + texte.indexOf(interieur) + interieur.length) return true;
+  // Ponctuation de tête seule en fin de ligne : collée au caractère qui suit.
+  if (coupure < debut + texte.length && !ALNUM.test(node.data.slice(debut, coupure))) {
+    const suivant = String.fromCodePoint(node.data.codePointAt(coupure)).length;
+    remplacer(node, debut, coupure + suivant, colle);
+    return true;
+  }
+  return false;
+}
+
+// Mot ou nom coupé de force dans le nœud `node` (élément d'origine `el`) : découpé à ses bornes, enveloppé pour
+// la césure du navigateur, ou doublé avec une césure de repli.
+function cesurerMot({ node, el }, { debut, texte, coupure }, interieur, motPur) {
+  let mot = interieur;
+  let d = debut + texte.indexOf(interieur);
+  const elision = ELISION.exec(mot);
+  if (elision) {
+    d += elision[1].length;
+    mot = mot.slice(elision[1].length);
+  }
+  const bornes = motPur ? [] : bornesDeNom(texte);
+  if (bornes.length) remplacer(node, debut, debut + texte.length, decoupe(bornes));
+  else if (!el.hasAttribute('data-cesure') && /\p{L}{6,}/u.test(mot)) {
+    // La ponctuation qui suit le mot reste dans son <span> : hors de lui, Chromium la renverrait seule à la
+    // ligne (« com-|prendre|, utiliser », revue r2, m-a).
+    remplacer(node, d, debut + texte.length, enveloppe);
+  } else doublerAuRepli(node, coupure);
+}
+
+// Le mot (suite sans espace) coupé de force en `coupure`, doublé avec sa césure de repli s'il en a une.
+function doublerAuRepli(node, coupure) {
+  const p = positionDeRepli(node.data, coupure);
+  if (p < 1) return;
+  let g = p;
+  while (g > 0 && !/\s/.test(node.data[g - 1])) g--;
+  let f = p;
+  while (f < node.data.length && !/\s/.test(node.data[f])) f++;
+  remplacer(node, g, f, double(p - g));
+}
+
+// Une ponctuation seule (d'un côté ou de l'autre de la coupure) n'est pas un mot à césurer.
+const ponctuationSeule = (node, { debut, texte, coupure }) =>
+  !ALNUM.test(node.data.slice(debut, coupure)) || !ALNUM.test(node.data.slice(coupure, debut + texte.length));
+
 function traiter({ node: origine, blocs }, range) {
   const el = origine.parentElement;
   const ilot = el.closest('astro-island');
-  const node = ilot || el.hasAttribute('data-cesure-vu') ? origine : horsDeLaGrille(origine);
+  const dejaDouble = el.hasAttribute('data-cesure-vu');
+  const node = ilot || dejaDouble ? origine : horsDeLaGrille(origine);
   // Du dernier bloc au premier : les positions des blocs précédents restent valables.
-  for (const { debut, texte, coupure } of [...blocs].reverse()) {
-    const interieur = texte.replace(BORD, '');
+  for (const bloc of [...blocs].reverse()) {
+    const interieur = sansBords(bloc.texte);
     if (!interieur) continue;
     const motPur = MOT.test(interieur) && !CAMEL.test(interieur);
-    if (ilot && !el.hasAttribute('data-cesure-vu')) {
-      // Une ponctuation seule n'est pas un mot à césurer (aucun nœud n'est touché dans un îlot).
-      const ponctuation = !ALNUM.test(node.data.slice(debut, coupure)) || !ALNUM.test(node.data.slice(coupure, debut + texte.length));
-      if (ilotSansRepli(ilot, el, motPur && !ponctuation)) continue;
-    }
-    if (el.hasAttribute('data-cesure-vu')) {
-      // Mot déjà doublé, encore coupé de force. Un U+00AD voisin dont le trait n'est pas dessiné dit que la
-      // ligne ne tient pas ce trait (« jdbccon- » est plus large que « jdbcconf » : la ligne se coupe alors
-      // de force juste avant ou une lettre ou deux après lui) : on le retire et on cherche plus tôt que lui.
-      // Sinon, une césure de plus dans la suite de lettres coupée (revue r3, M3-ter).
-      // Le texte vu est un ajout du mot doublé : il part avec lui, rien à défaire ici.
-      let data = node.data;
-      let k = coupure;
-      let plafond = k;
-      let g = k;
-      while (g > 0 && LETTRE.test(data[g - 1])) g--;
-      let f = k;
-      while (f < data.length && LETTRE.test(data[f])) f++;
-      const apres = data[f] === SHY && !traitDessine(range, node, f);
-      const avant = g > 0 && k - g <= 2 && data[g - 1] === SHY && !traitDessine(range, node, g - 1);
-      if (apres) {
-        data = data.slice(0, f) + data.slice(f + 1);
-        plafond = f - 1;
-      }
-      if (avant) {
-        data = data.slice(0, g - 1) + data.slice(g);
-        k -= 1;
-        plafond = g - 2;
-      }
-      const p = positionDeRepli(data, k, plafond);
-      if (p > 0) data = data.slice(0, p) + SHY + data.slice(p);
-      if (data !== node.data) {
-        node.data = data;
-        gestes++;
-      }
-      continue;
-    }
-    // Un nombre soudé à son voisin par une insécable (« 149 888 ») qui tient seul : il passe entier à la
-    // ligne suivante plutôt que d'être coupé entre deux chiffres.
-    if (NOMBRE.test(interieur) && INSECABLE.test(node.data[debut - 1] ?? '')) {
-      remplacer(node, debut, debut, () => [document.createElement('wbr')]);
-      continue;
-    }
-    // Un nombre et son unité (« 46,9 % ») plus larges que la ligne : rien à couper dans le nombre.
-    if (NOMBRE_SEUL.test(interieur) && coupure >= debut + texte.indexOf(interieur) + interieur.length) continue;
-    // Ponctuation de tête seule en fin de ligne : collée au caractère qui suit.
-    if (coupure < debut + texte.length && !ALNUM.test(node.data.slice(debut, coupure))) {
-      const suivant = String.fromCodePoint(node.data.codePointAt(coupure)).length;
-      remplacer(node, debut, coupure + suivant, colle);
-      continue;
-    }
-    let d = debut + texte.indexOf(interieur);
-    let mot = interieur;
-    const elision = ELISION.exec(mot);
-    if (elision) {
-      d += elision[1].length;
-      mot = mot.slice(elision[1].length);
-    }
-    const bornes = motPur ? [] : bornesDeNom(texte);
-    if (bornes.length) remplacer(node, debut, debut + texte.length, decoupe(bornes));
-    else if (!el.hasAttribute('data-cesure') && /\p{L}{6,}/u.test(mot)) {
-      // La ponctuation qui suit le mot reste dans son <span> : hors de lui, Chromium la renverrait seule à la
-      // ligne (« com-|prendre|, utiliser », revue r2, m-a).
-      remplacer(node, d, debut + texte.length, enveloppe);
-    } else {
-      const p = positionDeRepli(node.data, coupure);
-      if (p > 0) {
-        let g = p;
-        while (g > 0 && !/\s/.test(node.data[g - 1])) g--;
-        let f = p;
-        while (f < node.data.length && !/\s/.test(node.data[f])) f++;
-        remplacer(node, g, f, double(p - g));
-      }
-    }
+    // Dans un îlot, aucun nœud n'est touché (sauf repli, voir ilotSansRepli).
+    if (ilot && !dejaDouble && ilotSansRepli(ilot, el, motPur && !ponctuationSeule(node, bloc))) continue;
+    if (dejaDouble) recesurerDouble(node, bloc.coupure, range);
+    else if (!nombreOuSigne(node, bloc, interieur)) cesurerMot({ node, el }, bloc, interieur, motPur);
   }
 }
 

@@ -149,7 +149,7 @@ export function releverCoupures() {
   for (let k = 0; k < chars.length; k++) {
     const x = chars[k];
     const blanc = !x || /\s/.test(x.c);
-    if (!blanc) { if (debut === null) debut = k; continue; }
+    if (!blanc) { debut ??= k; continue; }
     if (debut === null) continue;
     const mot = chars.slice(debut, k);
     const debutMot = debut;
@@ -261,7 +261,7 @@ export function releverSignesSeuls() {
   for (let k = 0; k < chars.length; k++) {
     const x = chars[k];
     const blanc = !x || /[ \t\n\r\f]/.test(x.c);
-    if (!blanc) { if (debut === null) debut = k; continue; }
+    if (!blanc) { debut ??= k; continue; }
     if (debut === null) continue;
     const mot = chars.slice(debut, k).filter((m) => m.c !== '\u00AD');
     debut = null;

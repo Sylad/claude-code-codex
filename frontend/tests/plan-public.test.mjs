@@ -85,6 +85,33 @@ test('titre public non conforme (vide, trop long, « / », fichier, technique, i
   assert.throws(() => publicPlan({ lots: [{ id: 'L1', title: 'b', visible: true, status: 'done' }] }, { newsTitles: new Map([['L1', 'Fichier news.json']]) }), /non conforme/);
 });
 
+// L137 — passe qualité : la règle est réécrite en table ; chaque motif garde son message et sa priorité
+// (le premier motif qui s'applique est celui qu'on lit dans l'erreur du build).
+test('titre public non conforme : motif dit, dans l’ordre des règles (L137)', () => {
+  const motif = (t) => {
+    try { checkPublicTitle(t, 'L9'); return null; } catch (e) { const m = e.message; return m.slice(m.indexOf('non conforme (') + 14, m.lastIndexOf(') : «')); }
+  };
+  assert.equal(motif(''), 'vide');
+  assert.equal(motif('a\nb'), 'sur plusieurs lignes');
+  assert.equal(motif(`${'x'.repeat(80)}\n`), null, 'retour final retiré par trim : admis');
+  assert.equal(motif(`a/b\n${'x'.repeat(90)}`), 'sur plusieurs lignes', 'plusieurs lignes avant longueur');
+  assert.equal(motif(`a/b ${'x'.repeat(90)}`), '94 caractères (> 80)', 'longueur avant « / »');
+  assert.equal(motif('Lu dans plan/raf.yaml L3'), 'contient « / »', '« / » avant fichier');
+  assert.equal(motif('Lu dans raf.yaml en YAML L3'), 'cite un fichier', 'fichier avant technique');
+  assert.equal(motif('Le YAML de L3'), 'nom de technique', 'technique avant identifiant');
+  assert.equal(motif('Suite de L3 : faille'), 'cite un identifiant de lot', 'identifiant avant sécurité');
+  assert.equal(motif('Une faille fermée'), 'liste noire sécurité');
+  assert.throws(() => checkPublicTitle(' Le YAML ', 'L9'), { message: 'titre public de L9 non conforme (nom de technique) : « Le YAML »' });
+  // Chaque extension de fichier reconnue, et ses voisines qui ne le sont pas.
+  for (const ext of ['yaml', 'yml', 'json', 'js', 'mjs', 'ts', 'mts', 'astro', 'vue', 'md', 'css', 'htm', 'html', 'png', 'jpg', 'jpeg', 'svg', 'sh', 'JSON', 'Png']) {
+    assert.equal(motif(`Le fichier notes.${ext} relu`), 'cite un fichier', ext);
+    assert.equal(motif(`Le fichier a.b.${ext}`), 'cite un fichier', `a.b.${ext}`);
+  }
+  for (const t of ['Le fichier notes.mdx relu', 'Le fichier notes.jsx', 'Le fichier notes.pngs', 'Version 2.0 sortie', 'Un point.final', 'Rien -.md ici']) {
+    assert.equal(motif(t), null, t);
+  }
+});
+
 test('lot au titre brut de sécurité : masqué même avec public:', () => {
   assert.equal(publicTitleOf({ id: 'L1', title: 'Corriger la faille XSS', public: 'Un formulaire plus sûr', visible: true, status: 'todo' }), null);
 });

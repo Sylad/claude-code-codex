@@ -60,27 +60,32 @@ const isDenied = (title: unknown) => DENY.some((re) => re.test(fold(String(title
 
 /** Noms de technique interne (pas « vue » : c’est aussi un mot courant) : sans intérêt pour le visiteur. */
 const TECH = /\b(localstorage|sessionstorage|ya?ml|json|astro|tailwind|playwright|cdp|aria|css|html|dom|raf|cadence|regex)\b/i;
-/** Nom de fichier (« raf.yaml », « Navbar.vue », « news-badge.ts »…). */
-const FILE = /\b[\w-]+\.(ya?ml|json|m?[jt]s|astro|vue|md|css|html?|png|jpe?g|svg|sh)\b/i;
+/** Nom de fichier (« raf.yaml », « Navbar.vue », « news-badge.ts »…) : fichiers de code et de données, puis du web. */
+const FILE_CODE = /\b[\w-]+\.(ya?ml|json|m?[jt]s|astro|vue|md)\b/i;
+const FILE_WEB = /\b[\w-]+\.(css|html?|png|jpe?g|svg|sh)\b/i;
+const citesFile = (t: string) => FILE_CODE.test(t) || FILE_WEB.test(t);
 
 /** Lots de processus : jamais publiés sans `public:` explicite. */
 const PROCESS = [/^revue\b/, /^audit\b/, /^campagne\b/];
 export const isProcessLot = (title: unknown) => PROCESS.some((re) => re.test(fold(String(title ?? '')).trim()));
 
+/** Règles d'un titre public, dans l'ordre : la première enfreinte donne le motif de l'erreur. */
+const TITLE_RULES: readonly { breaks: (t: string) => boolean; why: (t: string) => string }[] = [
+  { breaks: (t) => !t, why: () => 'vide' },
+  { breaks: (t) => /[\r\n]/.test(t), why: () => 'sur plusieurs lignes' },
+  { breaks: (t) => t.length > PUBLIC_TITLE_MAX, why: (t) => `${t.length} caractères (> ${PUBLIC_TITLE_MAX})` },
+  { breaks: (t) => t.includes('/'), why: () => 'contient « / »' },
+  { breaks: citesFile, why: () => 'cite un fichier' },
+  { breaks: (t) => TECH.test(t), why: () => 'nom de technique' },
+  { breaks: (t) => /\b[A-Z]{1,3}\d+\b/.test(t), why: () => 'cite un identifiant de lot' },
+  { breaks: isDenied, why: () => 'liste noire sécurité' },
+];
+
 /** Titre montré au visiteur ; non conforme → erreur (le build échoue). */
 export function checkPublicTitle(title: unknown, where: string): string {
   const t = String(title ?? '').trim();
-  const why =
-    !t ? 'vide'
-      : /[\r\n]/.test(t) ? 'sur plusieurs lignes'
-        : t.length > PUBLIC_TITLE_MAX ? `${t.length} caractères (> ${PUBLIC_TITLE_MAX})`
-          : t.includes('/') ? 'contient « / »'
-            : FILE.test(t) ? 'cite un fichier'
-              : TECH.test(t) ? 'nom de technique'
-                : /\b[A-Z]{1,3}\d+\b/.test(t) ? 'cite un identifiant de lot'
-                  : isDenied(t) ? 'liste noire sécurité'
-                    : null;
-  if (why) throw new Error(`titre public de ${where} non conforme (${why}) : « ${t} »`);
+  const broken = TITLE_RULES.find((rule) => rule.breaks(t));
+  if (broken) throw new Error(`titre public de ${where} non conforme (${broken.why(t)}) : « ${t} »`);
   return t;
 }
 
@@ -94,6 +99,14 @@ export function newsTitlesByLot(entries: readonly { title?: unknown; lots?: unkn
   return m;
 }
 
+/** Un `public:` absent ou nul passe ; sinon une chaîne sur une seule ligne, ou le build échoue. */
+function assertPublicField(r: Record<string, unknown>): void {
+  if (r.public == null) return;
+  if (typeof r.public === 'string' && !/[\r\n]/.test(r.public)) return;
+  const where = typeof r.id === 'string' ? r.id : 'un lot';
+  throw new Error(`champ public: de ${where} non conforme (une chaîne sur une seule ligne attendue)`);
+}
+
 /**
  * LA règle d'exclusion : titre public d'un lot du plan, ou null s'il n'est pas publié.
  * Un `public:` qui n'est pas une chaîne sur une ligne est une erreur de plan (exception),
@@ -102,10 +115,7 @@ export function newsTitlesByLot(entries: readonly { title?: unknown; lots?: unkn
 export function publicTitleOf(raw: unknown, newsTitles: ReadonlyMap<string, string | undefined> = new Map()): string | null {
   if (typeof raw !== 'object' || raw === null) return null;
   const r = raw as Record<string, unknown>;
-  const where = typeof r.id === 'string' ? r.id : 'un lot';
-  if (r.public !== undefined && r.public !== null && (typeof r.public !== 'string' || /[\r\n]/.test(r.public))) {
-    throw new Error(`champ public: de ${where} non conforme (une chaîne sur une seule ligne attendue)`);
-  }
+  assertPublicField(r);
   if (r.visible !== true || typeof r.id !== 'string') return null;
   if (typeof r.status !== 'string' || !STATUSES.has(r.status)) return null;
   if (isDenied(r.title)) return null;
@@ -168,7 +178,9 @@ function toPublic(raw: unknown, newsTitles: ReadonlyMap<string, string | undefin
   return lot;
 }
 
-const strip = ({ sortKey: _sortKey, ...lot }: Ranked): PublicLot => lot;
+/** Le lot publié, sans sa clé de tri (ordre des champs gardé). */
+const strip = (lot: Ranked): PublicLot =>
+  Object.fromEntries(Object.entries(lot).filter(([key]) => key !== 'sortKey')) as unknown as PublicLot;
 
 /**
  * Deux lots d'un même groupe au même titre public (une Nouveauté qui en raconte deux) ne

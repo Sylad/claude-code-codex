@@ -1,10 +1,10 @@
 // L88, revue de code r4 (mineur) — un sigle sans voyelle se détache du mot qui le suit sans lui prendre son
 // « s » d'attaque : « JDBC|Store », « jdbc|store », « wms|store », jamais « JDBCS|tore », « jdbcs|tore »,
-// « wmss|tore ». Règles du script (src/lib/cesure.mjs) ; l'oracle du rendu (tests/lib/coupures.mjs) est
+// « wmss|tore ». Règles du script (src/lib/cesure-texte.mjs, appliquées par src/lib/cesure.mjs) ; l'oracle du rendu (tests/lib/coupures.mjs) est
 // vérifié sur les mêmes cas dans tests/l88-cesure.e2e.test.mjs (« l'oracle voit… »).
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { bornesDeNom, frontiereDeSyllabe } from '../src/lib/cesure.mjs';
+import { bornesDeNom, frontiereDeSyllabe } from '../src/lib/cesure-texte.mjs';
 
 const coupe = (mot) => mot.indexOf('|');
 const sans = (mot) => mot.replace('|', '');

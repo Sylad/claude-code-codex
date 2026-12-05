@@ -42,11 +42,21 @@ async function pageDEssai(page, texte, l) {
   }, [texte, l]);
 }
 
-const SOURCE = readFileSync(fileURLToPath(new URL('../src/lib/cesure.mjs', import.meta.url)), 'utf8');
+// Le script et ses modules (L137 : cesure.mjs importe cesure-texte.mjs et cesure-signes.mjs), dépendances d'abord.
+const SOURCES = ['cesure-texte.mjs', 'cesure-signes.mjs', 'cesure.mjs']
+  .map((f) => [f, readFileSync(fileURLToPath(new URL(`../src/lib/${f}`, import.meta.url)), 'utf8')]);
 
+// Chaque module est servi par une URL blob:, ses imports relatifs pointés vers celles de ses dépendances ; un
+// import relatif laissé tel quel ne se résout pas depuis une URL blob: et fait échouer le chargement.
 async function lancerScript(page) {
-  await page.addScriptTag({ type: 'module', content: `${SOURCE}\nwindow.__marquer = marquerCesures;` });
-  await page.waitForFunction(() => typeof window.__marquer === 'function');
+  await page.evaluate(async (sources) => {
+    const urls = {};
+    for (const [nom, source] of sources) {
+      const resolu = source.replace(/from '\.\/([\w-]+\.mjs)'/g, (_, dep) => `from '${urls[dep]}'`);
+      urls[nom] = URL.createObjectURL(new Blob([resolu], { type: 'text/javascript' }));
+    }
+    window.__marquer = (await import(urls['cesure.mjs'])).marquerCesures;
+  }, SOURCES);
   await page.evaluate(() => window.__marquer(document.body));
 }
 

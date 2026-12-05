@@ -267,3 +267,14 @@
   « Rendez-vous sur la page. » et « Rendez-vous pris. » sont comptés. Tests : `l133-insecables-fiches.test.mjs`,
   `l133-etudes-format.e2e.test.mjs` (lit `dist`) ; mis à jour pour les nouvelles formes : l56 (R6), l38 (légende AIS),
   l39, l57, evatosorus-l41 (« 1 536 pages »).
+
+- L137 (05-12, passe qualité de décembre, D-31) — sans changement de comportement : `src/lib/plan-public.ts` (motifs
+  d'un titre public en table `TITLE_RULES`, première règle enfreinte = motif ; regex de fichier en deux, `FILE_CODE` et
+  `FILE_WEB`) ; `src/lib/cesure.mjs` découpé en trois modules, un seul script servi (Vite les réunit) :
+  `cesure-texte.mjs` (règles sur le texte seul, sans DOM : `bornesDeNom`, `frontiereDeSyllabe`, `positionDeRepli`,
+  `sansBords`), `cesure-signes.mjs` (relevé des signes seuls sur une ligne, `rectsDe`, `EXCLUS`), `cesure.mjs` (passe,
+  pose, installation). `tests/lib/coupures.mjs` : seulement `debut ??= k` (ses deux fonctions sont sérialisées par
+  `page.evaluate` : toute aide interne allonge la fonction gelée). Mesure : eslint 175 → 149, tsc 0 ; HTML de `dist`
+  identique hors nom haché du script. Base à abaisser par le lead (`cadence analyse --ecrire`).
+  Tests : `plan-public.test.mjs` fige motifs, ordre et extensions ; `l121-tiret-cadratin.e2e` charge les trois
+  modules par URL blob: ; `l88-cesure-regles` importe `cesure-texte.mjs`.
