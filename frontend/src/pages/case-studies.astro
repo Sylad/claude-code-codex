@@ -363,7 +363,9 @@ function releveDe(tool: TestedTool) {
                             <p class="font-mono text-[0.625rem] uppercase tracking-wider text-claude">
                               {CATEGORY_LABELS[tool.category]}
                             </p>
-                            <h4 class="order-last basis-full min-w-0 text-base font-medium text-ink truncate">
+                            {/* L136 — le nom se lit en entier (WCAG 1.4.4) : il passe à la ligne au lieu d'être coupé
+                                par « … », et se coupe n'importe où plutôt que de sortir de la carte. */}
+                            <h4 class="order-last basis-full min-w-0 text-base font-medium text-ink [overflow-wrap:anywhere]">
                               <a
                                 href={primaryHref}
                                 target={isInternal ? undefined : "_blank"}
