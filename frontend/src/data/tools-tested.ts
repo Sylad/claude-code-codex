@@ -437,5 +437,19 @@ export const testedTools: TestedTool[] = [
     license: "MIT",
     status: "tested", verdict: "adopt",
   },
+  {
+    id: "skillspector",
+    name: "SkillSpector",
+    author: "NVIDIA",
+    category: "tool",
+    description:
+      "Scanner de sécurité de skills et de plugins d'agents (motifs statiques, analyse AST, dépendances vérifiées sur OSV, et une passe LLM optionnelle)\u00a0: il note chaque skill de 0 à 100 et recommande de l'installer ou non. Testé 2026-12-06 en mode statique seul (`--no-llm`), depuis le dépôt à l'étiquette v2.13.9 dans un venv jetable\u00a0: aucune télémétrie, seul appel réseau api.osv.dev (noms et versions de paquets), ~/.claude intact (md5 identiques). Nos 13 skills en 10\u00a0s, les 4 de cadence en 4\u00a0s, le cache des plugins en 4\u00a0min. Résultat après relecture\u00a0: sur 27 alertes hautes ou moyennes de nos skills, aucune vraie faille\u202f; un skill de livraison classé «\u00a0ne pas installer\u00a0» parce qu'il nomme `KUBECONFIG`, un `curl` vers notre API passé à python lu comme «\u00a0script téléchargé\u00a0», des appels à notre Ollama local lus comme «\u00a0transmission externe\u00a0». Tous les plugins, y compris le dépôt officiel d'Anthropic, sortent à 100/100 «\u00a0ne pas installer\u00a0»\u00a0: des milliers d'alertes sur des `node_modules`, un caractère RTL dans un test de claude-hud pris pour une instruction cachée, une limite de 10\u00a0000 fichiers atteinte. Seul apport réel, de rangement\u00a0: il a montré que notre plugin cadence embarque tout le dépôt (`node_modules`, plan, docs, ~150\u00a0Mo par version gardée). Verdict\u00a0: reject + watchlist. À revoir si la passe statique gagne un fichier de suppression par projet et ignore `node_modules`, ou si la passe LLM tourne sur un modèle local.",
+    tags: ["claude-code", "skill", "plugin", "security", "scanner", "tested"],
+    url: "https://github.com/NVIDIA/SkillSpector",
+    stars: 28933,
+    lastPush: "2026-12-04",
+    license: "Apache-2.0",
+    status: "tested", verdict: "reject-watchlist",
+  },
   ...recentTools,
 ];
