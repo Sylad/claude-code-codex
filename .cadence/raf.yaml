@@ -1508,9 +1508,12 @@ lots:
     finished: 2026-12-04
   - id: L136
     title: "Tools tested : les noms d'outil ne sont plus coupés par des points de suspension (19 titres à 320 px en texte 200 %, WCAG 1.4.4) (antérieur, vu à la revue UX de L126)"
-    status: todo
+    status: done
     estimate: 1
     created: 2026-12-04
+    review: { date: 2026-12-06, verdict: "conforme : noms entiers sans « … » de 320 à 1280 px, texte 100 et 200 %, test L136 qui échoue avec truncate, 15/15 tests ciblés, déplacement SkillSpector justifié (porte)", commit: da4acfd0e2829ca7ff091900438604d637d66ad4 }
+    started: 2026-12-06
+    finished: 2026-12-06
   - id: L137
     title: "Passe qualité de décembre 2026 (D-31 du registre parent) : lancer cadence analyse, prendre les 2 ou 3 fichiers qui portent le plus de messages (complexité, doublons, code mort, longueur, bonnes pratiques), les nettoyer sans changer le comportement (tests verts avant et après), puis abaisser la base du cliquet (cadence analyse --ecrire) pour figer le gain. Mesure : le total du projet dans qualite/releve.csv baisse en S50 par rapport à S49, aucune règle ne remonte"
     status: done
