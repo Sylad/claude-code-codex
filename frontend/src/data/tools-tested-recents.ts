@@ -5,6 +5,20 @@ import type { TestedTool } from "./tools-tested-types";
  * dans l'ordre d'affichage, à la suite de `testedTools` : séparées pour garder tools-tested.ts sous sa taille gelée.
  */
 export const recentTools: TestedTool[] = [
+  // ─── Banc du 2026-12-06 : SkillSpector (NVIDIA), après le relevé commun ; étoiles citées dans la description. ───
+  {
+    id: "skillspector",
+    name: "SkillSpector",
+    author: "NVIDIA",
+    category: "tool",
+    description:
+      "Scanner de sécurité de skills et de plugins d'agents (motifs statiques, analyse AST, dépendances vérifiées sur OSV, et une passe LLM optionnelle)\u00a0: il note chaque skill de 0 à 100 et recommande de l'installer ou non. Testé 2026-12-06 (28,9\u00a0k étoiles, Apache 2.0, dernier push le 2026-12-04) en mode statique seul (`--no-llm`), depuis le dépôt à l'étiquette v2.13.9 dans un venv jetable\u00a0: aucune télémétrie, seul appel réseau api.osv.dev (noms et versions de paquets), ~/.claude intact (md5 identiques). Nos 13 skills en 10\u00a0s, les 4 de cadence en 4\u00a0s, le cache des plugins en 4\u00a0min. Résultat après relecture\u00a0: sur 27 alertes hautes ou moyennes de nos skills, aucune vraie faille\u202f; un skill de livraison classé «\u00a0ne pas installer\u00a0» parce qu'il nomme `KUBECONFIG`, un `curl` vers notre API passé à python lu comme «\u00a0script téléchargé\u00a0», des appels à notre Ollama local lus comme «\u00a0transmission externe\u00a0». Tous les plugins, y compris le dépôt officiel d'Anthropic, sortent à 100/100 «\u00a0ne pas installer\u00a0»\u00a0: des milliers d'alertes sur des `node_modules`, un caractère RTL dans un test de claude-hud pris pour une instruction cachée, une limite de 10\u00a0000 fichiers atteinte. Seul apport réel, de rangement\u00a0: il a montré que notre plugin cadence embarque tout le dépôt (`node_modules`, plan, docs, ~150\u00a0Mo par version gardée). Verdict\u00a0: reject + watchlist. À revoir si la passe statique gagne un fichier de suppression par projet et ignore `node_modules`, ou si la passe LLM tourne sur un modèle local.",
+    tags: ["claude-code", "skill", "plugin", "security", "scanner", "tested"],
+    url: "https://github.com/NVIDIA/SkillSpector",
+    license: "Apache-2.0",
+    status: "tested", verdict: "reject-watchlist",
+    releveBanc: { le: "2026-12-06", stars: 28933, lastPush: "2026-12-04" },
+  },
   // ─── Bancs du 2026-12-02 après les outils vercel-labs (EGM, Ponytail, claude-code-setup ; harness plus bas) ─────
   // Étoiles et date de push relevées sur l'API GitHub le jour du banc, citées dans la description (même règle que plus bas).
   {
