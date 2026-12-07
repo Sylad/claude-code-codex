@@ -1528,6 +1528,7 @@ lots:
     title: "Études de cas : espaces insécables et garde de typographie complète (suite de L133, revues r4 du 04-12 : tmp/lead/ccc-L133-r4-claude.md et tmp/lead/essai-codex/ccc-L133/codex.md) — appliquer ecartsInsecables aux 26 études (116 « « », 116 « » », 120 unités, 29 milliers sans insécable, ex. « 1,3 MB » token-savior:132) ; combler les trous de typo-fr.mjs (« risk .65 », « 6,000, puis », « Résultat!2 », « €  0,10 », URL à deux U+00A0, x2.5, 2 TB) et ses faux positifs (« 2,125 secondes », kodza.dev/api/stars, URL finissant par !, attributs HTML, HTTP/1.1, ISO 8601) ; L18 : « d'un rendez-vous » n'est pas un impératif. Mesure : chaque mutation listée rougit, aucun faux positif sur les pages construites"
     status: done
     estimate: 1
+    delivered: { date: 2026-12-07, sha: 375245e55635d89465850ef1a211936f9f37aef8 }
     created: 2026-12-04
     review: { date: 2026-12-07, verdict: "conforme (revue Opus passe 2, 07-12, 6c5b8b2) : ISO 8601/RFC/ports, URL ?x=ok!, tabulation tenus, tests rouges sans la correction, mutation « 1,3 MB » rougit, 39/39 ciblés verts, aucun faux positif sur dist. Note mineure : exemptions larges (typo-fr.mjs:43 « ports 80, 12500 visites », :40 « EN 12000 visiteurs » passent) — aucun cas réel dans le site.", commit: 6c5b8b2595ca9ed911484f79deeaa0ac64875b46 }
     tasks:
