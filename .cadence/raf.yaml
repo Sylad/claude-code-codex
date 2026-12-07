@@ -1532,7 +1532,7 @@ lots:
     review: { date: 2026-12-07, verdict: "non conforme (revue Opus 07-12, b54b802, branche dark-blue/L138) : 2 majeurs — typo-fr.mjs:38/42 « ISO 8601 », « RFC 9110 », « ports 8080, 8443 » lus comme milliers (faux positif r4 non levé) ; typo-fr.mjs:62 URL finissant par « ! » (https://example.test/api?x=ok!) encore signalée, test l138-typo-fr.test.mjs:55 l'affirme. Mineurs : tabulation avant un attribut (typo-fr.mjs:212), USD, X2.5, versions « Mermaid 11.4 » lues comme décimales.", commit: null }
     tasks:
       - { id: t1, title: "typo-fr : « ISO 8601 », « RFC 9110 », « ports 8080, 8443 » ne sont pas des milliers (faux positif r4), test à l'appui", status: done }
-      - { id: t2, title: "typo-fr : URL qui finit par « ! » (https://x.test/api?x=ok!) exemptée, test l138-typo-fr.test.mjs:55 aligné ; tabulation avant attribut (typo-fr.mjs:212)", status: todo }
+      - { id: t2, title: "typo-fr : URL qui finit par « ! » (https://x.test/api?x=ok!) exemptée, test l138-typo-fr.test.mjs:55 aligné ; tabulation avant attribut (typo-fr.mjs:212)", status: done }
     started: 2026-12-07
 acknowledged:
   - { sha: f826a82bbee8f2dca88b22c5626e7c1ed12ab4d0, subject: "chore(L144): skill sync-site-docs retiré, remplacé par docs.articles de cadence (lot « Article <projet> à rafraîchir »)", date: 2026-10-09, reason: "retrait du skill sync-site-docs fait par la vague cadence 2026-10-09-1303 (lot du dépôt cadence, mécanisme docs.articles) ; l'id cité appartient à cadence" }
