@@ -47,6 +47,8 @@ const JUSTES = [
   'relevé le 2026-12-04T10:30:00.000Z, puis le 2026-12-04T10:30+01:00', 'à 10:30:00.5 précises',
   // Un chiffre dans un nom suivi d'un mot qui ressemble à une unité (« s'est »), et une fin de bloc avant ★.
   'le cluster sous WSL2 s\'est arrêté', `Apache-2.0\n★ 87,5${NBSP}k étoiles`,
+  // L139 : version d'un modèle cité (« Stable Diffusion XL 1.0 »), une insécable avant la version.
+  `avec Stable Diffusion XL${NBSP}1.0 (Stability AI)`, 'avec Stable Diffusion XL 1.0 (Stability AI)',
   // Numéro de norme après son sigle (L138/t1) : ce n'est pas un millier.
   'la norme ISO 8601 et la RFC 9110', `RFC${NBSP}7231, ISO/IEC 27001, EN 301549, NF 1234, ISO 3166-1, IEEE 1003`,
   // Liste de ports (L138/t1).

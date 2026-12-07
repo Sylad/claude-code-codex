@@ -10,7 +10,10 @@ import EtudeFraicheur from "@/components/site/EtudeFraicheur.astro";
 // historique git, frontend/package.json, frontend/dist (81 pages HTML).
 // L41 avatar-pandora — complété le 30 novembre 2026 d'après les livraisons notées sur L41 depuis le 27 octobre
 // (Nouveautés docs/nouveautes/, README et plan d'avatar-pandora) : images, « Pandora vivante », texte agrandi.
-const DATE_ETUDE = "2026-11-30";
+// L139 — rafraîchi le 7 décembre 2026 d'après les livraisons d'avatar-pandora du 1er au 4 décembre (L54, L23, L86,
+// L87 : plan, Nouveautés, commits et README d'avatar-pandora) : nouvelles fiches et 87 pages, légende des images
+// générées, boutons de l'accueil au texte agrandi, étapes du plan de travail.
+const DATE_ETUDE = "2026-12-07";
 ---
 
 <BaseLayout
@@ -25,17 +28,18 @@ const DATE_ETUDE = "2026-11-30";
 
   <section class="mx-auto max-w-3xl px-borne-5 sm:px-8 py-12">
     <div class="space-y-12">
-      <EtudeFraicheur depots={["avatar-pandora"]} date={DATE_ETUDE}>État relu le 17 novembre 2026 ; complété le 30 novembre par les livraisons de fin octobre à fin novembre (images des films, Pandora vivante, texte agrandi).</EtudeFraicheur>
+      <EtudeFraicheur depots={["avatar-pandora"]} date={DATE_ETUDE}>État relu le 17 novembre 2026 ; complété le 30 novembre par les livraisons de fin octobre à fin novembre (images des films, Pandora vivante, texte agrandi), puis le 7 décembre par celles du 1er au 4 décembre (nouvelles fiches sourcées, légende des images générées, accueil au texte agrandi, plan de travail).</EtudeFraicheur>
 
       <CaseStudySection eyebrow="Le pitch">
         <p>
           <strong>Eywa</strong> (la déesse-réseau de Pandora) est un codex en
           français sur l'univers Avatar. Huit sections : Pandora, Clans Na'vi,
           Bestiaire, Flore, Personnages, Films, Engins et une page dédiée à la
-          langue Na'vi, plus une page Vidéos et une page À propos. Près
-          de 70 fiches lyriques, réécrites en français à partir de
-          Pandorapedia, d'Avatar Fandom et des travaux de Paul Frommer — 81
-          pages au build.
+          langue Na'vi, plus une page Vidéos et une page À propos. 73
+          fiches lyriques, réécrites en français à partir de
+          Pandorapedia, d'Avatar Fandom et des travaux de Paul Frommer — 87
+          pages au build. Les fiches ajoutées en décembre 2026 citent leurs
+          sources en fin de texte, chacune avec son adresse.
         </p>
         <p>
           Public visé : <strong>jeune adulte cinéphile</strong>, fan visuelle
@@ -72,7 +76,7 @@ const DATE_ETUDE = "2026-11-30";
   end
 
   subgraph FE["Eywa — Astro 7 (statique pur)"]
-    pages["81 pages — accueil, codex, Vidéos, À propos, Nouveautés, Plan de travail"]
+    pages["87 pages — accueil, codex, Vidéos, À propos, Nouveautés, Plan de travail"]
     islands["Îlots React 19"]
     canvas["CinemaCanvas — R3F, horloge partagée"]
     particles["ParticleField — shader GLSL maison"]
@@ -177,10 +181,10 @@ const DATE_ETUDE = "2026-11-30";
               ><strong>Lisible à toute taille de police</strong> : taille de base
               en pourcentage (suit le réglage du navigateur), titres de fiche
               fluides sur la largeur de la colonne, points de rupture en rem.
-              Testé sur les 81 pages, police de 16 à 32 px, largeurs de 320 à
+              Testé sur toutes les pages construites, police de 16 à 32 px, largeurs de 320 à
               480 px : ni défilement horizontal ni texte coupé. Fin novembre,
-              le menu, les cartes et la coupure des mots ont suivi (voir plus
-              bas).</span
+              le menu, les cartes et la coupure des mots ont suivi, début
+              décembre les boutons de l'accueil (voir plus bas).</span
             >
           </li>
           <li class="flex gap-3">
@@ -201,7 +205,8 @@ const DATE_ETUDE = "2026-11-30";
             ></span>
             <span
               ><strong>Images créditées, licences séparées</strong> : images
-              officielles des films avec « © 20th Century Studios », aucune
+              officielles des films avec « © 20th Century Studios », les quatre
+              images générées avec leur propre légende (modèle et licence), aucune
               image de wiki ni de fan, pages non indexées par les moteurs de
               recherche. Code sous licence MIT, textes du codex sous CC
               BY-NC-SA 4.0, univers Avatar non couvert par ces licences.</span
@@ -264,6 +269,52 @@ const DATE_ETUDE = "2026-11-30";
             lecteurs d'écran. Le 17 novembre, les fiches ont enfin des paragraphes espacés et des
             intertitres mis en forme, et une carte touchée ouvre sa fiche tout de
             suite, au lieu de 1,6 s d'attente.</span>
+          </li>
+        </ul>
+      </CaseStudySection>
+
+      <CaseStudySection eyebrow="Début décembre 2026 · nouvelles fiches, légendes, accueil au texte agrandi">
+        <ul class="space-y-2.5 leading-relaxed">
+          <li class="flex gap-3">
+            <span class="mt-2 inline-block w-1 h-1 rounded-full bg-claude shrink-0"></span>
+            <span><strong>Un codex plus riche</strong> : le 2 décembre, le codex a accueilli ce que « Fire
+            and Ash » a révélé de Pandora. Un clan, les Tlalim, Marchands du vent nomades qui font le tour
+            de la lune à bord de gondoles volantes, et trois créatures du bestiaire : le médusoïde qui
+            porte leurs gondoles, le windray qui les tire et le nightwraith, prédateur volant du clan des
+            Cendres. Une fiche dit ce que l'on sait d'« Avatar 4 » et d'« Avatar 5 », inscrits au
+            calendrier de Disney pour décembre 2029 et décembre 2031 ; celle de « Fire and Ash » raconte
+            sa sortie et ses recettes. Peylak est réécrit en chef des Marchands du vent, et non en guerrier
+            du clan des Cendres ; ce clan et Varang suivent leurs fiches officielles, sans plus se
+            contredire ; la page de la langue présente des mots publiés cette année par Paul Frommer.
+            Les sources sont citées en fin de fiche avec leur adresse (les sept qui n'en avaient pas
+            encore l'ont reçue le 7 décembre), et les propos qu'aucun article retrouvé ne rapportait
+            ont été retirés. Faute d'image officielle sûre, les cinq nouvelles fiches gardent le visuel par
+            défaut, comme le glow snake et la vallée Mo'ara.</span>
+          </li>
+          <li class="flex gap-3">
+            <span class="mt-2 inline-block w-1 h-1 rounded-full bg-claude shrink-0"></span>
+            <span><strong>Les images générées disent d'où elles viennent</strong> : les quatre ambiances
+            créées pour Eywa (l'atmosphère de Pandora, sa nuit bioluminescente, les Anurai et les Tipani)
+            portent, comme toutes les autres images, leur légende sous le bandeau et sous l'image
+            agrandie : « Image générée pour Eywa avec Stable Diffusion XL 1.0 (Stability AI), licence
+            CreativeML Open RAIL++-M ».</span>
+          </li>
+          <li class="flex gap-3">
+            <span class="mt-2 inline-block w-1 h-1 rounded-full bg-claude shrink-0"></span>
+            <span><strong>L'accueil au texte agrandi</strong> : avec la police du navigateur agrandie,
+            les deux ronds de l'accueil, le ciel et la pause, ne recouvrent plus ni le logo ni les liens.
+            Sur un écran moyen, ils montent en haut à droite dès que la page se met en page comme sur un
+            téléphone, au lieu de tomber sur « À propos » et « Plan de travail » ; au téléphone, ils
+            restent en haut de la page et le logo commence sous eux. Sur les plus petits téléphones
+            (320 pixels de large), c'est vrai à toute taille de police, et l'accueil tient toujours sur
+            un écran sans défiler.</span>
+          </li>
+          <li class="flex gap-3">
+            <span class="mt-2 inline-block w-1 h-1 rounded-full bg-claude shrink-0"></span>
+            <span><strong>Le plan de travail compte juste</strong> : un travail livré affiche toutes ses
+            étapes comme faites, y compris une suite notée après la livraison. Celui du bouton pause et
+            des sur-titres au texte agrandi, livré le 1er décembre, affichait « 0 étape faite sur 1 » ;
+            les travaux en cours et prévus gardent leur compte.</span>
           </li>
         </ul>
       </CaseStudySection>

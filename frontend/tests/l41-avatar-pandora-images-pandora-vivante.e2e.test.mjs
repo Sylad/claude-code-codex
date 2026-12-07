@@ -21,8 +21,8 @@ const sansBalises = (html) => html.split('<').map((morceau, i) => (i === 0 ? mor
 const t = sansBalises(brut).replace(/&amp;/g, '&').replace(/&#39;|&#x27;/g, "'").replace(/&quot;/g, '"')
   .replace(/&nbsp;| | /g, ' ').replace(/’/g, "'").replace(/\s+/g, ' ');
 
-test('R1 — l\'étude est datée du 30 novembre 2026 ; le relevé du 17 novembre reste daté comme tel', () => {
-  assert.match(t, /Mis à jour le 30 novembre 2026/);
+test('R1 — le relevé du 17 novembre et le complément du 30 novembre restent datés comme tels', () => {
+  // L139 : l'étude est datée du 7 décembre 2026 (l139-avatar-pandora-decembre.e2e.test.mjs).
   assert.doesNotMatch(t, /Mis à jour le 17 novembre 2026/);
   assert.match(t, /État relu le 17 novembre 2026 ; complété le 30 novembre/);
 });

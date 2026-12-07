@@ -25,6 +25,7 @@ const VERSIONNES = [
   'Node', 'Node\\.js', 'Python', 'Rust', 'Go', 'Zig', 'Java', 'PHP', 'Ruby', 'axe-core', 'Playwright', 'Chromium',
   'Kubernetes', 'Docker', 'PostgreSQL', 'Ubuntu', 'Debian', 'Alpine', 'WCAG', 'HTTP', 'TLS', 'OAuth', 'SDK',
   'GeoServer', 'GeoTools', 'GWC', 'Router', 'Query', 'Recharts', 'Leaflet', '[Cc]adence', '[Vv]ersions?', '[Ss]print',
+  'Diffusion XL', // L139 : « Stable Diffusion XL 1.0 », le modèle cité par la légende des images d'avatar-pandora
 ];
 const POINT_DECIMAL = new RegExp(
   `(?<![\\p{L}\\d.:])(?<!\\p{L}-)(?<!\\p{L}\\/)(?<!(?<![\\p{L}\\d])(?:${VERSIONNES.join('|')})[ \\u00a0](?:≥[ \\u00a0]?)?)\\d+\\.\\d+(?!\\d|\\.[\\dx]|-\\p{L})`, 'gu');

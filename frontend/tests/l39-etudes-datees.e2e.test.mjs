@@ -54,8 +54,8 @@ test('R2 — toute étude datée cite aussi ses dépôts, et inversement', () =>
 });
 
 test('R3 — les études relues le 17 novembre 2026 portent leur date de dernière mise à jour', () => {
-  // evatosorus rafraîchie le 22 novembre 2026 par L41 (plan d'evatosorus) ; avatar-pandora complétée le 30 novembre 2026 par L41 (plan d'avatar-pandora).
-  const DATES = { 'avatar-pandora': '30 novembre 2026', evatosorus: '22 novembre 2026', 'claude-code-codex': '17 novembre 2026' };
+  // evatosorus rafraîchie le 22 novembre 2026 par L41 (plan d'evatosorus) ; avatar-pandora complétée le 30 novembre 2026 par L41 (plan d'avatar-pandora), rafraîchie le 7 décembre 2026 par L139.
+  const DATES = { 'avatar-pandora': '7 décembre 2026', evatosorus: '22 novembre 2026', 'claude-code-codex': '17 novembre 2026' };
   for (const [p, jour] of Object.entries(DATES)) {
     const d = parTestId(html(`case-studies/${p}`), 'date-maj');
     assert.equal(d.texte, `Mis à jour le ${jour}`, p);
