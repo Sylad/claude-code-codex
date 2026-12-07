@@ -34,10 +34,13 @@ const POINT_DECIMAL = new RegExp(
 // « ports 80 et 3002 », « TCP 5701 », « erreur 1033 », « EPSG 4326 »), une référence de matériel (« RTX 5090 »,
 // « 9900X »), un identifiant (#1234, /1234, x:1234), une largeur d'écran ou une taille d'image en pixels (« 1440 px »,
 // « 1440 et 390 px », « 3740×2300 px » : la convention du site) et une ANNÉE — mais une année se reconnaît à son
-// contexte, pas à sa seule valeur : « 2026 lignes » est une quantité.
-const CODES = 'ports?|RTX|TCP|UDP|EPSG|error|erreur|code';
+// contexte, pas à sa seule valeur : « 2026 lignes » est une quantité. Un numéro de norme non plus (« ISO 8601 »,
+// « RFC 9110 », « ISO/IEC 27001 », « EN 301549 », « NF 1234 ») : un sigle en capitales, seul, le précède (L138/t1).
+// Une liste de ports suit son mot (« ports 8080, 8443 et 9000 », « ports 3456/3458 », « port 80 ou 3002 »).
+const NORMES = '(?<![\\p{L}\\d])(?:ISO|IEC|RFC|EN|NF|IEEE|ECMA|DIN|BS|UIT-T|ITU-T)';
+const CODES = `ports?|RTX|TCP|UDP|EPSG|error|erreur|code|${NORMES}`;
 const ESP = '[ \\u00a0]';
-const SECOND_PORT = `ports?${ESP}\\d+ ?(?:\\/|et) ?`;
+const SECOND_PORT = `ports?${ESP}(?:\\d+(?:,${ESP}?|${ESP}?\\/${ESP}?|${ESP}(?:et|ou)${ESP}))+`;
 const PIXELS = `${ESP}px|${ESP}et${ESP}\\d+${ESP}px`;
 const MILLIERS_COLLES = new RegExp(`(?<![\\d,.\\p{L}#/:×])(?<!(?:${CODES})${ESP})(?<!${SECOND_PORT})\\d{4,}(?![\\d\\p{L}×]|${PIXELS})`, 'gu');
 const MOIS = 'janvier|février|mars|avril|mai|juin|juillet|août|septembre|octobre|novembre|décembre';
@@ -58,8 +61,9 @@ function estAnnee(texte, index, nombre) {
 }
 
 // URL en clair : masquée comme le code, sans la ponctuation qui la termine (« Voir https://…/docs! » : le « ! »
-// reste de la prose). Jamais d'insécable dedans : le lien ne marcherait plus.
-const URL_EN_CLAIR = /https?:\/\/[^\s`]*[^\s`.,;:!?)»]/gu;
+// reste de la prose). Mais dans une URL avec requête (« https://x.test/api?x=ok! »), un « ! » collé est une valeur
+// de paramètre : il fait partie de l'adresse (L138/t2). Jamais d'insécable dedans : le lien ne marcherait plus.
+const URL_EN_CLAIR = /https?:\/\/[^\s`?]*\?[^\s`]*[^\s`.,;:?)»]|https?:\/\/[^\s`]*[^\s`.,;:!?)»]/gu;
 // Une insécable qui suit une URL n'est permise que devant un signe qui ferme la phrase (« … https://x.test : oui ») ;
 // devant autre chose (« https://x.test :8443/path », « …/a /b », « …/a  /b » : deux insécables) elle est DANS
 // l'adresse. Le signe peut être suivi de tout ce qui ne continue pas une adresse (« …/a !» », « …/a !" »).
@@ -205,11 +209,11 @@ export function prosePage(html) {
   const debut = html.indexOf('<main');
   let main = debut < 0 ? '' : html.slice(debut, html.lastIndexOf('</main>'));
   for (const nom of ['script', 'style', 'pre', 'code', 'kbd', 'samp', 'svg', 'template']) {
-    // « <pre » ne doit pas avaler « <progress » : le nom est suivi d'une espace ou de « > ». Un extrait en ligne
+    // « <pre » ne doit pas avaler « <progress » : le nom est suivi d'une espace (tabulation comprise, L138/t2) ou de « > ». Un extrait en ligne
     // (<code>, <kbd>, <samp>) devient « `…` », du code pour `ecarts` : la prose qui le suit s'y lie comme à un mot
     // (« avec <code>x</code> : » n'est pas « avec  : », L138).
     const par = ['code', 'kbd', 'samp'].includes(nom) ? '`…`' : ' ';
-    for (const suite of ['>', ' ', '\n']) main = sansSegments(main, `<${nom}${suite}`, `</${nom}>`, par);
+    for (const suite of ['>', ' ', '\t', '\n', '\r']) main = sansSegments(main, `<${nom}${suite}`, `</${nom}>`, par);
   }
   main = sansSegments(main, '<!--', '-->');
   // Citation littérale d'un texte écrit par un autre (un libellé, une promesse en anglais) : marquée, hors contrôle.

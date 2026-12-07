@@ -47,12 +47,23 @@ const JUSTES = [
   'relevé le 2026-12-04T10:30:00.000Z, puis le 2026-12-04T10:30+01:00', 'à 10:30:00.5 précises',
   // Un chiffre dans un nom suivi d'un mot qui ressemble à une unité (« s'est »), et une fin de bloc avant ★.
   'le cluster sous WSL2 s\'est arrêté', `Apache-2.0\n★ 87,5${NBSP}k étoiles`,
+  // Numéro de norme après son sigle (L138/t1) : ce n'est pas un millier.
+  'la norme ISO 8601 et la RFC 9110', `RFC${NBSP}7231, ISO/IEC 27001, EN 301549, NF 1234, ISO 3166-1, IEEE 1003`,
+  // Liste de ports (L138/t1).
+  'les ports 8080, 8443 et 9000', `port 80, 8080 ou 8443`, `ports${NBSP}3456/3458/3460`,
+  // « ! » collé à une URL avec requête : il est dans l'adresse (L138/t2).
+  'voir https://example.test/api?x=ok!', 'voir https://example.test/api?x=ok! puis la suite', `(https://example.test/api?x=ok!)`,
 ];
 
 test('L138 — faux positifs : ce qui est juste passe, le vrai écart voisin reste vu', () => {
   for (const texte of JUSTES) assert.deepEqual(ecartsInsecables(texte), [], `« ${texte} »`);
   for (const [texte, motif] of [['6,000 lignes', 'milliers séparés par une virgule'], ['les stars.', '« stars »'],
-    ['Voir https://example.test/docs!', 'aucune espace devant le signe']]) {
+    // Sans requête, le « ! » collé à l'URL est celui de la phrase : l'espace manque toujours.
+    ['Voir https://example.test/docs!', 'aucune espace devant le signe'],
+    ['voir https://example.test/api?x=ok. Bravo!', 'aucune espace devant le signe'],
+    // Hors norme et hors liste de ports, un millier non groupé reste vu (L138/t1).
+    ['les ports 8080, puis 12000 lignes', 'milliers non groupés'], ['les 8080, 8443 fichiers', 'milliers non groupés'],
+    ['ISOLE 8601 fois', 'milliers non groupés'], ['TOKEN 12000', 'milliers non groupés'], ['iso 8601 lignes', 'milliers non groupés']]) {
     assert.ok(ecartsInsecables(texte).some((x) => x.startsWith(motif)), `« ${texte} » : « ${motif} » attendu`);
   }
 });
@@ -62,6 +73,9 @@ test('L138 — prosePage : attributs, code en ligne et phrase anglaise marquée'
   const attributs = prosePage(`<main><p>Voir <img alt="a > b : c 6.1k" src="x.png"> et <a title="x 2 200 y">le lien</a>.</p></main>`);
   assert.ok(!attributs.includes('6.1k') && !attributs.includes('2 200'), JSON.stringify(attributs));
   assert.deepEqual(ecartsInsecables(attributs), []);
+  // Une tabulation ou un retour à la ligne avant un attribut ouvre la balise comme une espace (L138/t2).
+  const tab = prosePage('<main><p>a <code\tclass="x">b : 6.1k</code> c</p><pre\tclass="y">6,000 x</pre><kbd\r\nclass="z">1.5k</kbd></main>');
+  assert.ok(!tab.includes('6.1k') && !tab.includes('6,000') && !tab.includes('1.5k'), JSON.stringify(tab));
   // Un <code> retiré laisse un mot : la ponctuation qui le suit s'y lie (« avec <code>x</code> : »).
   propre(prosePage(`<main><p>chargé avec <code>x</code>${NBSP}: rien, puis <kbd>Ctrl</kbd>${FINE}?</p></main>`));
   assert.equal(ecartsInsecables(prosePage('<main><p>chargé avec <code>x</code> : rien</p></main>')).length, 1);
