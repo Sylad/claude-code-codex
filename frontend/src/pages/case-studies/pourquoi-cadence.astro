@@ -1,9 +1,9 @@
 ---
 /*
-  L73 (D-2) — « Pourquoi cadence » : les cinq besoins qui ont fait naître l'outil (Sylvain, 8 novembre
+  L73 (D-2) — « Pourquoi cadence » : les cinq besoins qui ont fait naître l'outil (Sylvain, 8 novembre
   2026), ce qu'il est en une phrase, et les preuves chiffrées du banc A/B. Chaque chiffre vient d'un
   fichier du dépôt public Sylad/cadence (test R12 : cherché dans ce fichier quand le dépôt est à côté), nommé avec sa date ; rien n'est arrondi ni recalculé ici.
-  Les chiffres défavorables sont dits aussi (section « Ce que les mesures ne prouvent pas »).
+  Les chiffres défavorables sont dits aussi (section « Ce que les mesures ne prouvent pas »).
   Rien de privé : ni machine, ni chemin, ni compte de travail, ni donnée personnelle.
 */
 import BaseLayout from "@/layouts/BaseLayout.astro";
@@ -30,7 +30,7 @@ const CADENCE = "https://github.com/Sylad/cadence";
 const NPM = "https://www.npmjs.com/package/@sylad/cadence";
 const doc = (chemin: string) => `${CADENCE}/blob/main/${chemin}`;
 const BESOINS = "docs/v2/2026-11-08-banc-sequence-design.md";
-// Un nombre ne se sépare ni de ses milliers ni de son unité en fin de ligne (« 4 954 s » coupé au
+// Un nombre ne se sépare ni de ses milliers ni de son unité en fin de ligne (« 4 954 s » coupé au
 // téléphone, retour du 19-11) : espace insécable U+00A0 posée ici, une fois, sur tous les textes.
 const NBSP = "\u00a0";
 const insecable = (s: string) =>
@@ -40,7 +40,7 @@ const besoins = [
   {
     nom: "Ne rien oublier",
     corps:
-      "Les demandes arrivent au fil de l'eau, souvent en une phrase glissée au milieu d'autre chose (« au passage… », « pour plus tard… »). Aucune ne doit être oubliée entre le moment où elle est dite et celui où elle est livrée.",
+      "Les demandes arrivent au fil de l'eau, souvent en une phrase glissée au milieu d'autre chose (« au passage… », « pour plus tard… »). Aucune ne doit être oubliée entre le moment où elle est dite et celui où elle est livrée.",
   },
   {
     nom: "Lire vraiment les documents et les images",
@@ -68,7 +68,7 @@ const reponses = [
   { besoin: 1, mecanisme: "Le registre des demandes", detail: "Un fichier par demande, son texte mot pour mot, un état (ouverte, livrée, vérifiée) et la preuve de la livraison. Le texte d'origine n'est jamais réécrit." },
   { besoin: 2, mecanisme: "La lecture obligatoire", detail: "Quand une demande cite des documents, la session ne peut rien écrire tant qu'elle ne les a pas lus en entier : un hook de Claude Code refuse l'écriture." },
   { besoin: 3, mecanisme: "La porte de tests", detail: "La suite complète du projet est rejouée avant d'intégrer le travail ; rouge, la même session corrige, puis la porte est rejouée." },
-  { besoin: 4, mecanisme: "La revue", detail: "Une revue du code et, pour un écran, une revue sur captures au bureau (1440 px) et au téléphone (390 px), avant de déclarer le lot fini." },
+  { besoin: 4, mecanisme: "La revue", detail: "Une revue du code et, pour un écran, une revue sur captures au bureau (1440 px) et au téléphone (390 px), avant de déclarer le lot fini." },
   { besoin: 5, mecanisme: "Le plan relié aux commits et le banc", detail: "Chaque commit cite son lot, et aucun mécanisme n'entre dans l'outil sans un banc où il gagne contre Claude seul." },
 ];
 
@@ -78,16 +78,16 @@ const chiffres = [
     valeur: "×3,8 · 8 sur 8",
     date: "7 novembre 2026",
     legende:
-      "Cadence 1.62, la dernière version de la première génération (des vagues de sessions courtes), contre Claude seul, sur 8 vraies demandes rejouées depuis le même commit : 199 min contre 52 min, soit ×3,8 en temps, et la relecture à l'aveugle a préféré Claude seul 8 sur 8, pour 304 contre 301 tests cachés réussis. C'est cet échec qui a fait cadence 2.",
+      "Cadence 1.62, la dernière version de la première génération (des vagues de sessions courtes), contre Claude seul, sur 8 vraies demandes rejouées depuis le même commit : 199 min contre 52 min, soit ×3,8 en temps, et la relecture à l'aveugle a préféré Claude seul 8 sur 8, pour 304 contre 301 tests cachés réussis. C'est cet échec qui a fait cadence 2.",
     nombres: "3,8 8 199 52 304 301 1.62",
     source: "docs/v2/2026-11-07-cadence-2-design.md",
   },
   {
     id: "sequence-aetherwx",
-    valeur: "1 990 s · 2 470 s",
+    valeur: "1 990 s · 2 470 s",
     date: "10 novembre 2026",
     legende:
-      "La seule vraie comparaison de la publication de cadence 2.0.0 : une suite de trois demandes sur AetherWX. Cadence a été plus rapide (1 990 s contre 2 470 s), a réussi 18 contre 12 tests cachés et fait 0 contre 2 régressions ; mais il a laissé 2 contre 1 défauts bloquants ou majeurs, et le juge à l'aveugle a préféré la version de Claude seul. Les trois demandes isolées du même banc ne comparaient rien : elles opposaient deux bras identiques.",
+      "La seule vraie comparaison de la publication de cadence 2.0.0 : une suite de trois demandes sur AetherWX. Cadence a été plus rapide (1 990 s contre 2 470 s), a réussi 18 contre 12 tests cachés et fait 0 contre 2 régressions ; mais il a laissé 2 contre 1 défauts bloquants ou majeurs, et le juge à l'aveugle a préféré la version de Claude seul. Les trois demandes isolées du même banc ne comparaient rien : elles opposaient deux bras identiques.",
     nombres: "1990 2470 18 12",
     source: "docs/v2/publications/2.0.0.md",
   },
@@ -105,7 +105,7 @@ const chiffres = [
     valeur: "3 sur 3 · 0 sur 3",
     date: "9 novembre 2026",
     legende:
-      "Une demande différée (« pour plus tard ») : avec le registre des demandes, elle est tenue 3 fois sur 3 ; sans lui, 0 sur 3. Le prix : +7 % de temps (micro-banc).",
+      "Une demande différée (« pour plus tard ») : avec le registre des demandes, elle est tenue 3 fois sur 3 ; sans lui, 0 sur 3. Le prix : +7 % de temps (micro-banc).",
     nombres: "3 7",
     source: "docs/v2/2026-11-09-cadence-run.md",
   },
@@ -132,7 +132,7 @@ const limites = [
     id: "cout-lecture",
     titre: "Lire en entier coûte du temps",
     corps:
-      "Sur les suites AetherWX des 9 et 10 novembre 2026, le brief complet a mis 6 957 s contre 4 954 s (×1,40) : le prix de documents vraiment lus.",
+      "Sur les suites AetherWX des 9 et 10 novembre 2026, le brief complet a mis 6 957 s contre 4 954 s (×1,40) : le prix de documents vraiment lus.",
     nombres: "6957 4954 1,40",
     source: "docs/v2/publications/2.0.0.md",
   },
@@ -212,7 +212,7 @@ const limites = [
           <desc id="sch-besoins-d">Ne rien oublier : le registre des demandes. Lire les documents : la lecture obligatoire. Ne rien casser : la porte de tests. Rester cohérent : la revue. Travailler en équipe : le plan relié aux commits et le banc.</desc>
           {/* L115 — marge intérieure de 6 unités (texte à x + 6) : la boîte de gauche fait 154 et l'écart entre les
                boîtes reste de 20, soit un trait de 12 avant la pointe de 8, visible comme dans les autres schémas.
-               Libellés à 14 unités : 11,2 px à 320 px de large (dessin de 272 px), la taille promise par la page. */}
+               Libellés à 14 unités : 11,2 px à 320 px de large (dessin de 272 px), la taille promise par la page. */}
           <text class="sch-a" data-sch-entete x="10" y="20" style="font-size:14px">Besoin</text>
           <text class="sch-a" data-sch-entete x="184" y="20" style="font-size:14px">Pièce de cadence</text>
           {PIECES.map(([gauche, droite], i) => (

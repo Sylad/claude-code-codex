@@ -53,7 +53,7 @@ const PC_Y = [12, 152]; // haut de chaque groupe dans le dessin (viewBox 420 × 
           <span class="sch-qui">{g.qui}</span>
           <ul class="sch-sous">
             {g.items.map((it) => (
-              <li class={it.accent ? "sch-etape-accent" : undefined}><span class="sch-titre sch-mono">{it.code}</span> <span class="sch-detail">{it.detail}</span></li>
+              <li class={it.accent ? "sch-etape-accent" : undefined}><code class="sch-titre sch-mono">{it.code}</code> <span class="sch-detail">{it.detail}</span></li>
             ))}
           </ul>
           {g.lien && <span class="sch-detail">{g.lien}</span>}
@@ -62,7 +62,7 @@ const PC_Y = [12, 152]; // haut de chaque groupe dans le dessin (viewBox 420 × 
       <li class="sch-etape">
         <ul class="sch-sous">
           {data.commandes.map((c) => (
-            <li><span class="sch-titre sch-mono">{c.code}</span> <span class="sch-detail">{c.detail}</span></li>
+            <li><code class="sch-titre sch-mono">{c.code}</code> <span class="sch-detail">{c.detail}</span></li>
           ))}
         </ul>
       </li>

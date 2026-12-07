@@ -9,7 +9,10 @@ export const doc = (chemin: string) => `${CADENCE}/blob/main/${chemin}`;
 export const DESIGN = "docs/v2/2026-11-07-cadence-2-design.md";
 export const TEMPS_LOT = "docs/mesures/temps-d-un-lot.md";
 
-/** Texte HTML d'un paragraphe écrit sur plusieurs lignes du fichier : espaces resserrés comme dans le gabarit. */
+/**
+ * Texte HTML d'un paragraphe écrit sur plusieurs lignes du fichier : espaces resserrés comme dans le gabarit.
+ * Seules les espaces ordinaires se resserrent : une insécable (U+00A0, U+202F) écrite dans le texte reste (L138).
+ */
 export function html(morceaux: TemplateStringsArray, ...valeurs: unknown[]) {
-  return String.raw({ raw: morceaux }, ...valeurs).replace(/\s+/g, " ").trim();
+  return String.raw({ raw: morceaux }, ...valeurs).replace(/[ \t\r\n\f\v]+/g, " ").replace(/^ | $/g, "");
 }

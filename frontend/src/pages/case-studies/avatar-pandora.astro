@@ -9,7 +9,7 @@ import EtudeFraicheur from "@/components/site/EtudeFraicheur.astro";
 // L39 — état relu le 17 novembre 2026 dans le dépôt avatar-pandora : README, CLAUDE.md, HOW-IT-WORKS.md,
 // historique git, frontend/package.json, frontend/dist (81 pages HTML).
 // L41 avatar-pandora — complété le 30 novembre 2026 d'après les livraisons notées sur L41 depuis le 27 octobre
-// (Nouveautés docs/nouveautes/, README et plan d'avatar-pandora) : images, « Pandora vivante », texte agrandi.
+// (Nouveautés docs/nouveautes/, README et plan d'avatar-pandora) : images, « Pandora vivante », texte agrandi.
 const DATE_ETUDE = "2026-11-30";
 ---
 
@@ -20,7 +20,7 @@ const DATE_ETUDE = "2026-11-30";
   <PageHero
     eyebrow="Case study · avatar-pandora"
     title="Eywa — un codex Pandora à offrir"
-    intro="Un codex Avatar offert à une proche, fan absolue des schtroumpfs géants à trois mètres de haut. Moi je trouve ça moyen, mais bon — l'occasion d'apprendre Astro, React Three Fiber et les shaders en codant avec Claude Code. Zéro ligne écrite à la main. Depuis octobre 2026, le site est 100 % statique : plus de backend. Depuis novembre, le codex montre les images officielles des films, créditées."
+    intro="Un codex Avatar offert à une proche, fan absolue des schtroumpfs géants à trois mètres de haut. Moi je trouve ça moyen, mais bon — l'occasion d'apprendre Astro, React Three Fiber et les shaders en codant avec Claude Code. Zéro ligne écrite à la main. Depuis octobre 2026, le site est 100 % statique : plus de backend. Depuis novembre, le codex montre les images officielles des films, créditées."
   />
 
   <section class="mx-auto max-w-3xl px-borne-5 sm:px-8 py-12">
@@ -76,7 +76,7 @@ const DATE_ETUDE = "2026-11-30";
     islands["Îlots React 19"]
     canvas["CinemaCanvas — R3F, horloge partagée"]
     particles["ParticleField — shader GLSL maison"]
-    backdrop["CycleBackdrop — cross-fade 75 s"]
+    backdrop["CycleBackdrop — cross-fade 75 s"]
   end
 
   subgraph PUB["Cloudflare Pages"]
@@ -101,7 +101,7 @@ const DATE_ETUDE = "2026-11-30";
           par un défi anti-robot ; plutôt que de le contourner, on a tout
           retiré : proxy, Function, backend et copie sur NAS. Les images
           que montre aujourd'hui le codex sont des fichiers WebP du dépôt,
-          servis avec le site (voir plus bas, « Fin novembre 2026 »).
+          servis avec le site (voir plus bas, « Fin novembre 2026 »).
         </p>
       </CaseStudySection>
 
@@ -177,8 +177,8 @@ const DATE_ETUDE = "2026-11-30";
               ><strong>Lisible à toute taille de police</strong> : taille de base
               en pourcentage (suit le réglage du navigateur), titres de fiche
               fluides sur la largeur de la colonne, points de rupture en rem.
-              Testé sur les 81 pages, police de 16 à 32 px, largeurs de 320 à
-              480 px : ni défilement horizontal ni texte coupé. Fin novembre,
+              Testé sur les 81 pages, police de 16 à 32 px, largeurs de 320 à
+              480 px : ni défilement horizontal ni texte coupé. Fin novembre,
               le menu, les cartes et la coupure des mots ont suivi (voir plus
               bas).</span
             >
@@ -189,7 +189,7 @@ const DATE_ETUDE = "2026-11-30";
             ></span>
             <span
               ><strong>Nouveautés et Plan de travail</strong> : un journal des
-              changements avec pastille « non vues », et une page générée au
+              changements avec pastille « non vues », et une page générée au
               build depuis le plan du projet, qui ne publie que des titres
               publics — un test cherche tout texte privé du plan dans le site
               construit.</span
@@ -201,7 +201,7 @@ const DATE_ETUDE = "2026-11-30";
             ></span>
             <span
               ><strong>Images créditées, licences séparées</strong> : images
-              officielles des films avec « © 20th Century Studios », aucune
+              officielles des films avec « © 20th Century Studios », aucune
               image de wiki ni de fan, pages non indexées par les moteurs de
               recherche. Code sous licence MIT, textes du codex sous CC
               BY-NC-SA 4.0, univers Avatar non couvert par ces licences.</span
@@ -235,7 +235,7 @@ const DATE_ETUDE = "2026-11-30";
             un peu plus lentement — toujours autour des mots, jamais dessous. Dans
             les listes, chaque carte dort dans la pénombre et s'éveille au survol, au toucher ou à la
             touche Tab : liseré qui pulse, image qui s'éclaire, spores lumineuses qui montent. De temps
-            en temps, un ikran traverse les bandeaux des sections Pandora et Bestiaire ; un toucher en
+            en temps, un ikran traverse les bandeaux des sections Pandora et Bestiaire ; un toucher en
             appelle un. Le ciel suit l'heure locale du visiteur : forêt en pleine lumière l'après-midi,
             crépuscule, puis nuit où la forêt luit, avec un petit rond qui propose « Selon ton heure »,
             « Jour » ou « Nuit ». Sur les fiches de l'océan — les Metkayina, La Voie de l'eau, le
@@ -251,7 +251,7 @@ const DATE_ETUDE = "2026-11-30";
             du codex prendrait trop de place, il se range derrière le bouton menu, comme au téléphone. Les
             cartes du codex se rangent en moins de colonnes pour que leurs titres se lisent mot par mot.
             Partout, un mot passe d'abord entier à la ligne et ne se coupe qu'entre deux syllabes, avec un
-            trait, s'il est plus large que la ligne ; les noms des personnages ne sont jamais coupés, et
+            trait, s'il est plus large que la ligne ; les noms des personnages ne sont jamais coupés, et
             les titres anglais des vidéos se coupent à l'anglaise. Les descriptions des vidéos se lisent
             en entier, au lieu de s'arrêter au bout de trois lignes.</span>
           </li>
@@ -259,11 +259,11 @@ const DATE_ETUDE = "2026-11-30";
             <span class="mt-2 inline-block w-1 h-1 rounded-full bg-claude shrink-0"></span>
             <span><strong>Parcourir le codex</strong> : fin octobre, les revues UX section par section
             ont remplacé le « ← retour » des fiches par un lien qui dit où il mène (« ← Tous les engins »,
-            « ← Tout le bestiaire »…), haut d'au moins 44 px ; les pages Langue, Vidéos et À propos
+            « ← Tout le bestiaire »…), haut d'au moins 44 px ; les pages Langue, Vidéos et À propos
             annoncent leurs liens vers un nouvel onglet et leurs passages en Na'vi ou en anglais aux
             lecteurs d'écran. Le 17 novembre, les fiches ont enfin des paragraphes espacés et des
             intertitres mis en forme, et une carte touchée ouvre sa fiche tout de
-            suite, au lieu de 1,6 s d'attente.</span>
+            suite, au lieu de 1,6 s d'attente.</span>
           </li>
         </ul>
       </CaseStudySection>
@@ -275,14 +275,14 @@ const DATE_ETUDE = "2026-11-30";
           <code>node --test</code> lance un Chromium (via
           <code>playwright-core</code>) sur le site construit — contraste au
           pire pixel sous le texte posé sur les particules, tiroir du
-          téléphone, lien « Aller au contenu », taille du texte, pages
+          téléphone, lien « Aller au contenu », taille du texte, pages
           Nouveautés et Plan de travail.
         </p>
         <p>
           Depuis octobre 2026, le travail passe par
           <a href="/case-studies/cadence">cadence</a> : un plan relié aux
           commits, une revue UX de chaque écran (une dizaine de lots
-          « Revue UX » ont repris le codex section par section), et une porte
+          « Revue UX » ont repris le codex section par section), et une porte
           de tests avant chaque livraison. Le 17 novembre 2026, le site est
           passé d'Astro 6 à Astro 7 (Vite 8) ; la montée a révélé que la suite
           sautait des tests navigateur sans échouer, faute de la bonne version

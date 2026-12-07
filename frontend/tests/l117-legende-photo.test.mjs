@@ -37,8 +37,8 @@ test('L117 — formateur : nature absente ou inconnue, langue inconnue, photo «
 });
 
 test('L117 — messages de chargement : le mot suit la nature', () => {
-  assert.match(messageCapture('Big-Blue', 'photo').chargement, /^Photo « Big-Blue » en cours de chargement/);
-  assert.match(messageCapture('Big-Blue').erreur, /^Capture « Big-Blue » indisponible/);
+  assert.match(messageCapture('Big-Blue', 'photo').chargement, /^Photo « Big-Blue » en cours de chargement/);
+  assert.match(messageCapture('Big-Blue').erreur, /^Capture « Big-Blue » indisponible/);
   assert.throws(() => messageCapture('x', 'image'), /nature/);
 });
 

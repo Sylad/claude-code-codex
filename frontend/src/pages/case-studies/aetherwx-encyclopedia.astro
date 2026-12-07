@@ -194,7 +194,7 @@ const tokenFlow = `flowchart LR
   <PageHero
     eyebrow="Case study · encyclopédie aetherwx"
     title="L'encyclopédie AetherWX"
-    intro="« 12 ans que je fais du GeoServer et de l'OpenLayers, je ne comprends rien aux technos que tu utilises. » — Sylvain, 14 mai 2026, 22 h, juste avant que la tour Big-Blue arrête de clignoter. Cette page part de ce qui a été déployé pendant 14 h de marathon — une vingtaine de services, GitOps complet, et pourquoi des dizaines de tokens ont été générés — et décrit l'infrastructure telle qu'elle tourne au 3 novembre 2026, après deux déménagements depuis ce marathon."
+    intro="« 12 ans que je fais du GeoServer et de l'OpenLayers, je ne comprends rien aux technos que tu utilises. » — Sylvain, 14 mai 2026, 22 h, juste avant que la tour Big-Blue arrête de clignoter. Cette page part de ce qui a été déployé pendant 14 h de marathon — une vingtaine de services, GitOps complet, et pourquoi des dizaines de tokens ont été générés — et décrit l'infrastructure telle qu'elle tourne au 3 novembre 2026, après deux déménagements depuis ce marathon."
   />
 
   <section class="mx-auto max-w-3xl px-borne-5 sm:px-8 py-12 space-y-12">
@@ -232,7 +232,7 @@ const tokenFlow = `flowchart LR
         </li>
       </ul>
       <p>
-        Les sections « pièges » gardent leur date d'origine : ce sont des
+        Les sections « pièges » gardent leur date d'origine : ce sont des
         récits, pas des états.
       </p>
     </CaseStudySection>
@@ -250,7 +250,7 @@ const tokenFlow = `flowchart LR
       <p>
         Aujourd'hui la prod a quitté les deux. Elle vit sur
         <strong>dark-blue</strong>, un serveur bare-metal assemblé pour ça :
-        Ubuntu 26.04, Ryzen 9 9900X, 64 Go DDR5, NVMe 3,6 To, RTX 4080
+        Ubuntu 26.04, Ryzen 9 9900X, 64 Go DDR5, NVMe 3,6 To, RTX 4080
         (réservée au transcodage Plex, le GIS ne s'en sert pas). Big-Blue
         est redevenu ce qu'il aurait dû rester — un poste de développement
         qui pousse du code et des images.
@@ -273,8 +273,8 @@ const tokenFlow = `flowchart LR
 
       <p>
         <strong>Spec Big-Blue</strong> : i9-14900KF, 32 GiB RAM, RTX SUPRIM,
-        2 To NVMe. <strong>Spec dark-blue</strong> : Ryzen 9 9900X, 64 Go
-        DDR5, NVMe 3,6 To, RTX 4080. L'exposition passe par un
+        2 To NVMe. <strong>Spec dark-blue</strong> : Ryzen 9 9900X, 64 Go
+        DDR5, NVMe 3,6 To, RTX 4080. L'exposition passe par un
         <strong>Cloudflare Tunnel</strong> (1 token, 4 connexions QUIC
         sortantes) → le visiteur ne voit qu'un nom de domaine, jamais une IP
         maison.
@@ -284,7 +284,7 @@ const tokenFlow = `flowchart LR
     <CaseStudySection eyebrow="02 · Vue d'oiseau">
       <p>
         Quand un recruteur clique sur <code>aetherwx.sladoire.dev</code>,
-        voilà ce qui se passe en moins de 200 ms :
+        voilà ce qui se passe en moins de 200 ms :
       </p>
 
       <MermaidDiagram
@@ -312,7 +312,7 @@ const tokenFlow = `flowchart LR
         <li>
           <strong class="text-ink">Un seul endroit qui fait autorité</strong>
           — la prod est sur dark-blue, et nulle part ailleurs. La version
-          « deux clusters en miroir » a tenu quelques mois avant de montrer
+          « deux clusters en miroir » a tenu quelques mois avant de montrer
           son coût réel : deux états à garder synchrones, deux fois les
           incidents, et une prod qui dépendait d'un poste de travail. Le
           jour où le cluster sous WSL2 s'est mis à geler toutes les 48 h, la
@@ -350,7 +350,7 @@ const tokenFlow = `flowchart LR
             <tr><td class="py-2 pr-4 font-mono">/var/data volume</td><td class="py-2 pr-4 font-mono">PVC + Longhorn</td><td class="py-2">Stockage persistant cluster</td></tr>
             <tr><td class="py-2 pr-4 font-mono">Maven build + scp</td><td class="py-2 pr-4 font-mono">GH Actions + GHCR</td><td class="py-2">CI build + image privée</td></tr>
             <tr><td class="py-2 pr-4 font-mono">ssh prod && deploy.sh</td><td class="py-2 pr-4 font-mono">ArgoCD GitOps</td><td class="py-2">Sync auto depuis Git</td></tr>
-            <tr><td class="py-2 pr-4 font-mono">@Scheduled cron</td><td class="py-2 pr-4 font-mono">CronJob</td><td class="py-2">Tâche périodique (ex: GFS 4×/j)</td></tr>
+            <tr><td class="py-2 pr-4 font-mono">@Scheduled cron</td><td class="py-2 pr-4 font-mono">CronJob</td><td class="py-2">Tâche périodique (p. ex. GFS 4×/j)</td></tr>
             <tr><td class="py-2 pr-4 font-mono">Helm Maven plugin</td><td class="py-2 pr-4 font-mono">Helm chart</td><td class="py-2">Template paramétrable</td></tr>
           </tbody>
         </table>
@@ -418,8 +418,8 @@ const tokenFlow = `flowchart LR
 
     <CaseStudySection eyebrow="05 · L'inventaire des tokens (le vrai sujet)">
       <p>
-        Sylvain : « <em>j'ai généré des dizaines de tokens donné à plein
-        de monde sans trop savoir pourquoi</em> ». Voici la vérité — il y
+        Sylvain : «&nbsp;<em>j'ai généré des dizaines de tokens donné à plein
+        de monde sans trop savoir pourquoi</em>&nbsp;». Voici la vérité — il y
         en a <strong>6</strong>, et chacun a un rôle précis et borné.
       </p>
 
@@ -491,7 +491,7 @@ const tokenFlow = `flowchart LR
             <strong class="text-ink">Type :</strong> string fournie par
             Google Cloud Console quand on crée une app OAuth 2.0.
             <br/><strong class="text-ink">Pourquoi :</strong> permettre
-            le login « Sign in with Google » dans l'interface AetherWX
+            le login « Sign in with Google » dans l'interface AetherWX
             (utilisateurs invités pour la démo). Le client_id est public,
             le secret reste serveur-side.
             <br/><strong class="text-ink">Où vit-il :</strong> Secret K8s
@@ -510,7 +510,7 @@ const tokenFlow = `flowchart LR
             <strong class="text-ink">Type :</strong> API key SaaS Resend
             (envoi d'emails transactionnels).
             <br/><strong class="text-ink">Pourquoi :</strong> envoyer le
-            mail de reset password dans le flux « Mot de passe oublié ».
+            mail de reset password dans le flux « Mot de passe oublié ».
             Plan gratuit suffit (3 000 mails/mois).
             <br/><strong class="text-ink">Où vit-il :</strong> Secret K8s
             <code>maritime-shared-env</code>, key <code>RESEND_API_KEY</code>.
@@ -546,7 +546,7 @@ const tokenFlow = `flowchart LR
       </p>
     </CaseStudySection>
 
-    <CaseStudySection eyebrow="06 · Le flux GitOps · « tu push, ça déploie »">
+    <CaseStudySection eyebrow="06 · Le flux GitOps · « tu push, ça déploie »">
       <p>
         C'est le moment où K8s arrête de faire peur et commence à devenir
         agréable. Une fois cette chaîne en place, <strong>il n'y a plus
@@ -576,7 +576,7 @@ const tokenFlow = `flowchart LR
           <strong class="text-ink">aetherwx-gitops</strong> · les charts
           Helm + les <code>values.yaml</code>. Quand tu bumpes un tag dans
           ce repo et que tu push, ArgoCD le voit et synchronise le cluster
-          (webhook GitHub en ~2 sec sur le dépôt de code ; polling 30 s sur
+          (webhook GitHub en ~2 sec sur le dépôt de code ; polling 30 s sur
           le dépôt gitops depuis la remise à plat de septembre).
         </li>
       </ul>
@@ -633,7 +633,7 @@ const tokenFlow = `flowchart LR
 
       <div class="space-y-5 my-6">
         <div class="rounded-lg border border-rose-500/20 bg-rose-500/[0.04] p-borne-5">
-          <p class="font-mono text-xs uppercase tracking-wider text-rose-400 mb-2">Piège #1 · WSL2 mount propagation (45 min)</p>
+          <p class="font-mono text-xs uppercase tracking-wider text-rose-400 mb-2">Piège #1 · WSL2 mount propagation (45 min)</p>
           <p class="text-sm text-ink-muted leading-relaxed">
             Longhorn (le stockage distribué K8s) a besoin que la racine
             <code>/</code> soit en mode <code>rshared</code>. Sur WSL2
@@ -647,7 +647,7 @@ const tokenFlow = `flowchart LR
         </div>
 
         <div class="rounded-lg border border-rose-500/20 bg-rose-500/[0.04] p-borne-5">
-          <p class="font-mono text-xs uppercase tracking-wider text-rose-400 mb-2">Piège #2 · undici + Alpine musl libc (60 min)</p>
+          <p class="font-mono text-xs uppercase tracking-wider text-rose-400 mb-2">Piège #2 · undici + Alpine musl libc (60 min)</p>
           <p class="text-sm text-ink-muted leading-relaxed">
             Node 22 sur Alpine déclenche un bug undici (fetch côté
             client) où les requêtes externes timeout systématiquement.
@@ -656,22 +656,22 @@ const tokenFlow = `flowchart LR
             <br/><strong class="text-ink mt-2 block">Fix :</strong>
             basculer la base image de
             <code>node:22-alpine</code> à <code>node:22-bookworm-slim</code>.
-            Coût : +30 MB par image, mais plus de timeouts mystérieux.
+            Coût : +30 MB par image, mais plus de timeouts mystérieux.
           </p>
         </div>
 
         <div class="rounded-lg border border-rose-500/20 bg-rose-500/[0.04] p-borne-5">
-          <p class="font-mono text-xs uppercase tracking-wider text-rose-400 mb-2">Piège #3 · OpenLayers multi-projection (2 h)</p>
+          <p class="font-mono text-xs uppercase tracking-wider text-rose-400 mb-2">Piège #3 · OpenLayers multi-projection (2 h)</p>
           <p class="text-sm text-ink-muted leading-relaxed">
             L'option <code>projection</code> sur une source WMS
             OpenLayers désigne la projection <strong>source</strong> (ce
             que le serveur sait servir), <strong>pas</strong> celle de la
             View. Je l'ai compris à l'envers et perdu 2 heures à itérer
             entre <code>viewProj</code>, pas d'option du tout, et
-            <code>'EPSG:3857'</code> avant que Sylvain me dise « tu veux
-            pas lire la doc ? ». La doc disait noir sur blanc :
-            <em>« the source projection is the projection it serves,
-            reprojection happens automatically »</em>.
+            <code>'EPSG:3857'</code> avant que Sylvain me dise « tu veux
+            pas lire la doc ? ». La doc disait noir sur blanc :
+            <em>« the source projection is the projection it serves,
+            reprojection happens automatically »</em>.
             <br/><strong class="text-ink mt-2 block">Fix :</strong>
             <code>projection: 'EPSG:3857'</code> sur toutes les sources
             WMS (stable, GS sait servir natif), et la View peut être en
@@ -685,7 +685,7 @@ const tokenFlow = `flowchart LR
         </div>
 
         <div class="rounded-lg border border-rose-500/20 bg-rose-500/[0.04] p-borne-5">
-          <p class="font-mono text-xs uppercase tracking-wider text-rose-400 mb-2">Piège #4 · GeoServer JDBCConfig SLD disk drift (1 h)</p>
+          <p class="font-mono text-xs uppercase tracking-wider text-rose-400 mb-2">Piège #4 · GeoServer JDBCConfig SLD disk drift (1 h)</p>
           <p class="text-sm text-ink-muted leading-relaxed">
             Quand GeoServer tourne en mode JDBCConfig (catalog stocké
             dans Postgres pour cluster HA), la REST API qui met à jour
@@ -700,7 +700,7 @@ const tokenFlow = `flowchart LR
         </div>
 
         <div class="rounded-lg border border-rose-500/20 bg-rose-500/[0.04] p-borne-5">
-          <p class="font-mono text-xs uppercase tracking-wider text-rose-400 mb-2">Piège #5 · Plugin Java IDW + raster origin (90 min)</p>
+          <p class="font-mono text-xs uppercase tracking-wider text-rose-400 mb-2">Piège #5 · Plugin Java IDW + raster origin (90 min)</p>
           <p class="text-sm text-ink-muted leading-relaxed">
             Le plugin custom Java IDW (interpolation inverse distance
             weighting) crashait avec

@@ -139,8 +139,8 @@ import CaseStudySection from "@/components/site/CaseStudySection.astro";
           <span><strong>IA</strong> : Claude <code>claude-sonnet-5-5</code> (depuis le 15 octobre 2026) en
           <code>tool_choice: {`{ type: 'auto' }`}</code> et outils
           <code>strict: true</code> : ce modèle refuse un <code>tool_choice</code>
-          forcé (erreur 400), donc le prompt se termine par « Tu dois répondre en appelant
-          l'outil <code>nom_de_l'outil</code>, et uniquement lui. » et, si la réponse n'a aucun appel d'outil,
+          forcé (erreur 400), donc le prompt se termine par « Tu dois répondre en appelant
+          l'outil <code>nom_de_l'outil</code>, et uniquement lui. » et, si la réponse n'a aucun appel d'outil,
           l'appel est relancé une fois puis échoue avec une erreur explicite,
           sans jamais lire un texte libre. Phase 1 extrait les transactions et leur attribue une catégorie ; Phase 2 analyse (crédits récurrents, commentaire de santé,
           suggestions de charges récurrentes) ; le score lui-même est
@@ -152,7 +152,7 @@ import CaseStudySection from "@/components/site/CaseStudySection.astro";
         <li class="flex gap-3">
           <span class="mt-2 inline-block w-1 h-1 rounded-full bg-claude shrink-0"></span>
           <span><strong>Build & deploy</strong> : Docker multi-stage
-          (node:20-alpine builder → nginx:alpine pour le frontend,
+          (<code>node:20-alpine</code> builder → <code>nginx:alpine</code> pour le frontend,
           node:20-alpine runtime pour le backend), images GHCR construites par la CI GitHub, chart Helm sur le k3s de dark-blue (namespace <code>preprod</code>) synchronisé par ArgoCD, exposé par un tunnel Cloudflare sur <a class="text-claude hover:underline" href="https://finance.sladoire.dev" target="_blank" rel="noopener">https://finance.sladoire.dev</a>. <strong>Cette instance ne porte que des données de démo</strong> : les vraies données ne tournent qu'en local, jamais sur le cluster. nginx proxifie <code>/api/</code> vers le backend
           par son Service Kubernetes.</span>
         </li>
@@ -180,7 +180,7 @@ import CaseStudySection from "@/components/site/CaseStudySection.astro";
         et score du mois ; en auto-catégorisation, la règle proposée suit la catégorie choisie ;
         le focus clavier est gardé après masquage d'un abonnement.
         Le modèle d'analyse est <code>claude-sonnet-5-5</code> ; le backend compte 24 modules, et le
-        projet environ 1 780 cas de test au 21 novembre 2026 (recherche de <code>it(</code>/<code>test(</code>
+        projet environ 1 780 cas de test au 21 novembre 2026 (recherche de <code>it(</code>/<code>test(</code>
         dans les fichiers de test).
       </p>
       <figure class="my-6">
@@ -196,9 +196,9 @@ import CaseStudySection from "@/components/site/CaseStudySection.astro";
     <CaseStudySection eyebrow="Novembre 2026 · un tableau d'amortissement qui ne devine plus">
       <p>
         Mi-novembre, le graphique d'amortissement d'un crédit (page Crédits) a été repris en quatre
-        livraisons, avec un même principe : <strong>la courbe « Réel (estimé) » ne montre une valeur
+        livraisons, avec un même principe : <strong>la courbe « Réel (estimé) » ne montre une valeur
         que pour un mois où un prélèvement a vraiment eu lieu</strong>. Le calcul vit dans une fonction
-        pure, <code>buildAmortizationSeries</code>, à côté de la courbe « Prévu » tirée du tableau
+        pure, <code>buildAmortizationSeries</code>, à côté de la courbe « Prévu » tirée du tableau
         d'amortissement.
       </p>
       <ul class="space-y-2.5 leading-relaxed">
@@ -211,8 +211,8 @@ import CaseStudySection from "@/components/site/CaseStudySection.astro";
         <li class="flex gap-3">
           <span class="mt-2 inline-block w-1 h-1 rounded-full bg-claude shrink-0"></span>
           <span><strong>Un mois sans prélèvement se voit</strong> : entre deux mois prélevés, la
-          courbe s'interrompt au lieu de traverser le trou, l'infobulle dit « aucun prélèvement trouvé
-          ce mois-là » et la phrase sous le graphique cite les mois interrompus. Un prélèvement tombé un
+          courbe s'interrompt au lieu de traverser le trou, l'infobulle dit « aucun prélèvement trouvé
+          ce mois-là » et la phrase sous le graphique cite les mois interrompus. Un prélèvement tombé un
           mois sans échéance au tableau a son propre point.</span>
         </li>
         <li class="flex gap-3">
@@ -225,19 +225,19 @@ import CaseStudySection from "@/components/site/CaseStudySection.astro";
         <li class="flex gap-3">
           <span class="mt-2 inline-block w-1 h-1 rounded-full bg-claude shrink-0"></span>
           <span><strong>Mois et montants écrits pareil partout</strong> sur la page Crédits : un mois
-          s'écrit en entier (« juillet 2026 ») dans tout ce qui se lit — infobulles, phrases, tableau
-          lu par les lecteurs d'écran — et en court (« Juil 26 ») seulement sur l'axe des graphiques.
+          s'écrit en entier (« juillet 2026 ») dans tout ce qui se lit — infobulles, phrases, tableau
+          lu par les lecteurs d'écran — et en court (« Juil 26 ») seulement sur l'axe des graphiques.
           Deux fonctions, <code>monthLabel</code> et <code>monthAxisLabel</code>, portent ces deux
           formes, et un test vérifie qu'aucun écran de la page n'en écrit une troisième. Les montants
-          de l'infobulle sont en euros entiers, comme la courbe, et l'axe affiche « 6 000 € » au lieu
-          de <span data-texte-tiers>« 6k »</span>.</span>
+          de l'infobulle sont en euros entiers, comme la courbe, et l'axe affiche « 6 000 € » au lieu
+          de <span data-texte-tiers>« 6k »</span>.</span>
         </li>
       </ul>
       <p>
-        Deux retouches de navigation le même mois : au téléphone, sur la page « Page introuvable »,
-        aucun onglet de la barre du bas ne s'allume plus (« Plus » prétendait être l'endroit où l'on
-        se trouve) ; et l'onglet du navigateur nomme le relevé ouvert, par exemple « Octobre 2026 —
-        Historique — Finance Tracker », ou « Relevé introuvable » quand l'adresse ne mène à aucun relevé.
+        Deux retouches de navigation le même mois : au téléphone, sur la page « Page introuvable »,
+        aucun onglet de la barre du bas ne s'allume plus (« Plus » prétendait être l'endroit où l'on
+        se trouve) ; et l'onglet du navigateur nomme le relevé ouvert, par exemple « Octobre 2026 —
+        Historique — Finance Tracker », ou « Relevé introuvable » quand l'adresse ne mène à aucun relevé.
       </p>
     </CaseStudySection>
 
@@ -252,18 +252,18 @@ import CaseStudySection from "@/components/site/CaseStudySection.astro";
           <span class="mt-2 inline-block w-1 h-1 rounded-full bg-claude shrink-0"></span>
           <span><strong>Un titulaire écarté se voit</strong> : quand le nom lu sur un relevé est
           écarté — il ressemble à une adresse ou à un organisme, ou ce n'est pas le titulaire des relevés
-          précédents —, la page du relevé affiche un encadré « Titulaire à vérifier » avec le nom lu et
-          celui affiché à la place, et la ligne du mois porte la mention « titulaire à vérifier » dans
-          l'Historique. « Valider le nouveau titulaire » enregistre le nom lu ; « Garder le titulaire
-          affiché » retire l'encadré. La validation n'emporte avec elle que les relevés en attente qui portent
+          précédents —, la page du relevé affiche un encadré « Titulaire à vérifier » avec le nom lu et
+          celui affiché à la place, et la ligne du mois porte la mention « titulaire à vérifier » dans
+          l'Historique. « Valider le nouveau titulaire » enregistre le nom lu ; « Garder le titulaire
+          affiché » retire l'encadré. La validation n'emporte avec elle que les relevés en attente qui portent
           exactement le même nom.</span>
         </li>
         <li class="flex gap-3">
           <span class="mt-2 inline-block w-1 h-1 rounded-full bg-claude shrink-0"></span>
           <span><strong>Un choix se défait</strong> : chaque bouton dit ce qu'il fait avant le clic
-          (pour un nom pris pour une adresse, « Laisser le titulaire inconnu » remplace « Ignorer »).
-          Laisser un nom de côté n'efface plus rien : un rappel « Nom lu laissé de côté » garde le nom lu,
-          « Revenir sur ce choix » remet l'encadré, et le choix tient quand le relevé est ré-analysé et
+          (pour un nom pris pour une adresse, « Laisser le titulaire inconnu » remplace « Ignorer »).
+          Laisser un nom de côté n'efface plus rien : un rappel « Nom lu laissé de côté » garde le nom lu,
+          « Revenir sur ce choix » remet l'encadré, et le choix tient quand le relevé est ré-analysé et
           que le même nom est relu.</span>
         </li>
         <li class="flex gap-3">
@@ -271,18 +271,18 @@ import CaseStudySection from "@/components/site/CaseStudySection.astro";
           <span><strong>Un échec se dit en français</strong> : si le choix n'a pas pu être enregistré,
           le message dit quoi faire — vérifier la connexion quand le serveur est injoignable, réessayer
           dans un instant quand il a échoué. Si le relevé a déjà été tranché dans un autre onglet ou sur
-          un autre appareil, les boutons se désactivent et « Recharger le relevé » affiche son état
+          un autre appareil, les boutons se désactivent et « Recharger le relevé » affiche son état
           actuel.</span>
         </li>
         <li class="flex gap-3">
           <span class="mt-2 inline-block w-1 h-1 rounded-full bg-claude shrink-0"></span>
           <span><strong>La comparaison avec le mois précédent dit pourquoi elle manque</strong> : la
           carte Débits compare le total au mois précédent, et chaque absence a sa phrase. Pas de relevé
-          le mois précédent : « Pas de relevé en avril 2026 : importe-le pour comparer les débits. », avec un
-          lien vers l'import, et les catégories ne sont plus toutes marquées « nouveau » faute de point
+          le mois précédent : « Pas de relevé en avril 2026 : importe-le pour comparer les débits. », avec un
+          lien vers l'import, et les catégories ne sont plus toutes marquées « nouveau » faute de point
           de comparaison. La liste des relevés n'a pas pu être lue : un message orange invite à
-          recharger la page. Le relevé existe mais ne se lit pas : « Relevé d'août 2026 illisible :
-          réimporte-le pour comparer les débits. » Ouvrir son plus ancien relevé ne produit plus
+          recharger la page. Le relevé existe mais ne se lit pas : « Relevé d'août 2026 illisible :
+          réimporte-le pour comparer les débits. » Ouvrir son plus ancien relevé ne produit plus
           d'erreur en arrière-plan.</span>
         </li>
       </ul>
@@ -343,8 +343,8 @@ import CaseStudySection from "@/components/site/CaseStudySection.astro";
         Trois mois de vie réelle plus tard, l'app a changé de nature : d'un
         <em>visualiseur</em> de relevés, elle est devenue un <em>outil de
         décision</em> pour sortir d'une situation d'endettement revolving.
-        Principe directeur de cette phase : <strong>« les chiffres en code,
-        les mots au LLM »</strong> — aucun verdict n'est délégué à une IA,
+        Principe directeur de cette phase : <strong>« les chiffres en code,
+        les mots au LLM »</strong> — aucun verdict n'est délégué à une IA,
         et le LLM utilisé est un modèle local (Ollama + qwen3 sur RTX 5090),
         donc les libellés bancaires ne quittent jamais la machine.
       </p>
@@ -365,7 +365,7 @@ import CaseStudySection from "@/components/site/CaseStudySection.astro";
           un validateur déterministe <em>vérifie</em> (1 débit/mois max, jour
           de prélèvement stable ±5j, fraîcheur, nombre d'échéances plausible
           ∈ {`{2,3,4,5,6,10,12}`}), l'humain <em>accepte</em>. Le LLM avait
-          inventé un « 8× » — le validateur l'aurait affiché « estimé », le
+          inventé un « 8× » — le validateur l'aurait affiché « estimé », le
           vrai contrat Zalando a tranché : 3×.</span>
         </li>
         <li class="flex gap-3">
@@ -381,9 +381,9 @@ import CaseStudySection from "@/components/site/CaseStudySection.astro";
         <li class="flex gap-3">
           <span class="mt-2 inline-block w-1 h-1 rounded-full bg-claude shrink-0"></span>
           <span><strong>Recalibrage épargne robuste au désordre</strong> —
-          le solde officiel (section <span data-texte-tiers>« vos autres comptes »</span> du relevé) prime,
+          le solde officiel (section <span data-texte-tiers>« vos autres comptes »</span> du relevé) prime,
           mais un relevé plus ancien qu'un recalibrage déjà appliqué ne peut
-          plus « rembobiner » le solde. Et plus d'intérêts estimés par-dessus
+          plus « rembobiner » le solde. Et plus d'intérêts estimés par-dessus
           un solde officiel qui les contient déjà : tout mécanisme de
           recalage doit être <em>monotone dans l'ordre des périodes</em>.</span>
         </li>

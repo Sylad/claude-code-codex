@@ -33,7 +33,9 @@ const PRONOMS_LIES = new Set(['y', 'en', 'le', 'la', 'les', 'lui', 'leur', 'moi'
 const AVANT_NOM_RENDEZ_VOUS = new Set(['un', 'le', 'les', 'des', 'du', 'de', 'ce', 'ces', 'cet', 'mon', 'ton', 'son', 'mes', 'tes', 'ses',
   'notre', 'nos', 'leur', 'leurs', 'au', 'aux', 'quel', 'quels', 'chaque', 'aucun', 'premier', 'prochain', 'dernier', 'nouveau',
   'nouveaux', 'autre', 'autres', 'seul', 'sur', 'sans', 'par', 'deux', 'trois']);
-const MOT_AVANT = /(?<![\p{L}\d'’-])(\p{L}+)[ \u00a0]$/u;
+// L138 : le déterminant peut suivre une élision (« d'un rendez-vous », « qu'un rendez-vous ») : l'apostrophe le
+// sépare du mot d'avant, comme une espace.
+const MOT_AVANT = /(?<![\p{L}\d-])(\p{L}+)[ \u00a0]$/u;
 const estNomRendezVous = (texte, m) => m[1].toLowerCase() === 'rendez' && m[2] === 'vous'
   && AVANT_NOM_RENDEZ_VOUS.has(MOT_AVANT.exec(texte.slice(Math.max(0, m.index - 12), m.index))?.[1].toLowerCase());
 // L133 : les trois verbes dont la 2e personne du pluriel ne finit pas en -ez, en inversion (« Êtes-vous »).
@@ -138,6 +140,9 @@ test('L133 — « rendez-vous » : le nom passe après son déterminant, l\'imp�
   // Le nom, précédé de son déterminant, d'un adjectif ou d'une préposition.
   assert.deepEqual(vouvoiements(texteAdresse('<p>Le rendez-vous est pris, un rendez-vous, les rendez-vous, le prochain rendez-vous, une prise de rendez-vous, sur rendez-vous, Un rendez-vous.</p>')), []);
   assert.deepEqual(vouvoiements(texteAdresse('<p>Les&nbsp;rendez-vous, puis rendez-vous là-bas.</p>')), ['rendez']);
+  // L138 : après une élision, le déterminant se lit toujours (« d'un rendez-vous » n'est pas un impératif).
+  assert.deepEqual(vouvoiements(texteAdresse("<p>La prise d'un rendez-vous, l’autre rendez-vous, qu'un rendez-vous, d&#39;un rendez-vous.</p>")), []);
+  assert.deepEqual(vouvoiements(texteAdresse("<p>Lis d'abord, puis rendez-vous là-bas ; aujourd'hui rendez-vous.</p>")), ['rendez', 'rendez']);
   // Le déterminant ne couvre que « rendez-vous » : un autre verbe lié à « vous » reste compté.
   assert.deepEqual(vouvoiements(texteAdresse('<p>Un asseyez-vous, le rendez-le.</p>')), ['asseyez', 'rendez']);
 });

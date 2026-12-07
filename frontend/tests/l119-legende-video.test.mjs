@@ -15,7 +15,7 @@ test('L119 — formateur : « Capture vidéo du » en français, « Screen recor
   assert.equal(nb(legendeCapture({ date: '2026-10-01', nature: 'video', description: D })), `Capture vidéo du 1er octobre 2026 — ${D}`);
   assert.equal(legendeCapture({ date: '2026-05-11', nature: 'video', carte2d: true, description: D, langue: 'en' }),
     `Screen recording from May 11, 2026 (2D map, before the globe) — ${D}`);
-  assert.match(messageCapture('Particules', 'video').chargement, /^Capture vidéo « Particules » en cours de chargement/);
+  assert.match(messageCapture('Particules', 'video').chargement, /^Capture vidéo « Particules » en cours de chargement/);
 });
 
 test('L119 — Nouveautés de L117 et L119 : aucune espace sécable avant « … »', () => {

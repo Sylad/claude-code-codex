@@ -40,13 +40,13 @@ const pitfalls = [
   {
     n: 2,
     title: "CloudNativePG webhook impose un tag image semver strict",
-    cause: "spec.imageName: Invalid value: 'timescale/timescaledb-ha:pg16-ts2.17': invalid version tag. La webhook attend N.N.N strict.",
+    cause: "`spec.imageName: Invalid value: 'timescale/timescaledb-ha:pg16-ts2.17': invalid version tag`. La webhook attend N.N.N strict.",
     fix: "docker tag local avant import : `docker tag timescale/timescaledb-ha:pg16-ts2.17 maritime-pg:16.0.0`. Le tag 16.0.0 passe la webhook.",
   },
   {
     n: 3,
     title: "CNPG bloque shared_preload_libraries dans postgresql.parameters",
-    cause: "spec.postgresql.parameters.shared_preload_libraries: Can't set fixed configuration parameter. CNPG le gère lui-même (pgaudit, pg_failover_slots).",
+    cause: "`spec.postgresql.parameters.shared_preload_libraries: Can't set fixed configuration parameter`. CNPG le gère lui-même (pgaudit, pg_failover_slots).",
     fix: "Utiliser le champ list top-level `spec.postgresql.shared_preload_libraries: [timescaledb]` qui MERGE avec ceux de CNPG.",
   },
   {
@@ -59,7 +59,7 @@ const pitfalls = [
     n: 5,
     title: "GeoServer healthcheck — le bon endpoint n'est pas /geoserver/web/",
     cause: "/geoserver/web/ = 302 (redirect). /geoserver/web/index.html = 404. Seul /geoserver/index.html retourne 200 strict.",
-    fix: "startupProbe.httpGet.path: /geoserver/index.html. failureThreshold: 60 × 15 s = 15 min de grâce pour le boot Java + Spring + JDBCConfig.",
+    fix: "`startupProbe.httpGet.path: /geoserver/index.html`. `failureThreshold: 60` × 15 s = 15 min de grâce pour le boot Java + Spring + JDBCConfig.",
   },
   {
     n: 6,
@@ -69,8 +69,8 @@ const pitfalls = [
   },
   {
     n: 7,
-    title: "ArgoCD selfHeal revert tout mon helm upgrade local en 3 min",
-    cause: "Application avec syncPolicy.automated.selfHeal: true compare l'état cluster vs Git toutes les 3 min. `kubectl patch` / `helm upgrade --force` direct sont reverts garantis.",
+    title: "ArgoCD selfHeal revert tout mon helm upgrade local en 3 min",
+    cause: "Application avec `syncPolicy.automated.selfHeal: true` compare l'état cluster vs Git toutes les 3 min. `kubectl patch` / `helm upgrade --force` direct sont reverts garantis.",
     fix: "Workflow safe = commit + git push d'abord, puis ArgoCD sync. Jamais de modif manuelle sur les ressources gérées par ArgoCD (sauf si selfHeal disabled explicitement).",
   },
 ];
@@ -90,7 +90,7 @@ const lessons = [
   },
   {
     title: "Les images custom sont normales en K8s sérieux",
-    body: "On a buildé 3 images custom pendant la nuit (maritime-pg-ts pour Timescale UID 26, maritime-geoserver:v2 pour le plugin IDW, maritime-pg-ts:16.0.0 pour le retag CNPG-compliant). C'est la signature d'un déploiement sérieux — on ne se contente plus d'images publiques génériques.",
+    body: "On a buildé 3 images custom pendant la nuit (maritime-pg-ts pour Timescale UID 26, `maritime-geoserver:v2` pour le plugin IDW, maritime-pg-ts:16.0.0 pour le retag CNPG-compliant). C'est la signature d'un déploiement sérieux — on ne se contente plus d'images publiques génériques.",
   },
   {
     title: "Trade-offs assumés > perfection bloquée",
@@ -276,7 +276,7 @@ const lessons = [
             k3s install + helm + mkcert. Création 3 namespaces (preprod,
             argocd, infra). Install ingress-nginx
             (<code class="text-xs font-mono text-amber-300">hostNetwork=true</code> —
-            le piège #1 ci-dessous a coûté 30 min de debug). cert-manager
+            le piège #1 ci-dessous a coûté 30 min de debug). cert-manager
             + ClusterIssuer basé sur la CA mkcert. ArgoCD via Helm chart
             + Ingress TLS auto-signé reconnu par Chrome Windows (avec
             <code class="text-xs font-mono">certutil -addstore</code> du
@@ -303,7 +303,7 @@ const lessons = [
             parallèle (2 backends + 2 frontends). Sed pour ajuster
             ports/hostnames/env. Warhammer-backend crash sur seeds
             JSON manquants — pattern <em>"helper pod busybox monte le
-            PVC + kubectl cp + restart app"</em> pour pré-populer (1,6 MB
+            PVC + kubectl cp + restart app"</em> pour pré-populer (1,6 MB
             seeds). 2 nouvelles URLs HTTPS en ligne.
           </p>
         </div>
@@ -343,7 +343,7 @@ const lessons = [
             Le plus tordu. Build image custom GeoServer 2.28.3 + plugins
             (WPS, control-flow, JDBCConfig, JDBCStore, gwc-s3) + JAR
             plugin maison IDW via Dockerfile multi-stage. Dump du data_dir
-            NAS (73 MB) → restore dans PVC via helper pod. Patch
+            NAS (73 MB) → restore dans PVC via helper pod. Patch
             <code class="text-xs font-mono">jdbcconfig.properties</code>
             in-place (hostname Swarm → CNPG). Disable JDBCStore et le
             bloc <code class="text-xs font-mono">&lt;S3BlobStore&gt;</code>
@@ -373,7 +373,7 @@ const lessons = [
       <p>
         Ce qui rend ce projet vendable sur CV : ce ne sont pas les
         commandes qui ont marché du premier coup, mais les debugs qui
-        ont coûté 15-30 min chacun et qu'on a documentés.
+        ont coûté 15-30 min chacun et qu'on a documentés.
       </p>
 
       <div class="space-y-6 my-6">
@@ -429,7 +429,7 @@ const lessons = [
       <p>Les 3 commandes que je voulais voir vertes à la fin de la nuit :</p>
 
       <div tabindex="0" role="region" aria-label="Sortie : applications ArgoCD" class="my-4 rounded-lg border border-white/10 bg-black/40 p-borne-4 font-mono text-xs overflow-x-auto">
-        <p class="text-emerald-300 mb-1">$ kubectl get app -n argocd -o custom-columns='NAME:.metadata.name,SYNC:.status.sync.status,HEALTH:.status.health.status'</p>
+        <p class="text-emerald-300 mb-1"><code>$ kubectl get app -n argocd -o custom-columns='NAME:.metadata.name,SYNC:.status.sync.status,HEALTH:.status.health.status'</code></p>
         <pre class="text-ink whitespace-pre">NAME                SYNC     HEALTH
 finance-tracker     Synced   Healthy
 maritime            Synced   Healthy
@@ -439,7 +439,7 @@ warhammer40k        Synced   Healthy</pre>
       </div>
 
       <div tabindex="0" role="region" aria-label="Sortie : pods du namespace" class="my-4 rounded-lg border border-white/10 bg-black/40 p-borne-4 font-mono text-xs overflow-x-auto">
-        <p class="text-emerald-300 mb-1">$ kubectl get pods -n maritime</p>
+        <p class="text-emerald-300 mb-1"><code>$ kubectl get pods -n maritime</code></p>
         <pre class="text-ink whitespace-pre">NAME                                READY   STATUS    RESTARTS   AGE
 ais-decoder-6549dc648c-j7p56        1/1     Running   0          51m
 alerts-engine-b94cb44f9-zlwwf       1/1     Running   0          20m
@@ -453,7 +453,7 @@ track-builder-856676fd85-l9gl6      1/1     Running   0          20m</pre>
       </div>
 
       <div tabindex="0" role="region" aria-label="Sortie : réponses HTTP" class="my-4 rounded-lg border border-white/10 bg-black/40 p-borne-4 font-mono text-xs overflow-x-auto">
-        <p class="text-emerald-300 mb-1">$ for u in ol finance warhammer maritime argocd ; do curl -sI -L "https://$u.dev.local" | head -1 ; done</p>
+        <p class="text-emerald-300 mb-1"><code>$ for u in ol finance warhammer maritime argocd ; do curl -sI -L "https://$u.dev.local" | head -1 ; done</code></p>
         <pre class="text-ink whitespace-pre">HTTP/2 200
 HTTP/2 200
 HTTP/2 200
@@ -598,7 +598,7 @@ HTTP/2 200</pre>
       <h3 class="text-xl font-mono text-claude mt-8 mb-3">1. Mini-Blue rejoint la danse</h3>
       <p>
         Big-Blue = laptop, donc fragile. <strong>Mini-Blue</strong> =
-        GEEKOM IT13 i9-13900HK 32 GB qui tourne déjà 24/7 chez moi
+        GEEKOM IT13 i9-13900HK 32 GB qui tourne déjà 24/7 chez moi
         pour un sidecar grib-parser. J'y bootstrappe k3s en parallèle
         avec le même script, je restore les dumps PG sur cette
         seconde instance via <code class="text-xs font-mono">kubectl
@@ -625,7 +625,7 @@ HTTP/2 200</pre>
         <code class="text-xs font-mono">fetch()</code> HTTPS toutes les
         N minutes vers USGS earthquakes, hubeau débits FR, METAR,
         FIRMS MODIS, Météo-France. <strong>Toutes</strong> tombaient en
-        <em>"TypeError: fetch failed"</em> après 5 secondes. CoreDNS
+        <code class="text-xs font-mono">TypeError: fetch failed</code> après 5 secondes. CoreDNS
         résolvait pourtant correctement les hôtes externes, <code
         class="text-xs font-mono">nc 1.1.1.1:443</code> passait,
         <code class="text-xs font-mono">https.request()</code> de Node
@@ -644,7 +644,7 @@ HTTP/2 200</pre>
         <code class="text-xs font-mono">--no-network-family-autoselection</code>
         ne contourne. Fix radical et durable : passer la base à
         <strong><code class="text-xs font-mono">node:22-bookworm-slim</code></strong>.
-        L'image gagne 600 MB mais retrouve un HTTPS sortant fiable —
+        L'image gagne 600 MB mais retrouve un HTTPS sortant fiable —
         9/9 erreurs ingestion disparaissent en 2 minutes.
       </p>
       <p>
@@ -676,7 +676,7 @@ HTTP/2 200</pre>
       <p>
         À mi-après-midi je bascule sur <strong>GitHub Container
         Registry</strong> (GHCR, gratuit avec mon compte) : token
-        write:packages, <code class="text-xs font-mono">docker login
+        <code class="text-xs font-mono">write:packages</code>, <code class="text-xs font-mono">docker login
         ghcr.io</code>, tag/push chacune des 14 images, secret
         <code class="text-xs font-mono">regcred</code> créé une fois
         sur chaque cluster, et tous les Deployment templates
@@ -704,7 +704,7 @@ HTTP/2 200</pre>
         L'après-midi est consacré aux deux vagues de complétion :
       </p>
       <ul class="list-disc list-inside text-zinc-300 space-y-1 ml-4">
-        <li><strong>Vague 1 (45 min)</strong> : ais-ingester (image
+        <li><strong>Vague 1 (45 min)</strong> : ais-ingester (image
           rebuild Debian, Secret AISSTREAM_API_KEY), lightning-fetcher
           (websocket continu), buoy-fetcher (EMODnet WFS, Python 3.12).</li>
         <li><strong>Vague 2 (1 h 30)</strong> : grib-parser (sidecar
@@ -747,7 +747,7 @@ HTTP/2 200</pre>
           pointe
           <code class="text-xs font-mono">:2000/ready</code> mais
           cloudflared bind metrics sur un port aléatoire → 12 restarts
-          en 26 min de crashloop silencieux. Fix : arg explicite
+          en 26 min de crashloop silencieux. Fix : arg explicite
           <code class="text-xs font-mono">--metrics 0.0.0.0:2000</code>.</li>
         <li><strong>kubectl wait --for=ready</strong> match l'ANCIEN
           pod pendant un rollout restart (label sélecteur identique) —

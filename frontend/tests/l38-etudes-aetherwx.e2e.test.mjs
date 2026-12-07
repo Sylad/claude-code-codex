@@ -151,7 +151,7 @@ test('R6 — cadre de capture réservé avant chargement', { timeout: 120_000 },
   await page.locator(CADRE).scrollIntoViewIfNeeded();
   const msg = page.locator(`${CADRE} [data-message="chargement"]`);
   await msg.waitFor({ state: 'visible', timeout: 2000 });
-  assert.equal((await msg.innerText()).trim(), 'Capture « Navires AIS live » en cours de chargement. Elle apparaît dans un instant.');
+  assert.equal((await msg.innerText()).trim(), 'Capture « Navires AIS live » en cours de chargement. Elle apparaît dans un instant.');
   const pendant = await page.locator(CADRE).boundingBox();
   assert.ok(Math.abs(pendant.height - avant.height) < 1.5, 'le cadre ne bouge pas pendant le chargement');
   await msg.waitFor({ state: 'hidden', timeout: 10_000 });

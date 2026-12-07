@@ -52,8 +52,8 @@ test('R4 — une légende sans description ou sans date valide est refusée', ()
 
 test('R6 — R7 — les messages d\'une capture la nomment', () => {
   const m = messageCapture('Navires AIS live');
-  assert.equal(m.chargement, 'Capture « Navires AIS live » en cours de chargement. Elle apparaît dans un instant.');
-  assert.equal(m.erreur, 'Capture « Navires AIS live » indisponible : le fichier n\'a pas pu être chargé. Recharge la page pour la réafficher ; sa description reste lisible dans la légende ci-dessous.');
+  assert.equal(m.chargement, 'Capture « Navires AIS live » en cours de chargement. Elle apparaît dans un instant.');
+  assert.equal(m.erreur, 'Capture « Navires AIS live » indisponible : le fichier n\'a pas pu être chargé. Recharge la page pour la réafficher ; sa description reste lisible dans la légende ci-dessous.');
   assert.throws(() => messageCapture(''), /nom/);
 });
 

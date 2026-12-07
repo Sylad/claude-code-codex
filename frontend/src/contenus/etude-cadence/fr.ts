@@ -3,10 +3,10 @@
   src/components/pages/EtudeCadence.astro, partagée avec la version anglaise (en.ts, mêmes clés).
   Historique du contenu (L19, L33, L93, L103, L104) : voir les commentaires des données ci-dessous.
   L19 — contenu tiré du dépôt public Sylad/cadence (README, docs/whats-new.md, CHANGELOG, docs/mesures/,
-  docs/perf/) : chaque chiffre y a sa source, nommée dans la section « Les chiffres mesurés ». Rien de privé :
+  docs/perf/) : chaque chiffre y a sa source, nommée dans la section « Les chiffres mesurés ». Rien de privé :
   pas de machine, pas de chemin, pas de compte pro.
   L93 (D-3) : la méthode des vagues et les chiffres d'octobre sont ceux de la V1 (versions 1.x), dit comme tel ;
-  chaque chiffre du chapitre « Le problème de la V1 » a son fichier, sa date et sa version (data-nombres /
+  chaque chiffre du chapitre « Le problème de la V1 » a son fichier, sa date et sa version (data-nombres /
   data-source, vérifiés contre le dépôt cadence par tests/l93-cadence-v1.e2e.test.mjs).
   Règle (L108) : un changement ici a son pendant dans en.ts, dans le même lot.
 */
@@ -39,13 +39,13 @@ export const FR = {
     h2: "Ce que ça coûtait",
     p2: html`Avec huit projets menés en parallèle et plusieurs sessions par jour, le
         coût devenait visible : des lots recommencés, des commits sans raison
-        écrite, des livraisons « réussies » qui ne faisaient pas ce qu'on croyait.
+        écrite, des livraisons « réussies » qui ne faisaient pas ce qu'on croyait.
         Le premier commit de cadence (28 septembre 2026) ne contient d'ailleurs
         que l'essentiel : un plan en YAML et le calcul du lien entre commits et lots.`,
     principeTitre: "Le principe retenu",
     principe: html`<strong>Tout l'état vit dans des fichiers ordinaires à côté du code</strong>,
           lisibles par l'humain comme par la prochaine session, et chaque
-          affirmation (« c'est livré », « c'est testé ») doit pouvoir être rejouée.`,
+          affirmation (« c'est livré », « c'est testé ») doit pouvoir être rejouée.`,
   },
   methode: {
     eyebrow: "La méthode",
@@ -63,7 +63,7 @@ export const FR = {
         dessus le cite. Le lien se lit dans les deux sens, sans base de données.`,
     planSchema: {
       titre: "Le plan relié aux commits",
-      desc: "Un fichier de plan contient les lots L4 et L5. Les commits « fix(L4) » et « feat(L5) » citent chacun leur lot. Les commandes raf commits, raf now et raf check lisent ce lien et en tirent ce qu'un lot a produit, la suite du travail et les écarts.",
+      desc: "Un fichier de plan contient les lots L4 et L5. Les commits « fix(L4) » et « feat(L5) » citent chacun leur lot. Les commandes raf commits, raf now et raf check lisent ce lien et en tirent ce qu'un lot a produit, la suite du travail et les écarts.",
       legende: "Le plan (un fichier YAML) liste des lots ; chaque commit cite son lot dans son message ; trois commandes lisent ce lien.",
     },
     parcoursTitre: "Le parcours d'un lot dans cadence 2",
@@ -98,7 +98,7 @@ export const FR = {
       titre: "La chaîne du livreur",
       desc: "Sept étapes dans l'ordre, du lot prêt à la ligne rendue au lead. Une étape qui échoue arrête la chaîne.",
     },
-    panneauAlt: "Le panneau des lots de la page Plan de travail : la section « Prévu » et la liste des lots à venir, chacun avec son titre public.",
+    panneauAlt: "Le panneau des lots de la page Plan de travail : la section « Prévu » et la liste des lots à venir, chacun avec son titre public.",
     panneauLegende: "Le panneau des lots tel que le publie la page Plan de travail : un titre par lot, rangé en cours, prévu ou livré.",
     leadTitre: "Le lead et ses créneaux",
     lead: html`Le lead ne code pas : il tient des créneaux. Chaque créneau est une
@@ -113,10 +113,10 @@ export const FR = {
       desc: "Le lead, une session de pilotage, choisit le lot suivant dans l'ordre des priorités, un run par dépôt. Il remplit deux sortes de créneaux : un créneau occupé par un cadence run, une session dans un dépôt, et un créneau libre qu'il remplit sans attendre. Le run occupé rend au lead une ligne ou une question ; le créneau se libère alors pour le lot suivant.",
       legende: "Le lead remplit les créneaux de session, un run par dépôt ; chaque run rend une ligne ou une question. Pointillés : le créneau libéré reçoit aussitôt le lot suivant.",
     },
-    hudAlt: "La bande du mod cadence-hud le 8 octobre 2026 : en tête, le contexte de la session et les quotas ; puis deux projets, chacun avec le lot en cours, son étape (revue, implémentation), le modèle qui la joue, les lots en attente, le budget de jetons et « 1 session/2 ».",
+    hudAlt: "La bande du mod cadence-hud le 8 octobre 2026 : en tête, le contexte de la session et les quotas ; puis deux projets, chacun avec le lot en cours, son étape (revue, implémentation), le modèle qui la joue, les lots en attente, le budget de jetons et « 1 session/2 ».",
     hudLegende: html`Ce que voit le lead : la bande du mod <code class="font-mono text-claude-soft">cadence-hud</code>,
           capturée le 8 octobre 2026, au temps de la V1 (vagues orchestrate). Une ligne par projet
-          en cours, avec son lot, l'étape, le modèle et les lots en attente ; « 1 session/2 » y
+          en cours, avec son lot, l'étape, le modèle et les lots en attente ; « 1 session/2 » y
           compte les créneaux occupés sur le plafond réglé ce jour-là. Toucher l'image l'ouvre en
           taille réelle.`,
     memoireTitre: "Une mémoire en fichiers, jamais dans la conversation",
@@ -155,8 +155,8 @@ export const FR = {
     note: html`Ces relevés datent d'octobre 2026 et portent sur les vagues de la
         <strong>V1 (versions 1.x)</strong> : ils ne mesurent pas <code>cadence run</code>.`,
     intro: html`Cadence se mesure lui-même : <code>cadence perf</code> affiche chaque
-        indicateur de vitesse à côté de son jumeau de qualité (« vite <em>et</em>
-        bien »), sans compter de volume produit. Les relevés ci-dessous sont dans
+        indicateur de vitesse à côté de son jumeau de qualité (« vite <em>et</em>
+        bien »), sans compter de volume produit. Les relevés ci-dessous sont dans
         le dépôt, avec la commande qui les rejoue.`,
     source: "V1 · source :",
     limite: html`Limite assumée : le classement des causes est celui d'un modèle local de
@@ -199,7 +199,7 @@ export const FR = {
     effetMesure: "Effet mesuré.",
     pasMesure: "Pas encore mesuré.",
     preuvesBanc: html`<a href="/case-studies/pourquoi-cadence/">Lire les preuves du banc</a>.`,
-    manque: html`Ce qui manque encore : le relevé du temps d'un lot (25 min et 266 k jetons
+    manque: html`Ce qui manque encore : le relevé du temps d'un lot (25 min et 266 k jetons
         en V1) n'a pas été refait pour <code>cadence run</code>. La comparaison de
         la V1 et de cadence 2 sur le travail réel reste à faire ; les preuves qui
         existent viennent du banc, sur quelques demandes.`,
@@ -222,7 +222,7 @@ export const FR = {
     paquet: "↗ Paquet npm @sylad/cadence",
     changelog: "↗ CHANGELOG",
     demarrage: "↗ Démarrage en 10 minutes",
-    releve: "Chiffres relevés dans le dépôt cadence : ceux de la V1 au 30 octobre 2026, ceux du chapitre « Le problème de la V1 » au 24 novembre 2026.",
+    releve: "Chiffres relevés dans le dépôt cadence : ceux de la V1 au 30 octobre 2026, ceux du chapitre « Le problème de la V1 » au 24 novembre 2026.",
   },
 };
 

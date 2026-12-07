@@ -27,7 +27,7 @@ const groupedTools = STATUS_ORDER.map((status) => ({
 const totalTools = testedTools.length;
 
 // L126 — étoiles au format de la langue du texte de la page (français aussi sous /en/, page non traduite),
-// le même que les fiches : « 41,8 k ».
+// le même que les fiches : « 41,8 k ».
 const langue = langueDuContenu(Astro.url.pathname);
 
 /** L126 — étoiles et dernier push d'une carte : relevé du jour du banc s'il existe, sinon relevé commun ; rien sinon. */
@@ -249,7 +249,7 @@ function releveDe(tool: TestedTool) {
               La méthode de travail derrière tous ces projets, depuis le
               28 septembre. Plan versionné, Nouveautés, livraison vérifiée,
               lead et livreur délégué. Les chiffres de la V1 et ses vagues de
-              sessions (61 % des lots corrigés au premier relevé, 136 bugs de
+              sessions (61 % des lots corrigés au premier relevé, 136 bugs de
               code dont 96 cas limites), <strong>5 échecs</strong> avec ce
               qu'ils ont changé, et le problème de la V1 : ×3,8 en temps
               contre Claude seul, et les décisions de cadence 2.
@@ -328,7 +328,7 @@ function releveDe(tool: TestedTool) {
         (à revoir sous conditions), <strong class="text-ink">reject</strong>,
         <strong class="text-ink">reject hard</strong> (sans retour prévu) ou
         <strong class="text-ink">skip</strong> (écarté sans test) ; un outil seulement repéré
-        est marqué « sans verdict ».
+        est marqué « sans verdict ».
       </p>
       <RevueContenu page="outils" class="-mt-4 mb-8" />
 
@@ -364,7 +364,7 @@ function releveDe(tool: TestedTool) {
                               {CATEGORY_LABELS[tool.category]}
                             </p>
                             {/* L136 — le nom se lit en entier (WCAG 1.4.4) : il passe à la ligne au lieu d'être coupé
-                                par « … », et se coupe n'importe où plutôt que de sortir de la carte. */}
+                                par « … », et se coupe n'importe où plutôt que de sortir de la carte. */}
                             <h4 class="order-last basis-full min-w-0 text-base font-medium text-ink [overflow-wrap:anywhere]">
                               <a
                                 href={primaryHref}

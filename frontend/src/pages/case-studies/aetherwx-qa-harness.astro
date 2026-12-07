@@ -259,8 +259,8 @@ return { verdict: "PASS", changedLayer: changed[0].id };`}
       <p>
         Le harnais ci-dessus se lançait à la main. Quatre mois plus tard, une
         régression de trop a fait poser une règle explicite par Sylvain :
-        <strong>« une correction d'un layer ne doit plus jamais casser un
-        autre layer »</strong>. Le contexte : un correctif sur les styles
+        <strong>« une correction d'un layer ne doit plus jamais casser un
+        autre layer »</strong>. Le contexte : un correctif sur les styles
         avait réparé les palettes de vent et de vagues, et cassé au passage
         les isolignes — sans que personne ne le voie pendant deux jours,
         parce qu'on ne regardait que le layer qu'on venait de corriger.
@@ -309,7 +309,7 @@ aetherwx|wind-speed||iso|europe
         Deux détails rendent le résultat non négociable. D'abord, une
         <code>ServiceException</code> GeoServer sort en
         <code>Content-Type: text/xml</code> avec un statut 200 : on la
-        classe FAIL, jamais « réponse reçue, donc ça marche ». Ensuite,
+        classe FAIL, jamais « réponse reçue, donc ça marche ». Ensuite,
         chaque requête porte un paramètre de cache-bust pour taper le rendu
         et pas le cache de tuiles — sinon on teste la mémoire de GeoWebCache,
         pas GeoServer.
@@ -353,7 +353,7 @@ aetherwx|wind-speed||iso|europe
         rendue change vraiment entre deux positions du curseur, le second
         passage sort du cache, l'arrêt nettoie complètement, et le pas affiché
         est le pas natif de la source. Six invariants au contrat, cinq
-        vérifiables dans un run nominal — le sixième, « échouer bruyamment »,
+        vérifiables dans un run nominal — le sixième, « échouer bruyamment »,
         ne s'observe qu'en cassant volontairement une pré-condition.
       </p>
       <p>
@@ -385,8 +385,8 @@ aetherwx|wind-speed||iso|europe
           <code>check-perf.mjs</code> mesure dans un vrai navigateur ce que les
           cahiers des charges d'un service météo chiffrent : tas mémoire sur une
           boucle d'animation, nombre de requêtes GetMap, erreurs console. Une
-          mesure sur la prod a révélé un tas qui grimpait de 9,3 Mo par minute
-          et près de 2 000 requêtes par minute sur une couche satellite ; après
+          mesure sur la prod a révélé un tas qui grimpait de 9,3 Mo par minute
+          et près de 2 000 requêtes par minute sur une couche satellite ; après
           correction, la boucle de 10 minutes ne faisait plus de requête et le
           tas restait stable.
         </li>
@@ -394,7 +394,7 @@ aetherwx|wind-speed||iso|europe
           <strong>Mobile, accessibilité, barre de temps.</strong>
           <code>check-mobile.mjs</code> (13 septembre) rejoue la carte en
           390 × 844 tactile — pas de débordement horizontal, cibles d'au moins
-          44 px, feuille des couches — ; <code>check-a11y.mjs</code> contrôle
+          44 px, feuille des couches — ; <code>check-a11y.mjs</code> contrôle
           l'accessibilité ; <code>check-timebar.mjs</code> vérifie la cohérence
           données ↔ temps de toutes les couches du menu.
         </li>
@@ -481,8 +481,8 @@ aetherwx|wind-speed||iso|europe
         <li>
           <strong>Le test tourne sans qu'on le lance</strong> → un harnais
           qu'il faut penser à exécuter finit par ne plus être exécuté. Le
-          CronJob canary toutes les 6 heures déplace la question de « est-ce
-          que quelqu'un a testé ? » à « est-ce qu'un job est en échec ? ».
+          CronJob canary toutes les 6 heures déplace la question de « est-ce
+          que quelqu'un a testé ? » à « est-ce qu'un job est en échec ? ».
         </li>
         <li>
           <strong>Philosophie IA au triage, pas au verdict</strong> → le

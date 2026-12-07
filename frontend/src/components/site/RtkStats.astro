@@ -16,14 +16,17 @@ const { summary, lastUpdated } = rtkStats as {
 
 // Formats français (espace insécable avant l'unité, virgule décimale) :
 // 3,3 M · 434 k · 23,0 %.
+// Milliers groupés par U+00A0 comme partout dans les études (L138) : `toLocaleString("fr-FR")` les groupe par
+// une fine insécable U+202F.
 const NBSP = "\u00a0";
-const dec1 = (n: number) =>
-  n.toLocaleString("fr-FR", { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+const fr = (n: number, options?: Intl.NumberFormatOptions) =>
+  n.toLocaleString("fr-FR", options).replace(/\u202f/g, NBSP);
+const dec1 = (n: number) => fr(n, { minimumFractionDigits: 1, maximumFractionDigits: 1 });
 
 function formatTokens(n: number): string {
   if (n >= 1_000_000) return `${dec1(n / 1_000_000)}${NBSP}M`;
-  if (n >= 1_000) return `${Math.round(n / 1_000).toLocaleString("fr-FR")}${NBSP}k`;
-  return n.toLocaleString("fr-FR");
+  if (n >= 1_000) return `${fr(Math.round(n / 1_000))}${NBSP}k`;
+  return fr(n);
 }
 
 function formatDuration(ms: number): string {
@@ -54,7 +57,7 @@ const releve = formatDate(lastUpdated);
 const stats = [
   {
     label: "Commandes proxiées",
-    value: summary.total_commands.toLocaleString("fr-FR"),
+    value: fr(summary.total_commands),
     sub: "via RTK",
   },
   {
@@ -71,7 +74,7 @@ const stats = [
   {
     label: "Temps total proxy",
     value: formatDuration(summary.total_time_ms),
-    sub: `≈${NBSP}${summary.avg_time_ms.toLocaleString("fr-FR")}${NBSP}ms par commande`,
+    sub: `≈${NBSP}${fr(summary.avg_time_ms)}${NBSP}ms par commande`,
   },
 ];
 ---

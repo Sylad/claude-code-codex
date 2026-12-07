@@ -44,10 +44,10 @@ const DESC_PARTICULES = "Particules vent style windy.com — à l'époque 1 500
       <ul>
         <li>
           <strong>L'hébergement</strong> : la prod ne tourne plus sur
-          « Mini-Blue » (un k3s dans WSL2, qui gelait tous les deux jours),
+          « Mini-Blue » (un k3s dans WSL2, qui gelait tous les deux jours),
           mais sur <strong>dark-blue</strong>, un serveur bare-metal monté
-          début septembre — Ubuntu 26.04, Ryzen 9 9900X, 64 Go DDR5, NVMe
-          3,6 To, RTX 4080 (dédiée au transcodage Plex, pas au GIS),
+          début septembre — Ubuntu 26.04, Ryzen 9 9900X, 64 Go DDR5, NVMe
+          3,6 To, RTX 4080 (dédiée au transcodage Plex, pas au GIS),
           k3s v1.36.4 + ArgoCD en GitOps. Migration le 03/09/2026, après
           trois semaines de site down.
         </li>
@@ -223,7 +223,7 @@ const DESC_PARTICULES = "Particules vent style windy.com — à l'époque 1 500
   subgraph E["Foudre (Blitzortung)"]
     e1["wss://ws1.blitzortung.org<br/>(LZW-compressed JSON)"] --> e2["lightning-fetcher<br/>(decode LZW + filter bbox)"]
     e2 -->|INSERT| e3["lightning_strikes<br/>(rétention 7j)"]
-    e3 --> e4["GeoServer v_lightning_recent<br/>(last 30 min)"]
+    e3 --> e4["GeoServer v_lightning_recent<br/>(last 30 min)"]
   end
 
   subgraph F["Cascade WMS — 15 couches, aucun stockage"]
@@ -519,7 +519,7 @@ const DESC_PARTICULES = "Particules vent style windy.com — à l'époque 1 500
         Suite du sprint Auth refonte. Sylvain ouvre la legend et constate
         12 toggles à plat, sans hiérarchie ; il propose un regroupement par
         catégorie de data. Cinq phases livrées en 1 session de pair-coding
-        (~6 h), même pattern « 1 phase = 1 commit isolé » que l'auth refonte.
+        (~6 h), même pattern « 1 phase = 1 commit isolé » que l'auth refonte.
       </p>
       <ul>
         <li>
@@ -530,7 +530,7 @@ const DESC_PARTICULES = "Particules vent style windy.com — à l'époque 1 500
           toggle est actif (<code class="font-mono text-claude-soft text-[0.9em] px-1 py-0.5 rounded bg-white/5">@if (showXXX())</code> dans le template). Bind sur
           <code>layer.setOpacity()</code> côté OL. Particules vent =
           opacity CSS sur le canvas overlay (signal séparé du rAF loop).
-          Bouton « ↺ Réinitialiser » qui restore les defaults
+          Bouton « ↺ Réinitialiser » qui restore les defaults
           visibility/opacity + clear localStorage. Persist localStorage
           <code>maritime.layer-prefs-v1</code> sur chaque change.
         </li>
@@ -561,7 +561,7 @@ const DESC_PARTICULES = "Particules vent style windy.com — à l'époque 1 500
         en localStorage pour les anonymous users, Phase C ajoute le sync DB
         pour les connected. Au login, le frontend merge le localStorage
         (state actuel browser) avec la DB (state cross-device). C'est l'inverse
-        du pattern « DB first, localStorage cache » classique — ici
+        du pattern « DB first, localStorage cache » classique — ici
         l'anonymous a 100 % des features sans backend, le DB devient une
         couche optionnelle pour la portabilité.
       </p>
@@ -612,7 +612,7 @@ const DESC_PARTICULES = "Particules vent style windy.com — à l'époque 1 500
           K8s <code>geoserver:8080</code> load-balance, donc les 6 sidecars
           fetchers + l'API + le frontend n'ont aucune modif à faire — l'alias
           DNS K8s est l'arête stable. Le passage à 3 replicas a attendu le
-          serveur bare-metal : sur la machine précédente (24 Go de RAM
+          serveur bare-metal : sur la machine précédente (24 Go de RAM
           partagés avec Windows), trois heaps GeoServer ne tenaient pas.
         </li>
         <li>
@@ -634,7 +634,7 @@ const DESC_PARTICULES = "Particules vent style windy.com — à l'époque 1 500
           0 €/mois (juste ~12 $/an le domaine). Pattern réutilisable pour les
           autres apps de la maison — avec un revers découvert plus tard : le
           connecteur du tunnel vit <em>dans</em> le cluster, donc quand le
-          cluster gèle, le site répond « Cloudflare error 1033 » et rien
+          cluster gèle, le site répond « Cloudflare error 1033 » et rien
           d'autre.
         </li>
         <li>
@@ -649,8 +649,8 @@ const DESC_PARTICULES = "Particules vent style windy.com — à l'époque 1 500
           stable 2.28.2). Le bon chemin :
           <code>repo.osgeo.org/repository/release/org/geoserver/community/</code>
           qui héberge les JARs release tagués alignés au runtime exact.
-          Pour 2.28.3 : <code>gs-jdbcconfig-2.28.3.jar</code> (146 KB) +
-          <code>gs-jdbcstore-2.28.3.jar</code> (61 KB). curl direct au
+          Pour 2.28.3 : <code>gs-jdbcconfig-2.28.3.jar</code> (146 KB) +
+          <code>gs-jdbcstore-2.28.3.jar</code> (61 KB). curl direct au
           build du Dockerfile, fini.
         </li>
         <li>
@@ -703,9 +703,9 @@ const DESC_PARTICULES = "Particules vent style windy.com — à l'époque 1 500
           Pattern repris de Neo au boulot : la config reproductible vit dans
           le code, pas dans l'état runtime. Résultat : le cluster rebuild
           complet en CI restaure <em>exactement</em> la configuration GWC en
-          ~30 s de boot, sans script post-deploy ni intervention manuelle.
+          ~30 s de boot, sans script post-deploy ni intervention manuelle.
           L'isolation workspace <code>aetherwx-sat</code> (7 layers NASA)
-          a suivi le même schéma : GetCap cold-start 250 ms vs 36 s avant
+          a suivi le même schéma : GetCap cold-start 250 ms vs 36 s avant
           split (le catalog JDBCConfig chargeait tous les layers en un seul
           GET /ows).
         </li>
@@ -732,7 +732,7 @@ const DESC_PARTICULES = "Particules vent style windy.com — à l'époque 1 500
           de marathon dont 4 h coincées sur le pitfall <em>"<code>init()</code>
           fire AVANT parse KVP donc <code>request.getService()</code> est null"</em>.
           Validation prod : HRV à 08:00/10:00/12:00/14:00 UTC → 4 md5 distincts
-          (avant 1 seul). Le pattern « <em>wrap cache via réflexion</em> » est
+          (avant 1 seul). Le pattern «&nbsp;<em>wrap cache via réflexion</em>&nbsp;» est
           réutilisable pour toute interception HTTP outbound GS (auth headers,
           retry, rate limiting, mock pour tests).
         </li>
@@ -830,7 +830,7 @@ const DESC_PARTICULES = "Particules vent style windy.com — à l'époque 1 500
         Suite de l'histoire, quatre mois plus tard : ce script est devenu un
         job de bootstrap au démarrage, et il a fallu le réécrire deux fois.
         Version 1, destructive : DELETE puis POST puis PUT à chaque
-        exécution, avec un timeout client de 30 s. Or
+        exécution, avec un timeout client de 30 s. Or
         <strong>un timeout côté client n'annule pas la requête côté
         serveur</strong> — sous contention du catalog partagé, le DELETE
         passait, le client abandonnait, le PUT n'arrivait jamais, et le style
@@ -862,7 +862,7 @@ const DESC_PARTICULES = "Particules vent style windy.com — à l'époque 1 500
 
     <CaseStudySection eyebrow="Septembre 2026 — le serveur bare-metal">
       <p>
-        Pendant l'été, la prod tournait sur « Mini-Blue » : un mini-PC
+        Pendant l'été, la prod tournait sur « Mini-Blue » : un mini-PC
         Windows, cluster k3s dans WSL2. Ça a tenu quelques mois, puis les
         gels se sont rapprochés — toutes les 48 heures environ, le cluster
         se figeait entièrement. Comme le connecteur Cloudflare Tunnel vit
@@ -884,8 +884,8 @@ const DESC_PARTICULES = "Particules vent style windy.com — à l'époque 1 500
       </p>
       <p>
         D'où <strong>dark-blue</strong>, assemblé début septembre et migré le
-        03/09/2026 : Ubuntu 26.04 bare-metal, Ryzen 9 9900X, 64 Go DDR5,
-        NVMe 3,6 To, RTX 4080 (réservée au transcodage Plex — le GIS ne
+        03/09/2026 : Ubuntu 26.04 bare-metal, Ryzen 9 9900X, 64 Go DDR5,
+        NVMe 3,6 To, RTX 4080 (réservée au transcodage Plex — le GIS ne
         l'utilise pas), k3s v1.36.4, ArgoCD, Longhorn, CloudNativePG,
         cert-manager, ingress-nginx. Un seul cluster, plus de dual-cluster à
         garder synchrone.
@@ -962,8 +962,8 @@ const DESC_PARTICULES = "Particules vent style windy.com — à l'époque 1 500
           que les process vecteur.
         </li>
         <li>
-          <strong>Boot ~2 min par pod</strong> contre 10 à 20 min en v2.28. Le
-          startup probe hérité (20 min de grâce) a été ramené à 5, et une
+          <strong>Boot ~2 min par pod</strong> contre 10 à 20 min en v2.28. Le
+          startup probe hérité (20 min de grâce) a été ramené à 5, et une
           readiness probe a été ajoutée — les trois replicas n'en avaient
           aucune, ce qui veut dire qu'un pod en cours de boot recevait du
           trafic.
@@ -976,7 +976,7 @@ const DESC_PARTICULES = "Particules vent style windy.com — à l'époque 1 500
       </ul>
       <p>
         Les deux pièges les plus coûteux étaient invisibles depuis
-        l'application. Le premier : le catalog « v2.28 » ne vivait pas dans le
+        l'application. Le premier : le catalog « v2.28 » ne vivait pas dans le
         schéma <code>geoserver</code> qu'on croyait, mais dans
         <code>public</code> — le script d'init tournait en superutilisateur,
         le schéma appartenait donc à <code>postgres</code>, l'utilisateur
@@ -1001,8 +1001,8 @@ const DESC_PARTICULES = "Particules vent style windy.com — à l'époque 1 500
           précipitations globales <strong>NASA GIBS IMERG</strong>. Le groupe
           Radar passe de 3 à 6 entrées (RainViewer global, DWD, KNMI, NEXRAD,
           GeoMet, IMERG). Chacune a sa propre cadence et sa propre fenêtre
-          d'archive — 5 min et plusieurs jours pour NEXRAD, 6 min mais
-          seulement ~3 h glissantes pour GeoMet, 30 min avec ~7 h de latence
+          d'archive — 5 min et plusieurs jours pour NEXRAD, 6 min mais
+          seulement ~3 h glissantes pour GeoMet, 30 min avec ~7 h de latence
           d'ingestion pour IMERG. Ces trois valeurs ne sont pas de la
           décoration : elles décident du <code>TIME</code> que le frontend a
           le droit de demander, et une fenêtre mal bornée se traduit par une
@@ -1018,27 +1018,27 @@ const DESC_PARTICULES = "Particules vent style windy.com — à l'époque 1 500
           vingt layers WMS empilées au-dessus.
         </li>
         <li>
-          <strong>Une couche retirée</strong> (09/09) : « Satellite IR
-          (RainViewer) ». Le manifeste de RainViewer ne renvoyait plus aucune
+          <strong>Une couche retirée</strong> (09/09) : « Satellite IR
+          (RainViewer) ». Le manifeste de RainViewer ne renvoyait plus aucune
           image infrarouge — <code>satellite.infrared</code> vide sur trois
           relevés espacés, et les tuiles correspondantes en 404 — alors que
           leur radar, lui, continuait de publier des images vieilles de quatre
           à dix minutes. La couche affichait donc du vide depuis un moment
           sans que rien ne le signale. Règle appliquée telle quelle : une
           couche qui n'a plus de données récentes se retire, elle ne se laisse
-          pas en place « au cas où ». Le groupe Satellites passe de 11 à 10
-          entrées ; la couche « Précipitations RainViewer » du groupe Radar
+          pas en place « au cas où ». Le groupe Satellites passe de 11 à 10
+          entrées ; la couche « Précipitations RainViewer » du groupe Radar
           reste, elle est alimentée. Le vrai enseignement n'est pas la
           suppression mais le délai de détection : rien dans la carte ne
-          distingue « la source ne publie plus » de « il n'y a rien à
-          afficher à cet instant ».
+          distingue « la source ne publie plus » de « il n'y a rien à
+          afficher à cet instant ».
         </li>
       </ul>
       <p>
         Les deux fonds CARTO ont d'ailleurs été <strong>retirés</strong> le
         09/09, et l'histoire vaut d'être racontée. Depuis que CARTO a durci
         ses conditions, chaque tuile revient estampillée d'un filigrane
-        « API KEY REQUIRED » en diagonale — <em>tout en répondant HTTP 200
+        « API KEY REQUIRED » en diagonale — <em>tout en répondant HTTP 200
         avec un PNG parfaitement valide</em>. Aucune supervision qui regarde
         le code de retour, la taille ou le type MIME ne peut voir la
         différence : c'est la même signature d'échec que la couche RainViewer
@@ -1063,8 +1063,8 @@ const DESC_PARTICULES = "Particules vent style windy.com — à l'époque 1 500
     <CaseStudySection eyebrow="Le garde-fou — une matrice qui ne peut pas dériver">
       <p>
         La règle est née d'une régression de trop, formulée telle quelle :
-        <em>« une correction d'un layer ne doit plus jamais casser un autre
-        layer »</em>. Ce qui en est sorti : une matrice des
+        <em>« une correction d'un layer ne doit plus jamais casser un autre
+        layer »</em>. Ce qui en est sorti : une matrice des
         <strong>combinaisons layer×style</strong> réellement demandées par
         la carte, <strong>générée en parsant les sources du frontend</strong>
         à chaque exécution — donc impossible à laisser pourrir — rejouée par

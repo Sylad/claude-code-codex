@@ -12,18 +12,18 @@ import ChiffreDate from "@/components/site/ChiffreDate.astro";
 // historique git, frontend/package.json (astro 7.4.12, vite 8.3.8), species.seed.ts (26 espèces),
 // species.generated.json (count = 1500), src/data/veille.mjs, src/pages/carte.astro, PaleoMap.tsx.
 const DATE_ETUDE = "2026-11-22";
-// Relevé : nombre de fichiers HTML de frontend/dist après le build du 22-11-2026 (dont 1 513 fiches d'espèces).
+// Relevé : nombre de fichiers HTML de frontend/dist après le build du 22-11-2026 (dont 1 513 fiches d'espèces).
 const nbPages: number | undefined = 1536;
 ---
 
 <BaseLayout
   title="Case study · Evatosorus"
-  description="Codex paléontologique offert à une proche, suite d'Eywa : 1 500 espèces du Mésozoïque importées de PaleoBioDB et enrichies hors ligne, carte des fossiles, films, vidéos openart.ai, veille trimestrielle sourcée. Astro 7 statique sur Cloudflare Pages."
+  description="Codex paléontologique offert à une proche, suite d'Eywa : 1 500 espèces du Mésozoïque importées de PaleoBioDB et enrichies hors ligne, carte des fossiles, films, vidéos openart.ai, veille trimestrielle sourcée. Astro 7 statique sur Cloudflare Pages."
 >
   <PageHero
     eyebrow="Case study · evatosorus"
     title="Evatosorus"
-    intro="Codex paléontologique — suite d'Eywa (même destinataire, même pattern Astro, identité opposée). 1 500 espèces du Mésozoïque importées de PaleoBioDB, enrichies hors ligne par une IA locale, une carte des fossiles, les films Jurassic Park comme porte d'entrée, des vidéos générées sur openart.ai. Ton documentaire BBC, palette ambre / sable / terre, build statique pur sur Cloudflare Pages."
+    intro="Codex paléontologique — suite d'Eywa (même destinataire, même pattern Astro, identité opposée). 1 500 espèces du Mésozoïque importées de PaleoBioDB, enrichies hors ligne par une IA locale, une carte des fossiles, les films Jurassic Park comme porte d'entrée, des vidéos générées sur openart.ai. Ton documentaire BBC, palette ambre / sable / terre, build statique pur sur Cloudflare Pages."
   />
 
   <section class="mx-auto max-w-3xl px-borne-5 sm:px-8 py-12">
@@ -71,7 +71,7 @@ const nbPages: number | undefined = 1536;
           caption="Préparation en local (import PaleoBioDB, enrichissement Wikidata / Wikipédia / IA locale, images Commons), puis Astro 7 statique sur Cloudflare Pages."
           definition={`flowchart TB
   subgraph LOCAL["Préparation en local (scripts Node)"]
-    imp["import-paleobiodb.mjs — 1 500 espèces + occurrences"]
+    imp["import-paleobiodb.mjs — 1 500 espèces + occurrences"]
     enr["enrich-species.mjs — cache par espèce, reprise possible"]
   end
 
@@ -86,7 +86,7 @@ const nbPages: number | undefined = 1536;
     seed["species.seed.ts — 26 espèces curées, prioritaires"]
     veille["veille.mjs — découvertes et corrections datées, sourcées"]
     gen["species.generated.json + images locales"]
-    mp4["Vidéos openart.ai (chacune sous 25 MB)"]
+    mp4["Vidéos openart.ai (chacune sous 25 MB)"]
   end
 
   subgraph FE["Astro 7 (statique pur)"]
@@ -111,7 +111,7 @@ const nbPages: number | undefined = 1536;
         />
       </CaseStudySection>
 
-      <CaseStudySection eyebrow="Données — 1 500 espèces du Mésozoïque">
+      <CaseStudySection eyebrow="Données — 1 500 espèces du Mésozoïque">
         <p>
           La source principale est l'<a
             href="https://paleobiodb.org/data1.2/"
@@ -119,21 +119,21 @@ const nbPages: number | undefined = 1536;
             rel="noopener">API PaleoBioDB</a
           > — gratuite, taxonomie exhaustive avec occurrences fossiles datées.
           <code class="font-mono text-claude-soft text-[0.9em] px-1 py-0.5 rounded bg-white/5">import-paleobiodb.mjs</code>
-          écrit un JSON de 1 500 espèces, fusionné au build avec un
+          écrit un JSON de 1 500 espèces, fusionné au build avec un
           <strong>seed manuel</strong> de 26 espèces (24 vedettes — T-Rex,
           Vélociraptor, Brachiosaurus, Spinosaurus… — et deux espèces décrites
           en 2026, entrées par la veille). Le seed reste la source de vérité :
           toute régénération fusionne, n'écrase jamais. Les doublons fusionnés,
-          le codex compte 1 513 fiches d'espèces au 22 novembre 2026.
+          le codex compte 1 513 fiches d'espèces au 22 novembre 2026.
         </p>
         <p>
-          Importer 1 500 espèces donnait des fiches creuses. Fin mai 2026,
+          Importer 1 500 espèces donnait des fiches creuses. Fin mai 2026,
           <code class="font-mono text-claude-soft text-[0.9em] px-1 py-0.5 rounded bg-white/5">enrich-species.mjs</code>
           les a remplies : nom commun, classification et régime depuis
           Wikidata et Wikipédia, un résumé reformulé en ton documentaire par
           <strong>llama 3.1 qui tourne en local</strong> (aucun service tiers),
           et une image Wikimedia Commons téléchargée et créditée. Le run de
-          référence : 1 422 fiches enrichies sur 1 479, 976 images, zéro
+          référence : 1 422 fiches enrichies sur 1 479, 976 images, zéro
           erreur. Les fiches restées sans image gardent un visuel par défaut
           propre plutôt qu'un trou.
         </p>
@@ -144,7 +144,7 @@ const nbPages: number | undefined = 1536;
           22 novembre 2026 (3 du Trias, 6 du Jurassique, 17 du Crétacé). Depuis
           le 18 novembre, chaque chiffre compte des <strong>espèces
           distinctes</strong> : le T. rex, trouvé aux États-Unis et au Canada,
-          ne compte qu'une fois, et la légende dit « espèces », plus « sites ».
+          ne compte qu'une fois, et la légende dit « espèces », plus « sites ».
           Chaque repère s'annonce au clavier. Si le fond de carte ne charge
           pas, un bandeau le dit avec un bouton Réessayer, au lieu d'une carte
           noire muette ; sous la carte, une liste des sites par pays, rendue au
@@ -183,7 +183,7 @@ const nbPages: number | undefined = 1536;
           humaine ; les fiches sans illustration le disent en toutes lettres.
         </p>
         <figure class="my-6">
-          <img src="/case-studies/evatosorus/01-fiche-revue-tyrannosaure.png" alt="Bas de la fiche du Tyrannosaure : un encadré renvoie à l'actualité sur Nanotyrannus, puis un encadré « Fiche revue le 22 novembre 2026 » explique la correction et liste deux sources datées" class="rounded-lg border border-white/10" loading="lazy" />
+          <img src="/case-studies/evatosorus/01-fiche-revue-tyrannosaure.png" alt="Bas de la fiche du Tyrannosaure : un encadré renvoie à l'actualité sur Nanotyrannus, puis un encadré « Fiche revue le 22 novembre 2026 » explique la correction et liste deux sources datées" class="rounded-lg border border-white/10" loading="lazy" />
           <figcaption class="text-xs text-ink-muted mt-2 font-mono">
             Fiche du Tyrannosaure revue par la veille (L29). Capture du 22 novembre 2026.
           </figcaption>
@@ -201,7 +201,7 @@ const nbPages: number | undefined = 1536;
         </p>
         <p>
           Depuis, d'autres portes se sont ajoutées : une page
-          <strong>Vitrines</strong> (« Le musée vivant commence ici ») pour
+          <strong>Vitrines</strong> (« Le musée vivant commence ici ») pour
           les espèces vedettes, une page <strong>Comprendre</strong> qui explique
           ce qu'est un dinosaure, une frise des périodes, une page de chaînes
           vidéo et, depuis le 22 novembre 2026, la page Découvertes. Le codex
@@ -220,7 +220,7 @@ const nbPages: number | undefined = 1536;
           openart.ai (visuels) + llama 3.1 local (résumés)</strong>.
         </p>
         <p>
-          Cloudflare Pages refuse tout fichier de plus de 25 MB : les sources
+          Cloudflare Pages refuse tout fichier de plus de 25 MB : les sources
           openart.ai sont ré-encodées en H.264 web par un script ffmpeg du
           dépôt, avec une image fixe en repli. L'accueil reprend le pattern
           temps-driven d'Eywa sans WebGL : un fond qui traverse Trias,
@@ -243,7 +243,7 @@ const nbPages: number | undefined = 1536;
         <p>
           Depuis octobre 2026, le projet suit <a href="/case-studies/cadence">cadence</a> :
           plan relié aux commits, pages Nouveautés et Plan de travail, revue
-          UX de chaque écran (cibles de 44 px, texte de 12 px minimum,
+          UX de chaque écran (cibles de 44 px, texte de 12 px minimum,
           contrastes), page 404, et une suite de tests navigateur sur le site
           construit. Le 17 novembre 2026, il est passé d'Astro 6 à
           <strong>Astro 7.4</strong> (Vite 8), versions épinglées : le combo
@@ -258,7 +258,7 @@ const nbPages: number | undefined = 1536;
           d'écran ; les vignettes de la frise prennent la couleur de leur
           période, définie à un seul endroit du code ; la page À propos se lit
           sur un voile sombre ; les petits textes ne descendent plus sous
-          12 px et le site suit la taille de texte choisie dans le navigateur.
+          12 px et le site suit la taille de texte choisie dans le navigateur.
         </p>
 
         <div class="grid gap-4 sm:grid-cols-2 not-prose pt-2">

@@ -120,7 +120,7 @@ const lessons = [
             </p>
             <ul class="text-sm text-ink-muted leading-relaxed space-y-1.5">
               <li>• <code class="font-mono text-caution text-[0.9em]">install --platform claude-code</code> non testé — modifie probablement <code class="font-mono text-caution text-[0.9em]">settings.json</code> + injecte du CLAUDE.md, pas de <code class="font-mono text-caution text-[0.9em]">--dry-run</code></li>
-              <li>• Pas de <code class="font-mono text-caution text-[0.9em]">uninstall</code> standalone — rollback = <code class="font-mono text-caution text-[0.9em]">rm -rf sandbox/</code> (335 MB)</li>
+              <li>• Pas de <code class="font-mono text-caution text-[0.9em]">uninstall</code> standalone — rollback = <code class="font-mono text-caution text-[0.9em]">rm -rf sandbox/</code> (335 MB)</li>
               <li>• Claim <strong>8,2×</strong> tokens benché sur 6 repos publics, pas mesuré chez nous (à confirmer par usage prolongé)</li>
               <li>• Stockage SQLite des signatures + embeddings → ne pas builder sur des repos privés sensibles tant qu'on n'a pas inspecté le contenu</li>
             </ul>
@@ -170,7 +170,7 @@ const lessons = [
             Adoption en cours
           </p>
           <ul class="text-sm text-ink-muted space-y-2">
-            <li>✓ Sandbox venv installée + verrouillée (335 MB, isolée du système)</li>
+            <li>✓ Sandbox venv installée + verrouillée (335 MB, isolée du système)</li>
             <li>✓ Wrapper <code class="font-mono text-claude-soft text-[0.9em] px-1 py-0.5 rounded bg-white/5">crg</code> avec garde-fou anti <code class="font-mono text-claude-soft text-[0.9em] px-1 py-0.5 rounded bg-white/5">install --platform</code></li>
             <li>✓ README sandbox documentant layout + PATH + anti-patterns</li>
             <li>◯ <code class="font-mono text-claude-soft text-[0.9em] px-1 py-0.5 rounded bg-white/5">export PATH</code> dans <code class="font-mono text-claude-soft text-[0.9em] px-1 py-0.5 rounded bg-white/5">~/.bashrc</code> (Sylvain — Self-Modification hook bloque Claude)</li>

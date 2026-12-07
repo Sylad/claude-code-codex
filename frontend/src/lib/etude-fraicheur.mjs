@@ -83,14 +83,14 @@ export function chiffreDate({ valeur, unite, libelleAbsent, date, source, pourqu
 
 const MOT_MESSAGE = { capture: 'Capture', photo: 'Photo', video: 'Capture vidéo' };
 
-/** Messages d'une capture (ou d'une photo, L117) en cours de chargement et en échec (R6, R7). */
+/** Messages d'une capture (ou d'une photo, L117) en cours de chargement et en échec (R6, R7) ; nom entre « » liés par U+00A0 (L138). */
 export function messageCapture(nom, nature = 'capture') {
   if (typeof nom !== 'string' || !nom.trim()) throw new Error('capture : nom absent');
   if (!NATURES.includes(nature)) throw new Error(`capture : nature ${JSON.stringify(nature)}`);
   const n = nom.trim();
   const mot = MOT_MESSAGE[nature];
   return {
-    chargement: `${mot} « ${n} » en cours de chargement. Elle apparaît dans un instant.`,
-    erreur: `${mot} « ${n} » indisponible : le fichier n'a pas pu être chargé. Recharge la page pour la réafficher ; sa description reste lisible dans la légende ci-dessous.`,
+    chargement: `${mot} « ${n} » en cours de chargement. Elle apparaît dans un instant.`,
+    erreur: `${mot} « ${n} » indisponible : le fichier n'a pas pu être chargé. Recharge la page pour la réafficher ; sa description reste lisible dans la légende ci-dessous.`,
   };
 }

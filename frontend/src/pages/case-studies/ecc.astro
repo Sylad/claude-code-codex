@@ -1,6 +1,6 @@
 ---
 // Étude Test bench : ECC (everything-claude-code), banc d'essai du 23 novembre 2026, verdict reject + watchlist.
-// Date « Mis à jour » : dernier changement du texte (L125, 2 décembre 2026), pas la date du banc.
+// Date « Mis à jour » : dernier changement du texte (L125, 2 décembre 2026), pas la date du banc.
 // Chiffres repris du rapport du banc seulement (tests/l84-ecc.e2e.test.mjs vérifie chaque nombre affiché).
 import BaseLayout from "@/layouts/BaseLayout.astro";
 import PageHero from "@/components/site/PageHero.astro";
@@ -27,11 +27,11 @@ const lessons = [
   },
   {
     title: "Un verdict « non concluant » chiffré",
-    body: "Leur évaluation de GateGuard écrit ses hypothèses et son seuil avant le passage, calcule la taille utile (177 paires pour détecter 15 points avec 80 % de puissance), déclare « non confirmé » un résultat sous-dimensionné au lieu de « nul », et donne le coût comme le chiffre le plus fiable. Pour cadence, l'idée d'un critère écrit avant toute décision d'adoption ou de retrait a été retenue, puis écartée au tri de son plan : cadence ne l'applique pas.",
+    body: "Leur évaluation de GateGuard écrit ses hypothèses et son seuil avant le passage, calcule la taille utile (177 paires pour détecter 15 points avec 80 % de puissance), déclare « non confirmé » un résultat sous-dimensionné au lieu de « nul », et donne le coût comme le chiffre le plus fiable. Pour cadence, l'idée d'un critère écrit avant toute décision d'adoption ou de retrait a été retenue, puis écartée au tri de son plan : cadence ne l'applique pas.",
   },
   {
     title: "Vérifier qu'un banc peut départager",
-    body: "Un banc où les deux bras réussissent à 100 % ne mesure rien, et des contrôles choisis d'après le mécanisme testé passent par construction. Leur correctif : ne garder que les scénarios où le bras sans le mécanisme réussit entre 13 et 75 %. Pour cadence, l'idée de signaler un banc saturé et de l'écarter du verdict a été retenue, puis écartée au tri de son plan : cadence ne l'applique pas.",
+    body: "Un banc où les deux bras réussissent à 100 % ne mesure rien, et des contrôles choisis d'après le mécanisme testé passent par construction. Leur correctif : ne garder que les scénarios où le bras sans le mécanisme réussit entre 13 et 75 %. Pour cadence, l'idée de signaler un banc saturé et de l'écarter du verdict a été retenue, puis écartée au tri de son plan : cadence ne l'applique pas.",
   },
 ];
 
@@ -62,7 +62,7 @@ const conditions = [
         <p class="text-ink leading-relaxed text-base sm:text-lg">
           Le dépôt
           <a href="https://github.com/affaan-m/ECC" target="_blank" rel="noopener" class="text-claude hover:text-claude-soft underline underline-offset-4">affaan-m/ECC</a>
-          compte 309 k étoiles et livre d'un bloc ce que nous avons construit pièce par pièce : agents spécialisés,
+          compte 309 k étoiles et livre d'un bloc ce que nous avons construit pièce par pièce : agents spécialisés,
           hooks de contrôle, mémoire entre sessions, pipelines de revue. Ses agents se disent à lancer d'office. Il fallait compter ce qu'il installe, ce qu'il coûte à chaque session, et chercher ce qu'il a
           mesuré.
         </p>
@@ -90,8 +90,8 @@ const conditions = [
           ))}
         </dl>
         <p class="text-ink leading-relaxed">
-          <strong>Prix fixe à chaque session, avant tout travail :</strong> environ 21 k tokens en profil core
-          (règles toujours chargées, descriptions des skills, des agents et des commandes) et environ 44 k en profil
+          <strong>Prix fixe à chaque session, avant tout travail :</strong> environ 21 k tokens en profil core
+          (règles toujours chargées, descriptions des skills, des agents et des commandes) et environ 44 k en profil
           full. S'y ajoute GateGuard, un hook actif par défaut qui refuse le premier Edit ou Write de chaque fichier
           et le premier Bash de la session : chaque refus coûte un aller-retour.
         </p>
@@ -103,7 +103,7 @@ const conditions = [
           <li class="flex gap-3"><span class="mt-2 inline-block w-1 h-1 rounded-full bg-claude shrink-0"></span><span><strong class="text-ink">Lancés d'office.</strong> Une règle chargée à chaque session dit au modèle, sans demande de l'utilisateur : feature complexe, un planificateur ; code écrit, un relecteur ; bug ou feature, un agent TDD ; décision d'architecture, un architecte. Elle ajoute « toujours en parallèle » et une analyse à 5 sous-agents.</span></li>
           <li class="flex gap-3"><span class="mt-2 inline-block w-1 h-1 rounded-full bg-claude shrink-0"></span><span><strong class="text-ink">Enchaînés.</strong> Des pipelines vont de la recherche au commit par étapes ; la revue lance 1 à 3 relecteurs puis un vérificateur adverse par constat grave ; des boucles générateur-évaluateur itèrent.</span></li>
           <li class="flex gap-3"><span class="mt-2 inline-block w-1 h-1 rounded-full bg-claude shrink-0"></span><span><strong class="text-ink">Aucun gain mesuré.</strong> Aucune comparaison entre agents et session seule dans le dépôt. Le seul chiffre est une anecdote sur le coût de leur propre pipeline (11 constats bruts réduits à 4).</span></li>
-          <li class="flex gap-3"><span class="mt-2 inline-block w-1 h-1 rounded-full bg-claude shrink-0"></span><span><strong class="text-ink">La seule vraie évaluation porte sur GateGuard</strong>, et elle est bien faite : hypothèses écrites avant, bras placebo, 96 essais. Résultat « non confirmé » : 52 % contre 38 % de réussite, p = 0,21, pour +37 % de tours et +40 % de dépense. Le skill affiche pourtant toujours <span lang="en" data-texte-tiers>« +2.25 quality points »</span>, tiré de 2 tâches, et le hook reste actif par défaut.</span></li>
+          <li class="flex gap-3"><span class="mt-2 inline-block w-1 h-1 rounded-full bg-claude shrink-0"></span><span><strong class="text-ink">La seule vraie évaluation porte sur GateGuard</strong>, et elle est bien faite : hypothèses écrites avant, bras placebo, 96 essais. Résultat « non confirmé » : 52 % contre 38 % de réussite, p = 0,21, pour +37 % de tours et +40 % de dépense. Le skill affiche pourtant toujours <span lang="en" data-texte-tiers>« +2.25 quality points »</span>, tiré de 2 tâches, et le hook reste actif par défaut.</span></li>
         </ul>
       </article>
 
@@ -125,7 +125,7 @@ const conditions = [
             <ul class="text-sm text-ink-muted leading-relaxed space-y-1.5">
               <li>• 28 hooks, dont 2 qui refusent par défaut, 2 qui reformatent les fichiers après coup et 2 qui doublonnent les nôtres</li>
               <li>• L'installeur ajoute <code class="font-mono text-negative text-[0.9em]">includeCoAuthoredBy: false</code> : plus de ligne Co-Authored-By dans les commits, et la désinstallation la laisse</li>
-              <li>• Environ 21 k tokens fixes par session, 44 k en full</li>
+              <li>• Environ 21 k tokens fixes par session, 44 k en full</li>
               <li>• Des agents lancés sans demande, sans aucune mesure de gain</li>
             </ul>
           </div>

@@ -3,8 +3,8 @@
 // (titre, description, <main> sans code ni schéma) ne porte plus aucun format anglais — « 6.1k★ », « 106k★ »,
 // « 23.9k★ », « 10k$ », « $10 », « €47 », « 4.7s », « 97.9% », « 14h », « 31363 lignes », « stars ». Relevé avant :
 // 219 écarts sur 23 pages ; après : 0. Règles : `ecartsFormatAnglais` de tests/lib/typo-fr.mjs (cas un à un dans
-// l133-insecables-fiches.test.mjs). Les insécables de la ponctuation et des guillemets de ces pages ne sont pas
-// exigées ici (le site ne lie globalement que la ponctuation haute, L92).
+// l133-insecables-fiches.test.mjs). Les insécables (guillemets, unités, milliers) sont exigées depuis L138, par
+// l138-etudes-insecables.e2e.test.mjs (`ecartsInsecables`, tout le détecteur).
 // Hors contrôle : le code (<pre>, <code>), les schémas (svg, scripts) et une citation littérale d'un tiers marquée
 // `<span data-texte-tiers>` (le libellé « 6k » d'un ancien axe, la promesse en anglais d'un outil).
 import test from 'node:test';
@@ -77,8 +77,9 @@ test('L133 — une forme anglaise remise dans une page construite est vue', () =
   }
 });
 
-test('L133 — les citations hors contrôle restent marquées, et il n\'y en a que trois', () => {
+test('L133 — les citations hors contrôle restent marquées, et il n\'y en a que quatre (L138)', () => {
   const marquees = PAGES.flatMap((page) => [...lire(page).matchAll(/<span\b[^>]*\sdata-texte-tiers\b[^>]*>([^<]*)<\/span>/g)].map((m) => `${page} ${m[1].replaceAll('&nbsp;', ' ').replaceAll(NBSP, ' ')}`));
-  // La troisième est la citation d'un relevé bancaire, marquée depuis L18 (vouvoiement d'un tiers).
-  assert.deepEqual(marquees.sort(), ['ecc « +2.25 quality points »', 'finance-tracker « 6k »', 'finance-tracker « vos autres comptes »']);
+  // La troisième est la citation d'un relevé bancaire, marquée depuis L18 (vouvoiement d'un tiers). La quatrième (L138)
+  // reproduit le texte de l'app OL Companion, deux-points précédé d'une espace fine (L278) : hors règle U+00A0.
+  assert.deepEqual(marquees.sort(), ['ecc « +2.25 quality points »', 'finance-tracker « 6k »', 'finance-tracker « vos autres comptes »', 'ol-companion Touch\u202f: Apple Arcade']);
 });

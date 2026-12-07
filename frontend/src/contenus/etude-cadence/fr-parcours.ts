@@ -1,6 +1,6 @@
 // L112 — textes FR de l'étude cadence, première partie (parcours, pièces, chiffres) ; découpés de fr.ts (max-lines).
 
-// L104 — le schéma « plan relié aux commits » : une seule source pour le dessin (SVG, à 100 %) et sa version
+// L104 — le schéma « plan relié aux commits » : une seule source pour le dessin (SVG, à 100 %) et sa version
 // en liste (texte agrandi). L108 : le dessin vit dans components/site/cadence/, partagé avec la page anglaise.
 export const PLAN_COMMITS = {
   groupes: [
@@ -32,7 +32,7 @@ export const parcours = [
   { titre: "Code", detail: "fait passer les tests sans les modifier", qui: "session de code (Sonnet)" },
   { titre: "Revue", detail: "relecteur neuf : bugs, dérive, docs", qui: "Opus, qui n'a pas écrit le code" },
   { titre: "Correction", detail: "reprend ce que la revue a trouvé", qui: "session de correction (escalade Fable)", accent: true },
-  { titre: "UX", detail: "application lancée, captures 1440 et 390 px", qui: "agent ux-reviewer" },
+  { titre: "UX", detail: "application lancée, captures 1440 et 390 px", qui: "agent ux-reviewer" },
   { titre: "Prêt", detail: "le lead regarde les captures et décide", qui: "le lead confie au livreur : porte, livraison", accent: true },
 ];
 
@@ -54,7 +54,7 @@ export const livreur = [
   { titre: "Clôture du lot", detail: "le plan note le lot livré" },
   { titre: "Push", detail: "le commit part vers le dépôt distant" },
   { titre: "Livraison vérifiée", detail: "CI attendue, déploiement joué, effet contrôlé" },
-  { titre: "Une ligne rendue", detail: "« L84 livré 3d6edf4, QA à lancer <url> »", accent: true },
+  { titre: "Une ligne rendue", detail: "« L84 livré 3d6edf4, QA à lancer <url> »", accent: true },
 ];
 
 // L33 — le lead et ses créneaux : une seule source pour le dessin et sa version en liste (L104).
@@ -107,7 +107,7 @@ export const pieces = [
   {
     nom: "La livraison vérifiée",
     corps:
-      "`cadence deliver` attend la CI du commit, joue le déploiement, puis vérifie l'effet : une URL qui répond avec le bon sha, une commande qui sort à zéro. Une livraison est finie quand ses contrôles passent, pas quand un outil écrit « success ».",
+      "`cadence deliver` attend la CI du commit, joue le déploiement, puis vérifie l'effet : une URL qui répond avec le bon sha, une commande qui sort à zéro. Une livraison est finie quand ses contrôles passent, pas quand un outil écrit « success ».",
     doc: "docs/deliver.md",
   },
   {
@@ -133,7 +133,7 @@ export const pieces = [
 
 export const chiffres: { valeur: string; legende: string; source: string }[] = [
   {
-    valeur: "61 % · 29 %",
+    valeur: "61 % · 29 %",
     legende:
       "des 263 lots du premier relevé (10 octobre) avaient au moins une, puis au moins deux passes de correction après la première écriture.",
     source: "docs/mesures/corrections-2026-10-10.md",
@@ -141,23 +141,23 @@ export const chiffres: { valeur: string; legende: string; source: string }[] = [
   {
     valeur: "136 passes",
     legende:
-      "de cause « bug de code » sur 201 passes classables du 24 au 30 octobre ; 96 d'entre elles sont des cas limites. Le maillon dominant est donc le brief d'implémentation, qui demande depuis la v1.27 la liste des cas limites avant la première ligne de code.",
+      "de cause « bug de code » sur 201 passes classables du 24 au 30 octobre ; 96 d'entre elles sont des cas limites. Le maillon dominant est donc le brief d'implémentation, qui demande depuis la v1.27 la liste des cas limites avant la première ligne de code.",
     source: "docs/mesures/bug-code-2026-10-30.md",
   },
   {
-    valeur: "−4 211 jetons",
+    valeur: "−4 211 jetons",
     legende:
-      "au premier tour de chaque session de vague (42 541 → 38 330, −9,9 %) en désactivant les plugins de l'utilisateur, qui n'ont rien à faire dans une session qui lit, édite et lance des commandes.",
+      "au premier tour de chaque session de vague (42 541 → 38 330, −9,9 %) en désactivant les plugins de l'utilisateur, qui n'ont rien à faire dans une session qui lit, édite et lance des commandes.",
     source: "docs/mesures/contexte-session-2026-10-28.md",
   },
   {
-    valeur: "565 Ko → 5 Ko",
+    valeur: "565 Ko → 5 Ko",
     legende:
       "le plan d'un projet qui ne faisait que grossir, une fois les lots clos rangés par `raf archive` ; les commandes qui le lisent affichent la même chose avant et après.",
     source: "docs/whats-new.md (1.19.0)",
   },
   {
-    valeur: "1 h 53 min",
+    valeur: "1 h 53 min",
     legende:
       "d'attente cumulée d'un créneau de session sur 199 vagues, un seul arrêt par le quota : de quoi décider de ne pas relever le plafond de sessions sans l'avoir mesuré.",
     source: "docs/mesures/attente-creneaux-2026-10-12.md",

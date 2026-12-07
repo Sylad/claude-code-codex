@@ -100,7 +100,7 @@ import CaseStudySection from "@/components/site/CaseStudySection.astro";
           Fandom via <code>/api/wiki-image?q=</code>.
         </li>
         <li>
-          <strong>Galerie</strong> — 1 500+ œuvres, catégorisation multi-tags (<code>image-meta.json</code>). L'ancien montage en lecture seule des photos du NAS n'existe plus depuis la migration k3s ; l'import (Wiki Fandom / Reddit / URL directe) est réservé au mode édition derrière le PIN et écrit dans <code>data/imported/</code>.
+          <strong>Galerie</strong> — 1 500+ œuvres, catégorisation multi-tags (<code>image-meta.json</code>). L'ancien montage en lecture seule des photos du NAS n'existe plus depuis la migration k3s ; l'import (Wiki Fandom / Reddit / URL directe) est réservé au mode édition derrière le PIN et écrit dans <code>data/imported/</code>.
         </li>
         <li>
           <strong>Déploiement</strong> — images Docker multi-stage (<code>node:20-alpine</code> → <code>nginx:alpine</code>) construites par la CI GitHub et poussées sur GHCR ; chart Helm <code>warhammer40k</code> sur le k3s de dark-blue (namespace <code>preprod</code>), synchronisé par ArgoCD, exposé par un tunnel Cloudflare sur <a class="text-claude hover:underline" href="https://warhammer.sladoire.dev" target="_blank" rel="noopener">https://warhammer.sladoire.dev</a>.
@@ -115,8 +115,8 @@ import CaseStudySection from "@/components/site/CaseStudySection.astro";
         du sujet), Panthéon du Chaos, Saints, Vaisseaux, Titans et dieux-machines, Chronologie
         (<code>timeline</code>) et la <strong>carte de la Galaxie</strong> (filtres nommés, calibration
         réservée à l'édition). Chaque écran a passé une revue UX (focus visible, menus au clavier,
-        plus de défilement horizontal parasite à 390 px) et le site a un lien d'évitement. Le projet
-        compte environ 1 370 cas de test (Vitest) au 31 octobre 2026, relevés par recherche de
+        plus de défilement horizontal parasite à 390 px) et le site a un lien d'évitement. Le projet
+        compte environ 1 370 cas de test (Vitest) au 31 octobre 2026, relevés par recherche de
         <code>it(</code>/<code>test(</code> dans les sources.
       </p>
       <figure class="my-6">
@@ -154,7 +154,7 @@ import CaseStudySection from "@/components/site/CaseStudySection.astro";
         </li>
         <li>
           <strong>Pipeline OpenCV pour la galaxy map</strong> — la carte canon
-          GW (3740×2300 px, 213 labels) a été parsée par un script Python
+          GW (3740×2300 px, 213 labels) a été parsée par un script Python
           dédié <code>scripts/detect_planets.py</code> : 2 passes contraste
           local (texte sur fond noir / sur fond rouge pour les rifts warp),
           fusion multi-lignes avec contraintes strictes

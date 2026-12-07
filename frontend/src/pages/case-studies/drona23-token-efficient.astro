@@ -14,6 +14,8 @@ const rules = [
     n: 2,
     anti: "Réponses longues, sycophantes",
     fix: "Keep output concise ; no \"Great question!\" / \"Absolutely!\" / \"I hope this helps!\"",
+    // Citation en anglais, ponctuation anglaise : marquée lang="en" au rendu (garde typo-fr, L138).
+    en: true,
   },
   {
     n: 3,
@@ -125,7 +127,7 @@ const variants = [
               </p>
               <p class="text-sm text-positive leading-relaxed">
                 <span class="font-mono text-xs uppercase tracking-wider text-positive mr-1.5">Fix</span>
-                {r.fix}
+                {r.en ? <span lang="en">{r.fix}</span> : r.fix}
               </p>
             </li>
           ))}
