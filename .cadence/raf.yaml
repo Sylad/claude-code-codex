@@ -1526,14 +1526,15 @@ lots:
     finished: 2026-12-05
   - id: L138
     title: "Études de cas : espaces insécables et garde de typographie complète (suite de L133, revues r4 du 04-12 : tmp/lead/ccc-L133-r4-claude.md et tmp/lead/essai-codex/ccc-L133/codex.md) — appliquer ecartsInsecables aux 26 études (116 « « », 116 « » », 120 unités, 29 milliers sans insécable, ex. « 1,3 MB » token-savior:132) ; combler les trous de typo-fr.mjs (« risk .65 », « 6,000, puis », « Résultat!2 », « €  0,10 », URL à deux U+00A0, x2.5, 2 TB) et ses faux positifs (« 2,125 secondes », kodza.dev/api/stars, URL finissant par !, attributs HTML, HTTP/1.1, ISO 8601) ; L18 : « d'un rendez-vous » n'est pas un impératif. Mesure : chaque mutation listée rougit, aucun faux positif sur les pages construites"
-    status: doing
+    status: done
     estimate: 1
     created: 2026-12-04
-    review: { date: 2026-12-07, verdict: "non conforme (revue Opus 07-12, b54b802, branche dark-blue/L138) : 2 majeurs — typo-fr.mjs:38/42 « ISO 8601 », « RFC 9110 », « ports 8080, 8443 » lus comme milliers (faux positif r4 non levé) ; typo-fr.mjs:62 URL finissant par « ! » (https://example.test/api?x=ok!) encore signalée, test l138-typo-fr.test.mjs:55 l'affirme. Mineurs : tabulation avant un attribut (typo-fr.mjs:212), USD, X2.5, versions « Mermaid 11.4 » lues comme décimales.", commit: null }
+    review: { date: 2026-12-07, verdict: "conforme (revue Opus passe 2, 07-12, 6c5b8b2) : ISO 8601/RFC/ports, URL ?x=ok!, tabulation tenus, tests rouges sans la correction, mutation « 1,3 MB » rougit, 39/39 ciblés verts, aucun faux positif sur dist. Note mineure : exemptions larges (typo-fr.mjs:43 « ports 80, 12500 visites », :40 « EN 12000 visiteurs » passent) — aucun cas réel dans le site.", commit: 6c5b8b2595ca9ed911484f79deeaa0ac64875b46 }
     tasks:
       - { id: t1, title: "typo-fr : « ISO 8601 », « RFC 9110 », « ports 8080, 8443 » ne sont pas des milliers (faux positif r4), test à l'appui", status: done }
       - { id: t2, title: "typo-fr : URL qui finit par « ! » (https://x.test/api?x=ok!) exemptée, test l138-typo-fr.test.mjs:55 aligné ; tabulation avant attribut (typo-fr.mjs:212)", status: done }
     started: 2026-12-07
+    finished: 2026-12-07
 acknowledged:
   - { sha: f826a82bbee8f2dca88b22c5626e7c1ed12ab4d0, subject: "chore(L144): skill sync-site-docs retiré, remplacé par docs.articles de cadence (lot « Article <projet> à rafraîchir »)", date: 2026-10-09, reason: "retrait du skill sync-site-docs fait par la vague cadence 2026-10-09-1303 (lot du dépôt cadence, mécanisme docs.articles) ; l'id cité appartient à cadence" }
   - { sha: ce68cfd54f23613f8c1414916140292e1fb5cd2f, subject: "plan: visible: true sur les lots « Revue UX — » (règle raf check de cadence L271)", date: 2026-10-23, reason: "plan seul : pose visible: true sur les revues UX, cite un lot du dépôt cadence" }
