@@ -47,11 +47,15 @@ test('R4 — L86 : la légende exacte des quatre images générées, sous le ban
   assert.match(t, /sous le bandeau et sous l'image agrandie/);
 });
 
-test('R5 — L54 : ciel et pause de l\'accueil ne recouvrent plus logo ni liens, à 320 px à toute police', () => {
+test('R5 — L54 : ciel et pause de l\'accueil ne recouvrent plus logo ni liens ; à 320 px, sans défiler à la police normale seulement', () => {
   assert.match(t, /ne recouvrent plus ni le logo ni les liens/);
   assert.match(t, /« À propos » et « Plan de travail »/);
-  assert.match(t, /320 pixels de large\), c'est vrai à toute taille de police/);
-  assert.match(t, /tient toujours sur un écran sans défiler/);
+  // Sources : ef040f8 (à 320 px, le logo commence sous les ronds quelle que soit la police ; 320×568 à la police
+  // normale ne défile pas) et 2bcb39e (au texte agrandi, les ronds sont en absolute et défilent avec la page) :
+  // l'accueil ne tient pas sur un écran à toute taille de police (revue L139 du 07-12).
+  assert.match(t, /320 pixels de large\), le logo commence lui aussi sous les deux ronds, quelle que soit la police/);
+  assert.match(t, /à la police normale, l'accueil y tient sur un écran sans défiler, et au texte agrandi il défile/);
+  assert.doesNotMatch(t, /c'est vrai à toute taille de police|tient toujours sur un écran sans défiler/);
 });
 
 test('R6 — L87 : un travail livré compte toutes ses étapes comme faites', () => {
