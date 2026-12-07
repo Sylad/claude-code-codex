@@ -1,5 +1,50 @@
 [
   {
+    "id": "9c2a900d50a2f11e",
+    "source": "simon-willison",
+    "url": "https://simonwillison.net/2026/Dec/7/llm-ui-smells/",
+    "title": "LLM UI Smells & How to Avoid Them",
+    "summary": "Repère les tics visuels typiques de Claude dans tes UI (en-têtes ALL CAPS, cards colorées, copy marketing) et utilise le checklist pour les auditer avec un agent.",
+    "publishedAt": "2026-12-07T05:33:18+00:00",
+    "fetchedAt": "2026-12-07T18:21:20.388Z"
+  },
+  {
+    "id": "457c231f24523e06",
+    "source": "simon-willison",
+    "url": "https://simonwillison.net/2026/Dec/5/datasette-agent/",
+    "title": "Datasette Agent - an AI assistant for analyzing data in SQLite (Datasette Advent Day 5)",
+    "summary": "Datasette Agent est un assistant IA pour analyser tes données SQLite avec visualisations et annotations automatiques.",
+    "publishedAt": "2026-12-05T23:57:34+00:00",
+    "fetchedAt": "2026-12-07T18:21:20.388Z"
+  },
+  {
+    "id": "28dabc43588392fb",
+    "source": "simon-willison",
+    "url": "https://simonwillison.net/2026/Dec/5/datasette-llm/",
+    "title": "datasette-llm 0.2a0",
+    "summary": "datasette-llm 0.2a0 te permet de gérer tes clés API LLM directement via Datasette sans installer LLM séparément.",
+    "publishedAt": "2026-12-05T23:12:52+00:00",
+    "fetchedAt": "2026-12-07T18:21:20.388Z"
+  },
+  {
+    "id": "3b30c8abc8c2eb38",
+    "source": "simon-willison",
+    "url": "https://simonwillison.net/2026/Dec/4/november/",
+    "title": "November sponsors-only newsletter",
+    "summary": "Découvre en avant-première les insights de Simon sur Claude, les agents IA et les LLM en t'abonnant à sa newsletter sponsorisée.",
+    "publishedAt": "2026-12-04T18:48:52+00:00",
+    "fetchedAt": "2026-12-07T18:21:20.388Z"
+  },
+  {
+    "id": "992686e9c7cda3b9",
+    "source": "simon-willison",
+    "url": "https://simonwillison.net/2026/Dec/3/matthew-prince/",
+    "title": "Quoting Matthew Prince",
+    "summary": "Les géants du cloud appellent à migrer vers la cryptographie post-quantique pour sécuriser tes données face aux risques de l'IA.",
+    "publishedAt": "2026-12-03T05:06:41+00:00",
+    "fetchedAt": "2026-12-07T18:21:20.388Z"
+  },
+  {
     "id": "e7e8cb3d14ff0aaf",
     "source": "simon-willison",
     "url": "https://simonwillison.net/2026/Nov/29/lennys-podcast/",
@@ -402,51 +447,6 @@
     "title": "S3 Is the Future, S3 Is the Past",
     "summary": "<p><a href=\"https://news.ycombinator.com/item?id=49851693#49871741\">My comment</a> on <a href=\"https://news.ycombinator.com/item?id=49851693",
     "publishedAt": "2026-09-27T23:09:19+00:00",
-    "fetchedAt": "2026-09-28T12:49:15.659Z"
-  },
-  {
-    "id": "f5edbd3b23d95b4a",
-    "source": "simon-willison",
-    "url": "https://simonwillison.net/2026/Sep/27/bluesky-bot-check/",
-    "title": "Bluesky reply bot checker",
-    "summary": "<p><strong>Tool:</strong> <a href=\"https://tools.simonwillison.net/bluesky-bot-check\">Bluesky reply bot checker</a></p> <p>Automated reply b",
-    "publishedAt": "2026-09-27T18:41:44+00:00",
-    "fetchedAt": "2026-09-28T12:49:15.659Z"
-  },
-  {
-    "id": "669d8cd0cb0cb12c",
-    "source": "simon-willison",
-    "url": "https://simonwillison.net/2026/Sep/26/kakapo-party/",
-    "title": "Kākāpō Party",
-    "summary": "<p><strong>Tool:</strong> <a href=\"https://tools.simonwillison.net/kakapo-party\">Kākāpō Party</a></p> <p>I presented a closing keynote for t",
-    "publishedAt": "2026-09-26T23:39:06+00:00",
-    "fetchedAt": "2026-09-28T12:49:15.659Z"
-  },
-  {
-    "id": "b467d6accdc2d682",
-    "source": "simon-willison",
-    "url": "https://simonwillison.net/2026/Sep/25/john-gruber/",
-    "title": "Quoting John Gruber",
-    "summary": "<blockquote cite=\"https://daringfireball.net/linked/2026/09/25/aten-muse\"><p>Muse is getting a lot of attention — including mine — because i",
-    "publishedAt": "2026-09-25T17:22:01+00:00",
-    "fetchedAt": "2026-09-28T12:49:15.659Z"
-  },
-  {
-    "id": "078f2955607a3f9c",
-    "source": "simon-willison",
-    "url": "https://simonwillison.net/2026/Sep/25/sighting-403293902/",
-    "title": "Northern Gannet, Great Blue Heron, California Brown Pelican",
-    "summary": "<p><img src=\"https://static.inaturalist.org/photos/740453177/large.jpg\" alt=\"Northern Gannet\"></p><p><img src=\"https://static.inaturalist.or",
-    "publishedAt": "2026-09-25T02:07:04+00:00",
-    "fetchedAt": "2026-09-28T12:49:15.659Z"
-  },
-  {
-    "id": "eee7ce72da23ef2f",
-    "source": "simon-willison",
-    "url": "https://simonwillison.net/2026/Sep/24/harder/",
-    "title": "Note on 24th September 2026",
-    "summary": "<p>The more time I spend working with coding agents, the more convinced I am that they make software engineering even harder.</p> <p>We can",
-    "publishedAt": "2026-09-24T23:31:08+00:00",
     "fetchedAt": "2026-09-28T12:49:15.659Z"
   }
 ]
