@@ -1538,11 +1538,14 @@ lots:
     finished: 2026-12-07
   - id: L139
     title: "Étude de cas avatar-pandora à rafraîchir (reprend avatar-pandora L83, qui ne se lance pas là-bas : l'article vit ici) : relire frontend/src/pages/case-studies/avatar-pandora.astro d'après les livraisons d'avatar-pandora des 01 au 04-12 (933a08b, 125e205, abf15a2, 7584981 — lire ../avatar-pandora en lecture seule) ; réécrire ce qu'elles rendent faux ou incomplet, sans rien inventer ; date de mise à jour en tête"
-    status: todo
+    status: done
     estimate: 1
     created: 2026-12-07
     notes:
       - { date: 2026-12-07, text: "Revue 07-12 17 h 33 de d0828c5 : conforme après 1 correction mineure — avatar-pandora.astro:310-311 « vrai à toute taille de police, l'accueil tient toujours sur un écran sans défiler » va au-delà de la source (ef040f8 : 320×568 police normale ; 2bcb39e : texte agrandi → l'accueil défile) ; corriger la phrase et le test l139-avatar-pandora-decembre.e2e.test.mjs:57. Faits vérifiés exacts, build 84 pages, 38 tests verts." }
+    review: { date: 2026-12-08, verdict: "conforme — correction mineure 6d30795 relue par le lead : phrase et test R5 suivent ef040f8 et 2bcb39e", commit: 6d307951185ca2840a0cf10ce3b3e4fa8a67a311 }
+    started: 2026-12-08
+    finished: 2026-12-08
 acknowledged:
   - { sha: f826a82bbee8f2dca88b22c5626e7c1ed12ab4d0, subject: "chore(L144): skill sync-site-docs retiré, remplacé par docs.articles de cadence (lot « Article <projet> à rafraîchir »)", date: 2026-10-09, reason: "retrait du skill sync-site-docs fait par la vague cadence 2026-10-09-1303 (lot du dépôt cadence, mécanisme docs.articles) ; l'id cité appartient à cadence" }
   - { sha: ce68cfd54f23613f8c1414916140292e1fb5cd2f, subject: "plan: visible: true sur les lots « Revue UX — » (règle raf check de cadence L271)", date: 2026-10-23, reason: "plan seul : pose visible: true sur les revues UX, cite un lot du dépôt cadence" }
