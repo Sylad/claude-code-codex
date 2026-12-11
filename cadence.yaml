@@ -21,7 +21,14 @@ porte:
   # L42 (25-10) : cadence joue maintenant `build` AVANT `test`, ligne de base comprise (cadence L333) — le build
   # n'est plus répété ici ; les tests qui lisent frontend/dist le trouvent construit par la porte `build`.
   # Les trois commandes passent par scripts/avec-node.sh : Node de .nvmrc, pas le premier du PATH hérité (porte rouge du 17-11, L70).
-  test: 'cd frontend && ../scripts/avec-node.sh npm test'
+  # L140 (cadence L842/L1027) : test en parties pour que la porte rejoue SEULS les fichiers rouges. Une commande
+  # enchaînée par && (« cd frontend && … ») ne reconnaît pas son lanceur (« rouges non rejoués seuls — lanceur non
+  # reconnu ») et porte.testReplay y est refusé : `dir` remplace le cd, `replay` reçoit les fichiers rouges ({files},
+  # chemins relatifs à frontend/, tels que node --test les rapporte).
+  test:
+    - dir: frontend
+      run: ../scripts/avec-node.sh npm test
+      replay: ../scripts/avec-node.sh node --test {files}
   build: 'cd frontend && ../scripts/avec-node.sh npx astro build'
   # La page Plan de travail lit .cadence/raf.yaml au build (titres publics) : verify --gate rejoue sous des commits de plan seuls (cadence L450). Oubli constaté le 31-10 : deux builds Cloudflare rouges (L50, L58) derrière une porte « verte » héritée.
   gate: { readsPlan: true }
