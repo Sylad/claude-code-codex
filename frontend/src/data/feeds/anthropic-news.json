@@ -180,6 +180,15 @@
     "fetchedAt": "2026-06-15T11:57:53.003Z"
   },
   {
+    "id": "88ab0d834e140996",
+    "source": "anthropic-news",
+    "url": "https://www.anthropic.com/news/risk-report-updates",
+    "title": "Updating the alignment and AI R&D risk assessments from our August Risk Report",
+    "summary": "Anthropic réévalue à la hausse les risques de désalignement et d'automatisation de la R&D IA, impactant la confiance dans tes modèles.",
+    "publishedAt": "Thu, 10 Dec 2026 00:00:00 GMT",
+    "fetchedAt": "2026-12-15T00:24:16.366Z"
+  },
+  {
     "id": "4e66a7e453a3193b",
     "source": "anthropic-news",
     "url": "https://www.anthropic.com/news/2026-usage-policy-update",
