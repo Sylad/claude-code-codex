@@ -758,6 +758,7 @@ lots:
     review: { date: 2026-12-02, verdict: "conforme après 1 correction mineure (239 guides → 214), comptes du scan non rejoués — rapport tmp/lead/revue-codex-L68.md", commit: 7ba5ecc0116e36b8e35a1499bb7c12e3700040c5 }
     notes:
       - { date: 2026-12-01, text: "01-12 : étape 1 faite (6d923c7, docs/etudes/modern-web-guidance-legacy-scan.md) : 9 pistes utiles sur 45 ; conseil : étape 2 /test-tool du skill (version figée 1.0.3, DISABLE_TELEMETRY=1, compter les déclenchements « MANDATORY », surveiller « PROBLEM DETECTED »). Étape 2 = geste du lead (touche ~/.claude)." }
+      - { date: 2026-12-16, text: "16-12 arbitrage du lead (D-93) : DÉCOUPÉ — L68 se clôt sur l'étape 1 avec L68/t1 (214 fichiers et non 239, docs/etudes/modern-web-guidance-legacy-scan.md:15 ; sha 7ba5ecc, pas 6d923c7) ; étapes 2 et 3 dans le lot de suite. D-1 doit pointer le lot de suite." }
     tasks:
       - { id: t1, title: "Corriger « 239 fichiers de guides » en 214 (guides/ du paquet 1.0.3) dans l'étude legacy-scan ; garder la commande exacte et le sha des fronts scannés ; note du lot : 6d923c7 → 7ba5ecc", status: todo }
   - id: L69
@@ -1558,6 +1559,11 @@ lots:
     review: { date: 2026-12-11, verdict: "conforme : revue auto d6ad549 (.cadence/revues/claude-code-codex-L140.md), reporté sur main d6ad549", commit: d6ad549eaa59c5ec7662245dc67abb2d0455c3b1 }
     started: 2026-12-11
     finished: 2026-12-11
+  - id: L141
+    title: "L68 suite : étapes 2 (/test-tool) et 3 (mesure avec/sans) de modern-web-guidance — découpé de L68 le 16-12, touche ~/.claude (règle vanilla d'abord D-55)"
+    status: todo
+    estimate: 1
+    created: 2026-12-16
 acknowledged:
   - { sha: f826a82bbee8f2dca88b22c5626e7c1ed12ab4d0, subject: "chore(L144): skill sync-site-docs retiré, remplacé par docs.articles de cadence (lot « Article <projet> à rafraîchir »)", date: 2026-10-09, reason: "retrait du skill sync-site-docs fait par la vague cadence 2026-10-09-1303 (lot du dépôt cadence, mécanisme docs.articles) ; l'id cité appartient à cadence" }
   - { sha: ce68cfd54f23613f8c1414916140292e1fb5cd2f, subject: "plan: visible: true sur les lots « Revue UX — » (règle raf check de cadence L271)", date: 2026-10-23, reason: "plan seul : pose visible: true sur les revues UX, cite un lot du dépôt cadence" }
