@@ -1561,9 +1561,12 @@ lots:
     finished: 2026-12-11
   - id: L141
     title: "L68 suite : étapes 2 (/test-tool) et 3 (mesure avec/sans) de modern-web-guidance — découpé de L68 le 16-12, touche ~/.claude (règle vanilla d'abord D-55)"
-    status: todo
+    status: done
     estimate: 1
     created: 2026-12-16
+    review: { date: 2026-12-16, verdict: "conforme : revue auto 361b71bd11d85c867cabf29f468f1e25b1d584bb (.cadence/revues/claude-code-codex-L141.md), reporté sur main 361b71b", commit: 361b71bd11d85c867cabf29f468f1e25b1d584bb, time: "19:25" }
+    started: 2026-12-16
+    finished: 2026-12-16
 acknowledged:
   - { sha: f826a82bbee8f2dca88b22c5626e7c1ed12ab4d0, subject: "chore(L144): skill sync-site-docs retiré, remplacé par docs.articles de cadence (lot « Article <projet> à rafraîchir »)", date: 2026-10-09, reason: "retrait du skill sync-site-docs fait par la vague cadence 2026-10-09-1303 (lot du dépôt cadence, mécanisme docs.articles) ; l'id cité appartient à cadence" }
   - { sha: ce68cfd54f23613f8c1414916140292e1fb5cd2f, subject: "plan: visible: true sur les lots « Revue UX — » (règle raf check de cadence L271)", date: 2026-10-23, reason: "plan seul : pose visible: true sur les revues UX, cite un lot du dépôt cadence" }
