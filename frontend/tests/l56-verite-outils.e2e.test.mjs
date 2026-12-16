@@ -64,6 +64,8 @@ const RELEVE = {
   unslop: [undefined, undefined],
   // D-70 : SkillSpector, testé le 06-12 après le relevé du 22-11 ; étoiles dans la description (releveBanc).
   skillspector: [undefined, undefined],
+  // L141 : Modern Web Guidance, testé le 16-12 après le relevé du 22-11 ; étoiles dans la description (releveBanc).
+  'modern-web-guidance': [undefined, undefined],
 };
 const page = (p) => readFileSync(join(DIST, p, 'index.html'), 'utf8');
 const texte = (p) => page(p).replace(/<[^>]+>/g, ' ').replace(/&nbsp;| /g, ' ').replace(/\s+/g, ' ');

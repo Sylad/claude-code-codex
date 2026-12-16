@@ -5,6 +5,20 @@ import type { TestedTool } from "./tools-tested-types";
  * dans l'ordre d'affichage, à la suite de `testedTools` : séparées pour garder tools-tested.ts sous sa taille gelée.
  */
 export const recentTools: TestedTool[] = [
+  // ─── Banc du 2026-12-16 : Modern Web Guidance (L141, suite de l'étude L68) ; étoiles citées dans la description. ───
+  {
+    id: "modern-web-guidance",
+    name: "Modern Web Guidance",
+    author: "GoogleChrome",
+    category: "plugin",
+    description:
+      "Skill et plugin des équipes Chrome, Edge, Firefox et MDN : avant tout code HTML, CSS ou JavaScript côté client, l'agent doit chercher un guide de bonnes pratiques (`npx modern-web-guidance search`, puis `retrieve`) parmi 214 guides (paquet 1.0.3), interrogés hors ligne. L'éditeur annonce, pour Opus 5.5, 54 % de réussite sans guide et 94 % avec, sur son propre banc. Testé 2026-12-16 (30,9 k étoiles, Apache 2.0, dernier push le 2026-12-14), paquet 1.0.3 figé, chargé le temps d'une session par `--plugin-dir`, télémétrie Google coupée (`DISABLE_TELEMETRY=1`, active par défaut). Rien n'a été installé dans ~/.claude, aucun processus de télémétrie n'a tourné. Le CLI répond en 0,15 s. Mesure avec et sans le plugin sur un vrai lot web, celui du compteur des filtres de /ecosystem resté hors de la vue à 390 px : le test d'origine du lot passe dans les deux cas, et le skill n'a été appelé aucune fois. Même résultat sur une tâche qui demandait une boîte de dialogue modale, pourtant citée en tête de ses déclencheurs « MANDATORY » : 0 appel, et l'agent a écrit de lui-même un `<dialog>` natif. Son seul coût mesuré : 696 jetons de contexte par session. Autres réserves : le skill appelle `@latest` à chaque fois, et deux semaines après la 1.0.3 il reçoit déjà en sortie d'erreur une demande de mise à jour écrite pour l'agent, qui peut aller jusqu'à « insist that the user upgrade » et changer de marketplace. Verdict : reject + watchlist, rien à installer ; pour un besoin précis, `search` et `retrieve` lancés à la main suffisent. À revoir sur un lot qui touche une API web récente (popover, ancrage, transitions de vue), en demandant le skill explicitement, ou si sa description le fait enfin se déclencher.",
+    tags: ["claude-code", "plugin", "skill", "web-platform", "html-css", "tested"],
+    url: "https://github.com/GoogleChrome/modern-web-guidance",
+    license: "Apache-2.0",
+    status: "tested", verdict: "reject-watchlist",
+    releveBanc: { le: "2026-12-16", stars: 30924, lastPush: "2026-12-14" },
+  },
   // ─── Banc du 2026-12-06 : SkillSpector (NVIDIA), après le relevé commun ; étoiles citées dans la description. ───
   {
     id: "skillspector",
