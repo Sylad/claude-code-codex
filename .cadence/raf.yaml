@@ -1552,6 +1552,7 @@ lots:
     title: "Porte : rejeu seul des tests rouges (cadence L842/L1027) — déclarer porte.test en parties [{ dir: frontend, run, replay }] avec un replay « node --test {files} » ; jamais porte.testReplay, refusé pour une commande enchaînée par && (recette : cadence docs/etudes/passes-sans-commit-2026-12-02.md § L1027)"
     status: done
     estimate: 0.2
+    delivered: { date: 2026-12-17, sha: af8454d13d27e3d524d1c5f822202ede28a2bad7 }
     created: 2026-12-11
     notes:
       - { date: 2026-12-11, text: "titre remplacé : « Porte : déclarer porte.testReplay (rejeu seul des tests rouges, cadence L842/L1027) — aujourd'hui « rouges non rejoués seuls — lanceur non reconnu » (node --test sous frontend/) »" }
@@ -1563,6 +1564,7 @@ lots:
     title: "L68 suite : étapes 2 (/test-tool) et 3 (mesure avec/sans) de modern-web-guidance — découpé de L68 le 16-12, touche ~/.claude (règle vanilla d'abord D-55)"
     status: done
     estimate: 1
+    delivered: { date: 2026-12-17, sha: af8454d13d27e3d524d1c5f822202ede28a2bad7 }
     created: 2026-12-16
     review: { date: 2026-12-16, verdict: "conforme : revue auto 361b71bd11d85c867cabf29f468f1e25b1d584bb (.cadence/revues/claude-code-codex-L141.md), reporté sur main 361b71b", commit: 361b71bd11d85c867cabf29f468f1e25b1d584bb, time: "19:25" }
     started: 2026-12-16
