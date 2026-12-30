@@ -20,6 +20,10 @@ dans `docs/nouveautes/captures/`). Après tout ajout ou modification d'une entr�
 **commiter le résultat** : Cloudflare Pages construit sans cadence, la page lit ce JSON au build.
 Tests : `cd frontend && npx astro build && npm test` (node --test ; les tests e2e lisent `dist`) —
 ils échouent si le JSON versionné n'est plus à jour. Node ≥ 22.23.4 obligatoire pour Astro 7 (`.nvmrc`).
+Durée de la porte (build et tests, L150, 30-12) : 4 min 07 à 4 min 56 sur `dark-blue` à cinq passages sur
+huit, 5 min 40 à 6 min 59 aux trois autres (machine partagée) ; 6 min 39 avant L150. Détail par fichier : `docs/mesures/l150/rapport.md`. Un nouveau test
+navigateur passe par `setupBrowser` (un navigateur par fichier), attend `pageStable` et jamais `networkidle` ; un
+balayage de toutes les pages passe par `pagesDeFront` (`tests/lib/de-front.mjs`).
 
 **Date du jour dans les tests** (L145) : aucun test ne lit une page à la date réelle. `setupBrowser` fixe l'horloge du
 navigateur (`frontend/tests/lib/horloge.mjs`) ; un test dont le rendu dépend d'une date joue les deux états exprès

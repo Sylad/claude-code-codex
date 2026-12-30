@@ -135,23 +135,39 @@ test('L150 — police coupée à chaque essai : trois chargements en tout, goto 
   assert.equal(chargements, 3);
 });
 
-test('L150 — page relancée pendant un geste : jamais deux gestes à la fois', { timeout: 120_000 }, async (t) => {
-  const env = await setupBrowser(t);
-  if (!env) return;
-  const page = reprendreGoto(await env.browser.newPage(), COUPURE);
-  let coupures = 0;
-  await page.route(/\/_astro\/mermaid\.core\./, (route) => (coupures++ < 1 ? route.abort('failed') : route.continue()));
-  await page.goto(`${env.base}/cloudflare-pour-les-nuls/`, { waitUntil: 'load' });
-  const suite = [];
-  const tous = () => [...document.querySelectorAll('[data-mermaid-inline]')].every((c) => c.querySelector('svg'));
-  await pageStable(page, {
-    geste: async (p) => {
-      suite.push('début');
-      for (const f of await p.locator('figure:has([data-mermaid-inline])').all()) await f.scrollIntoViewIfNeeded();
-      suite.push('fin');
-    },
-    attendre: (p) => p.waitForFunction(tous, null, { timeout: 20_000 }),
+for (const [cas, interrompu] of [['geste qui dure au-delà de la relance', false], ['geste interrompu par la relance', true]]) {
+  test(`L150 — page relancée pendant un geste : jamais deux gestes à la fois (${cas})`, { timeout: 120_000 }, async (t) => {
+    const env = await setupBrowser(t);
+    if (!env) return;
+    const page = reprendreGoto(await env.browser.newPage(), COUPURE);
+    let coupures = 0;
+    await page.route(/\/_astro\/mermaid\.core\./, (route) => (coupures++ < 1 ? route.abort('failed') : route.continue()));
+    await page.goto(`${env.base}/cloudflare-pour-les-nuls/`, { waitUntil: 'load' });
+    const suite = [];
+    let second; // le second geste a commencé
+    const secondCommence = new Promise((r) => { second = r; });
+    const tous = () => [...document.querySelectorAll('[data-mermaid-inline]')].every((c) => c.querySelector('svg'));
+    await pageStable(page, {
+      geste: async (p) => {
+        suite.push('début');
+        const premier = suite.length === 1;
+        if (!premier) second();
+        try {
+          for (const f of await p.locator('figure:has([data-mermaid-inline])').all()) await f.scrollIntoViewIfNeeded();
+          // La relance détruit la page où ce geste attend : il finit par une erreur, comme un défilement coupé en route.
+          if (premier && interrompu) await p.evaluate(() => new Promise(() => {}));
+          // Il dure 3 s après la relance : un second geste qui ne l'attendrait pas partirait pendant ce temps.
+          if (premier && !interrompu) {
+            await p.waitForEvent('load');
+            await Promise.race([secondCommence, new Promise((r) => setTimeout(r, 3000))]);
+          }
+        } finally {
+          suite.push('fin'); // fini, réussi ou non : pageStable n'attend rien de plus
+        }
+      },
+      attendre: (p) => p.waitForFunction(tous, null, { timeout: 20_000 }),
+    });
+    assert.deepEqual(suite, ['début', 'fin', 'début', 'fin']);
+    assert.equal(await page.evaluate(tous), true, 'schéma non dessiné après la relance');
   });
-  assert.deepEqual(suite, ['début', 'fin', 'début', 'fin']);
-  assert.equal(await page.evaluate(tous), true, 'schéma non dessiné après la relance');
-});
+}

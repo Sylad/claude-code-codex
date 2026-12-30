@@ -136,7 +136,7 @@
 - R17 : l'index lie la page par le titre d'une carte voisine de la carte cadence ; R18 : marge droite ≥ marge gauche
   de chaque libellé du schéma à 320, 390 et 1440 px.
 - `frontend/tests/verite-site.test.mjs` R-L73 : section `/case-studies/pourquoi-cadence` sans cumul, chaque affirmation relevée.
-- `frontend/tests/l74-contraste-accent.e2e.test.mjs` (lit `dist`, ~2 min) : `worstPixelContrast` compose la couleur du
+- `frontend/tests/l74-contraste-accent.e2e.test.mjs` (1440 px) et `l74-contraste-accent-390.e2e.test.mjs` (lisent `dist`, ~3 min chacun) : `worstPixelContrast` compose la couleur du
   texte avec son alpha (et l'opacité des ancêtres) sur le pixel du fond ; un texte orangé marqué sans aucun pixel de
   glyphe reconnu fait échouer le test. Second test : liens « Case study » de `/case-studies/` (surface opaque) ≥ 4,5:1.
 - `frontend/tests/l74-accent-opaque.test.mjs` : garde statique, aucune classe `text-claude/NN` (hors `hover:`/`focus:`).
@@ -145,7 +145,7 @@
   contenus mis à jour, pas de débordement à 320/390, avertissement de retard dans le navigateur avec date simulée).
 - `frontend/tests/l146-etude-revue.test.mjs` : chaque page revue a sa section d'étude ; source, résultat et code de chaque ligne contrôlés contre le relevé brut. Chaque actualité et chaque source de Learning publiée doit y avoir sa ligne.
 - L56/L58/L59 suivent le relevé du 30-12 (étoiles, minimums de cache, modèles Claude 5.x).
-- `frontend/tests/l88-cesure.e2e.test.mjs` (lit `dist`, ~5 min) : oracle `tests/lib/coupures.mjs`, indépendant du
+- `frontend/tests/l88-cesure.e2e.test.mjs` et `l88-cesure-balayage.e2e.test.mjs` (toutes les pages ; lisent `dist`, ~3 min chacun) : oracle `tests/lib/coupures.mjs`, indépendant du
   script — chaque coupure dans un mot est relevée sur le rendu et le trait vérifié sur l'image (capture texte
   visible / texte transparent) ; permises sans trait : après un signe, avant ( _ . ~ / <, camelCase,
   lettres/chiffres. Fautes : sans trait, moins de 3 lettres d'un côté, césure d'un mot qui tient sur sa ligne,
@@ -318,3 +318,9 @@
   classiques. La suite des semaines se déduit des données (`weekGaps` de `lib/livre-de-bord.ts`) : ajouter la semaine
   suivante en tête ne touche ni R6 ni l144 ; elle refuse aussi une semaine mal écrite ou inexistante (« 2026-W54 ») ; le contrôle de chemins de l144 voit un chemin absolu hors des rubriques de `src/pages` ; une semaine sans fait se déclare dans `SEMAINES_SANS_FAIT` (`livre-de-bord.ts`),
   sinon R6 la compte comme un trou. Texte des entrées : le fait daté de la version citée, sans « tous », « chaque », « jamais ».
+
+- L150 (30-12, durée de la porte) — `tests/lib/e2e-dist.mjs` : un navigateur et un serveur par fichier (`setupBrowser`),
+  `pageStable` (page au repos ; relance si le réseau coupe une requête après `load`, `geste` rejoué). Balayages :
+  `tests/lib/de-front.mjs` (4 pages de front). Coupés en deux : l74 (`lib/accents.mjs`), l88 (`lib/cesure-pages.mjs`),
+  page-hero (`lib/page-hero.mjs` ; un module de `lib` ne déclare aucun test, sinon la porte rejoue un fichier vide).
+  Mesures par fichier : `docs/mesures/l150/`.

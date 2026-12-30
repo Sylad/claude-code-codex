@@ -1,0 +1,95 @@
+== avant
+ 16:10:33 up 29 days, 40 min,  4 users,  load average: 15,69, 11,75, 8,72
+ 16:17:08 up 29 days, 46 min,  3 users,  load average: 11,49, 22,43, 16,29
+tests 1357, passés 1356, échecs 0, sautés 1
+
+== apres1
+2026-12-30 16:28:04
+charge avant : 17.29 11.80 12.10 2/5973 3513563
+memoire utilisee avant (Mo) : 29652
+271.23 s, 589.96 user, 128.00 sys
+build 2.565741762 s (code 0) ; total 273.802863401 s (tests code 0)
+charge apres : 29.07 32.00 21.34 18/6055 3599586
+memoire max (Mo) : 40501
+tests 1365, passés 1364, échecs 0, sautés 1
+
+== apres2
+2026-12-30 16:41:20
+charge avant : 14.99 24.24 22.50 1/5823 3759764
+memoire utilisee avant (Mo) : 29193
+Command exited with non-zero status 1
+244.97 s, 603.11 user, 115.88 sys
+build 2.230151416 s (code 0) ; total 247.207351256 s (tests code 1)
+charge apres : 42.51 42.41 30.86 3/6001 3841604
+memoire max (Mo) : 42365
+tests 1368, passés 1366, échecs 1, sautés 1
+rouge : tests/l7-t1-schema-200.e2e.test.mjs
+
+== apres3
+2026-12-30 16:45:27
+charge avant : 42.51 42.41 30.86 3/6001 3841619
+memoire utilisee avant (Mo) : 30076
+266.04 s, 600.59 user, 117.12 sys
+build 3.283896637 s (code 0) ; total 269.330059642 s (tests code 0)
+charge apres : 52.75 53.75 38.73 3/5888 3940334
+memoire max (Mo) : 43791
+tests 1368, passés 1367, échecs 0, sautés 1
+
+== fin1
+2026-12-30 17:03:41
+charge avant : 19.37 18.92 24.68 43/6193 181085
+memoire utilisee avant (Mo) : 32477
+Command exited with non-zero status 1
+413.60 s, 732.08 user, 172.81 sys
+build 5.146244387 s (code 0) ; total 418.755518062 s (tests code 1)
+charge apres : 63.11 66.72 46.27 21/6238 334437
+memoire max (Mo) : 45352
+tests 1373, passés 1371, échecs 1, sautés 1
+rouge : tests/plan-path.test.mjs
+
+== fin2
+2026-12-30 17:10:39
+charge avant : 63.11 66.72 46.27 10/6255 334591
+memoire utilisee avant (Mo) : 32950
+Command exited with non-zero status 1
+384.41 s, 692.88 user, 172.54 sys
+build 6.493679716 s (code 0) ; total 390.908404332 s (tests code 1)
+charge apres : 51.35 72.10 57.01 5/6296 500371
+memoire max (Mo) : 45785
+tests 1373, passés 1371, échecs 1, sautés 1
+rouge : tests/plan-path.test.mjs
+
+== fin3
+2026-12-30 17:19:01
+charge avant : 12.78 51.53 51.24 1/6310 549636
+memoire utilisee avant (Mo) : 31706
+Command exited with non-zero status 1
+275.28 s, 635.65 user, 136.65 sys
+build 3.584038222 s (code 0) ; total 278.867895544 s (tests code 1)
+charge apres : 51.58 59.09 54.85 2/6000 635298
+memoire max (Mo) : 51926
+pic PSS des processus de la porte (Mo) : 11382
+tests 1373, passés 1371, échecs 1, sautés 1
+rouge : tests/l130-reprise-coupure.e2e.test.mjs
+
+== fin4
+2026-12-30 17:23:40
+charge avant : 51.58 59.09 54.85 2/6003 635422
+memoire utilisee avant (Mo) : 35967
+292.55 s, 620.64 user, 115.61 sys
+build 3.122684720 s (code 0) ; total 295.676309401 s (tests code 0)
+charge apres : 48.51 64.04 58.79 6/5932 730337
+memoire max (Mo) : 51497
+pic PSS des processus de la porte (Mo) : 12022
+tests 1373, passés 1372, échecs 0, sautés 1
+
+== fin5
+2026-12-30 17:30:56
+charge avant : 15.81 44.20 52.04 3/6169 829594
+memoire utilisee avant (Mo) : 33537
+337.85 s, 629.89 user, 155.55 sys
+build 2.635010912 s (code 0) ; total 340.488691096 s (tests code 0)
+charge apres : 57.28 67.28 60.67 2/6297 988767
+memoire max (Mo) : 49722
+pic PSS des processus de la porte (Mo) : 11153
+tests 1374, passés 1373, échecs 0, sautés 1

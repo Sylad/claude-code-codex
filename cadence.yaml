@@ -34,6 +34,7 @@ porte:
   gate: { readsPlan: true }
 
 # 30-12 : 160 fichiers de test, la moitié avec un navigateur : 10,3 Go au plus haut, mesuré. À 8 Go (défaut), la porte de 80447ce a été tuée.
+# L150 (30-12) : un navigateur par fichier, pages de front ; 11,2 à 12,0 Go au plus haut (PSS des processus de la porte, docs/mesures/l150/).
 run:
   memoryMax: 16G
 
