@@ -9,6 +9,13 @@ import type { BookEntry } from "@/lib/livre-de-bord";
 import { ENTRIES_W45_W51 } from "./livre-de-bord-2026-w45-w51.ts";
 import { CADENCE, CHANGELOG, TOOLS_TESTED } from "./livre-de-bord-sources.ts";
 
+/**
+ * Semaines sans aucun fait dans les sources : pas d'entrée (L144). La semaine 52 de 2026 n'a
+ * ni version de cadence, ni verdict, ni Nouveauté. Les tests déduisent la suite des semaines
+ * des entrées et de cette liste : une semaine absente des deux est un trou.
+ */
+export const SEMAINES_SANS_FAIT: string[] = ["2026-W52"];
+
 export const ENTRIES: BookEntry[] = [
   ...ENTRIES_W45_W51,
   {

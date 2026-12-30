@@ -4,8 +4,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readdirSync } from 'node:fs';
-import { weekOf, weekBounds, findProblems, entryId, PRIVATE_PATTERNS } from '../src/lib/livre-de-bord.ts';
-import { ENTRIES } from '../src/data/livre-de-bord.ts';
+import { weekOf, weekBounds, weekGaps, findProblems, entryId, PRIVATE_PATTERNS } from '../src/lib/livre-de-bord.ts';
+import { ENTRIES, SEMAINES_SANS_FAIT } from '../src/data/livre-de-bord.ts';
 import { SCHEMAS } from '../src/data/livre-de-bord-schemas.ts';
 
 const PAGES = readdirSync(new URL('../src/pages/', import.meta.url), { recursive: true })
@@ -90,11 +90,25 @@ test('R5 — un lien est interne et existant, ou le dépôt public de cadence', 
 
 test('R6 — le livre réel passe tout le filtre, a une entrée par semaine depuis le 19-10 et des liens vers cadence, études de cas et Tools tested', () => {
   assert.deepEqual(findProblems(ENTRIES, knownPath, Object.keys(SCHEMAS)), []);
-  assert.deepEqual(ENTRIES.filter((e) => !e.theme).map((e) => e.semaine), ['2026-W51', '2026-W50', '2026-W49', '2026-W48', '2026-W47', '2026-W46', '2026-W45', '2026-W44', '2026-W43']);
+  // L144 : la suite se déduit des données (entrées + semaines déclarées sans fait), pour que la semaine suivante s'ajoute sans toucher ce test.
+  const semaines = ENTRIES.filter((e) => !e.theme).map((e) => e.semaine);
+  assert.equal(semaines.at(-1), '2026-W43', 'le livre commence la semaine du 19-10');
+  assert.deepEqual(weekGaps(semaines, SEMAINES_SANS_FAIT), []);
   const hrefs = ENTRIES.flatMap((e) => [...e.appris, ...e.fabrique, ...e.teste]).flatMap((i) => (i.liens ?? []).map((l) => l.href));
   assert.ok(hrefs.some((h) => h.startsWith('https://github.com/Sylad/cadence')), 'aucun lien vers cadence');
   assert.ok(hrefs.some((h) => h.startsWith('/case-studies')), 'aucun lien vers les études de cas / Tools tested');
   for (const e of ENTRIES) assert.ok(e.appris.length > 0 && e.fabrique.length > 0, `${e.semaine} : appris et fabriqué attendus`);
+});
+
+test('R6 — la suite des semaines : la semaine suivante en tête passe, un trou non déclaré, un désordre ou une semaine déclarée à tort échouent', () => {
+  const reel = ENTRIES.filter((e) => !e.theme).map((e) => e.semaine);
+  assert.deepEqual(weekGaps(['2026-W53', ...reel], SEMAINES_SANS_FAIT), [], 'W53 en tête, W52 déclarée sans fait');
+  assert.deepEqual(weekGaps(['2027-W01', '2026-W53', ...reel], SEMAINES_SANS_FAIT), [], 'passage d’année : 2026 a 53 semaines ISO');
+  assert.match(weekGaps(['2026-W53', ...reel], []).join('\n'), /2026-W52 : ni entrée/);
+  assert.match(weekGaps(reel.filter((s) => s !== '2026-W47'), SEMAINES_SANS_FAIT).join('\n'), /2026-W47 : ni entrée/);
+  assert.match(weekGaps([reel[1], reel[0], ...reel.slice(2)], SEMAINES_SANS_FAIT).join('\n'), /la plus récente va en tête/);
+  assert.match(weekGaps([reel[0], ...reel], SEMAINES_SANS_FAIT).join('\n'), /la plus récente va en tête/);
+  assert.match(weekGaps(reel, ['2026-W50']).join('\n'), /2026-W50 : déclarée sans fait/);
 });
 
 test('R7 — la semaine 44 couvre toutes les versions de cadence du 26-10 au 30-10 (1.12.1 à 1.26.0), pas seulement les trois dernières', () => {

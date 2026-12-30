@@ -12,19 +12,19 @@ export const ENTRIES_W45_W51: BookEntry[] = [
       {
         titre: "Des revues trop sévères ne protègent plus : 8 % de travaux jugés conformes, contre 72 % avant",
         texte:
-          "Depuis le 10 décembre, presque chaque revue automatique renvoyait le travail en correction. L'écart a été vu le 16.\n\nUn défaut n'est désormais majeur que s'il est introduit par le travail relu, visible en usage normal et prouvé. Les défauts majeurs sont suivis d'une passe à l'autre.",
+          "Depuis le 10 décembre, 8 % des revues automatiques jugeaient le travail conforme, contre 72 % avant. L'écart a été vu le 16 à 17 h 47.\n\nLa 3.3.0 change la règle de la revue : un défaut y est majeur s'il est introduit par le travail relu, visible en usage normal et prouvé. Elle suit aussi les défauts majeurs d'une passe à la suivante.",
         liens: [CHANGELOG],
       },
       {
         titre: "Une question de l'agent a attendu 1 h 50 sans réponse",
         texte:
-          "Un agent qui travaille seul s'arrête quand il a besoin d'une décision, et il attend. La même semaine, la page de suivi de cadence a changé sa façon de montrer ces questions : une icône à côté du titre les compte. Sa bulle donne le texte de chacune et la commande pour y répondre.",
+          "L'agent s'était arrêté pour demander une décision. Dans la 3.3.0, la page de suivi de cadence porte une icône grise à côté de son titre. Elle compte les travaux qui attendent une réponse ou un quota. Sa bulle liste ces travaux et donne la commande pour répondre à une question.",
         liens: [{ label: "La page de suivi de cadence", href: `${CADENCE}/blob/main/docs/salle.md` }],
       },
       {
         titre: "Un plan de plus de 1 Mo a fait tomber nos commandes",
         texte:
-          "Par défaut, Node ne garde que 1 Mio de la sortie d'un programme qu'il lance. Le plan a dépassé cette taille et la lecture par git a échoué. Tous les appels à git passent maintenant par une seule fonction, avec une limite de 1 Gio. Un test échoue si un appel sans limite explicite revient.",
+          "La commande npm run service de cadence s'est arrêtée à 15 h 05 sur l'erreur « spawnSync git ENOBUFS ». Dans un appel synchrone, Node garde par défaut 1 Mio de la sortie du programme lancé : c'est son tampon. Le plan avait dépassé cette taille. La 3.3.0 ajoute une fonction qui lance git avec un tampon de 1 Gio. Son journal des versions annonce un test qui cherche, dans deux dossiers, un appel synchrone à git sans taille de tampon.",
         liens: [CHANGELOG],
       },
     ],
@@ -32,13 +32,13 @@ export const ENTRIES_W45_W51: BookEntry[] = [
       {
         titre: "Un signe de vie toutes les 10 minutes pour les travaux en arrière-plan",
         texte:
-          "Le journal d'un travail lancé en arrière-plan ne disait plus rien après le départ. Il note maintenant toutes les 10 minutes l'état, le dernier commit et la commande en cours avec sa durée.",
+          "Dans la 3.3.0, un travail lancé en arrière-plan écrit une ligne dans son journal au départ, puis toutes les 10 minutes. La ligne donne l'état, le dernier commit et la commande en cours avec sa durée.",
         liens: [CHANGELOG],
       },
       {
         titre: "La revue d'écran mesure la place donnée à la figure principale",
         texte:
-          "Un schéma d'environ 350 px de haut, dans un panneau de 2 000 px de large, avait été jugé lisible. La figure principale d'un panneau doit maintenant couvrir au moins la moitié de son cadre. La revue regarde aussi trois largeurs au lieu de deux : 390, 1 440 et 1 920 px.",
+          "Un schéma d'environ 350 px de haut, dans un panneau de 2 000 px de large, avait été jugé lisible. Dans la 3.3.0, la revue demande que la figure principale couvre au moins la moitié de son cadre, à la plus grande largeur. Ses largeurs par défaut passent de deux à trois : 390, 1 440 et 1 920 px.",
         liens: [CHANGELOG],
       },
     ],
@@ -46,7 +46,7 @@ export const ENTRIES_W45_W51: BookEntry[] = [
       {
         titre: "Modern Web Guidance : à surveiller, rien à installer",
         texte:
-          "Ce skill donne à l'agent 214 guides de bonnes pratiques pour le Web. Son éditeur annonce, sur son propre banc, 54 % de réussite sans guide et 94 % avec. Nous l'avons essayé sur deux tâches : l'agent ne l'a jamais appelé. Sur la première, notre test passe avec comme sans lui. Seul coût mesuré : 696 jetons par session.",
+          "Ce skill donne à l'agent 214 guides de bonnes pratiques pour le Web. Son éditeur annonce, sur son propre banc, 54 % de réussite sans guide et 94 % avec. Nous l'avons essayé sur deux tâches : l'agent ne l'a appelé sur aucune des deux. Sur la première, notre test passe avec comme sans lui. Seul coût mesuré : 696 jetons par session.",
         liens: [{ label: "Modern Web Guidance", href: "/case-studies#outil-modern-web-guidance" }],
       },
     ],
@@ -55,23 +55,23 @@ export const ENTRIES_W45_W51: BookEntry[] = [
     semaine: "2026-W50",
     date: "2026-12-13",
     resume:
-      "cadence passe de 3.1.0 à 3.2.1, avec une page locale qui montre les travaux en cours. Trois leçons sur nos contrôles : un test peut dépendre de la machine, un banc complet peut coûter cher pour finir rouge, un navigateur de test peut cacher un défaut.",
+      "cadence passe de 3.1.0 à 3.2.1, avec une page locale qui montre les travaux en cours. Trois faits sur nos contrôles : un test qui dépendait de la machine, un banc complet rouge après 5 h 26, une liste écrasée à 8 px derrière un contrôle vert.",
     appris: [
       {
         titre: "Une version jamais publiée, à cause d'un test qui dépendait de la machine",
         texte:
-          "La 3.2.0 passait tous ses tests chez nous. Sur GitHub, l'outil de test ajoute de lui-même un rapport à sa sortie, et l'un de nos tests n'attendait pas ce texte. La publication s'est arrêtée. La 3.2.1 contient le même code, avec un test qui ne dépend plus de l'endroit où il tourne.",
+          "La 3.2.0 n'est pas arrivée sur npm. Sur GitHub, l'outil de test de Node ajoute un rapport à sa sortie, et l'un de nos tests n'attendait pas ce texte. La 3.2.1 contient le même code. Elle corrige ce test, qui dépendait de la variable GITHUB_ACTIONS.",
         liens: [CHANGELOG],
       },
       {
         titre: "Le banc d'essai complet a fini rouge après 5 h 26 et environ 26 $",
         texte:
-          "Lancé le 13 décembre à 17 h 19, il s'est terminé à 22 h 45. C'est le prix d'un contrôle joué en entier pour apprendre qu'il échoue.",
+          "Lancé le 13 décembre à 17 h 19, il s'est terminé rouge à 22 h 45. Les 26 $ environ sont des crédits payants.",
       },
       {
         titre: "Avec des barres de défilement classiques, une liste tombait à 8 px",
         texte:
-          "Un contrôle d'écran était vert, 52 points sur 52. Le navigateur de test cache les barres de défilement, et avec elles les défauts qu'elles causent. Les contrôles et les revues passent maintenant aussi avec les barres visibles.",
+          "Le 4 décembre, un contrôle d'écran était vert, 52 points sur 52. Dans une fenêtre de 780 px sur 320, avec des barres classiques, la liste était écrasée à 8 px. Le navigateur du contrôle n'affichait pas ces barres. La 3.1.0 ajoute l'option --barres à la commande cadence sondes. Ses deux agents de revue font une passe avec ces barres et une sans.",
         liens: [CHANGELOG],
       },
     ],
@@ -79,19 +79,19 @@ export const ENTRIES_W45_W51: BookEntry[] = [
       {
         titre: "Une page locale qui montre les travaux en cours",
         texte:
-          "La commande cadence salle ouvre une page sur la machine, sans rien envoyer sur le réseau. Chaque mouvement à l'écran correspond à un événement réel.",
+          "La 3.2.0 ajoute la commande cadence salle. Elle sert une page sur la machine où on la lance, avec ses polices dans le paquet. La page montre les travaux en vol, machine par machine. Sans réglage, elle montre la machine locale. Une machine distante se déclare : la page la lit alors par ssh, par un fichier ou par une commande.",
         liens: [{ label: "La page de suivi de cadence", href: `${CADENCE}/blob/main/docs/salle.md` }],
       },
       {
         titre: "Dire aussi ce qui ne doit pas arriver",
         texte:
-          "Une fiche de travail doit maintenant porter au moins un critère négatif, avec un test qui vérifie que la chose n'arrive pas. Sur six défauts passés entre les mailles, deux auraient été arrêtés ainsi. La base est étroite, et la mesure le dit.",
+          "Depuis la 3.1.0, cadence refuse une fiche neuve qui n'a pas de critère négatif. Une fiche écrite avant le 7 décembre reçoit un avertissement. Sur six défauts passés entre les mailles, deux auraient été arrêtés ainsi. La base est étroite, et la mesure le dit.",
         liens: [{ label: "Les fiches de cadence", href: `${CADENCE}/blob/main/docs/spec.md` }],
       },
       {
-        titre: "Les verdicts de revue ne s'effacent plus",
+        titre: "Les refus de revue restent dans le plan",
         texte:
-          "Chaque nouvelle revue remplaçait la précédente dans le plan. Un travail refusé trois fois est ainsi reparti avec le modèle par défaut, au lieu de passer à un modèle plus fort. Les refus passés sont maintenant conservés.",
+          "Le 11 décembre, un travail refusé trois fois en revue est reparti avec le modèle par défaut, au lieu de passer à un modèle plus fort. Le plan avait gardé une revue sur trois : la dernière remplaçait les autres. Depuis la 3.2.0, un refus remplacé par un nouveau verdict reste dans le plan.",
         liens: [CHANGELOG],
       },
     ],
@@ -112,13 +112,13 @@ export const ENTRIES_W45_W51: BookEntry[] = [
       {
         titre: "Un verrou oublié a fait attendre 29 minutes de travail déjà payé",
         texte:
-          "Un git interrompu avait laissé son fichier de verrou, vide. L'intégration d'un travail terminé a été refusée. cadence retire maintenant un tel verrou s'il est vide, vieux de plus de 2 minutes et tenu par aucun git vivant.",
+          "Le 30 novembre, un fichier de verrou de git était resté, vide, sans git vivant. L'intégration d'un travail terminé a été refusée : 0,94 $ de travail ont attendu 29 minutes. Depuis la 3.0.0, sous Linux, cadence retire ce verrou s'il est vide, vieux de plus de 2 minutes et tenu par aucun git vivant. Sur un système sans la liste des processus de Linux, comme macOS, la 3.0.0 le laisse en place.",
         liens: [CHANGELOG],
       },
       {
         titre: "Avec le texte agrandi à 200 %, des liens du haut de page sortaient de l'écran",
         texte:
-          "Sur un écran de 1 440 px, « Guides », « Ressources » et « Nouveautés » devenaient impossibles à atteindre. La barre passe maintenant au bouton du menu dès que ses liens ne tiennent plus sur une ligne.",
+          "Sur un écran de 1 440 px, « Guides », « Ressources » et « Nouveautés » devenaient impossibles à atteindre. La barre mesure maintenant sa place et cède au bouton du menu quand ses liens ne tiennent pas sur une ligne.",
         liens: [{ label: "Nouveautés du site", href: "/nouveautes" }],
       },
     ],
@@ -126,13 +126,13 @@ export const ENTRIES_W45_W51: BookEntry[] = [
       {
         titre: "cadence 3.0.0 : l'ancien mode par vagues est retiré",
         texte:
-          "Deux façons de lancer les agents cohabitaient. Une seule reste. Le retrait touchait 892 cas de test, à réécrire. Un réglage change de nom : la commande cadence migrate le convertit, et l'ancien nom reste lu avec un avertissement.",
+          "La 3.0.0 retire le mode par vagues ; la commande cadence run reste. Le plan du retrait comptait 892 cas de test à réécrire. Un réglage change de nom, et la commande cadence migrate le convertit. La 3.0.0 lit encore l'ancien nom, avec un avertissement ; la 3.1.0 le refuse.",
         liens: [CHANGELOG],
       },
       {
-        titre: "Un banc d'essai qui s'arrête au premier échec général",
+        titre: "Un essai d'environ 20 minutes avant le banc complet",
         texte:
-          "Un essai court d'environ 20 minutes précède désormais le banc complet. Si un défaut touche tout, le banc s'arrête là au lieu d'aller au bout.",
+          "Dans la 3.0.0, un essai court précède le banc complet. Il cherche seulement les échecs qui touchent tout le banc.",
         liens: [CHANGELOG],
       },
     ],
@@ -177,15 +177,15 @@ export const ENTRIES_W45_W51: BookEntry[] = [
       "Trois versions de cadence, de 2.0.19 à 2.0.21, pour des sessions plus légères et des phrases plus courtes. Ce site ouvre un guide pour démarrer un projet et sa première page en anglais. Sept outils tiers ont reçu un verdict.",
     appris: [
       {
-        titre: "Un contrôle de qualité qui se comparait à lui-même ne pouvait pas échouer",
+        titre: "Sur la branche principale, un contrôle de qualité se comparait à lui-même",
         texte:
-          "Sur la branche principale, le contrôle comparait le code à cette même branche. Une mesure dégradée passait donc sans bruit. Il compare maintenant au dernier commit dont les tests ont réussi.",
+          "Dans l'intégration continue de cadence, un envoi sur la branche principale était comparé à lui-même. Une mesure dégradée, commitée avec sa base relevée à la main, passait. Depuis la 2.0.20, le contrôle compare au commit d'avant l'envoi.",
         liens: [CHANGELOG],
       },
       {
         titre: "Un banc d'essai a refusé de partir, sans le dire",
         texte:
-          "Le samedi 21 novembre, le code compilé était plus ancien que les sources et le banc n'a rien mesuré. Le code est maintenant recompilé avant le banc, et un banc sans mesure écrit sa cause et s'affiche en avertissement.",
+          "Le samedi 21 novembre, le code compilé était plus ancien que ses sources et le banc complet a été refusé, sans message. Depuis la 2.0.19, le banc complet recompile ce code lui-même. S'il ne mesure rien, il écrit la cause dans un fichier, et la commande d'état du banc l'affiche en avertissement.",
         liens: [CHANGELOG],
       },
     ],
@@ -193,19 +193,19 @@ export const ENTRIES_W45_W51: BookEntry[] = [
       {
         titre: "Des sessions qui partent avec 25 000 jetons au lieu de 70 000",
         texte:
-          "Chaque session lancée par cadence chargeait des consignes, des skills et des serveurs sans rapport avec sa tâche. Elle ne garde plus que l'utile. La mesure vient de sessions réelles, au premier appel.",
+          "Dans la 2.0.20, le contexte de départ d'une session de cadence run passe d'environ 70 000 à 25 000 jetons, au premier appel. La mesure vient de sessions réelles, avec le modèle Opus. La session écarte les consignes des dossiers placés au-dessus du dépôt, et les skills de l'utilisateur que sa demande ne nomme pas.",
         liens: [CHANGELOG],
       },
       {
         titre: "Un contrôle des phrases trop longues",
         texte:
-          "Le 23 novembre, les vingt Nouveautés de cadence comptaient en moyenne 24,9 mots par phrase. La commande cadence ecriture signale maintenant les phrases de plus de 25 mots, le passif et les points-virgules.",
+          "Le 23 novembre, les vingt Nouveautés de cadence comptaient en moyenne 24,9 mots par phrase. La commande cadence ecriture mesure ces phrases et signale le passif. La 2.0.19 lui fait signaler aussi le passif nié avec élision, comme « n'est pas livré ».",
         liens: [CHANGELOG],
       },
       {
         titre: "Un guide pour bien commencer un projet, et une première page en anglais",
         texte:
-          "Le guide donne la liste du premier jour et six habitudes pour ménager les jetons. L'étude de cas cadence est la première page traduite, et chaque page du site a maintenant une adresse en anglais.",
+          "Le guide donne la liste du premier jour et six habitudes pour ménager les jetons. L'étude de cas cadence est la première page traduite. Les autres pages sont servies sous une adresse anglaise avec leur texte français et un bandeau qui le dit.",
         liens: [
           { label: "Nouveau projet : bien commencer", href: "/nouveau-projet" },
           { label: "Étude de cas cadence", href: "/case-studies/cadence" },
@@ -245,19 +245,19 @@ export const ENTRIES_W45_W51: BookEntry[] = [
       {
         titre: "Une phrase de documentation a fait baisser une note, vue 7 heures trop tard",
         texte:
-          "L'évaluation est tombée à 0,83, puis à 0,67, et a bloqué la publication de la 2.0.12. Le travail en cause était clos depuis 7 heures. Un travail qui touche un fichier couvert par une évaluation la rejoue maintenant avant d'être clos.",
+          "L'évaluation est tombée à 0,83, puis à 0,67, et a arrêté la publication de la 2.0.12 le 16 novembre. Le travail en cause était clos depuis 7 heures. Depuis la 2.0.13, la clôture refuse un travail qui touche un fichier couvert par une évaluation, tant que ses cas n'ont pas de verdict vert.",
         liens: [CHANGELOG],
       },
       {
-        titre: "Une commande en arrière-plan ne réveille pas une session sans écran",
+        titre: "Deux travaux bloqués 21 et 55 minutes par une commande en arrière-plan",
         texte:
-          "Deux travaux sont restés bloqués 21 et 55 minutes le 17 novembre : la commande était finie, la session l'attendait toujours. cadence refuse maintenant l'arrière-plan dans ces sessions et demande une commande au premier plan, avec un délai limite.",
+          "Le 17 novembre, la commande était finie et la session, lancée sans écran, l'attendait encore. Depuis la 2.0.14, cadence refuse l'arrière-plan dans les sessions de ses travaux. Le refus demande de lancer la commande au premier plan, avec un délai limite.",
         liens: [CHANGELOG],
       },
       {
-        titre: "Un nom de modèle peut changer de sens du jour au lendemain",
+        titre: "Le nom court « fable » a changé de modèle le 9 novembre",
         texte:
-          "Un nom court comme « fable » désigne le modèle du moment. Il a changé le 9 novembre avec une mise à jour de Claude Code. Chaque mesure note désormais l'identifiant exact du modèle utilisé, lu dans la sortie de la session.",
+          "Le changement est venu avec la version 2.1.321 de Claude Code. Depuis la 2.0.13, le banc d'essai et la commande cadence run notent l'identifiant exact du modèle, lu dans la sortie des sessions.",
         liens: [CHANGELOG],
       },
     ],
@@ -265,13 +265,13 @@ export const ENTRIES_W45_W51: BookEntry[] = [
       {
         titre: "Une page « Pourquoi cadence »",
         texte:
-          "Elle part de cinq besoins et donne pour chacun des preuves datées. Elle dit aussi ce que les mesures ne prouvent pas.",
+          "Elle part de cinq besoins, avec des preuves datées. Elle dit aussi ce que les mesures ne prouvent pas.",
         liens: [{ label: "Pourquoi cadence", href: "/case-studies/pourquoi-cadence" }],
       },
       {
         titre: "Les textes orange du site sont redevenus lisibles",
         texte:
-          "Au pire endroit, là où l'image de fond est la plus claire, le contraste tombait à 2,5 contre 1. Le minimum recommandé est de 4,5. Un voile plus dense en haut de l'écran le porte à 5,2, et un test mesure maintenant toutes les pages.",
+          "Au pire endroit, là où l'image de fond est la plus claire, le contraste tombait à 2,5 contre 1. Le minimum recommandé est de 4,5. Un voile plus dense en haut de l'écran le porte à 5,2, et un test mesure maintenant ce contraste.",
         liens: [{ label: "Nouveautés du site", href: "/nouveautes" }],
       },
     ],
@@ -299,19 +299,19 @@ export const ENTRIES_W45_W51: BookEntry[] = [
       {
         titre: "Dix versions cassées, dont 2.0.0 et 2.0.1 : le paquet n'était pas essayé",
         texte:
-          "Avant chaque publication, cadence fabrique maintenant le paquet, l'installe dans un dossier vide et lance quelques commandes. Rejoué sur la 2.0.1, ce contrôle la refuse. Sur la 2.0.2, il passe en 10 secondes environ.",
+          "Les dix versions cassées datent du 28 octobre au 10 novembre. Depuis la 2.0.3, la commande cadence release fabrique le paquet, l'installe dans un dossier vide et lance quelques commandes. Rejoué sur la 2.0.1, ce contrôle la refuse. Sur la 2.0.2, il passe en 10 secondes environ.",
         liens: [{ label: "Publier une version de cadence", href: `${CADENCE}/blob/main/docs/releasing.md` }],
       },
       {
         titre: "Un journal des versions partagé a coûté 80 minutes sur 970",
         texte:
-          "Chaque travail ajoutait sa ligne au même endroit du même fichier : sept conflits, treize contrôles rejoués. Chacun écrit maintenant son propre fragment, et la publication les assemble.",
+          "Le 7 novembre, une série de travaux a perdu ces 80 minutes : sept conflits, treize contrôles rejoués. Les travaux ajoutaient leur ligne au même endroit du même fichier. Depuis la 2.0.4, un travail écrit son entrée dans un fichier à part, et la commande de publication assemble ces fichiers.",
         liens: [{ label: "Publier une version de cadence", href: `${CADENCE}/blob/main/docs/releasing.md` }],
       },
       {
-        titre: "Un banc d'essai a son propre bruit",
+        titre: "Notre règle de temps signalait en rouge quatre passages sur neuf, à tort",
         texte:
-          "Notre règle de temps signalait en rouge quatre passages sur neuf où les deux côtés comparés étaient identiques. Le seuil tient maintenant compte de l'écart que chaque banc montre entre deux côtés identiques.",
+          "Dans ces quatre passages, les deux côtés comparés étaient identiques. Depuis la 2.0.10, le seuil d'un banc tient compte du plus grand écart de temps relevé, dans son historique, entre deux côtés identiques.",
         liens: [CHANGELOG],
       },
     ],
@@ -319,13 +319,13 @@ export const ENTRIES_W45_W51: BookEntry[] = [
       {
         titre: "Trois niveaux de banc d'essai, selon l'enjeu",
         texte:
-          "Un banc court d'environ 8 minutes, un banc sans juge IA d'environ 30 minutes, et le banc complet avec juges. On ne paie le plus long que lorsqu'il apporte quelque chose.",
+          "La 2.0.5 ajoute deux bancs sans juge IA : l'un d'environ 8 minutes, l'autre d'environ 30 minutes. Ils n'autorisent ni ne bloquent une publication. Le banc complet, avec juges, reste le garde de la publication.",
         liens: [CHANGELOG],
       },
       {
         titre: "La branche principale est protégée pendant qu'un agent y travaille",
         texte:
-          "Un commit posé sur la branche pendant un travail le faisait échouer à la fin : au moins douze fois entre le 26 octobre et le 6 novembre. Un tel commit est maintenant refusé avec une explication, et les écritures du plan attendent leur tour.",
+          "Un commit posé sur la branche pendant un travail le faisait échouer à la fin : au moins douze fois entre le 26 octobre et le 6 novembre. Depuis la 2.0.3, un tel commit est refusé avec la marche à suivre. Les écritures du plan vont dans un fichier d'attente, appliqué quand le travail rend le dépôt.",
         liens: [CHANGELOG],
       },
     ],
@@ -346,19 +346,19 @@ export const ENTRIES_W45_W51: BookEntry[] = [
       {
         titre: "Le même contrôle joué deux fois : 33 minutes perdues sur cinq travaux",
         texte:
-          "Quand la recherche de cas limites modifiait le code, tout le contrôle repartait. Elle passe maintenant juste après l'écriture, et le contrôle complet n'est joué qu'une fois, avant la revue.",
+          "Dans une série de cinq travaux, la recherche de cas limites avait modifié le code, et le contrôle était reparti. Depuis la 1.62.1, cette recherche passe juste après l'écriture. Le contrôle se joue ensuite une fois, entre l'écriture et la revue.",
         liens: [CHANGELOG],
       },
       {
-        titre: "Une attente sans message ressemble à une panne",
+        titre: "Deux attentes de plus de 18 minutes, sans une ligne au journal",
         texte:
-          "Deux fois, un travail est resté plus de 18 minutes sans une ligne : il attendait une place. Toute attente de plus de 10 secondes dit maintenant ce qu'elle attend.",
+          "Le travail attendait une place de session : 18,6 puis 18,7 minutes. Depuis la 1.62.0, une attente de plus de 10 secondes écrit une ligne qui nomme ce qui la retient.",
         liens: [CHANGELOG],
       },
       {
-        titre: "Un test qui chronomètre échoue sur une machine plus lente",
+        titre: "Une limite de temps dans un test a fait échouer la publication de la 1.62.0",
         texte:
-          "Une limite de temps écrite dans un test a fait échouer la publication de la 1.62.0. La fonction mesurée est devenue plus rapide, et la suite de tests ne contient plus aucune limite de ce genre.",
+          "Le test bornait la durée d'une fonction, et la machine de publication a dépassé la borne. La 1.62.1 rend cette fonction plus rapide et retire la borne. Son journal des versions dit qu'il n'en reste pas d'autre dans la suite de tests.",
         liens: [CHANGELOG],
       },
     ],
@@ -366,7 +366,7 @@ export const ENTRIES_W45_W51: BookEntry[] = [
       {
         titre: "Un guide des notions de cadence, écrit pour une personne",
         texte:
-          "Plan, session, contrôle, revue, livraison : chaque notion tient en quelques phrases, dans l'ordre où on la rencontre, avec quatre figures et un glossaire.",
+          "Plan, session, contrôle, revue, livraison : le guide présente ces notions dans l'ordre où on les rencontre, avec quatre figures et un glossaire.",
         liens: [{ label: "Les notions de cadence", href: `${CADENCE}/blob/main/docs/concepts.md` }],
       },
       {

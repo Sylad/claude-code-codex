@@ -90,6 +90,27 @@ export function weekBounds(week: string): { from: string; to: string } {
   return { from: iso(from), to: iso(new Date(from.getTime() + 6 * DAY_MS)) };
 }
 
+/**
+ * Suite des semaines du livre (L144) : de la plus récente à la plus ancienne, sans trou.
+ * Une semaine sans entrée est admise seulement si elle est déclarée « sans fait ».
+ * La liste attendue se déduit des entrées : ajouter la semaine suivante en tête ne demande rien d'autre.
+ */
+export function weekGaps(weeks: string[], withoutFact: string[]): string[] {
+  const out: string[] = [];
+  const start = (w: string) => weekBounds(w).from;
+  for (let i = 1; i < weeks.length; i++) {
+    if (start(weeks[i]) >= start(weeks[i - 1])) out.push(`${weeks[i]} : placée après ${weeks[i - 1]}, la plus récente va en tête`);
+  }
+  for (const w of withoutFact) if (weeks.includes(w)) out.push(`${w} : déclarée sans fait, mais elle a une entrée`);
+  if (weeks.length === 0 || out.length > 0) return out;
+  const last = start(weeks[0]);
+  for (let day = start(weeks[weeks.length - 1]); day < last; day = iso(new Date(utc(day).getTime() + 7 * DAY_MS))) {
+    const w = weekOf(day);
+    if (!weeks.includes(w) && !withoutFact.includes(w)) out.push(`${w} : ni entrée, ni déclaration « sans fait »`);
+  }
+  return out;
+}
+
 function linkProblem(l: BookLink | undefined, isKnownPath: (path: string) => boolean): string | null {
   if (!l || typeof l.label !== 'string' || !l.label.trim()) return 'libellé vide';
   if (typeof l.href !== 'string') return 'adresse absente';

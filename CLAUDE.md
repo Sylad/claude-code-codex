@@ -57,7 +57,9 @@ au build par `src/lib/livre-de-bord.ts` : aucun chemin de machine, secret, nom d
 mention de confidentialité ; liens seulement vers une page du site qui existe ou le dépôt public de cadence ; date
 dans la semaine, une seule entrée par semaine. Une entrée refusée fait échouer le build. Trois à sept points par
 entrée, sans identifiant de lot ; un verdict mène à sa carte (`/case-studies#outil-<id>`), une semaine sans verdict le
-dit, une semaine sans aucun fait n'a pas d'entrée (L144). Tests : `tests/livre-de-bord.test.mjs`,
+dit, une semaine sans aucun fait n'a pas d'entrée et se déclare dans `SEMAINES_SANS_FAIT` du même fichier (L144 ; le test R6 déduit
+la suite des semaines des données, `weekGaps`, et compte comme un trou une semaine ni écrite ni déclarée). Chaque phrase dit le fait daté de la
+version citée, sans généraliser (« tous les appels », « rien sur le réseau », « chaque »). Tests : `tests/livre-de-bord.test.mjs`,
 `tests/livre-de-bord-page.e2e.test.mjs`, `tests/l144-livre-semaines.test.mjs`, `tests/l144-livre-dix-entrees.e2e.test.mjs`. Lien dans le pied de page (`Footer.astro`).
 
 **Ce qu'on apprend** (page `/ce-qu-on-apprend/`, L142) : `frontend/src/data/lecons.json` est PRODUIT, jamais écrit à la

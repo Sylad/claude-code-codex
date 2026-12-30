@@ -6,7 +6,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { ENTRIES } from '../src/data/livre-de-bord.ts';
+import { ENTRIES, SEMAINES_SANS_FAIT } from '../src/data/livre-de-bord.ts';
 import { testedTools } from '../src/data/tools-tested.ts';
 import { weekBounds, weekOf } from '../src/lib/livre-de-bord.ts';
 
@@ -54,8 +54,11 @@ const interdit = (texte) => INTERDITS.filter(([, re]) => re.test(texte)).map(([n
 
 test('C1 : une entrée par semaine de W45 à W51, la plus récente en tête, aucune pour W52', () => {
   const semaines = ENTRIES.filter((e) => !e.theme).map((e) => e.semaine);
-  assert.deepEqual(semaines, [...NOUVELLES, '2026-W44', '2026-W43']);
-  assert.deepEqual(ENTRIES.slice(0, 7).map((e) => e.semaine), NOUVELLES);
+  // Seule la plage du lot est figée : une semaine ajoutée plus tard en tête ne change rien ici.
+  // L'ordre et l'absence de trou sur tout le livre sont tenus par R6 (tests/livre-de-bord.test.mjs).
+  assert.deepEqual(semaines.filter((s) => s >= NOUVELLES.at(-1) && s <= NOUVELLES[0]), NOUVELLES);
+  assert.ok(!semaines.includes('2026-W52'), 'W52 a une entrée');
+  assert.ok(SEMAINES_SANS_FAIT.includes('2026-W52'), 'W52 n’est pas déclarée sans fait');
 });
 
 test('C1 : la date de chaque entrée tombe dans sa semaine', () => {
@@ -131,6 +134,13 @@ test('C3 : les phrases corrigées à la relecture ne disent pas plus que leur so
   const texte = (s) => points(entree(s)).map((p) => p.texte).join('\n');
   assert.doesNotMatch(texte('2026-W51'), /Encore faut-il voir|Sur nos deux tâches|fonctions récentes du Web|bonnes pratiques suivies/);
   assert.doesNotMatch(texte('2026-W49'), /travail suivant|n'a pas pu être vérifié/);
+  // Seconde relecture : des phrases qui généralisaient au-delà de la version citée.
+  assert.doesNotMatch(texte('2026-W51'), /Tous les appels|Node ne garde que 1 Mio|les compte\.|le texte de chacune|presque chaque revue/);
+  assert.doesNotMatch(texte('2026-W50'), /sans rien envoyer sur le réseau|Chaque mouvement|Chaque nouvelle revue/);
+  assert.doesNotMatch(texte('2026-W49'), /retire maintenant un tel verrou/);
+  assert.match(texte('2026-W51'), /attendent une réponse ou un quota/);
+  assert.match(texte('2026-W50'), /par ssh, par un fichier ou par une commande/);
+  assert.match(texte('2026-W49'), /sous Linux[^.]*\.[^.]*macOS/);
 });
 
 test('C7 : la Nouveauté annonce le vrai nombre de points par entrée', () => {
