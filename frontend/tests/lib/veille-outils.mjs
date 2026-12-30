@@ -17,3 +17,20 @@ export function releveDuRapport(jour) {
     return { ...r, étoiles: Number(r.étoiles) };
   });
 }
+
+// Adresses relevées mortes (404) ou déplacées le 30-12-2026 (rapport du jour, « Liens »).
+const PERDUES = ['github.com/mibayy/tsbench', 'polyformproject.org/licenses/noncommercial/1.0.0/', 'github.com/starbased-co',
+  'github.com/ryoppippi/ccusage', 'claude-mem.ai', 'hermes-agent.nousresearch.com'];
+const NOM = /[\w-]/;
+
+/** Adresses perdues citées dans un texte, sans égard à la casse, à `www.` ni à la suite de l'adresse. */
+export function adressesPerdues(texte) {
+  const t = texte.toLowerCase();
+  return PERDUES.filter((u) => {
+    for (let i = t.indexOf(u); i >= 0; i = t.indexOf(u, i + 1)) {
+      const suite = t[i + u.length] ?? '';
+      if (!NOM.test(t[i - 1] ?? '') && (u.endsWith('/') || !NOM.test(suite))) return true;
+    }
+    return false;
+  });
+}

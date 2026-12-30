@@ -211,7 +211,7 @@ export const testedTools: TestedTool[] = [
   {
     id: "convex",
     name: "Convex",
-    author: "get-convex",
+    author: "convex",
     category: "framework",
     description:
       "BaaS TypeScript-first\u00a0: DB document + functions + realtime subs + auth + storage. Self-hostable Docker (FSL-1.1-Apache-2.0, homelab-friendly), SDK Apache-2.0 propre, MCP server beta natif. Reject + watchlist\u00a0: 0/7 sites avec cas d'usage justifiant migration (stack NestJS+Drizzle+Postgres+SSE couvre déjà tout). À reconsidérer pour future app realtime-first. Revue radar 2026-09-18\u00a0: inchangé, toujours 0 app realtime-first.",

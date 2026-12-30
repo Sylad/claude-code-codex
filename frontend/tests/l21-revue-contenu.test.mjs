@@ -30,6 +30,7 @@ test('L21 — les cinq pages de contenu ont une revue datée et un rythme', () =
       assert.match(x.releve, /^\d{4}-\d{2}-\d{2}$/);
     }
   }
+  assert.ok(DERNIERE <= jourParis(new Date()), `revue datée du futur : ${DERNIERE}`);
   assert.equal(RYTHME_JOURS, 30);
   assert.doesNotThrow(() => verifierRevues(new Date(`${DERNIERE}T12:00:00Z`)));
 });
