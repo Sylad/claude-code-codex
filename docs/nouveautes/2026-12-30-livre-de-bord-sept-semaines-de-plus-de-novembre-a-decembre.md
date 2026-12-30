@@ -11,4 +11,4 @@ Le [livre de bord](/livre-de-bord/) reprend. Il s'était arrêté à la semaine 
 - **Une entrée par semaine** : six ou sept points chacune, avec ce que nous avons appris, fabriqué et testé.
 - **Des faits mesurés** : par exemple 33 minutes perdues à jouer deux fois le même contrôle, ou des sessions qui partent avec 25 000 jetons au lieu de 70 000.
 - **Les outils testés dans la semaine** : chaque verdict mène à la carte de l'outil dans le catalogue. Les semaines 46 et 50, sans verdict, le disent.
-- **La semaine 52 n'a pas d'entrée** : il n'y avait rien à raconter.
+- **La semaine 52 n'a pas d'entrée** : nos sources n'y relèvent aucun fait.

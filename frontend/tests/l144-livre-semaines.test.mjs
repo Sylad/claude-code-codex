@@ -5,7 +5,7 @@
  */
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
+import { readFileSync, readdirSync } from 'node:fs';
 import { ENTRIES, SEMAINES_SANS_FAIT } from '../src/data/livre-de-bord.ts';
 import { testedTools } from '../src/data/tools-tested.ts';
 import { weekBounds, weekOf } from '../src/lib/livre-de-bord.ts';
@@ -50,7 +50,13 @@ const INTERDITS = [
   ['projet privé', /maritime/iu],
   ['compte professionnel', /comptes?\s+(?:\S+\s+)?pro(?:fessionnels?)?(?!\p{L})|pro account/iu],
 ];
-const interdit = (texte) => INTERDITS.filter(([, re]) => re.test(texte)).map(([nom]) => nom);
+// Un chemin absolu sous une racine quelconque (« /data perso/projets/site ») : au moins deux barres, et un premier
+// segment qui n'est pas une rubrique du site. Les rubriques viennent du vrai dossier des pages (src/pages).
+const RUBRIQUES_DU_SITE = new Set(readdirSync(new URL('../src/pages', import.meta.url)).map((f) => f.replace(/\.astro$/, '')));
+const CHEMIN_ABSOLU = /(?<![\p{L}\d/.:\\<])\/([\p{L}\d_][\p{L}\d_. -]{0,40}?)\/(?=[\p{L}\d_.])/gu;
+const cheminHorsSite = (texte) => [...texte.matchAll(CHEMIN_ABSOLU)].some((m) => !RUBRIQUES_DU_SITE.has(m[1].trim()));
+const interdit = (texte) =>
+  INTERDITS.filter(([nom, re]) => re.test(texte) || (nom === 'chemin Unix' && cheminHorsSite(texte))).map(([nom]) => nom);
 
 test('C1 : une entrée par semaine de W45 à W51, la plus récente en tête, aucune pour W52', () => {
   const semaines = ENTRIES.filter((e) => !e.theme).map((e) => e.semaine);
@@ -87,8 +93,9 @@ test('C5 : le contrôle voit les formes interdites et laisse passer les formes v
     ['dans /home/x/projet', 'chemin Unix'], ['le fichier `/mnt/c/x`', 'chemin Unix'],
     ['sous C:\\Users\\x', 'lecteur Windows'], ['sous D:/projets', 'lecteur Windows'],
     ['sur \\\\serveur\\partage', 'partage UNC'], ['le compte professionnel', 'compte professionnel'], ['deux comptes pro.', 'compte professionnel'],
+    ['dans /data perso/projets/site', 'chemin Unix'], ['le dossier `/workspace/site/src`', 'chemin Unix'], ['sous /srv2/dev/x', 'chemin Unix'], ['/media/disque/x', 'chemin Unix'],
   ]) assert.deepEqual(interdit(texte), [nom], texte);
-  for (const texte of ['https://github.com/Sylad/cadence', '/case-studies/ecc', 'WCAG 1.4.4', 'le cache L1', 'Le compte rendu progresse', 'la 3.2.0 et/ou la 3.2.1', 'le compte progresse', 'Node 22', '20 h 42 : fin'])
+  for (const texte of ['https://github.com/Sylad/cadence', '/case-studies/ecc', '/case-studies/cadence/', '/en/case-studies/cadence/', '/livre-de-bord/', 'https://github.com/Sylad/cadence/blob/main/docs/salle.md', 'largeurs 390 / 1440 / 1920', 'WCAG 1.4.4', 'le cache L1', 'Le compte rendu progresse', 'la 3.2.0 et/ou la 3.2.1', 'le compte progresse', 'Node 22', '20 h 42 : fin'])
     assert.deepEqual(interdit(texte), [], texte);
 });
 
@@ -138,6 +145,16 @@ test('C3 : les phrases corrigées à la relecture ne disent pas plus que leur so
   assert.doesNotMatch(texte('2026-W51'), /Tous les appels|Node ne garde que 1 Mio|les compte\.|le texte de chacune|presque chaque revue/);
   assert.doesNotMatch(texte('2026-W50'), /sans rien envoyer sur le réseau|Chaque mouvement|Chaque nouvelle revue/);
   assert.doesNotMatch(texte('2026-W49'), /retire maintenant un tel verrou/);
+  // Troisième relecture : l'état de la version citée, pas celui d'une étape corrigée dans la même version.
+  const tout = (s) => points(entree(s)).map((p) => `${p.titre}\n${p.texte}`).join('\n');
+  assert.doesNotMatch(tout('2026-W51'), /ne protègent plus|s'était arrêté pour demander|dans deux dossiers/);
+  assert.doesNotMatch(tout('2026-W50'), /l'outil de test de Node/);
+  assert.doesNotMatch(tout('2026-W49'), /ont attendu 29 minutes/);
+  assert.doesNotMatch(tout('2026-W48'), /compare au commit d'avant l'envoi|que sa demande ne nomme pas|lui fait signaler aussi/);
+  assert.doesNotMatch(tout('2026-W46'), /le paquet n'était pas essayé|plus grand écart/);
+  assert.match(tout('2026-W48'), /dernier commit de la branche dont les tests ont réussi/);
+  assert.match(tout('2026-W46'), /médiane/);
+  assert.match(tout('2026-W46'), /[Ss]ept des dix/);
   assert.match(texte('2026-W51'), /attendent une réponse ou un quota/);
   assert.match(texte('2026-W50'), /par ssh, par un fichier ou par une commande/);
   assert.match(texte('2026-W49'), /sous Linux[^.]*\.[^.]*macOS/);

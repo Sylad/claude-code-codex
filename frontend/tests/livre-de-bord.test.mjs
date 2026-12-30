@@ -102,9 +102,23 @@ test('R6 — le livre réel passe tout le filtre, a une entrée par semaine depu
 
 test('R6 — la suite des semaines : la semaine suivante en tête passe, un trou non déclaré, un désordre ou une semaine déclarée à tort échouent', () => {
   const reel = ENTRIES.filter((e) => !e.theme).map((e) => e.semaine);
-  assert.deepEqual(weekGaps(['2026-W53', ...reel], SEMAINES_SANS_FAIT), [], 'W53 en tête, W52 déclarée sans fait');
-  assert.deepEqual(weekGaps(['2027-W01', '2026-W53', ...reel], SEMAINES_SANS_FAIT), [], 'passage d’année : 2026 a 53 semaines ISO');
-  assert.match(weekGaps(['2026-W53', ...reel], []).join('\n'), /2026-W52 : ni entrée/);
+  // Les semaines d'essai se calculent depuis la tête réelle du livre : écrire la semaine suivante ne touche pas ce test.
+  const apres = (s) => weekOf(new Date(Date.parse(`${weekBounds(s).from}T00:00:00Z`) + 7 * 86_400_000).toISOString().slice(0, 10));
+  const suivante = (s) => { let w = apres(s); while (SEMAINES_SANS_FAIT.includes(w)) w = apres(w); return w; };
+  const s1 = suivante(reel[0]);
+  assert.deepEqual(weekGaps([s1, ...reel], SEMAINES_SANS_FAIT), [], `${s1} en tête`);
+  assert.deepEqual(weekGaps([suivante(s1), s1, ...reel], SEMAINES_SANS_FAIT), [], 'deux semaines de plus en tête');
+  // Passage d'année, sur des listes fixes : 2026 a 53 semaines ISO.
+  assert.equal(apres('2026-W53'), '2027-W01');
+  assert.deepEqual(weekGaps(['2027-W01', '2026-W53', '2026-W52'], []), []);
+  assert.match(weekGaps(['2027-W01', '2026-W52'], []).join('\n'), /2026-W53 : ni entrée/);
+  assert.deepEqual(weekGaps(['2026-W53', '2026-W51'], ['2026-W52']), [], 'W52 déclarée sans fait');
+  assert.match(weekGaps(['2026-W53', '2026-W51'], []).join('\n'), /2026-W52 : ni entrée/);
+  // Une semaine mal écrite, inexistante, ou déclarée avant le début du livre se voit.
+  assert.match(weekGaps(reel, ['semaine 52']).join('\n'), /semaine 52 : semaine ISO attendue/);
+  assert.match(weekGaps(reel, ['2026-W99']).join('\n'), /2026-W99 : semaine ISO attendue/);
+  assert.match(weekGaps(['2026-W54', ...reel], SEMAINES_SANS_FAIT).join('\n'), /2026-W54 : semaine ISO attendue/);
+  assert.match(weekGaps(reel, ['2026-W10']).join('\n'), /2026-W10 : déclarée sans fait avant le début du livre/);
   assert.match(weekGaps(reel.filter((s) => s !== '2026-W47'), SEMAINES_SANS_FAIT).join('\n'), /2026-W47 : ni entrée/);
   assert.match(weekGaps([reel[1], reel[0], ...reel.slice(2)], SEMAINES_SANS_FAIT).join('\n'), /la plus récente va en tête/);
   assert.match(weekGaps([reel[0], ...reel], SEMAINES_SANS_FAIT).join('\n'), /la plus récente va en tête/);

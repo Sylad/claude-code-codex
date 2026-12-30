@@ -96,13 +96,20 @@ export function weekBounds(week: string): { from: string; to: string } {
  * La liste attendue se déduit des entrées : ajouter la semaine suivante en tête ne demande rien d'autre.
  */
 export function weekGaps(weeks: string[], withoutFact: string[]): string[] {
-  const out: string[] = [];
   const start = (w: string) => weekBounds(w).from;
+  // « 2026-W54 » ou « semaine 52 » : refusée avant toute comparaison, au lieu d'être prise pour une autre semaine.
+  const out = [...weeks, ...withoutFact]
+    .filter((w) => !/^\d{4}-W\d{2}$/.test(w) || weekOf(start(w)) !== w)
+    .map((w) => `${w} : semaine ISO attendue (« 2026-W52 »)`);
+  if (out.length > 0) return out;
   for (let i = 1; i < weeks.length; i++) {
     if (start(weeks[i]) >= start(weeks[i - 1])) out.push(`${weeks[i]} : placée après ${weeks[i - 1]}, la plus récente va en tête`);
   }
   for (const w of withoutFact) if (weeks.includes(w)) out.push(`${w} : déclarée sans fait, mais elle a une entrée`);
   if (weeks.length === 0 || out.length > 0) return out;
+  for (const w of withoutFact) {
+    if (start(w) < start(weeks[weeks.length - 1])) out.push(`${w} : déclarée sans fait avant le début du livre`);
+  }
   const last = start(weeks[0]);
   for (let day = start(weeks[weeks.length - 1]); day < last; day = iso(new Date(utc(day).getTime() + 7 * DAY_MS))) {
     const w = weekOf(day);

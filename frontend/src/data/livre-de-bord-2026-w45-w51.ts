@@ -10,7 +10,7 @@ export const ENTRIES_W45_W51: BookEntry[] = [
       "cadence publie sa version 3.3.0. La semaine a surtout servi à régler nos propres contrôles : des revues devenues trop sévères, une question restée sans réponse, un plan trop gros pour nos outils. Un seul outil tiers testé.",
     appris: [
       {
-        titre: "Des revues trop sévères ne protègent plus : 8 % de travaux jugés conformes, contre 72 % avant",
+        titre: "Revues devenues trop sévères : 8 % de travaux jugés conformes, contre 72 % avant",
         texte:
           "Depuis le 10 décembre, 8 % des revues automatiques jugeaient le travail conforme, contre 72 % avant. L'écart a été vu le 16 à 17 h 47.\n\nLa 3.3.0 change la règle de la revue : un défaut y est majeur s'il est introduit par le travail relu, visible en usage normal et prouvé. Elle suit aussi les défauts majeurs d'une passe à la suivante.",
         liens: [CHANGELOG],
@@ -18,13 +18,13 @@ export const ENTRIES_W45_W51: BookEntry[] = [
       {
         titre: "Une question de l'agent a attendu 1 h 50 sans réponse",
         texte:
-          "L'agent s'était arrêté pour demander une décision. Dans la 3.3.0, la page de suivi de cadence porte une icône grise à côté de son titre. Elle compte les travaux qui attendent une réponse ou un quota. Sa bulle liste ces travaux et donne la commande pour répondre à une question.",
+          "Le 16 décembre, une question posée pendant un travail est restée 1 h 50 sans réponse. Dans la 3.3.0, la page de suivi de cadence porte une icône grise à côté de son titre. Elle compte les travaux qui attendent une réponse ou un quota. Sa bulle liste ces travaux et donne la commande pour répondre à une question.",
         liens: [{ label: "La page de suivi de cadence", href: `${CADENCE}/blob/main/docs/salle.md` }],
       },
       {
         titre: "Un plan de plus de 1 Mo a fait tomber nos commandes",
         texte:
-          "La commande npm run service de cadence s'est arrêtée à 15 h 05 sur l'erreur « spawnSync git ENOBUFS ». Dans un appel synchrone, Node garde par défaut 1 Mio de la sortie du programme lancé : c'est son tampon. Le plan avait dépassé cette taille. La 3.3.0 ajoute une fonction qui lance git avec un tampon de 1 Gio. Son journal des versions annonce un test qui cherche, dans deux dossiers, un appel synchrone à git sans taille de tampon.",
+          "La commande npm run service de cadence s'est arrêtée à 15 h 05 sur l'erreur « spawnSync git ENOBUFS ». Dans un appel synchrone, Node garde par défaut 1 Mio de la sortie du programme lancé : c'est son tampon. Le plan avait dépassé cette taille. La 3.3.0 ajoute une fonction qui lance git avec un tampon de 1 Gio. Son journal des versions annonce un test qui échoue si un appel à git sans taille de tampon revient.",
         liens: [CHANGELOG],
       },
     ],
@@ -60,7 +60,7 @@ export const ENTRIES_W45_W51: BookEntry[] = [
       {
         titre: "Une version jamais publiée, à cause d'un test qui dépendait de la machine",
         texte:
-          "La 3.2.0 n'est pas arrivée sur npm. Sur GitHub, l'outil de test de Node ajoute un rapport à sa sortie, et l'un de nos tests n'attendait pas ce texte. La 3.2.1 contient le même code. Elle corrige ce test, qui dépendait de la variable GITHUB_ACTIONS.",
+          "La 3.2.0 n'est pas arrivée sur npm. Sur GitHub, l'outil de test Vitest, lancé par l'un de nos tests, ajoute un rapport à sa sortie. La publication de la 3.2.0 a échoué sur ce texte. La 3.2.1 contient le même code. Elle corrige ce test, qui dépendait de la variable GITHUB_ACTIONS.",
         liens: [CHANGELOG],
       },
       {
@@ -112,7 +112,7 @@ export const ENTRIES_W45_W51: BookEntry[] = [
       {
         titre: "Un verrou oublié a fait attendre 29 minutes de travail déjà payé",
         texte:
-          "Le 30 novembre, un fichier de verrou de git était resté, vide, sans git vivant. L'intégration d'un travail terminé a été refusée : 0,94 $ de travail ont attendu 29 minutes. Depuis la 3.0.0, sous Linux, cadence retire ce verrou s'il est vide, vieux de plus de 2 minutes et tenu par aucun git vivant. Sur un système sans la liste des processus de Linux, comme macOS, la 3.0.0 le laisse en place.",
+          "Le 30 novembre, un fichier de verrou de git était resté, vide, sans git vivant. L'intégration d'un travail terminé a été refusée : 0,94 $ et 29 minutes de travail sont restés en attente. Depuis la 3.0.0, sous Linux, cadence retire ce verrou s'il est vide, vieux de plus de 2 minutes et tenu par aucun git vivant. Sur un système sans la liste des processus de Linux, comme macOS, la 3.0.0 le laisse en place.",
         liens: [CHANGELOG],
       },
       {
@@ -179,7 +179,7 @@ export const ENTRIES_W45_W51: BookEntry[] = [
       {
         titre: "Sur la branche principale, un contrôle de qualité se comparait à lui-même",
         texte:
-          "Dans l'intégration continue de cadence, un envoi sur la branche principale était comparé à lui-même. Une mesure dégradée, commitée avec sa base relevée à la main, passait. Depuis la 2.0.20, le contrôle compare au commit d'avant l'envoi.",
+          "Dans l'intégration continue de cadence, un envoi sur la branche principale était comparé à lui-même. Une mesure dégradée, commitée avec sa base relevée à la main, passait. Depuis la 2.0.20, le contrôle compare au dernier commit de la branche dont les tests ont réussi.",
         liens: [CHANGELOG],
       },
       {
@@ -193,13 +193,13 @@ export const ENTRIES_W45_W51: BookEntry[] = [
       {
         titre: "Des sessions qui partent avec 25 000 jetons au lieu de 70 000",
         texte:
-          "Dans la 2.0.20, le contexte de départ d'une session de cadence run passe d'environ 70 000 à 25 000 jetons, au premier appel. La mesure vient de sessions réelles, avec le modèle Opus. La session écarte les consignes des dossiers placés au-dessus du dépôt, et les skills de l'utilisateur que sa demande ne nomme pas.",
+          "Dans la 2.0.20, le contexte de départ d'une session de cadence run passe d'environ 70 000 à 25 000 jetons, au premier appel. La mesure vient de sessions réelles, avec le modèle Opus. La session écarte les consignes des dossiers placés au-dessus du dépôt, et les skills de l'utilisateur que ne nomment ni la demande, ni la consigne du travail, ni un fichier CLAUDE.md gardé.",
         liens: [CHANGELOG],
       },
       {
         titre: "Un contrôle des phrases trop longues",
         texte:
-          "Le 23 novembre, les vingt Nouveautés de cadence comptaient en moyenne 24,9 mots par phrase. La commande cadence ecriture mesure ces phrases et signale le passif. La 2.0.19 lui fait signaler aussi le passif nié avec élision, comme « n'est pas livré ».",
+          "Le 23 novembre, les vingt Nouveautés de cadence comptaient en moyenne 24,9 mots par phrase. La 2.0.19 ajoute la commande cadence ecriture. Elle signale une phrase de plus de 25 mots et le passif, y compris le passif nié avec élision, comme « n'est pas livré ».",
         liens: [CHANGELOG],
       },
       {
@@ -297,9 +297,9 @@ export const ENTRIES_W45_W51: BookEntry[] = [
       "cadence passe en 2.0 : onze versions, de 2.0.0 à 2.0.10. Les deux premières étaient cassées. La semaine a servi à essayer le paquet avant de le publier et à rendre les mesures plus justes.",
     appris: [
       {
-        titre: "Dix versions cassées, dont 2.0.0 et 2.0.1 : le paquet n'était pas essayé",
+        titre: "Dix versions cassées du 28 octobre au 10 novembre, dont 2.0.0 et 2.0.1",
         texte:
-          "Les dix versions cassées datent du 28 octobre au 10 novembre. Depuis la 2.0.3, la commande cadence release fabrique le paquet, l'installe dans un dossier vide et lance quelques commandes. Rejoué sur la 2.0.1, ce contrôle la refuse. Sur la 2.0.2, il passe en 10 secondes environ.",
+          "Depuis la 2.0.3, la commande cadence release fabrique le paquet, l'installe dans un dossier vide et lance quelques commandes. Rejoué sur la 2.0.1, ce contrôle la refuse. Sur la 2.0.2, il passe en 10 secondes environ. Sept des dix versions ont cassé dans l'intégration continue de la publication, que cet essai ne voit pas : la 2.0.3 la rejoue aussi avant l'étiquette de version.",
         liens: [{ label: "Publier une version de cadence", href: `${CADENCE}/blob/main/docs/releasing.md` }],
       },
       {
@@ -311,7 +311,7 @@ export const ENTRIES_W45_W51: BookEntry[] = [
       {
         titre: "Notre règle de temps signalait en rouge quatre passages sur neuf, à tort",
         texte:
-          "Dans ces quatre passages, les deux côtés comparés étaient identiques. Depuis la 2.0.10, le seuil d'un banc tient compte du plus grand écart de temps relevé, dans son historique, entre deux côtés identiques.",
+          "Dans ces quatre passages, les deux côtés comparés étaient identiques. Depuis la 2.0.10, la règle de temps tient compte du bruit propre à un banc : la médiane de ses trois dernières comparaisons entre deux côtés identiques. Une comparaison compte pendant 14 jours.",
         liens: [CHANGELOG],
       },
     ],

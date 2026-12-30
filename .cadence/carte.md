@@ -310,5 +310,5 @@
   (aucun fait dans les sources). `tests/l144-livre-semaines.test.mjs` porte la table semaine → carte → verdict, comparée au
   champ `verdict` du catalogue ; `l144-livre-dix-entrees.e2e` mesure le sommaire à 390 et 1440 px, avec et sans barres
   classiques. La suite des semaines se déduit des données (`weekGaps` de `lib/livre-de-bord.ts`) : ajouter la semaine
-  suivante en tête ne touche ni R6 ni l144 ; une semaine sans fait se déclare dans `SEMAINES_SANS_FAIT` (`livre-de-bord.ts`),
+  suivante en tête ne touche ni R6 ni l144 ; elle refuse aussi une semaine mal écrite ou inexistante (« 2026-W54 ») ; le contrôle de chemins de l144 voit un chemin absolu hors des rubriques de `src/pages` ; une semaine sans fait se déclare dans `SEMAINES_SANS_FAIT` (`livre-de-bord.ts`),
   sinon R6 la compte comme un trou. Texte des entrées : le fait daté de la version citée, sans « tous », « chaque », « jamais ».
