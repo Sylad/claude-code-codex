@@ -9,3 +9,4 @@
 - `lecons.tsv` vit hors du dépôt, dans `/home/sylvain_ladoire/projects/developpeur/qualite/` ; `git ls-files` ne le trouve pas. (L142, 2026-12-30)
 - `withViteSsr` charge sa propre instance de `PAGES_REVUES`. Une mutation en mémoire côté Node reste invisible au composant Astro. (L145, 2026-12-30)
 - avancer `TOOLS_SURVEYED_AT` exige un rapport `docs/veille-outils/<jour>.md` avec les tableaux des motifs et des empreintes. (L53, 2026-12-30)
+- le build Astro doit partir de frontend, car la route anglaise recherche src/pages depuis le répertoire courant. (L144, 2026-12-30)
