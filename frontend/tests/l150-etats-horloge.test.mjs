@@ -24,14 +24,14 @@ await import(${JSON.stringify(url('./l150-navigateur-partage.e2e.test.mjs'))});
  * Rejoue dans l'état donné les deux tests du fichier qui lisent l'horloge et le stockage (le troisième, sur deux
  * tests en même temps, ne lit pas l'horloge : il reste au vrai navigateur) ; rend la sortie de node.
  */
-function rejouer(etat, { sansHorloge = false, motif = '^(premier|second) test' } = {}) {
+function rejouer(etat, { sansHorloge = false, motif = '^(premier|second) test', sauf } = {}) {
   const env = { ...process.env };
   delete env.NODE_TEST_CONTEXT; // sinon le node lancé se croit sous-processus de la porte et change de rapporteur
   delete env.CCC_ETAT_REVUE;
   if (etat) env.CCC_ETAT_REVUE = etat;
   const r = spawnSync(process.execPath, [
     '--experimental-test-module-mocks', '--no-warnings', '--test-reporter=tap',
-    `--test-name-pattern=${motif}`, '--input-type=module', '-e', script(sansHorloge),
+    `--test-name-pattern=${motif}`, ...(sauf ? [`--test-skip-pattern=${sauf}`] : []), '--input-type=module', '-e', script(sansHorloge),
   ], { env, encoding: 'utf8' });
   return `${r.stdout}\n${r.stderr}`;
 }
@@ -63,6 +63,12 @@ for (const [nom, motifs] of Object.entries(SEULS)) {
     }
   });
 }
+
+test('second test isolé en écartant le premier (--test-skip-pattern) : vert aussi', () => {
+  const sortie = rejouer(undefined, { motif: 'second', sauf: 'premier test' });
+  assert.match(sortie, /^ok 1 - second test (?!.*# SKIP)/m, sortie);
+  assert.match(sortie, /^# fail 0$/m, sortie);
+});
 
 const iso = (ms) => new Date(ms).toISOString().slice(0, 10);
 const jourDe = (page) => page.evaluate(() => new Date().toISOString().slice(0, 10));

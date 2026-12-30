@@ -31,7 +31,7 @@ test('second test : même serveur, rien du premier', async (t) => {
   const env = await setupBrowser(t);
   if (!env) return;
   // L152 : lancé seul (`--test-name-pattern`), il joue d'abord les traces du premier, dans un sous-test qui se termine.
-  if (!premier) await t.test('traces du premier test, qui n\'a pas tourné', laisserDesTraces);
+  if (!premier) await t.test('traces à effacer', laisserDesTraces);
   assert.equal(env.base, premier.base, 'serveur relancé');
   assert.equal(premier.page.isClosed(), true, 'contexte du premier test resté ouvert');
   assert.equal(env.browser.contexts().length, 0);
