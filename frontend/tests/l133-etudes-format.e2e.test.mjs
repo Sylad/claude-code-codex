@@ -39,15 +39,15 @@ test('L133 — aucune étude de cas n\'écrit un nombre à l\'anglaise', () => {
 
 test('L133 — les formes relevées par la revue sont écrites à la française, et la garde les lit', () => {
   for (const [page, tenus, anciens] of [
-    ['drona23-token-efficient', [`6,1${NBSP}k étoiles`], ['6.1k', '★']],
-    ['claude-mem', [`106${NBSP}k étoiles`, `106${NBSP}000 étoiles ne suffisent pas`, 'Étoiles + activité'], ['106k', '★', 'stars', 'Stars']],
-    ['token-optimizers-2026', [`6,1${NBSP}k étoiles`, `97,9${NBSP}%`, `0,22${NBSP}s`, `31${NBSP}363 lignes`], ['6.1k', '★', '97.9', '0.22s']],
-    ['token-savior', [`1,2${NBSP}k étoiles`, `97,9${NBSP}%`, `-80${NBSP}%`], ['1.2k', '★', '97.9']],
-    ['superclaude', [`23,9${NBSP}k étoiles`], ['23.9k', '★']],
-    ['code-review-graph', [`32,5${NBSP}k étoiles`, `4,7${NBSP}s`, 'risk 0,65', `7${NBSP}939 edges`], ['32.5k', '★', '4.7s', '0.65', '7939']],
-    ['alexgreensh-polyform', [`~10${NBSP}000${NBSP}$/an`, `~1${NBSP}k étoiles`, `12,5${NBSP}%`], ['10k$', '★', '12.5%']],
-    ['ccproxy', ['400 étoiles', `Gemini 2${NBSP}M`], ['400★', '2M ']],
-    ['claude-code-templates', [`33${NBSP}k étoiles`], ['33k', '★']],
+    ['drona23-token-efficient', [`6,4${NBSP}k étoiles`], ['6.1k', '★']],
+    ['claude-mem', [`124,6${NBSP}k étoiles`, `125${NBSP}000 étoiles ne suffisent pas`, 'Étoiles + activité'], ['106k', '★', 'stars', 'Stars']],
+    ['token-optimizers-2026', [`6,4${NBSP}k étoiles`, `97,9${NBSP}%`, `0,22${NBSP}s`, `31${NBSP}363 lignes`], ['6.1k', '★', '97.9', '0.22s']],
+    ['token-savior', [`1,3${NBSP}k étoiles`, `97,9${NBSP}%`, `-80${NBSP}%`], ['1.2k', '★', '97.9']],
+    ['superclaude', [`24${NBSP}k étoiles`], ['23.9k', '★']],
+    ['code-review-graph', [`33,3${NBSP}k étoiles`, `4,7${NBSP}s`, 'risk 0,65', `7${NBSP}939 edges`], ['32.5k', '★', '4.7s', '0.65', '7939']],
+    ['alexgreensh-polyform', [`~10${NBSP}000${NBSP}$/an`, `3,4${NBSP}k étoiles`, `12,5${NBSP}%`], ['10k$', '★', '12.5%']],
+    ['ccproxy', [`359${NBSP}étoiles`, `Gemini 2${NBSP}M`], ['400★', '2M ']],
+    ['claude-code-templates', [`35,3${NBSP}k étoiles`], ['33k', '★']],
     ['hermes-agent', [`10${NBSP}$ / mois`, `1–5${NBSP}$ / mois`], ['$10', '$1']],
     ['k8s-migration-overnight', [`~47${NBSP}€/mois`, `0${NBSP}€`, `22${NBSP}h.`, `22${NBSP}h${NBSP}45 → 23${NBSP}h${NBSP}15`], ['€47', '€0', '/mo)', '22h']],
     ['aetherwx-qa-harness', [`16${NBSP}692 lignes`], ['16692']],
@@ -61,9 +61,9 @@ test('L133 — les formes relevées par la revue sont écrites à la française,
 
 test('L133 — une forme anglaise remise dans une page construite est vue', () => {
   for (const [page, tenu, fautif, motif] of [
-    ['drona23-token-efficient', `6,1${NBSP}k étoiles`, '6.1k★', 'point décimal'],
-    ['claude-mem', `106${NBSP}k étoiles`, '106k★', 'nombre collé à « k »'],
-    ['claude-mem', `106${NBSP}000 étoiles`, '106 mille stars', '« stars »'],
+    ['drona23-token-efficient', `6,4${NBSP}k étoiles`, '6.1k★', 'point décimal'],
+    ['claude-mem', `124,6${NBSP}k étoiles`, '106k★', 'nombre collé à « k »'],
+    ['claude-mem', `125${NBSP}000 étoiles`, '106 mille stars', '« stars »'],
     ['alexgreensh-polyform', `~10${NBSP}000${NBSP}$/an`, '~10k$/an', 'unité collée'],
     ['hermes-agent', `10${NBSP}$ / mois`, '$10 / mois', 'symbole monétaire'],
     ['aetherwx-qa-harness', `16${NBSP}692 lignes`, '16692 lignes', 'milliers non groupés'],

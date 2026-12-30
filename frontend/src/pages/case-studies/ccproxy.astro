@@ -36,17 +36,17 @@ const lessons = [
 
 <BaseLayout
   title="Test bench · ccproxy"
-  description="Retour d'expérience sur starbased-co/ccproxy, proxy LiteLLM-based pour Claude Code. Footprint propre mais install non-effectuée : value requires API keys multi-providers, uv requis, AGPL-3.0."
+  description="Retour d'expérience sur starbaser/ccproxy, proxy LiteLLM-based pour Claude Code. Footprint propre mais install non-effectuée : value requires API keys multi-providers, uv requis, AGPL-3.0."
 >
   <PageHero
     eyebrow="Test bench"
-    title="ccproxy (starbased-co)"
-    intro="Proxy programmable LiteLLM-based qui intercepte les requêtes Claude Code et les route vers d'autres providers (Gemini 2 M context, Perplexity WebSearch). v1.2.0 stable, 400 étoiles, AGPL-3.0-or-later."
+    title="ccproxy (starbaser)"
+    intro="Proxy programmable LiteLLM-based qui intercepte les requêtes Claude Code et les route vers d'autres providers (Gemini 2 M context, Perplexity WebSearch). v1.2.0 stable, 359 étoiles au 30 décembre 2026, AGPL-3.0-or-later."
   />
 
   <section class="mx-auto max-w-3xl px-borne-5 sm:px-8 py-12">
     <div class="space-y-12">
-      <EtudeFraicheur depots={[{ nom: "starbased-co/ccproxy", href: "https://github.com/starbased-co/ccproxy" }]} date="2026-05-10" nature="testé" />
+      <EtudeFraicheur depots={[{ nom: "starbaser/ccproxy", href: "https://github.com/starbaser/ccproxy" }]} date="2026-12-30" nature="testé" />
 
       <CaseStudySection eyebrow="Pourquoi tester">
         <p>
@@ -106,7 +106,7 @@ const lessons = [
               <li>• PAS un plugin Claude Code (pas de marketplace pollution)</li>
               <li>• Architecture hook pipeline + rule evaluator solide</li>
               <li>• OAuth forwarding depuis <code class="font-mono text-positive text-[0.9em]">~/.claude/.credentials.json</code></li>
-              <li>• v1.2.0 stable, 400 étoiles, push aujourd'hui — actif</li>
+              <li>• v1.2.0 stable, 359 étoiles, dernier push le 10 août 2026</li>
             </ul>
           </div>
           <div class="rounded-xl border border-rose-500/20 bg-rose-500/5 p-borne-5">
@@ -169,9 +169,9 @@ const lessons = [
           <li>✓ v2.0 stable releasée OU ligne v1.x continue de stabiliser sans la branche WireGuard</li>
         </ul>
         <div class="mt-4 flex flex-wrap gap-3 text-xs">
-          <a href="https://github.com/starbased-co/ccproxy" target="_blank" rel="noopener" class="inline-flex items-center gap-1 px-2.5 py-1 rounded border border-white/10 hover:border-claude/40 text-ink-muted hover:text-claude transition-colors">↗ GitHub</a>
+          <a href="https://github.com/starbaser/ccproxy" target="_blank" rel="noopener" class="inline-flex items-center gap-1 px-2.5 py-1 rounded border border-white/10 hover:border-claude/40 text-ink-muted hover:text-claude transition-colors">↗ GitHub</a>
           <a href="https://pypi.org/project/claude-ccproxy/" target="_blank" rel="noopener" class="inline-flex items-center gap-1 px-2.5 py-1 rounded border border-white/10 hover:border-claude/40 text-ink-muted hover:text-claude transition-colors">↗ PyPI claude-ccproxy</a>
-          <a href="https://github.com/starbased-co/ccproxy/tree/dev" target="_blank" rel="noopener" class="inline-flex items-center gap-1 px-2.5 py-1 rounded border border-white/10 hover:border-claude/40 text-ink-muted hover:text-claude transition-colors">↗ Branche dev (v2.0)</a>
+          <a href="https://github.com/starbaser/ccproxy/tree/dev" target="_blank" rel="noopener" class="inline-flex items-center gap-1 px-2.5 py-1 rounded border border-white/10 hover:border-claude/40 text-ink-muted hover:text-claude transition-colors">↗ Branche dev (v2.0)</a>
         </div>
       </CaseStudySection>
 

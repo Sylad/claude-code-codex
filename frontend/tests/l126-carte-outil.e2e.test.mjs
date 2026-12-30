@@ -10,8 +10,8 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { DIST, setupBrowser, pageReady, worstPixelContrast } from './lib/e2e-dist.mjs';
-import { testedTools } from '../src/data/tools-tested.ts';
-import { VERDICT_BADGES } from '../src/data/tools-tested-types.ts';
+import { testedTools, TOOLS_SURVEYED_AT } from '../src/data/tools-tested.ts';
+import { VERDICT_BADGES, releveDe } from '../src/data/tools-tested-types.ts';
 import { contraste } from './lib/contraste.mjs';
 
 const lire = (p) => readFileSync(join(DIST, p), 'utf8');
@@ -104,7 +104,7 @@ test('L126 — ★ et dernier push sur chaque carte quand la donnée existe, rie
   assert.equal(liste.length, testedTools.length, 'cartes sans ancre : rien à contrôler');
   for (const { id, html } of liste) {
     const t = testedTools.find((x) => x.id === id);
-    const r = t.releveBanc ?? { stars: t.stars, lastPush: t.lastPush };
+    const r = releveDe(t, TOOLS_SURVEYED_AT);
     const ligne = html.match(/<p[^>]*data-releve[^>]*>([\s\S]*?)<\/p>/)?.[1];
     if (!r.stars && !r.lastPush) {
       assert.equal(ligne, undefined, `${id} : relevé affiché sans donnée`);
@@ -114,7 +114,7 @@ test('L126 — ★ et dernier push sur chaque carte quand la donnée existe, rie
     assert.ok(ligne, `${id} : ★ et push absents`);
     const s = texte(ligne);
     // Étoiles au format du texte de la page (français, aussi sous /en/ : page non traduite) : « ★ 41,8 k étoiles ».
-    const depot = t.releveBanc?.depot ? `dépôt ${t.releveBanc.depot} : ` : '';
+    const depot = r.depot ? `dépôt ${r.depot} : ` : '';
     if (r.stars) assert.match(s, new RegExp(`^${depot}★ \\d+(?:,\\d)?(?: k)? étoiles`), `${id} : ${s}`);
     assert.doesNotMatch(s, /\d\.\dk/, `${id} : étoiles au format anglais`);
     if (r.lastPush) assert.match(s, /dernier push le \d{1,2}(?:er)? \S+ \d{4}/, `${id} : ${s}`);

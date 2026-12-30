@@ -17,7 +17,7 @@ const lessons = [
   },
   {
     title: "`--dry-run` silencieusement ignoré : pattern à tester systématiquement",
-    body: "Le tool documente `--dry-run` (\"show what would be copied without actually copying\") mais avec `--agent X --dry-run --yes` il télécharge et écrit le fichier quand même. Aucune erreur, aucun warning. C'est exactement le pattern qui nous a fait rejeter claude-mem `--help`. À ajouter au protocole `/test-tool` : ne JAMAIS faire confiance à un flag de safety sans le tester en sandbox dédié.",
+    body: "Le tool documente `--dry-run` (\"show what would be copied without actually copying\") mais avec `--agent X --dry-run --yes` il télécharge et écrit le fichier quand même. Aucune erreur, aucun warning. C'est exactement le pattern qui nous a fait rejeter claude-mem `--help`. À ajouter au protocole `/test-tool` : ne JAMAIS faire confiance à un flag de safety sans le tester en sandbox dédié. (Corrigé depuis : la v1.35.2, essayée le 30 décembre 2026, affiche le plan et n'écrit rien.)",
   },
   {
     title: "Telemetry opt-out propre : env vars > prompts",
@@ -36,17 +36,17 @@ const lessons = [
 
 <BaseLayout
   title="Test bench · claude-code-templates"
-  description="Retour d'expérience sur davila7/claude-code-templates v1.28.16. Registry CLI bien designé : project-local install, --health-check read-only, zéro pollution ~/.claude/. Adopté avec caveats (`--dry-run` bugué)."
+  description="Retour d'expérience sur davila7/claude-code-templates v1.28.16. Registry CLI bien designé : project-local install, --health-check read-only, zéro pollution ~/.claude/. Adopté avec caveats (`--dry-run` ignoré au test, corrigé depuis)."
 >
   <PageHero
     eyebrow="Test bench"
     title="claude-code-templates (davila7)"
-    intro="Registry CLI npm pour bootstrap un setup Claude Code — agents, commands, skills, MCPs, hooks via `npx claude-code-templates@latest --agent X --yes`. v1.28.16 stable au test (v1.29.7 sur GitHub, 1.30.0 sur npm au 31 octobre 2026), 33 k étoiles, MIT, 152 releases. Site catalog : aitmpl.com."
+    intro="Registry CLI npm pour bootstrap un setup Claude Code — agents, commands, skills, MCPs, hooks via `npx claude-code-templates@latest --agent X --yes`. v1.28.16 stable au test (v1.35.2 au 30 décembre 2026), 35,3 k étoiles, MIT, 152 releases. Site catalog : aitmpl.com."
   />
 
   <section class="mx-auto max-w-3xl px-borne-5 sm:px-8 py-12">
     <div class="space-y-12">
-      <EtudeFraicheur depots={[{ nom: "davila7/claude-code-templates", href: "https://github.com/davila7/claude-code-templates" }]} date="2026-10-31" nature="testé" />
+      <EtudeFraicheur depots={[{ nom: "davila7/claude-code-templates", href: "https://github.com/davila7/claude-code-templates" }]} date="2026-12-30" nature="testé" />
 
       <CaseStudySection eyebrow="Pourquoi tester">
         <p>
@@ -125,7 +125,7 @@ const lessons = [
               Ce qui pète
             </p>
             <ul class="text-sm text-ink-muted leading-relaxed space-y-1.5">
-              <li>• <code class="font-mono text-negative text-[0.9em]">--dry-run</code> silencieusement ignoré avec <code class="font-mono text-negative text-[0.9em]">--agent</code></li>
+              <li>• <code class="font-mono text-negative text-[0.9em]">--dry-run</code> silencieusement ignoré avec <code class="font-mono text-negative text-[0.9em]">--agent</code> (corrigé, v1.35.2 essayée)</li>
               <li>• Catalogue communautaire de qualité variable (7+ sources)</li>
               <li>• Marketing-driven (Trendshift, sponsors multiples)</li>
               <li>• Dashboards localhost à isoler (analytics/chats/tunnel)</li>
@@ -145,7 +145,7 @@ const lessons = [
             lire le <code class="font-mono text-claude-soft text-[0.9em] px-1 py-0.5 rounded bg-white/5">.md</code>
             avant d'installer, install ciblé project-local si l'agent passe la revue.
             Le bug <code class="font-mono text-claude-soft text-[0.9em] px-1 py-0.5 rounded bg-white/5">--dry-run</code>
-            est noté mais pas bloquant car le footprint est trivial à inspecter et nettoyer.
+            est noté (corrigé depuis) mais pas bloquant car le footprint est trivial à inspecter et nettoyer.
           </p>
         </div>
       </CaseStudySection>
@@ -175,7 +175,7 @@ const lessons = [
           <li>✓ Browse <a href="https://aitmpl.com" target="_blank" rel="noopener" class="text-claude underline hover:text-claude-soft">aitmpl.com</a> comme catalogue de référence</li>
           <li>✓ Install ciblé d'agents communautaires <strong>après</strong> avoir lu le <code class="font-mono text-claude-soft text-[0.9em] px-1 py-0.5 rounded bg-white/5">.md</code> source</li>
           <li>✗ <strong>Pas</strong> d'install global (<code class="font-mono text-claude-soft text-[0.9em] px-1 py-0.5 rounded bg-white/5">--create-agent</code>) tant qu'on n'a pas une raison forte — nos skills/agents perso couvrent</li>
-          <li>✗ <strong>Pas</strong> confiance dans <code class="font-mono text-claude-soft text-[0.9em] px-1 py-0.5 rounded bg-white/5">--dry-run</code> tant que le bug n'est pas fixé</li>
+          <li>✓ <code class="font-mono text-claude-soft text-[0.9em] px-1 py-0.5 rounded bg-white/5">--dry-run</code> avant chaque install : honoré par la v1.35.2, essayée le 30 décembre 2026</li>
         </ul>
         <div class="mt-4 flex flex-wrap gap-3 text-xs">
           <a href="https://github.com/davila7/claude-code-templates" target="_blank" rel="noopener" class="inline-flex items-center gap-1 px-2.5 py-1 rounded border border-white/10 hover:border-claude/40 text-ink-muted hover:text-claude transition-colors">↗ GitHub</a>

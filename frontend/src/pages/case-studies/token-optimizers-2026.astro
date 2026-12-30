@@ -46,7 +46,7 @@ const tools: Array<{
     claim: "17 % cost reduction (bench Sonnet)",
     verdict: "browsed",
     verdictLabel: "Browsed, piqué 7 règles",
-    reason: "6,1 k étoiles pour 7 lignes de texte = signal fort. On a consolidé les 7 règles + 5 variantes maison dans un memo référencé depuis CLAUDE.md projet.",
+    reason: "6,4 k étoiles pour 7 lignes de texte = signal fort. On a consolidé les 7 règles + 5 variantes maison dans un memo référencé depuis CLAUDE.md projet.",
     caseStudyHref: "/case-studies/drona23-token-efficient",
     repoHref: "https://github.com/drona23/claude-token-efficient",
   },
@@ -78,8 +78,8 @@ const tools: Array<{
     claim: "Analytics usage par jour/semaine/mois/session",
     verdict: "adopt",
     verdictLabel: "Adopt (le plus propre)",
-    reason: "Testé le 29 mai 2026 via `npx ccusage@latest`. ZÉRO pollution (md5 CLAUDE.md + settings.json inchangés, aucun marketplace, rien dans ~/.config|~/.cache). Pur read-only, MIT, 19,3 k étoiles (au 31 octobre 2026), v20 pushé le jour même, multi-agent (Claude/Codex/Gemini/Copilot). N'est PAS un optimizer mais le complément : RTK/token-savior réduisent les tokens, ccusage les mesure. Caveat : coût = pricing API public × tokens, donc proxy de volume (sur-estime sous abonnement Max/Team).",
-    repoHref: "https://github.com/ryoppippi/ccusage",
+    reason: "Testé le 29 mai 2026 via `npx ccusage@latest`. ZÉRO pollution (md5 CLAUDE.md + settings.json inchangés, aucun marketplace, rien dans ~/.config|~/.cache). Pur read-only, MIT, 20,1 k étoiles (au 30 décembre 2026), v20 pushé le jour même, multi-agent (Claude/Codex/Gemini/Copilot). N'est PAS un optimizer mais le complément : RTK/token-savior réduisent les tokens, ccusage les mesure. Caveat : coût = pricing API public × tokens, donc proxy de volume (sur-estime sous abonnement Max/Team).",
+    repoHref: "https://github.com/ccusage/ccusage",
   },
   {
     name: "ooples/token-optimizer-mcp",
@@ -136,7 +136,7 @@ const lessons = [
   },
   {
     title: "Texte > daemon : drona23 prouve le ROI rules-only",
-    body: "6,1 k étoiles pour 7 lignes de CLAUDE.md = la communauté valide qu'écrire des règles claires marche aussi bien (souvent mieux) qu'un binaire. Tester rules-only avant binaire pour tout besoin \"verbosity\".",
+    body: "6,4 k étoiles pour 7 lignes de CLAUDE.md = la communauté valide qu'écrire des règles claires marche aussi bien (souvent mieux) qu'un binaire. Tester rules-only avant binaire pour tout besoin \"verbosity\".",
   },
   {
     title: ".claudeignore pattern à propager",
@@ -157,7 +157,7 @@ const lessons = [
 
   <section class="mx-auto max-w-3xl px-borne-5 sm:px-8 py-12">
     <div class="space-y-12">
-      <EtudeFraicheur depots={tools.map((t) => ({ nom: t.repoHref.replace("https://github.com/", ""), href: t.repoHref }))} date="2026-10-31" nature="testé" />
+      <EtudeFraicheur depots={tools.map((t) => ({ nom: t.repoHref.replace("https://github.com/", ""), href: t.repoHref }))} date="2026-12-30" nature="testé" />
 
 
       <article class="space-y-4">

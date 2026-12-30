@@ -18,8 +18,7 @@ test('L101 — unslop : source, statut testé, licence, pas d’étude de cas ni
   assert.equal(t.url, URL);
   assert.equal(t.license, 'CC-BY-4.0');
   assert.equal(t.caseStudyHref, undefined, 'pas d’étude de cas');
-  assert.equal(t.stars, undefined, 'étoiles du jour du test dans la description, pas de badge daté du 22-11');
-  assert.equal(t.lastPush, undefined);
+  assert.equal(t.releveBanc, undefined, 'relevé commun (L53) postérieur au test : un seul relevé sur la carte');
   assert.ok(t.tags.includes('skillify') && t.tags.includes('tested'));
   assert.equal(testedTools.filter((x) => x.id === 'unslop' || x.url === URL).length, 1, 'une seule fiche');
 });

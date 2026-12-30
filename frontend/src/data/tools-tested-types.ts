@@ -42,12 +42,20 @@ export interface TestedTool {
   url: string;
   stars?: number;
   lastPush?: string;
+  /** Dépôt dont `stars`/`lastPush` sont le relevé, quand l'outil vit dans un dépôt qui en contient d'autres. */
+  depot?: string;
   license?: string;
   status: ToolStatus;
   caseStudyHref?: string;
   verdict?: ToolVerdict;
   /** Relevé du jour du banc ; `stars`/`lastPush` restent ceux du relevé commun. */
   releveBanc?: ReleveBanc;
+}
+
+/** L126 — étoiles et dernier push d'une carte : relevé du jour du banc s'il existe, sinon relevé commun ; rien sinon. */
+export function releveDe(tool: TestedTool, releveCommun: string) {
+  if (tool.releveBanc) return { ...tool.releveBanc, propre: true };
+  return { stars: tool.stars, lastPush: tool.lastPush, le: releveCommun, propre: false, depot: tool.depot };
 }
 
 export const STATUS_LABELS: Record<ToolStatus, string> = {

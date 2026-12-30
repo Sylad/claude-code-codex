@@ -42,10 +42,10 @@ test('R3 — le bloc RTK affiche la date du JSON, pas une autre date de la page 
   assert.ok(texte('case-studies').includes(nb));
 });
 
-test('R4 — drona23 : plus de « push fréquent » (dernier push 2026-06-16), la date du dernier push est dite', () => {
+test('R4 — drona23 : plus de « push fréquent » (dernier push 2026-12-21), la date du dernier push est dite', () => {
   const t = texte('case-studies/drona23-token-efficient');
   assert.doesNotMatch(t, /push fréquent/);
-  assert.match(t, /dernier push le 16 juin 2026|dernier push : 16 juin 2026/);
+  assert.match(t, /dernier push le 21 décembre 2026/);
 });
 
 test('R5 — hermes-agent : la meta description date Sonnet 4.6 (juin 2026)', () => {

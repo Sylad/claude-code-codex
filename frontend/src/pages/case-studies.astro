@@ -15,8 +15,9 @@ import {
   STATUS_DOTS,
   CATEGORY_LABELS,
   VERDICT_BADGES,
+  releveDe,
 } from "@/data/tools-tested-types";
-import type { TestedTool, ToolStatus } from "@/data/tools-tested-types";
+import type { ToolStatus } from "@/data/tools-tested-types";
 
 const STATUS_ORDER: ToolStatus[] = ["tested", "to-test", "browsed"];
 const groupedTools = STATUS_ORDER.map((status) => ({
@@ -29,13 +30,6 @@ const totalTools = testedTools.length;
 // L126 — étoiles au format de la langue du texte de la page (français aussi sous /en/, page non traduite),
 // le même que les fiches : « 41,8 k ».
 const langue = langueDuContenu(Astro.url.pathname);
-
-/** L126 — étoiles et dernier push d'une carte : relevé du jour du banc s'il existe, sinon relevé commun ; rien sinon. */
-function releveDe(tool: TestedTool) {
-  if (tool.releveBanc) return { ...tool.releveBanc, propre: true };
-  return { stars: tool.stars, lastPush: tool.lastPush, le: TOOLS_SURVEYED_AT, propre: false, depot: undefined };
-}
-
 ---
 
 <BaseLayout
@@ -348,7 +342,7 @@ function releveDe(tool: TestedTool) {
                 const primaryHref = tool.caseStudyHref ?? tool.url;
                 const isInternal = !!tool.caseStudyHref;
                 const badge = VERDICT_BADGES[tool.verdict ?? "aucun"];
-                const releve = releveDe(tool);
+                const releve = releveDe(tool, TOOLS_SURVEYED_AT);
                 return (
                   <article
                     id={`outil-${tool.id}`}

@@ -126,11 +126,11 @@ for (const t of testedTools) {
   });
 }
 
-test('L126 — relevés connus du banc affichés (revue de L126) : UI SDK, ECC, claude-code-setup', () => {
-  const r = (id) => testedTools.find((t) => t.id === id).releveBanc;
-  assert.deepEqual(r('vercel-ui'), { le: '2026-12-02', stars: 8286, lastPush: '2026-12-01' });
-  assert.equal(r('ecc').lastPush, '2026-11-23');
-  assert.deepEqual(r('claude-code-setup'), { le: '2026-12-02', stars: 49000, lastPush: '2026-12-02', depot: 'claude-plugins-official' });
+test('L126 — les étoiles du jour du banc restent dans la fiche quand la veille passe la carte au relevé commun', () => {
+  const lu = (id) => testedTools.find((t) => t.id === id).description.replace(/[\u00a0\u202f]/g, ' ');
+  assert.match(lu('vercel-ui'), /Testé 2026-12-02 .*8,3 k étoiles/);
+  assert.match(lu('ecc'), /309 k étoiles, MIT, dernier push le jour même/);
+  assert.match(lu('claude-code-setup'), /dépôt claude-plugins-official : 49 k étoiles/);
 });
 
 test('L126 — étoiles au format de la langue de la page', () => {

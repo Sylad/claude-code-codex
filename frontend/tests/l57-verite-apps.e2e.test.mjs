@@ -27,7 +27,7 @@ test('R3 — hermes-agent : Sonnet 4.6 daté de juin 2026, Sonnet 5.5 cité, ét
   assert.match(t, /Sonnet 4\.6 \(juin 2026\)/);
   assert.match(t, /Sonnet 5\.5/);
   assert.doesNotMatch(t, /196 852 ⭐ MIT, push aujourd/);
-  assert.match(t, /259 005/);
+  assert.match(t, /277 838 au 30 décembre/);
 });
 
 test('R4 — ol-companion : plus de SDK Anthropic, football-data.org dans la fiche', () => {

@@ -84,14 +84,15 @@ export const PAGES_REVUES = {
   outils: {
     chemin: '/case-studies/',
     titre: 'Outils testés',
-    derniereRevue: '2026-11-22',
+    derniereRevue: '2026-12-30',
     corrige: [
-      'Étoiles, licences et dates de dernier push des 31 outils relevées par l’API GitHub le 22 novembre 2026.',
-      'ccusage et ccproxy ont changé de dépôt : liens mis à jour.',
-      'Omnara ajouté sur le radar (signalé par Human Coders le 12 novembre 2026, pas encore testé).',
+      'Étoiles, licences et dates de dernier push des 49 outils relevées par l’API GitHub le 30 décembre 2026 : tous existent, aucun verdict ne change.',
+      'Deux défauts corrigés par leurs auteurs, vérifiés en bac à sable : l’aide de claude-mem n’installe plus rien, le mode à blanc de claude-code-templates n’écrit plus rien.',
+      'Vibe Kanban : son éditeur a annoncé l’arrêt du projet.',
+      'Études de cas : deux liens morts retirés ou corrigés, quatre adresses déplacées mises à jour.',
     ],
     perimes: [],
-    nonVerifie: ['Aucun verdict n’a été refait en bac à sable : les verdicts gardent la date de leur essai.'],
+    nonVerifie: ['Quatre outils seulement ont été relancés en bac à sable (claude-mem, claude-code-templates, skills, SkillSpector) : les autres verdicts gardent la date de leur essai.'],
   },
 };
 

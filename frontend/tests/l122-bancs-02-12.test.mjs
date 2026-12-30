@@ -64,8 +64,7 @@ for (const [id, a] of Object.entries(ATTENDU)) {
     assert.equal(t.url, a.url);
     assert.equal(t.license, a.license);
     assert.equal(t.caseStudyHref, undefined, 'pas d’étude de cas');
-    assert.equal(t.stars, undefined, 'étoiles du jour du banc dans la description, pas de badge daté du relevé commun');
-    assert.equal(t.lastPush, undefined);
+    assert.equal(t.releveBanc, undefined, 'relevé commun (L53) postérieur au banc : un seul relevé sur la carte');
     // L133 : les fiches portent leurs insécables (vérifiées par l133-insecables-fiches) ; ici, le contenu.
     const lu = t.description.replace(/[\u00a0\u202f]/g, ' ');
     assert.match(lu, /Testé 2026-12-02/);

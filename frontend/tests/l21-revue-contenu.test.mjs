@@ -9,6 +9,14 @@ import {
 import { actualites, verifierActualites } from '../src/data/veille-ecosysteme.mjs';
 import { etatsRevue } from './lib/horloge.mjs';
 
+// Jour de la dernière revue des données réelles : les gardes « dans le futur » se jugent à partir de lui (il avance à chaque revue).
+const DERNIERE = Object.values(PAGES_REVUES).map((p) => p.derniereRevue).sort().at(-1);
+/** 0 h 30 à Paris le jour donné, heure d'été ou d'hiver. */
+const minuitTrente = (jour) => {
+  const ete = new Date(`${jour}T00:30:00+02:00`);
+  return jourParis(ete) === jour ? ete : new Date(`${jour}T00:30:00+01:00`);
+};
+
 const ATTENDUES = ['ecosystem', 'theory', 'learning', 'videos', 'outils'];
 
 test('L21 — les cinq pages de contenu ont une revue datée et un rythme', () => {
@@ -23,7 +31,7 @@ test('L21 — les cinq pages de contenu ont une revue datée et un rythme', () =
     }
   }
   assert.equal(RYTHME_JOURS, 30);
-  assert.doesNotThrow(() => verifierRevues(new Date('2026-11-22T12:00:00Z')));
+  assert.doesNotThrow(() => verifierRevues(new Date(`${DERNIERE}T12:00:00Z`)));
 });
 
 test('L21 — prochaine revue = dernière + rythme, en jours calendaires', () => {
@@ -66,14 +74,15 @@ test('L21 — les gardes de date comparent au jour de Paris, pas au jour UTC', (
   // 0 h 30 à Paris le 22-11 = 23 h 30 UTC le 21-11 : une revue datée du 22 est acceptée.
   const minuitTrenteParis = new Date('2026-11-22T00:30:00+01:00');
   assert.equal(jourParis(minuitTrenteParis), '2026-11-22');
-  assert.doesNotThrow(() => verifierRevues(minuitTrenteParis));
+  assert.equal(jourParis(minuitTrente(DERNIERE)), DERNIERE);
+  assert.doesNotThrow(() => verifierRevues(minuitTrente(DERNIERE)));
   assert.doesNotThrow(() => verifierActualites(minuitTrenteParis));
   // Heure d'été : 1 h 30 à Paris le 15-07 = 23 h 30 UTC le 14-07.
   assert.equal(jourParis(new Date('2027-07-15T01:30:00+02:00')), '2027-07-15');
   // 23 h 30 à Paris le 21-11 : le 22 est encore dans le futur.
   const veille = new Date('2026-11-21T23:30:00+01:00');
   assert.equal(jourParis(veille), '2026-11-21');
-  assert.throws(() => verifierRevues(veille), /futur/);
+  assert.throws(() => verifierRevues(new Date(minuitTrente(DERNIERE).getTime() - 3_600_000)), /futur/);
   assert.throws(() => verifierActualites(veille), /futur/);
   // Le retard compte aussi en jours de Paris.
   assert.equal(etatRevue('2026-11-22', new Date('2026-12-23T00:30:00+01:00')).joursDeRetard, 1);

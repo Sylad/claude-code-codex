@@ -9,7 +9,7 @@ import CaseStudySection from "@/components/site/CaseStudySection.astro";
 const lessons = [
   {
     title: "`--help` n'est pas toujours un help",
-    body: "Le binaire `claude-mem install --help` lance l'install entière. Aucun warning. Aucun dry-run. Pour un débutant, c'est piégeux — on tape la commande qui devrait afficher la doc et on se retrouve avec un plugin enabled, une marketplace registrée, et settings.json modifié. À ré-appliquer : ne jamais lancer `<tool> --help` aveuglément avant d'avoir lu le README.",
+    body: "Le binaire `claude-mem install --help` lance l'install entière. Aucun warning. Aucun dry-run. Pour un débutant, c'est piégeux — on tape la commande qui devrait afficher la doc et on se retrouve avec un plugin enabled, une marketplace registrée, et settings.json modifié. À ré-appliquer : ne jamais lancer `<tool> --help` aveuglément avant d'avoir lu le README. (Corrigé depuis : l'aide de la v18.2.0, essayée en bac à sable le 30 décembre 2026, n'installe rien.)",
   },
   {
     title: "Snapshot baseline avant tout test bench",
@@ -17,7 +17,7 @@ const lessons = [
   },
   {
     title: "Pas de uninstall = pas d'adoption",
-    body: "Critère minimal d'adoption : le tool doit fournir une commande `uninstall` qui retire 100 % des artefacts. Sinon on accumule la pollution dans `~/.claude/` au fil des tests. claude-mem n'a pas de uninstall — donc reject par défaut.",
+    body: "Critère minimal d'adoption : le tool doit fournir une commande `uninstall` qui retire 100 % des artefacts. Sinon on accumule la pollution dans `~/.claude/` au fil des tests. claude-mem n'en avait pas au test — donc reject par défaut. (La v18.2.0 en annonce une ; nous ne l'avons pas essayée.)",
   },
   {
     title: "Bun comme runtime requis = friction",
@@ -28,7 +28,7 @@ const lessons = [
     body: "Quand l'install plante mid-way (ici sur Bun), aucun rollback automatique. Settings.json déjà modifié, plugin enabled, marketplace registrée — mais le runtime ne fonctionne pas. L'utilisateur se retrouve avec un environnement à moitié pollué qu'il faut nettoyer manuellement.",
   },
   {
-    title: "106 k étoiles ≠ adoptable",
+    title: "125 k étoiles ≠ adoptable",
     body: "Étoiles + activité (push aujourd'hui) sont nécessaires mais pas suffisants. Notre filtre original sur `/ecosystem` (« activement maintenu, au moins 200 étoiles ») aurait validé claude-mem. Le test bench réel révèle ce que la métrique GitHub ne capture pas : l'expérience d'install et les garde-fous opérationnels.",
   },
 ];
@@ -36,22 +36,22 @@ const lessons = [
 
 <BaseLayout
   title="Test bench · claude-mem"
-  description="Retour d'expérience sur thedotmack/claude-mem, plugin Claude Code de mémoire persistante. Concept séduisant, exécution non-adoptable : --help lance l'install, pas de uninstall, Bun requis, install non-atomique."
+  description="Retour d'expérience sur thedotmack/claude-mem, plugin Claude Code de mémoire persistante. Concept séduisant, exécution non-adoptable au test : --help lançait l'install, pas de uninstall, Bun requis, install non-atomique."
 >
   <PageHero
     eyebrow="Test bench"
     title="claude-mem (thedotmack)"
-    intro="Plugin de mémoire persistante pour Claude Code — capture l'activité des sessions, génère des résumés sémantiques via l'agent SDK, et réinjecte le contexte pertinent à la session suivante. v13.0.1 stable au test (v15.7.0 au 31 octobre 2026), 106 k étoiles, Apache-2.0."
+    intro="Plugin de mémoire persistante pour Claude Code — capture l'activité des sessions, génère des résumés sémantiques via l'agent SDK, et réinjecte le contexte pertinent à la session suivante. v13.0.1 stable au test (v18.2.0 au 30 décembre 2026), 124,6 k étoiles, Apache-2.0."
   />
 
   <section class="mx-auto max-w-3xl px-borne-5 sm:px-8 py-12">
     <div class="space-y-12">
-      <EtudeFraicheur depots={[{ nom: "thedotmack/claude-mem", href: "https://github.com/thedotmack/claude-mem" }]} date="2026-10-31" nature="testé" />
+      <EtudeFraicheur depots={[{ nom: "thedotmack/claude-mem", href: "https://github.com/thedotmack/claude-mem" }]} date="2026-12-30" nature="testé" />
 
       <CaseStudySection eyebrow="Pourquoi tester">
         <p>
           Le concept est exactement ce qu'on cherche : ne plus perdre le contexte
-          entre deux sessions Claude Code. 106 k étoiles (au 31 octobre 2026), push récent, Apache-2.0 —
+          entre deux sessions Claude Code. 124,6 k étoiles (au 30 décembre 2026), push récent, Apache-2.0 —
           le profile est sain au niveau métriques. Sylvain l'a explicitement
           flagué pour test, le pattern est prometteur.
         </p>
@@ -95,9 +95,9 @@ const lessons = [
             </p>
             <ul class="text-sm text-ink-muted leading-relaxed space-y-1.5">
               <li>• Concept réel et utile (mémoire persistante automatique)</li>
-              <li>• Stable v13.0.1 au test (v15.7.0 au 31 octobre 2026)</li>
-              <li>• 106 k étoiles + Apache-2.0 + push récent</li>
-              <li>• Site dédié <a href="https://claude-mem.ai" target="_blank" rel="noopener" class="text-emerald-300 hover:text-emerald-200 underline">claude-mem.ai</a> + 30+ traductions README</li>
+              <li>• Stable v13.0.1 au test (v18.2.0 au 30 décembre 2026)</li>
+              <li>• 124,6 k étoiles + Apache-2.0 + push récent</li>
+              <li>• Site dédié <a href="https://cmem.ai" target="_blank" rel="noopener" class="text-emerald-300 hover:text-emerald-200 underline">cmem.ai</a> + 30+ traductions README</li>
               <li>• Multi-IDE (Claude Code / Gemini CLI / OpenCode)</li>
             </ul>
           </div>
@@ -106,9 +106,9 @@ const lessons = [
               Ce qui pète
             </p>
             <ul class="text-sm text-ink-muted leading-relaxed space-y-1.5">
-              <li>• <code class="font-mono text-negative text-[0.9em]">--help</code> lance l'install entière sans confirmation</li>
+              <li>• <code class="font-mono text-negative text-[0.9em]">--help</code> lance l'install entière sans confirmation (corrigé en v18.2.0)</li>
               <li>• Pas de flag <code class="font-mono text-negative text-[0.9em]">--dry-run</code></li>
-              <li>• Pas de commande <code class="font-mono text-negative text-[0.9em]">claude-mem uninstall</code></li>
+              <li>• Pas de commande <code class="font-mono text-negative text-[0.9em]">claude-mem uninstall</code> (présente en v18.2.0)</li>
               <li>• Bun runtime requis (échoue si <code class="font-mono text-negative text-[0.9em]">unzip</code> absent)</li>
               <li>• Install non-atomique : pas de rollback en cas d'échec</li>
             </ul>
@@ -120,7 +120,7 @@ const lessons = [
             Décision
           </p>
           <p class="text-ink leading-relaxed">
-            <strong>Reject + watchlist.</strong> 106 000 étoiles ne suffisent pas
+            <strong>Reject + watchlist.</strong> Près de 125 000 étoiles ne suffisent pas
             quand l'install ne respecte pas les garde-fous opérationnels minimums
             (dry-run, uninstall, atomicité). À reconsidérer quand un changelog
             mentionnera explicitement ces fixes.
@@ -152,16 +152,16 @@ const lessons = [
           Conditions de re-évaluation pour une future adoption :
         </p>
         <ul class="list-none space-y-1.5 text-sm text-ink-muted">
-          <li>✓ <code class="font-mono text-claude-soft text-[0.9em] px-1 py-0.5 rounded bg-white/5">--help</code> devient un vrai help (pas une install)</li>
-          <li>✓ Flag <code class="font-mono text-claude-soft text-[0.9em] px-1 py-0.5 rounded bg-white/5">--dry-run</code> documenté</li>
-          <li>✓ Commande <code class="font-mono text-claude-soft text-[0.9em] px-1 py-0.5 rounded bg-white/5">claude-mem uninstall</code> fournie et complète</li>
+          <li>✓ <code class="font-mono text-claude-soft text-[0.9em] px-1 py-0.5 rounded bg-white/5">--help</code> devient un vrai help (pas une install) — fait en v18.2.0, essayée le 30 décembre 2026</li>
+          <li>✓ Flag <code class="font-mono text-claude-soft text-[0.9em] px-1 py-0.5 rounded bg-white/5">--dry-run</code> documenté — toujours absent de l'install au 30 décembre 2026</li>
+          <li>✓ Commande <code class="font-mono text-claude-soft text-[0.9em] px-1 py-0.5 rounded bg-white/5">claude-mem uninstall</code> fournie et complète — fournie en v18.2.0, pas encore essayée</li>
           <li>✓ Bun pas requis OU bootstrap propre (fallback si <code class="font-mono text-claude-soft text-[0.9em] px-1 py-0.5 rounded bg-white/5">unzip</code> absent)</li>
-          <li>✓ Install atomique (rollback automatique si échec)</li>
+          <li>✓ Install atomique (rollback automatique si échec) — rien trouvé de tel au 30 décembre 2026, le verdict tient</li>
         </ul>
         <div class="mt-4 flex flex-wrap gap-3 text-xs">
           <a href="https://github.com/thedotmack/claude-mem/releases" target="_blank" rel="noopener" class="inline-flex items-center gap-1 px-2.5 py-1 rounded border border-white/10 hover:border-claude/40 text-ink-muted hover:text-claude transition-colors">↗ Releases GitHub</a>
           <a href="https://www.npmjs.com/package/claude-mem" target="_blank" rel="noopener" class="inline-flex items-center gap-1 px-2.5 py-1 rounded border border-white/10 hover:border-claude/40 text-ink-muted hover:text-claude transition-colors">↗ npm claude-mem</a>
-          <a href="https://claude-mem.ai" target="_blank" rel="noopener" class="inline-flex items-center gap-1 px-2.5 py-1 rounded border border-white/10 hover:border-claude/40 text-ink-muted hover:text-claude transition-colors">↗ claude-mem.ai</a>
+          <a href="https://cmem.ai" target="_blank" rel="noopener" class="inline-flex items-center gap-1 px-2.5 py-1 rounded border border-white/10 hover:border-claude/40 text-ink-muted hover:text-claude transition-colors">↗ cmem.ai</a>
         </div>
       </CaseStudySection>
 

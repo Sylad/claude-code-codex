@@ -7,7 +7,7 @@ import assert from 'node:assert/strict';
 import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { DIST, setupBrowser } from './lib/e2e-dist.mjs';
-import { testedTools } from '../src/data/tools-tested.ts';
+import { testedTools, TOOLS_SURVEYED_AT } from '../src/data/tools-tested.ts';
 
 const fiche = () => testedTools.find((t) => t.id === 'ecc');
 
@@ -60,10 +60,10 @@ test('L84 — fiche ECC : source, licence, statut, étude de cas, verdict', () =
   }
 });
 
-test('L84 — badge daté : testé après le relevé commun, étoiles et date dans la description, pas dans le badge', () => {
+test('L84 — badge daté du relevé commun, qui suit le test ; étoiles du jour du test dans la description', () => {
   const t = fiche();
-  assert.equal(t.stars, undefined, 'le badge ★ serait daté du relevé commun, antérieur au test');
-  assert.equal(t.lastPush, undefined);
+  assert.ok(TOOLS_SURVEYED_AT > '2026-11-23' && t.stars > 309_000, 'badge antérieur au test');
+  assert.equal(t.releveBanc, undefined, 'deux relevés sur une carte');
 });
 
 test('L84 — fiche : aucun nombre hors du rapport', () => {
