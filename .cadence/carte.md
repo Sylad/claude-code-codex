@@ -324,3 +324,8 @@
   `tests/lib/de-front.mjs` (4 pages de front). Coupés en deux : l74 (`lib/accents.mjs`), l88 (`lib/cesure-pages.mjs`),
   page-hero (`lib/page-hero.mjs` ; un module de `lib` ne déclare aucun test, sinon la porte rejoue un fichier vide).
   Mesures par fichier : `docs/mesures/l150/`.
+- L150, correction de revue (30-12) — un test qui lit l'horloge par défaut attend `HORLOGE_PAR_DEFAUT`, jamais
+  `ETATS_REVUE['à jour']` en dur : la suite se rejoue aussi avec `CCC_ETAT_REVUE='en retard'` (README).
+  `l150-etats-horloge.test.mjs` rejoue `l150-navigateur-partage.e2e` dans chaque état, sans Chromium
+  (`lib/faux-navigateur.mjs` : vraie horloge, faux contextes). Décision : le code de L150, resté hors de main,
+  a été repris par cherry-pick (trois commits) avant la correction ; mineurs et « à suivre » de la revue laissés.

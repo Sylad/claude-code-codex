@@ -4,20 +4,24 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { setupBrowser } from './lib/e2e-dist.mjs';
-import { ETATS_REVUE } from './lib/horloge.mjs';
+import { ETATS_REVUE, HORLOGE_PAR_DEFAUT } from './lib/horloge.mjs';
+
+// Le jour laissé par le premier test n'est jamais celui du second : l'autre état que celui du passage
+// (`CCC_ETAT_REVUE`, « à jour » par défaut), pour que la règle se voie aussi quand tout est rejoué « en retard ».
+const AUTRE_JOUR = Object.values(ETATS_REVUE).find((ms) => ms !== HORLOGE_PAR_DEFAUT);
 
 const jour = (page) => page.evaluate(() => new Date().toISOString().slice(0, 10));
 const iso = (ms) => new Date(ms).toISOString().slice(0, 10);
 let premier;
 
-test('premier test : laisse un contexte ouvert, un stockage écrit, une horloge « en retard »', async (t) => {
+test('premier test : laisse un contexte ouvert, un stockage écrit, une horloge d\'un autre jour', async (t) => {
   const env = await setupBrowser(t);
   if (!env) return;
-  const context = await env.browser.newContext({ horloge: ETATS_REVUE['en retard'] });
+  const context = await env.browser.newContext({ horloge: AUTRE_JOUR });
   const page = await context.newPage();
   await page.goto(`${env.base}/about/`);
   await page.evaluate(() => { localStorage.setItem('l150', 'vu'); document.cookie = 'l150=vu'; });
-  assert.equal(await jour(page), iso(ETATS_REVUE['en retard']));
+  assert.equal(await jour(page), iso(AUTRE_JOUR));
   premier = { base: env.base, page, browser: env.browser };
 });
 
@@ -35,7 +39,8 @@ test('second test : même serveur, rien du premier', async (t) => {
   const page = await env.browser.newPage();
   await page.goto(`${env.base}/about/`);
   assert.equal(await page.evaluate(() => `${localStorage.getItem('l150')} ${document.cookie}`), 'null ');
-  assert.equal(await jour(page), iso(ETATS_REVUE['à jour']));
+  assert.equal(await jour(page), iso(HORLOGE_PAR_DEFAUT));
+  assert.notEqual(iso(HORLOGE_PAR_DEFAUT), iso(AUTRE_JOUR));
 });
 
 test('deux tests en même temps : la fin de l\'un ne ferme pas la page de l\'autre', { concurrency: 2, timeout: 60_000 }, async (t) => {
