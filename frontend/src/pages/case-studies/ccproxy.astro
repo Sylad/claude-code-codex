@@ -85,7 +85,7 @@ const lessons = [
             <span class="mt-2 inline-block w-1 h-1 rounded-full bg-claude shrink-0"></span>
             <span><strong class="text-ink">Vérification toolchain locale</strong> :
             <code class="font-mono text-claude-soft text-[0.9em] px-1 py-0.5 rounded bg-white/5">uv</code> non installé.
-            Bootstrap nécessaire avant même de tenter <code class="font-mono text-claude-soft text-[0.9em] px-1 py-0.5 rounded bg-white/5">ccproxy install</code>.</span>
+            L'installation par <code class="font-mono text-claude-soft text-[0.9em] px-1 py-0.5 rounded bg-white/5">pip</code>, proposée par le README, n'a pas été essayée.</span>
           </li>
           <li class="flex gap-3">
             <span class="mt-2 inline-block w-1 h-1 rounded-full bg-claude shrink-0"></span>
@@ -131,7 +131,7 @@ const lessons = [
           <p class="text-ink leading-relaxed">
             <strong>Reject + watchlist (install non-effectuée).</strong> L'architecture est intéressante
             et la pollution de l'environnement serait acceptable, mais 3 gating factors empêchent
-            un test bench rapide : toolchain Python manquante, license restrictive, et la value
+            un test bench rapide : <code class="font-mono text-claude-soft text-[0.9em] px-1 py-0.5 rounded bg-white/5">uv</code> (recommandé) absent de la machine et <code class="font-mono text-claude-soft text-[0.9em] px-1 py-0.5 rounded bg-white/5">pip</code> non essayé, license restrictive, et la value
             proposition (multi-LLM routing) requiert des API keys payantes chez d'autres providers.
             Le skill <code class="font-mono text-claude-soft text-[0.9em] px-1 py-0.5 rounded bg-white/5">/test-tool</code> exclut explicitement ce cas
             (\"deep integration / paid tier\").

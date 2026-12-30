@@ -94,7 +94,7 @@ export const PAGES_REVUES = {
     ],
     perimes: [],
     nonVerifie: ['Quatre outils seulement ont été relancés en bac à sable (claude-mem, claude-code-templates, skills, SkillSpector) : les autres verdicts gardent la date de leur essai.',
-      'Le motif de 43 verdicts sur 49 n’a pas été relu dans la documentation de l’éditeur.'],
+      'Le motif de 45 verdicts sur 49 n’a pas été relu dans la documentation de l’éditeur.'],
   },
 };
 

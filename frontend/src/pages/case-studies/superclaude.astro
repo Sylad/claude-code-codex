@@ -29,7 +29,7 @@ const lessons = [
   },
   {
     title: "Multi-distribution = chaos d'install",
-    body: "5 chemins documentés : `pipx install`, `./install.sh`, `make reinstall-plugin-dev`, `npm install @bifrost_inc/superclaude`, et plugin marketplace via `/plugin install`. Chacun fait des choses différentes, aucun n'est documenté de bout en bout. Heuristique : quand un projet propose 5 façons de s'installer, aucune n'est solide. Préférer les outils qui documentent UN chemin propre.",
+    body: "5 chemins documentés : `pipx install`, `./install.sh`, `make reinstall-plugin-dev`, `npm install @bifrost_inc/superclaude`, et plugin marketplace via `/plugin install`. Chacun fait des choses différentes ; au test, aucun ne nous a paru documenté de bout en bout (au 30 décembre 2026, la page PyPI de la v4.3.1 documente le chemin `pipx` : installation, puis vérification par `superclaude install --list` et `superclaude doctor`). Heuristique : quand un projet propose 5 façons de s'installer, aucune n'est solide. Préférer les outils qui documentent UN chemin propre.",
   },
 ];
 ---

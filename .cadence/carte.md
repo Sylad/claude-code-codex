@@ -291,3 +291,14 @@
   identique hors nom haché du script. Base à abaisser par le lead (`cadence analyse --ecrire`).
   Tests : `plan-public.test.mjs` fige motifs, ordre et extensions ; `l121-tiret-cadratin.e2e` charge les trois
   modules par URL blob: ; `l88-cesure-regles` importe `cesure-texte.mjs`.
+
+## Veille mensuelle des outils (L53, 30-12)
+
+- Rapport daté `docs/veille-outils/<jour>.md` (jour = `TOOLS_SURVEYED_AT`) : tableaux « Relevé » (49 outils),
+  « Motifs revérifiés chez l’éditeur » (champ fixe `motif` : `réécrit` | `hors motif`, source citée) et « Textes
+  relus » (fiche, étude, encart : une empreinte chacun). Lus par `frontend/tests/lib/veille-outils.mjs` (format strict).
+- Décision : un motif de verdict est relu chez l'éditeur ou dit non relu (nombre au rapport et dans l'encart de
+  revue) ; constat « inchangé » = valeur réservée, seule. Un texte relu qui change fait rougir
+  `tests/l53-motifs-editeurs.test.mjs` : relire la source, puis reporter la ligne de
+  `cd frontend && ../scripts/avec-node.sh node tests/lib/veille-outils.mjs`. L'index des études n'a pas d'empreinte.
+- Reste ouvert : claude-context (skip) et ccproxy (reject + watchlist) gardent leur verdict sans essai local.

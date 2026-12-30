@@ -273,7 +273,7 @@ export const testedTools: TestedTool[] = [
     author: "zilliztech",
     category: "mcp",
     description:
-      "Recherche sémantique sur tout le codebase via Milvus/Zilliz Cloud. MCP officiel Zilliz. La doc recommande le service hébergé Zilliz Cloud\u202f; la FAQ du dépôt documente aussi un déploiement entièrement local (Milvus par Docker, embeddings par Ollama), non essayé. Dans les deux cas, une base vectorielle à faire tourner — trop d'attache pour usage perso solo. Pour des monorepos très gros, à reconsidérer. Revue radar 2026-09-18\u00a0: dormant depuis juillet — skip. Veille du 2026-12-30\u00a0: développement repris (push le 2026-11-24)\u202f; les services payants ne sont pas obligatoires, skip gardé sans essai local.",
+      "Recherche sémantique sur tout le codebase via Milvus/Zilliz Cloud. MCP officiel Zilliz. La doc recommande le service hébergé Zilliz Cloud\u202f; la FAQ du dépôt documente aussi un déploiement entièrement local (Milvus par Docker, embeddings par Ollama), non essayé. Dans les deux cas, une base vectorielle à faire tourner — trop d'attache pour usage perso solo. Pour des monorepos très gros, à reconsidérer. Revue radar 2026-09-18\u00a0: dormant depuis juillet — skip. Veille du 2026-12-30\u00a0: développement repris (push le 2026-11-24)\u202f; les services hébergés ne sont pas obligatoires, skip gardé sans essai local.",
     tags: ["claude-code", "mcp", "semantic-search", "vector-db", "zilliz"],
     url: "https://github.com/zilliztech/claude-context",
     stars: 12800,
