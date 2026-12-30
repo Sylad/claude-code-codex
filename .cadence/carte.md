@@ -12,9 +12,8 @@
   (`src/lib/lecons-formes.mjs`). Plus de filtre de noms propres. Au 30-12 : aucune leçon relue par le lead, la page
   affiche sa phrase d'attente.
   Formes lues comme un lecteur les voit (NFKC, caractères invisibles retirés) ; aussi refusés : `$HOME/…`,
-  `%USERPROFILE%\…`, `/run/user/…`, `/c/…/…` (Git Bash), IP à zéros de tête sur trois chiffres ou privée après
-  « version », `https:/hôte`, nom de la liste collé ou joint par un seul `_`/`.`. Laissés à la relecture (même forme qu'un texte permis) : `/racine` hors
-  `RACINES`, hôte nu, `compte@machine`, téléphone. La revue du lot (cas voisins) n'était pas lisible depuis le run.
+  `%USERPROFILE%\…`, tout `/mot` hors de `CHEMINS_PERMIS` (arbitrage du 30-12 : la règle des chemins Unix est inversée, plus de liste de racines ; `50 €/mois`, `</li>`, `/foo/g` sont donc refusés), tout `/` collé à une option (`-czf/srv/…`), IP à zéros de tête sur trois chiffres ou privée après
+  « version », `https:/hôte`, nom de la liste collé ou joint par un seul `_`/`.`. Laissés à la relecture (même forme qu'un texte permis) : hôte nu, `compte@machine`, téléphone. La revue du lot (cas voisins) n'était pas lisible depuis le run.
 
 - `/case-studies/pourquoi-cadence/` (L73, D-2) — « Pourquoi cadence » : les cinq besoins de Sylvain (8 nov. 2026),
   la définition en une phrase (`data-definition`), un schéma besoin → pièce (`data-schema="besoins-mecanismes"`,

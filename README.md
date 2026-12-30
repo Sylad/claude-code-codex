@@ -139,11 +139,14 @@ mot ; elle refuse seulement (`frontend/src/lib/lecons-formes.mjs`) :
 
 - des **formes fermées** : adresse électronique ; adresse IP (zéros de tête compris quand ils tiennent sur trois
   chiffres : `192.168.001.020`, pas `01.02.03.04` ; après « version », seule une adresse d'un réseau privé est
-  refusée) ; chemin absolu — Unix sous une racine de système
-  (`/home/…`, `/srv/…`, `/etc/…`, liste `RACINES` ; `/en/` ou `/api/users` sont des adresses du site et passent), même
-  collé à une option (`-I/home/…`), `/run/user/…`, `/run/media/…`, `/run/secrets/…` (pas `/run/123`), `~/…`, dossier
-  personnel écrit par une variable (`$HOME/…`, `"$HOME"/…`, `$env:HOME/…`, `%USERPROFILE%\…`), lecteur Windows (aussi
-  vu de Git Bash ou de Cygwin : `/c/Users/…`, `/d/projets/…`, `/cygdrive/…`), `\Users\…`, partage réseau `\\serveur` ou
+  refusée) ; chemin absolu — tout `/mot` que ne précède ni lettre, ni chiffre, ni
+  `_ . ~ - /` (`/home/…`, `/archives clients/…`, `/c/Users/…`, mais aussi `50 €/mois` ou `</li>` : écrire « 50 € par
+  mois »), sauf si son premier mot est dans `CHEMINS_PERMIS` (liste courte de commandes et de routes publiques :
+  `/clear`, `/compact`, `/hud`, `/api`, `/en`, `/app`, `/nouveautes` ; le refus nomme le morceau et dit d'y ajouter
+  son premier mot s'il est public) ; `et/ou`, `km/h`, `src/lib/x.mjs`, `../x`, `2/3` passent ; tout `/` collé à une
+  option, quelle qu'elle soit (`-I/home/…`, `-czf/srv/…`), `~/…`, dossier
+  personnel écrit par une variable (`$HOME/…`, `"$HOME"/…`, `$env:HOME/…`, `%USERPROFILE%\…`), lecteur Windows,
+  `\Users\…`, partage réseau `\\serveur` ou
   `//serveur/partage` ; adresse web (schéma ou `www.`) dont l'hôte est hors de `HOTES_PERMIS`, qui n'est pas en
   http(s), qui porte un identifiant, ou qui cache une autre forme fermée dans ses paramètres ; hôte nu suivi d'un
   chemin ou d'un port (`intranet.exemple.fr/wiki`). Un nom d'hôte seul, sans schéma, chemin ni port, n'est pas une

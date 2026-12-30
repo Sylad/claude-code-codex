@@ -5,6 +5,9 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { empreinte, lireNoms, problemesFormes, problemesNoms, produire } from '../src/lib/lecons.mjs';
+import * as formes from '../src/lib/lecons-formes.mjs';
+
+const { CHEMINS_PERMIS } = formes;
 
 const SOURCE = readFileSync(new URL('./donnees/lecons-publiques.jsonl', import.meta.url), 'utf8');
 const REELLES = SOURCE.trim().split('\n').map((l) => JSON.parse(l));
@@ -43,12 +46,12 @@ test('refusés à tort par l’ancien filtre : sigles, noms d’outils, fichiers
     'la QA relit le PDF avant la livraison', 'git reset sur HEAD', 'ssh en BatchMode', 'la variable GITHUB_ACTIONS vaut true', 'lire CLAUDE.md en premier',
     'un fichier de 2 Mo', 'Relire le PDF. QA ensuite', 'un hook PreToolUse de Claude Code', 'lancer /clear, puis lire src/lib/x.mjs', 'lire ../src/lib/x.mjs et/ou ./docs/x.md',
     'voir https://github.com/anthropics/skills.', 'voir https://docs.claude.com/fr/hooks', 'le 30/12/2026, 10 $ / mois, 3 km/h, TCP/IP', 'astro@7.4.12 et eslint@latest', 'le paquet @anthropic-ai/sdk',
-    'la version 2.1.63 puis 1.2.3.4.5', 'à 20:42:10, ratio 16:9', 'std::vector et Foo::bar', 'environ ~10 000 lignes', 'la balise </article> et <br/>', 'le motif a|b',
+    'la version 2.1.63 puis 1.2.3.4.5', 'à 20:42:10, ratio 16:9', 'std::vector et Foo::bar', 'environ ~10 000 lignes', 'la balise <br/>', 'le motif a|b',
     // faux refus vus à la relecture : adresses du site, prix, balises, commentaires, fractions, motifs, unités systemd
-    'sous /en/ le bandeau, /nouveautes/ et /api/users', 'la route /projets/x', '50 €/mois/poste', 'fermer </li></ul>', 'la directive //go:build linux, //TODO',
-    'environ ~2/3 des essais', String.raw`le motif \\d+ et /foo/g`, String.raw`les suites \n\t et \d+\.\d`, 'relancer wg-quick@wg0.service', 'appeler db::add ou cafe::babe',
+    'sous /en/ le bandeau, /nouveautes/ et /api/users', 'la directive //go:build linux, //TODO',
+    'environ ~2/3 des essais', String.raw`le motif \\d+ et s/foo/x/g`, String.raw`les suites \n\t et \d+\.\d`, 'relancer wg-quick@wg0.service', 'appeler db::add ou cafe::babe',
     'la version 1.2.3.4 du paquet', 'passer de http:// à https://', 'voir https://github.com./x', 'voir claude.ai/code et github.com/anthropics/skills',
-    'Node.js/npm, Next.js/React et README.md/CLAUDE.md', 'voir lecons.mjs:264 et x.ts:12', 'sur localhost:4321', 'un test -e/ou -f',
+    'Node.js/npm, Next.js/React et README.md/CLAUDE.md', 'voir lecons.mjs:264 et x.ts:12', 'sur localhost:4321',
     ...REELLES.flatMap((l) => [l.regle, l.quand, l.mecanisme, l.chiffre]),
   ];
   for (const t of permis) {
@@ -169,7 +172,7 @@ test('voisin 5 — chemin sous le dossier personnel écrit par une variable d’
   refuse('lire $env:USERPROFILE\\Documents', 'chemin absolu');
   refuse('dans `$HOME/.config/x`', 'chemin absolu');
   refuse('avec --sortie=$HOME/x', 'chemin absolu');
-  for (const t of ['la variable $HOME vaut le dossier personnel', 'lire %USERPROFILE% puis $PATH', 'le prix : 10 $/mois', '$HOMEBREW_PREFIX/bin reste relatif à l’outil']) permis(t);
+  for (const t of ['la variable $HOME vaut le dossier personnel', 'lire %USERPROFILE% puis $PATH', 'le prix : 10 $ par mois', '$HOMEBREW_PREFIX/bin reste relatif à l’outil']) permis(t);
   assert.deepEqual(ecarts.splice(0), []);
 });
 
@@ -179,7 +182,7 @@ test('voisin 6 — chemin absolu sous une racine oubliée : /run, lecteur Window
   refuse('lire /c/Users/sylad/Documents', 'chemin absolu « /c/Users/sylad/Documents »');
   refuse('lire /cygdrive/c/projets', 'chemin absolu');
   refuse('lancer cmd >/run/user/1000/x.sock', 'chemin absolu');
-  for (const t of ['npm run build', 'la route /c/ du site', 'lancer /run puis /clear', 'sous /en/ et /api/users']) permis(t);
+  for (const t of ['npm run build', 'lancer /clear', 'sous /en/ et /api/users']) permis(t);
   assert.deepEqual(ecarts.splice(0), []);
 });
 
@@ -251,7 +254,7 @@ test('relecture A5 — lecteur Windows vu de Git Bash quel que soit le dossier e
   refuse('gcc -I/run/user/1000/inc', 'chemin absolu « /run/user/1000/inc »');
   refuse('gcc -I/d/projets/inc', 'chemin absolu');
   refuse('tar -C/cygdrive/c/projets', 'chemin absolu');
-  for (const t of ['lire src/d/projets', 'lire src/run/user/x', 'lire ./cygdrive/c', 'le drapeau /g/ du motif', 'remplacer s/a/b/ partout', 'option -I/inc/x']) permis(t);
+  for (const t of ['lire src/d/projets', 'lire src/run/user/x', 'lire ./cygdrive/c', 'remplacer s/a/b/ partout']) permis(t);
   assert.deepEqual(ecarts.splice(0), []);
 });
 
@@ -262,8 +265,8 @@ test('relecture A6 — un nom n’est pas reconnu à travers une fin de phrase :
   assert.deepEqual(ecarts.splice(0), []);
 });
 
-test('relecture A7 — une route ou une commande sous /run/ passe : seuls /run/user, /run/media et /run/secrets sont des dossiers de système', () => {
-  for (const t of ['appeler POST /run/123 sur l’API', 'la commande /run/tests du dépôt', 'lancer /run/users', 'voir /cygdrive seul']) permis(t);
+test('relecture A7 — /run et /cygdrive n’ont plus de cas particulier (arbitrage de 11 h 45) : refusés comme tout « /mot » hors de CHEMINS_PERMIS', () => {
+  for (const t of ['appeler POST /run/123 sur l’API', 'la commande /run/tests du dépôt', 'lancer /run/users', 'voir /cygdrive seul']) refuse(t, `chemin absolu « /${t.split(' /')[1].split(' ')[0]} »`);
   refuse('lire /run/secrets/jeton', 'chemin absolu « /run/secrets/jeton »');
   assert.deepEqual(ecarts.splice(0), []);
 });
@@ -283,4 +286,67 @@ test('relecture A9 — zéros de tête dans une adresse IPv4 portée par une adr
   refuse('joindre ::ffff:192.168.001.020', 'adresse IP « ::ffff:192.168.001.020 »');
   refuse('joindre ::ffff:192.168.1.20', 'adresse IP');
   assert.deepEqual(ecarts.splice(0), []);
+});
+
+// ── Arbitrage du lead, 30-12, 11 h 45 : la règle des chemins Unix s'inverse (fiche du lot, points A à E) ────────
+// Cas : les deux preuves de la revue du lot (.cadence/revues/claude-code-codex-L142.md du dépôt parent, défauts 1 et 2),
+// les cas d'acceptation de la fiche, et les cas que les tests ci-dessus attendaient permis et que la règle refuse
+// désormais. Chacun est posé dans la vraie leçon 1 de tests/donnees/lecons-publiques.jsonl (`refuse` : production entière).
+const AJOUT = (mot) => ` : s'il est public, ajouter « ${mot} » à CHEMINS_PERMIS (frontend/src/lib/lecons-formes.mjs)`;
+
+test('arbitrage A — tout « /mot » hors de CHEMINS_PERMIS est refusé, quel que soit le mot ; les deux preuves de la revue', () => {
+  refuse('ouvrir le dossier « /archives clients/paie/decembre »', 'chemin absolu « /archives »');
+  refuse('lire /archives/paie.csv', 'chemin absolu « /archives/paie.csv »');
+  refuse('lire /data/clients/paie.csv', 'chemin absolu « /data/clients/paie.csv »');
+  refuse('avec --dossier=/x', 'chemin absolu « /x »');
+  // deux reformulations et des formes voisines, code en ligne compris
+  for (const t of ['le dossier `/archives clients/paie`', 'dans "/archives clients"', 'copié sous /données/projet', 'vu dans (/x)', 'lire /.ssh/config', 'lire /2026/paie']) refuse(t, 'chemin absolu « /');
+  // attendus permis avant l'arbitrage : ni commande ni route publique du site, donc refusés
+  for (const t of ['la route /projets/x', '50 €/mois/poste', 'le prix : 10 $/mois', 'fermer </li></ul>', 'la balise </article>', 'le motif /foo/g', 'le drapeau /g/ du motif',
+    'la route /c/ du site', 'lancer /run puis /clear', 'sous /en-cours/x', 'sous /EN/x', 'sous /en/ puis /prive/x']) refuse(t, 'chemin absolu « /');
+  assert.deepEqual(ecarts.splice(0), []);
+});
+
+test('arbitrage A — CHEMINS_PERMIS : liste courte de commandes et de routes publiques ; une route publique reste acceptée, sous-chemin compris', () => {
+  assert.deepEqual(CHEMINS_PERMIS, ['clear', 'compact', 'hud', 'api', 'en', 'app', 'nouveautes']);
+  for (const t of ['lancer /clear, /compact puis /hud.', 'sous /en/ le bandeau, /nouveautes/ et /api/users', 'la route /app', 'dans `/api/users`', 'la page (/en/case-studies/cadence/)']) permis(t);
+  assert.ok(!('RACINES' in formes));
+  assert.doesNotMatch(readFileSync(new URL('../src/lib/lecons-formes.mjs', import.meta.url), 'utf8'), /RACINES|cygdrive|run\\\//);
+  assert.deepEqual(ecarts.splice(0), []);
+});
+
+test('arbitrage B — un mot qui commence par « - » et porte un « / » après une ou plusieurs lettres est refusé, sans liste', () => {
+  refuse('archiver avec tar -czf/srv/paie/decembre.tgz paie', 'chemin absolu « /srv/paie/decembre.tgz »');
+  refuse('tar -xzf/home/x', 'chemin absolu « /home/x »');
+  refuse('rsync -av/home/x', 'chemin absolu « /home/x »');
+  refuse('rsync -av/data/x', 'chemin absolu « /data/x »');
+  refuse('option -I/inc/x', 'chemin absolu « /inc/x »');
+  refuse('un test -e/ou -f', 'chemin absolu « /ou »');
+  refuse('dans `tar -czf/srv/paie/x.tgz`', 'chemin absolu');
+  for (const t of ['peut-être/ou pas', 'un test -e ou -f', 'git log -n 3', 'le sous-dossier src/lib']) permis(t);
+  assert.deepEqual(ecarts.splice(0), []);
+});
+
+test('arbitrage C — le refus nomme le morceau refusé et dit où l’ajouter s’il est public', () => {
+  assert.deepEqual(problemesFormes('lire /archives/paie.csv'), [`chemin absolu « /archives/paie.csv »${AJOUT('archives')}`]);
+  assert.deepEqual(problemesFormes('ouvrir le dossier « /archives clients/paie/decembre »'), [`chemin absolu « /archives »${AJOUT('archives')}`]);
+  // une option collée n'a pas de liste : aucun conseil d'ajout
+  assert.deepEqual(problemesFormes('tar -xzf/home/x'), ['chemin absolu « /home/x »']);
+  assert.deepEqual(problemesFormes('lire C:\\x\\y'), ['chemin absolu « C:\\x\\y »']);
+});
+
+test('arbitrage D et E — restent permis : et/ou, km/h, chemin relatif, fraction ; formes Windows, ~, variable, réseau, IP, adresse web inchangées', () => {
+  for (const t of ['et/ou', '3 km/h', 'lire src/lib/x.mjs', 'lire ../x', 'environ 2/3 des essais', 'le 30/12/2026', 'la racine / seule', '10 $ / mois', 'la balise <br />']) permis(t);
+  for (const [t, attendu] of [['lire C:\\Users\\x', 'chemin absolu'], ['lire ~/notes.md', 'chemin absolu « ~/notes.md »'], ['lire $HOME/notes.md', 'chemin absolu « $HOME/notes.md »'],
+    ['copier vers \\\\nas\\partage', 'chemin absolu'], ['copier vers //nas/partage/x', 'chemin absolu'], ['joindre 192.168.1.20', 'adresse IP'], ['voir https://exemple.fr/page', 'adresse web hors']]) refuse(t, attendu);
+  assert.deepEqual(ecarts.splice(0), []);
+});
+
+test('arbitrage — chaque champ publié refuse un chemin Unix sous une racine à espace, un lecteur Windows et un partage réseau', () => {
+  for (const champ of ['regle', 'quand', 'mecanisme', 'chiffre']) {
+    for (const prive of ['« /archives clients/paie/decembre »', 'tar -czf/srv/paie/decembre.tgz', 'D:\\paie\\x', '\\\\nas\\paie']) {
+      assert.throws(() => produire(avec({ [champ]: `vu dans ${prive}` }), JOUR, NOMS), new RegExp(`ligne 1 : champ « ${champ} » : chemin absolu`), `${champ} ${prive}`);
+    }
+    assert.equal(produire(avec({ [champ]: 'vu sous /en/ et /api/users' }), JOUR, NOMS).releve.lecons.length, 1, champ);
+  }
 });

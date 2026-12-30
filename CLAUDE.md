@@ -61,7 +61,7 @@ cinq champs, posé une leçon à la fois par `frontend/scripts/lecons-relire.mjs
 `--poser` : affiche celles qui attendent), jamais à la main ; texte modifié = à relire. `lecons.mjs` exige
 `--noms <liste privée de noms>`, fichier HORS du dépôt, jamais copié ni cité ; il refuse les formes fermées (e-mail, IP,
 chemin absolu, adresse web hors `HOTES_PERMIS`) et les mots de cette liste, sans juger le sens d'un mot. Formes et liste :
-`src/lib/lecons-formes.mjs` (chemin Unix = sous une racine de système `RACINES` ; toute forme ajoutée y reçoit un cas
+`src/lib/lecons-formes.mjs` (chemin Unix = tout `/mot` hors de `CHEMINS_PERMIS`, liste courte de commandes et de routes publiques ; toute forme ajoutée y reçoit un cas
 refusé ET un voisin permis). Le build (`problemesReleve`, `src/lib/lecons.mjs`) revérifie `relu`, les formes fermées, la fenêtre de
 30 jours et les doublons, sans la liste. JSON vide tant que le lead n'a rien relu : ne jamais poser `relu` à sa place.
 Tests : `tests/l142-lecons.test.mjs`, `tests/l142-lecons-formes.test.mjs`, `tests/l142-lecons-page.e2e.test.mjs`

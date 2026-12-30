@@ -1,7 +1,7 @@
 /**
  * L142 — ce qui fait refuser une leçon à l'ajout sans juger le sens d'un mot :
- * - des formes fermées (`problemesFormes`) : adresse électronique, adresse IP, chemin absolu (Unix sous une racine
- *   de système, `~`, lecteur Windows, partage réseau), adresse web hors de HOTES_PERMIS ;
+ * - des formes fermées (`problemesFormes`) : adresse électronique, adresse IP, chemin absolu (tout « /mot » Unix hors
+ *   de CHEMINS_PERMIS, `~`, lecteur Windows, partage réseau), adresse web hors de HOTES_PERMIS ;
  * - les mots d'une liste privée de noms (`problemesNoms`), lue hors du dépôt par le script.
  * Module pur : aucune lecture de fichier.
  */
@@ -9,6 +9,8 @@ import { isIP } from 'node:net';
 
 /** Seuls hôtes permis dans une adresse web (et leurs sous-domaines), en http ou https. */
 export const HOTES_PERMIS = ['github.com', 'anthropic.com', 'claude.com', 'claude.ai', 'npmjs.com', 'claude-code-codex-25m.pages.dev'];
+/** Seuls mots permis juste après un « / » de tête : commandes et routes publiques citées par les leçons et les tests, rien de plus. */
+export const CHEMINS_PERMIS = ['clear', 'compact', 'hud', 'api', 'en', 'app', 'nouveautes'];
 
 // ── Formes fermées ──────────────────────────────────────────────────────────
 /** Adresse écrite avec son schéma (« https://… », « file://… ») ou en « www. ». Un schéma seul (« http:// ») n'en est pas une. */
@@ -19,15 +21,9 @@ const EXTENSIONS = new Set(('js mjs cjs ts tsx jsx json jsonl md mdx astro vue h
   + ' svg png jpg log csv ini env cfg conf lock').split(' '));
 /** « wg-quick@wg0.service » : une unité systemd, pas une adresse électronique. */
 const UNITES = new Set(['service', 'socket', 'timer', 'target', 'mount', 'path', 'slice', 'scope']);
-/** Racines de système : seul un chemin qui en part est un chemin absolu Unix ; « /en/ », « /api/users » sont des adresses du site. */
-const RACINES = 'home|srv|root|etc|var|opt|mnt|media|tmp|usr|dev|proc|sys|boot|bin|sbin|lib|lib64|snap|nix|private|Users|Volumes|Library|Applications';
-/** Ce qui peut précéder un chemin Unix : rien qui en fasse un chemin relatif (« src/home », « ./home », « ~/home »)… */
-const AVANT = String.raw`(?<![\p{L}\p{N}_.~/-])`;
-/** … ou une option collée : « -I/home/… ». */
-const OPTION = String.raw`(?<=(?<![\p{L}\p{N}-])-[A-Za-z])`;
 /** Dossiers personnels nommés par une variable d'environnement. */
 const PERSO = '(?:HOME|USERPROFILE|HOMEPATH|APPDATA|LOCALAPPDATA)';
-/** Un chemin relatif (« src/lib/x.mjs », « ../x », « et/ou »), une commande (« /clear ») et un motif (« \\d+ ») restent permis. */
+/** Un chemin relatif (« src/lib/x.mjs », « ../x », « et/ou »), une commande ou une route de CHEMINS_PERMIS et un motif (« \\d+ ») restent permis. */
 const CHEMINS = [
   // dossier personnel écrit par une variable, guillemets compris : $HOME/…, "$HOME"/…, ${env:HOME}/…, %USERPROFILE%\… (la variable seule reste permise)
   new RegExp(String.raw`(?:\$\{(?:env:)?${PERSO}\}|\$(?:env:)?${PERSO}|%${PERSO}%)["']?[\\/]\S*`, 'iu'),
@@ -36,11 +32,9 @@ const CHEMINS = [
   /(?<![\p{L}\p{N}])[A-Za-z]:[\\/]\S*/u, // lecteur Windows
   /(?<![\p{L}\p{N}\\])\\[\p{L}\p{N}_.-]{2,}\\\S*/u, // chemin Windows sans lecteur : \Users\nom
   /(?<![\p{L}\p{N}])~(?:[\p{L}_][\p{L}\p{N}_.-]*)?[\\/]\S*/u, // dossier personnel (« ~2/3 » est une fraction)
-  ...[
-    String.raw`(?:${RACINES})(?![\p{L}\p{N}_-])\S*`, // racine de système, même collée à « > », « = », « : »
-    String.raw`(?:run\/(?:user|media|secrets)(?![\p{L}\p{N}_-])|cygdrive\/[^\s/])\S*`, // « /run/123 » et « /run/tests » : une route, une commande
-    String.raw`[A-Za-z]\/[^\s/]\S*`, // lecteur Windows vu de Git Bash : /c/Users/…, /d/projets/… (« /g/ » seul est un drapeau)
-  ].flatMap((suite) => [AVANT, OPTION].map((avant) => new RegExp(String.raw`${avant}\/${suite}`, 'u'))),
+  /(?<=(?<![\p{L}\p{N}-])-\p{L}+)\/\S*/u, // collé à une option, quelle qu'elle soit : -I/home/…, -czf/srv/…
+  // tout « /mot » que rien ne rend relatif (« src/x », « ./x », « ~/x ») ; (1) son premier mot, à ajouter à CHEMINS_PERMIS s'il est public
+  new RegExp(String.raw`(?<![\p{L}\p{N}_.~/-])\/(?!(?:${CHEMINS_PERMIS.join('|')})(?![\p{L}\p{N}_-]))([\p{L}\p{N}_.][^\s/]*)\S*`, 'u'),
 ];
 /** « https:/hôte » et « https:hôte.tld » : un navigateur les ouvre comme « https://hôte ». « http:80 », « http:proxy » n'en sont pas. */
 const SCHEMAS_ABREGES = [/(https?):\/(?=[\p{L}\p{N}])/giu, /(https?):(?=[\p{L}\p{N}-]+(?:\.[\p{L}\p{N}-]+)*\.\p{L}{2,})/giu];
@@ -112,7 +106,7 @@ function autresFormes(texte, sansChemin = false) {
   const ip = adresseIp(texte);
   if (ip) out.push(`adresse IP « ${ip} »`);
   const chemin = sansChemin ? undefined : CHEMINS.map((re) => re.exec(texte)).find(Boolean);
-  if (chemin) out.push(`chemin absolu « ${chemin[0]} »`);
+  if (chemin) out.push(`chemin absolu « ${chemin[0]} »${chemin[1] ? ` : s'il est public, ajouter « ${chemin[1]} » à CHEMINS_PERMIS (frontend/src/lib/lecons-formes.mjs)` : ''}`);
   return out;
 }
 
