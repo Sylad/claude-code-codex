@@ -4,3 +4,4 @@
 - Le journal du moteur du 30 décembre à 09 h 13 confirme que le lead a accepté la source `lecons-publiques.jsonl`. (L142, 2026-12-30)
 - Les tests de leçons exigent un TMPDIR hors du dépôt pour que leur liste privée d’essai soit acceptée. (L142, 2026-12-30)
 - Le test L53 compare les fiches au rapport, sans vérifier les motifs des verdicts auprès des éditeurs. (L53, 2026-12-30)
+- `setupBrowser` saute les tests si Chromium échoue au lancement, même quand le fichier de test apparaît vert. (L144, 2026-12-30)
