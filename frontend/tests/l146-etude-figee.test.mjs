@@ -7,8 +7,8 @@ import { fileURLToPath } from 'node:url';
 
 const CIBLE = fileURLToPath(new URL('./l146-etude-revue.test.mjs', import.meta.url));
 
-/** Rejoue le test de l'étude avec `ajout` collé à la fin du module `src<module>`, chargé d'avance. */
-function rejouer(module, ajout) {
+/** Rejoue un test (celui de l'étude par défaut) avec `ajout` collé à la fin du module `src<module>`, chargé d'avance. */
+function rejouer(module, ajout, cible = CIBLE, options = []) {
   const adresse = new URL(`../src${module}`, import.meta.url).href;
   const crochet = `import { registerHooks } from 'node:module';
 registerHooks({ load(u, c, n) {
@@ -20,7 +20,7 @@ registerHooks({ load(u, c, n) {
 await import(${JSON.stringify(adresse)});`;
   const env = { ...process.env };
   delete env.NODE_TEST_CONTEXT; // sinon le processus fils rend 0 même quand un de ses tests échoue
-  const r = spawnSync(process.execPath, ['--import', `data:text/javascript,${encodeURIComponent(crochet)}`, CIBLE],
+  const r = spawnSync(process.execPath, ['--import', `data:text/javascript,${encodeURIComponent(crochet)}`, ...options, cible],
     { env, encoding: 'utf8' });
   assert.match(r.stderr, /MODIFIE/, `${module} n’a pas été modifié`);
   return r;
@@ -50,4 +50,25 @@ test('L146 — témoin : une page revue sans étude est toujours refusée', () =
   const r = rejouer('/lib/revue-contenu.mjs', "PAGES_REVUES.theory.derniereRevue = '2027-01-29'");
   assert.notEqual(r.status, 0);
   assert.match(r.stdout, /étude du 2027-01-29 absente/);
+});
+
+// La même faute hors de l'étude : la garde du dépôt partagé n'admettait que la seule fiche du jour de la revue.
+const VERDICTS = fileURLToPath(new URL('./l126-verdicts.test.mjs', import.meta.url));
+
+/** Ajoute au catalogue un second plugin qui nomme le dépôt partagé, puis rejoue sa garde. */
+function secondPlugin(url) {
+  const r = rejouer('/data/tools-tested.ts',
+    `testedTools.push({ ...testedTools.find((t) => t.id === 'claude-code-setup'), id: 'security-guidance', name: 'Security Guidance', url: '${url}' })`,
+    VERDICTS, ['--test-name-pattern', 'dépôt partagé']);
+  assert.match(r.stdout, /dépôt partagé/, 'la garde n’a pas été jouée');
+  return r;
+}
+
+test('L126 — un second plugin du dépôt partagé peut le nommer', () => {
+  const r = secondPlugin('https://github.com/anthropics/claude-plugins-official/tree/main/plugins/security-guidance');
+  assert.equal(r.status, 0, r.stdout);
+});
+
+test('L126 — témoin : nommer un dépôt qui ne contient pas l’outil est toujours refusé', () => {
+  assert.notEqual(secondPlugin('https://github.com/anthropics/autre-depot').status, 0);
 });

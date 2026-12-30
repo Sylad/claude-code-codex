@@ -165,8 +165,11 @@ test('L126 — garde du relevé du banc : les fiches d’avant le 30-12 passent,
   }
 });
 
-test('L126 — le dépôt partagé de claude-code-setup est nommé, et par sa fiche seulement', () => {
-  assert.deepEqual(testedTools.filter((t) => t.depot).map((t) => [t.id, t.depot]), [['claude-code-setup', 'claude-plugins-official']]);
+test('L126 — le dépôt partagé de claude-code-setup est nommé, et seuls les outils qu’il contient le nomment', () => {
+  assert.equal(testedTools.find((t) => t.id === 'claude-code-setup').depot, 'claude-plugins-official');
+  for (const t of testedTools.filter((x) => x.depot)) {
+    assert.ok(new URL(t.url).pathname.split('/')[2] === t.depot, `${t.id} : ${t.url} n’est pas dans le dépôt ${t.depot}`);
+  }
 });
 
 test('L126 — étoiles au format de la langue de la page', () => {
