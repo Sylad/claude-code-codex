@@ -8,6 +8,7 @@
  * ajouter les actualités sourcées dans `src/data/veille-ecosysteme.mjs`.
  */
 import { formatDay } from './format-date.mjs';
+import { jourParis } from './jour-paris.mjs';
 
 /** Rythme de revue : tous les 30 jours (la veille hebdomadaire alimente la revue mensuelle). */
 export const RYTHME_JOURS = 30;
@@ -25,16 +26,7 @@ function jourValide(day) {
 /** Jour calendaire UTC d'un instant, « YYYY-MM-DD ». @param {Date} d */
 const jourDe = (d) => d.toISOString().slice(0, 10);
 
-const FORMAT_JOUR_PARIS = new Intl.DateTimeFormat('en-CA', {
-  timeZone: 'Europe/Paris', year: 'numeric', month: '2-digit', day: '2-digit',
-});
-
-/**
- * Jour calendaire à Paris d'un instant, YYYY-MM-DD. Les dates de revue et d'actualité sont des
- * jours de Paris : un build à 0 h 30 heure de Paris le jour de la revue doit les accepter.
- * @param {Date} d
- */
-export const jourParis = (d) => FORMAT_JOUR_PARIS.format(d);
+export { jourParis };
 
 /**
  * @typedef {{ label: string, href: string }} Source

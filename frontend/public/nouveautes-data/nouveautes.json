@@ -1,6 +1,6 @@
 {
   "project": "claude-code-codex",
-  "generated": "2026-12-30 13:29",
+  "generated": "2026-12-30 13:35",
   "entries": [
     {
       "slug": "2026-12-30-ce-qu-on-apprend-les-lecons-des-30-derniers-jours",
@@ -16,6 +16,21 @@
         "Le haut de la page « Ce qu'on apprend » : son titre, la date du relevé, puis deux fiches de leçon, « Une garde qui plante doit bloquer, pas laisser passer » et « Quand un agent recommande une réponse réversible à sa propre question, on l'applique », chacune avec ses lignes Quand, Mécanisme et Chiffre"
       ],
       "html": "<p>Une nouvelle page, <a href=\"/ce-qu-on-apprend/\">Ce qu'on apprend</a>, donne les leçons tirées de ce qui nous a coûté du temps en développant avec l'IA.</p>\n<p>Chaque leçon tient en quatre lignes : la règle, quand elle s'applique, le mécanisme qui la fait tenir et le chiffre mesuré. La page garde les 30 derniers jours et se met à jour chaque lundi ; une leçon n'y paraît qu'après avoir été relue. Les quatre premières portent sur les gardes qui plantent, les questions des agents en fond, les évaluations sans résultat et les alertes de surveillance.</p>\n<p>On y arrive par le pied de toutes les pages.</p>"
+    },
+    {
+      "slug": "2026-12-30-page-ecosysteme-l-avertissement-de-revue-ne-cache-plus-la-liste",
+      "title": "Page Écosystème : l'avertissement de revue ne cache plus la liste au téléphone",
+      "date": "2026-12-30",
+      "lots": [
+        "L145"
+      ],
+      "captures": [
+        "captures/L145-ecosysteme-revue-en-retard-390.png"
+      ],
+      "alts": [
+        "Au téléphone, la page Écosystème avec l'avertissement « Revue en retard » sur deux lignes, les filtres dont « Plugin » coché, et le début de la première carte en bas de l'écran"
+      ],
+      "html": "<p>Chaque page de contenu dit quand elle a été relue, et prévient quand cette relecture a du retard. Sur la page <a href=\"/ecosystem/\">Écosystème</a>, au téléphone, cet avertissement prenait deux lignes de plus et poussait la liste sous le bas de l'écran : tu touchais un filtre sans voir ce qu'il changeait.</p>\n<p>L'encart est maintenant plus serré au téléphone. L'avertissement garde son texte entier, et le début de la liste reste visible après chaque filtre, que la relecture soit à jour ou en retard. Sur ordinateur, rien ne change.</p>\n<p>Autre correction : l'avertissement apparaît aussi quand tu arrives sur une page en suivant un lien du site, et plus seulement quand tu l'ouvres directement.</p>"
     },
     {
       "slug": "2026-12-04-outils-testes-un-lien-vers-chaque-carte-son-verdict-en-badge-et-ses-etoiles",

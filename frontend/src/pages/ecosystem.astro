@@ -23,12 +23,13 @@ const communityEntries = ecosystemEntries.filter((e) => !e.official);
   />
 
   <!-- L114 : à 390 × 844, le début de la liste doit être visible après un clic sur une bascule
-       (première carte à 917 px avant) : en-tête, encart de revue et marges resserrés sous 640 px. -->
-  <div class="mx-auto max-w-6xl px-borne-5 sm:px-8 pt-6 sm:pt-8">
+       (première carte à 917 px avant) : en-tête, encart de revue et marges resserrés sous 640 px.
+       L145 : de même quand l'encart porte l'avertissement de retard de revue (deux lignes de plus). -->
+  <div class="mx-auto max-w-6xl px-borne-5 sm:px-8 pt-4 sm:pt-8">
     <RevueContenu page="ecosystem" compact />
   </div>
 
-  <section class="mx-auto max-w-6xl px-borne-5 sm:px-8 pt-6 pb-12 sm:pt-12">
+  <section class="mx-auto max-w-6xl px-borne-5 sm:px-8 pt-4 pb-12 sm:pt-12">
     <EcosystemCatalog
       entries={officialEntries}
       searchLabel="Rechercher dans le catalogue officiel"

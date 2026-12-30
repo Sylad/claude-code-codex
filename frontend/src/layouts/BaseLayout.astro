@@ -119,6 +119,9 @@ const newsIndex = newsData.entries.map(({ slug, date }) => ({ slug, date }));
     <script>
       import { installerCesure } from "@/lib/cesure.mjs";
       import { installerEpouse } from "@/lib/epouser-lignes.mjs";
+      import { installerRetardRevue } from "@/lib/retard-revue.mjs";
+      // L145 — avertissement de retard de revue au jour du visiteur ; d'abord, car il change la hauteur de la page.
+      installerRetardRevue();
       // L106 — une pastille de sur-titre sur plusieurs lignes épouse sa ligne la plus longue. Avant la
       // césure : ses rappels passent les premiers, la césure mesure la pastille déjà ajustée.
       installerEpouse();

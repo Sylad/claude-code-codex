@@ -92,8 +92,13 @@ affiche la dernière revue, le rythme (tous les 30 jours) et la prochaine ; un
 dépliant dit ce que la revue a mis à jour, ce qui est signalé périmé (avec sa
 source et sa date de relevé) et ce qui n'a pas été revérifié. Si la date de la
 prochaine revue passe sans nouvelle revue, la page affiche « Revue en retard » :
-rendu au build, et révélé par un petit script dans le navigateur sans nouveau
-build.
+rendu au build, puis recalculé au jour du visiteur sans nouveau build
+(`frontend/src/lib/retard-revue.mjs`, sur toutes les pages). Aucun test ne mesure une page à la date réelle (L145) : le
+navigateur des tests vit au jour fixé par `frontend/tests/lib/horloge.mjs`
+(« à jour » par défaut, option `horloge` de `newContext` pour un autre jour,
+`CCC_ETAT_REVUE='en retard'` pour rejouer des tests avec toutes les pages en
+retard), et `frontend/tests/lib/date-du-build.mjs` construit le site à une autre
+date (commande en tête du fichier).
 
 - **Source unique** : `PAGES_REVUES` dans `frontend/src/lib/revue-contenu.mjs`,
   une clé par page (`derniereRevue`, `corrige`, `perimes`, `nonVerifie`). Les

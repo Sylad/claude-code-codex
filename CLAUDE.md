@@ -21,6 +21,11 @@ dans `docs/nouveautes/captures/`). Après tout ajout ou modification d'une entr�
 Tests : `cd frontend && npx astro build && npm test` (node --test ; les tests e2e lisent `dist`) —
 ils échouent si le JSON versionné n'est plus à jour. Node ≥ 22.23.4 obligatoire pour Astro 7 (`.nvmrc`).
 
+**Date du jour dans les tests** (L145) : aucun test ne lit une page à la date réelle. `setupBrowser` fixe l'horloge du
+navigateur (`frontend/tests/lib/horloge.mjs`) ; un test dont le rendu dépend d'une date joue les deux états exprès
+(`newContext({ horloge: ETATS_REVUE['en retard'] })`). Un navigateur lancé à la main passe par `fixerHorloge`.
+Un nouveau rendu daté se recalcule dans le navigateur, pas seulement au build.
+
 **Plan de travail** (page `/plan-de-travail/`, L15) : rendue AU BUILD depuis `.cadence/raf.yaml`
 (`frontend/src/lib/plan-public.ts`, dépendance `yaml`). N'est publié qu'un lot `visible: true`, non
 abandonné, avec un **titre public** : son champ `public:` (une chaîne sur une ligne), sinon — lot livré
