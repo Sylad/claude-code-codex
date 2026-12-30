@@ -304,3 +304,9 @@
 - « Manquait au test », « venu depuis » : ouvrir le code ou le CHANGELOG à l'étiquette de la version testée avant de
   l'écrire, et l'inscrire au rapport (section « Au test » et « depuis »).
 - Reste ouvert : claude-context (skip) et ccproxy (reject + watchlist) gardent leur verdict sans essai local.
+
+- L144 (30-12, livre de bord relancé) — sept entrées W51 à W45 dans `frontend/src/data/livre-de-bord-2026-w45-w51.ts`
+  (seuil de 400 lignes), dépliées en tête de `livre-de-bord.ts`, liens communs dans `livre-de-bord-sources.ts` ; pas de W52
+  (aucun fait dans les sources). `tests/l144-livre-semaines.test.mjs` porte la table semaine → carte → verdict, comparée au
+  champ `verdict` du catalogue ; `l144-livre-dix-entrees.e2e` mesure le sommaire à 390 et 1440 px, avec et sans barres
+  classiques. Une nouvelle entrée hebdomadaire change la liste des semaines de `livre-de-bord.test.mjs` (R6) et de l144.

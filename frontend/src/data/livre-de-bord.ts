@@ -6,12 +6,11 @@
  * Récurrent : chaque semaine, ajouter l'entrée de la semaine EN TÊTE de la liste.
  */
 import type { BookEntry } from "@/lib/livre-de-bord";
-
-const CADENCE = "https://github.com/Sylad/cadence";
-const CHANGELOG = { label: "CHANGELOG de cadence", href: `${CADENCE}/blob/main/CHANGELOG.md` };
-const TOOLS_TESTED = { label: "Tools tested", href: "/case-studies" };
+import { ENTRIES_W45_W51 } from "./livre-de-bord-2026-w45-w51.ts";
+import { CADENCE, CHANGELOG, TOOLS_TESTED } from "./livre-de-bord-sources.ts";
 
 export const ENTRIES: BookEntry[] = [
+  ...ENTRIES_W45_W51,
   {
     semaine: "2026-W44",
     date: "2026-10-30",

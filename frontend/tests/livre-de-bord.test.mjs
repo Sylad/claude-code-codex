@@ -90,7 +90,7 @@ test('R5 — un lien est interne et existant, ou le dépôt public de cadence', 
 
 test('R6 — le livre réel passe tout le filtre, a une entrée par semaine depuis le 19-10 et des liens vers cadence, études de cas et Tools tested', () => {
   assert.deepEqual(findProblems(ENTRIES, knownPath, Object.keys(SCHEMAS)), []);
-  assert.deepEqual(ENTRIES.filter((e) => !e.theme).map((e) => e.semaine).slice(0, 2), ['2026-W44', '2026-W43']);
+  assert.deepEqual(ENTRIES.filter((e) => !e.theme).map((e) => e.semaine), ['2026-W51', '2026-W50', '2026-W49', '2026-W48', '2026-W47', '2026-W46', '2026-W45', '2026-W44', '2026-W43']);
   const hrefs = ENTRIES.flatMap((e) => [...e.appris, ...e.fabrique, ...e.teste]).flatMap((i) => (i.liens ?? []).map((l) => l.href));
   assert.ok(hrefs.some((h) => h.startsWith('https://github.com/Sylad/cadence')), 'aucun lien vers cadence');
   assert.ok(hrefs.some((h) => h.startsWith('/case-studies')), 'aucun lien vers les études de cas / Tools tested');
