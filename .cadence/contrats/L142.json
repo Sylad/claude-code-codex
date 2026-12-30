@@ -84,7 +84,7 @@
       "citation_verifiee": true,
       "rendu": {
         "fait": false,
-        "raison": "la suite complète a été jouée une fois avant le premier commit, comme l'exige la consigne du run (1298 passés, 2 rouges déjà rouges sans ce changement : L114 bascules à 390 × 844, L21 page en retard) ; ensuite, tests ciblés seulement"
+        "raison": "la suite complète a été jouée une fois avant le premier commit, comme l'exige la consigne du run (1298 passés, 2 rouges déjà rouges sans ce changement : L114 bascules à 390 × 844, L21 page en retard) ; ensuite, tests ciblés seulement, plus ces deux tests rejoués pour en trouver la cause : la revue de contenu des cinq pages date du 22-11 (frontend/src/lib/revue-contenu.mjs), en retard depuis le 22-12, donc l'avertissement « Revue en retard » est construit visible et pousse la première carte de /ecosystem/ sous le pli ; essai jetable avec une date de revue au 15-12 : 19 passés, 0 rouge ; la revue de contenu elle-même est hors de ce lot"
       }
     },
     {
@@ -288,7 +288,7 @@
       "citation_verifiee": true,
       "rendu": {
         "fait": false,
-        "raison": "la suite complète a été jouée une fois avant le premier commit, comme l'exige la consigne du run (1298 passés, 2 rouges déjà rouges sans ce changement : L114 bascules à 390 × 844, L21 page en retard) ; ensuite, tests ciblés seulement"
+        "raison": "la suite complète a été jouée une fois avant le premier commit, comme l'exige la consigne du run (1298 passés, 2 rouges déjà rouges sans ce changement : L114 bascules à 390 × 844, L21 page en retard) ; ensuite, tests ciblés seulement, plus ces deux tests rejoués pour en trouver la cause : la revue de contenu des cinq pages date du 22-11 (frontend/src/lib/revue-contenu.mjs), en retard depuis le 22-12, donc l'avertissement « Revue en retard » est construit visible et pousse la première carte de /ecosystem/ sous le pli ; essai jetable avec une date de revue au 15-12 : 19 passés, 0 rouge ; la revue de contenu elle-même est hors de ce lot"
       }
     },
     {
