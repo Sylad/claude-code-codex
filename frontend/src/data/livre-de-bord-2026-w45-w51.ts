@@ -24,7 +24,7 @@ export const ENTRIES_W45_W51: BookEntry[] = [
       {
         titre: "Un plan de plus de 1 Mo a fait tomber nos commandes",
         texte:
-          "La commande npm run service de cadence s'est arrêtée à 15 h 05 sur l'erreur « spawnSync git ENOBUFS ». Dans un appel synchrone, Node garde par défaut 1 Mio de la sortie du programme lancé : c'est son tampon. Le plan avait dépassé cette taille. La 3.3.0 ajoute une fonction qui lance git avec un tampon de 1 Gio. Son journal des versions annonce un test qui échoue si un appel à git sans taille de tampon revient.",
+          "La commande npm run service de cadence s'est arrêtée le 17 décembre à 15 h 05 sur l'erreur « spawnSync git ENOBUFS ». Dans un appel synchrone, Node garde par défaut 1 Mio de la sortie du programme lancé : c'est son tampon. Le plan avait dépassé cette taille. La 3.3.0 ajoute une fonction qui lance git avec un tampon de 1 Gio. Son journal des versions annonce un test qui échoue si un appel à git sans taille de tampon revient.",
         liens: [CHANGELOG],
       },
     ],
@@ -85,7 +85,7 @@ export const ENTRIES_W45_W51: BookEntry[] = [
       {
         titre: "Dire aussi ce qui ne doit pas arriver",
         texte:
-          "Depuis la 3.1.0, cadence refuse une fiche neuve qui n'a pas de critère négatif. Une fiche écrite avant le 7 décembre reçoit un avertissement. Sur six défauts passés entre les mailles, deux auraient été arrêtés ainsi. La base est étroite, et la mesure le dit.",
+          "Depuis la 3.1.0, la commande cadence spec check refuse une fiche neuve qui n'a pas de critère négatif. Elle avertit seulement si la fiche a été enregistrée avant le 7 décembre, ou si la copie du dépôt n'a pas l'historique qui le dirait. Sur six défauts passés entre les mailles, deux auraient été arrêtés ainsi. La base est étroite, et la mesure le dit.",
         liens: [{ label: "Les fiches de cadence", href: `${CADENCE}/blob/main/docs/spec.md` }],
       },
       {
@@ -319,13 +319,13 @@ export const ENTRIES_W45_W51: BookEntry[] = [
       {
         titre: "Trois niveaux de banc d'essai, selon l'enjeu",
         texte:
-          "La 2.0.5 ajoute deux bancs sans juge IA : l'un d'environ 8 minutes, l'autre d'environ 30 minutes. Ils n'autorisent ni ne bloquent une publication. Le banc complet, avec juges, reste le garde de la publication.",
+          "La 2.0.5 ajoute deux bancs sans juge IA : l'un d'environ 8 minutes, l'autre d'environ 30 minutes. Dans cette version, ils n'autorisent ni ne bloquent une publication. Le banc complet, avec juges, reste le garde de la publication.",
         liens: [CHANGELOG],
       },
       {
         titre: "La branche principale est protégée pendant qu'un agent y travaille",
         texte:
-          "Un commit posé sur la branche pendant un travail le faisait échouer à la fin : au moins douze fois entre le 26 octobre et le 6 novembre. Depuis la 2.0.3, un tel commit est refusé avec la marche à suivre. Les écritures du plan vont dans un fichier d'attente, appliqué quand le travail rend le dépôt.",
+          "Un commit posé sur la branche pendant un travail le faisait échouer à la fin : au moins douze fois entre le 26 octobre et le 6 novembre. Depuis la 2.0.3, un tel commit est refusé avec la marche à suivre. Les ajouts, les notes et les clôtures de lots (raf add, raf note et raf done) vont dans un fichier d'attente, appliqué quand le travail rend le dépôt.",
         liens: [CHANGELOG],
       },
     ],
