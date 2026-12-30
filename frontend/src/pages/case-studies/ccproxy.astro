@@ -25,7 +25,7 @@ const lessons = [
   },
   {
     title: "Value-gating par API keys = quick eval impossible",
-    body: "ccproxy ne fait rien d'utile sans clés OpenAI/Gemini/Perplexity. Le \"hello world\" de la value proposition (router une requête vers Gemini) requiert un compte payant chez un autre provider. Le skill `/test-tool` exclut ce cas dans \"When NOT to use\". Pattern : un outil free-to-install peut être paid-to-evaluate. Détecter ça au step Inspect, pas en plein milieu d'un test.",
+    body: "Sans clé OpenAI, Gemini ou Perplexity, ccproxy ne sert que Claude, avec l'authentification Claude déjà en place (doc de la v1.2.0, relue le 30 décembre 2026 : https://pypi.org/project/claude-ccproxy/). Le \"hello world\" de la value proposition (router une requête vers Gemini) requiert, lui, un compte chez un autre provider. Le skill `/test-tool` exclut ce cas dans \"When NOT to use\". Pattern : un outil free-to-install peut être paid-to-evaluate. Détecter ça au step Inspect, pas en plein milieu d'un test.",
   },
   {
     title: "v2.0 dev branch : signal de scope creep",
@@ -36,7 +36,7 @@ const lessons = [
 
 <BaseLayout
   title="Test bench · ccproxy"
-  description="Retour d'expérience sur starbaser/ccproxy, proxy LiteLLM-based pour Claude Code. Footprint propre mais install non-effectuée : value requires API keys multi-providers, uv requis, AGPL-3.0."
+  description="Retour d'expérience sur starbaser/ccproxy, proxy LiteLLM-based pour Claude Code. Footprint propre mais install non-effectuée : le routage vers un autre provider demande sa clé d'API, uv recommandé, AGPL-3.0."
 >
   <PageHero
     eyebrow="Test bench"
@@ -114,9 +114,9 @@ const lessons = [
               Ce qui bloque
             </p>
             <ul class="text-sm text-ink-muted leading-relaxed space-y-1.5">
-              <li>• <code class="font-mono text-negative text-[0.9em]">uv</code> pas installé (curl-bootstrap requis)</li>
+              <li>• <code class="font-mono text-negative text-[0.9em]">uv</code> pas installé (recommandé par le README ; <code class="font-mono text-negative text-[0.9em]">pip</code> possible, non essayé)</li>
               <li>• <code class="font-mono text-negative text-[0.9em]">AGPL-3.0-or-later</code> (copyleft réseau)</li>
-              <li>• Value requires API keys OpenAI/Gemini/Perplexity</li>
+              <li>• Routage vers OpenAI/Gemini/Perplexity : clé d'API de chacun requise</li>
               <li>• Pas de <code class="font-mono text-negative text-[0.9em]">ccproxy uninstall</code> documenté</li>
               <li>• Pas de <code class="font-mono text-negative text-[0.9em]">--dry-run</code> sur <code class="font-mono text-negative text-[0.9em]">ccproxy install</code></li>
               <li>• v2.0 dev branch : WireGuard / TLS-MITM (scope creep)</li>

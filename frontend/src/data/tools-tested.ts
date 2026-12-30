@@ -69,7 +69,7 @@ export const testedTools: TestedTool[] = [
     author: "BloopAI",
     category: "tool",
     description:
-      "UI Kanban pour dispatcher et superviser plusieurs agents Claude Code (ou Codex) en parallèle — orchestration visuelle des workflows branch/worktree. Testé 2026-06-04\u00a0: REJECT HARD. License Apache 2.0 et 26,8\u00a0k étoiles OK, mais `npx vibe-kanban` ressemble à un wrapper inoffensif (pattern ccusage) tandis qu'il installe en réalité 188\u00a0MB de binaire dans `~/.vibe-kanban/`, ouvre un serveur persistant sur port 8181 et touche `~/.config/opencode/` — sans rien déclarer dans le README \"Quick Start\". Pas de flag `--check` / `--dry-run`, pas de `uninstall` command. Faux ami du pattern NPX read-only. À re-tester si le README documente l'install footprint avant le `npx` + ajoute `--check` + fournit `vibe-kanban uninstall`. Veille du 2026-12-30\u00a0: son éditeur a annoncé l'arrêt du projet.",
+      "UI Kanban pour dispatcher et superviser plusieurs agents Claude Code (ou Codex) en parallèle — orchestration visuelle des workflows branch/worktree. Testé 2026-06-04\u00a0: REJECT HARD. License Apache 2.0 et 26,8\u00a0k étoiles OK, mais `npx vibe-kanban` ressemble à un wrapper inoffensif (pattern ccusage) tandis qu'il installe en réalité 188\u00a0MB de binaire dans `~/.vibe-kanban/`, ouvre un serveur persistant sur port 8181 et touche `~/.config/opencode/` — sans rien déclarer dans le README \"Quick Start\". Pas de flag `--check` / `--dry-run`, pas de `uninstall` command. Faux ami du pattern NPX read-only. À re-tester si le README documente l'install footprint avant le `npx` + ajoute `--check` + fournit `vibe-kanban uninstall`. Veille du 2026-12-30\u00a0: bloop, la société éditrice, a annoncé sa fermeture\u202f; le projet continue en open source, maintenu par la communauté (services distants retirés, espaces de travail locaux conservés).",
     tags: ["claude-code", "kanban", "orchestration", "parallel", "tested"],
     url: "https://github.com/BloopAI/vibe-kanban",
     stars: 29112,
@@ -185,7 +185,7 @@ export const testedTools: TestedTool[] = [
     author: "starbaser",
     category: "tool",
     description:
-      "Proxy LiteLLM-based qui intercepte les requêtes Claude Code et les route vers d'autres providers (Gemini et ses 2\u00a0M de contexte, Perplexity WebSearch). Footprint propre dans `~/.ccproxy/` — pas un plugin Claude Code. Reject + watchlist\u00a0: uv requis, AGPL-3.0, value gating sur API keys multi-providers.",
+      "Proxy LiteLLM-based qui intercepte les requêtes Claude Code et les route vers d'autres providers (Gemini et ses 2\u00a0M de contexte, Perplexity WebSearch). Footprint propre dans `~/.ccproxy/` — pas un plugin Claude Code. Reject + watchlist\u00a0: AGPL-3.0, ni `uninstall` ni `--dry-run` documentés, et le routage vers un autre provider demande sa clé d'API (sans elle, Claude reste servi par l'authentification en place). Install\u00a0: `uv` recommandé, `pip` possible.",
     tags: ["claude-code", "proxy", "middleware", "litellm", "multi-provider"],
     url: "https://github.com/starbaser/ccproxy",
     stars: 359,
@@ -229,7 +229,7 @@ export const testedTools: TestedTool[] = [
     author: "tirth8205",
     category: "mcp",
     description:
-      "MCP server Python + Tree-sitter AST + blast-radius graph SQLite. Testé 2026-05-20 sur maritime-atlas via venv isolé\u00a0: build 4,7\u00a0s pour 127 files / 929 nodes / 7\u00a0939 edges / 94 flows. detect-changes sur commit cascade WMS = 11 fns modifiées + 11 test gaps + risk 0,65, output ultra-utile vs re-lire 6\u00a0000 lignes. Adopt-conditional\u00a0: venv-only, éviter `install --platform claude-code` (modifie config sans dry-run). Pour sprint 0 rebrand maritime→aetherwx, parfait compagnon detect-changes pre-commit.",
+      "MCP server Python + Tree-sitter AST + blast-radius graph SQLite. Testé 2026-05-20 sur maritime-atlas via venv isolé\u00a0: build 4,7\u00a0s pour 127 files / 929 nodes / 7\u00a0939 edges / 94 flows. detect-changes sur commit cascade WMS = 11 fns modifiées + 11 test gaps + risk 0,65, output ultra-utile vs re-lire 6\u00a0000 lignes. Adopt-conditional\u00a0: venv-only\u202f; au test (v2.3.3), `install --platform claude-code` modifiait la config sans mode à blanc. Veille du 2026-12-30\u00a0: la v2.4.0.1 documente `install --dry-run` et `uninstall`, non essayés. Pour sprint 0 rebrand maritime→aetherwx, parfait compagnon detect-changes pre-commit.",
     tags: ["claude-code", "mcp", "code-review", "tree-sitter", "ast", "tokens", "tested"],
     url: "https://github.com/tirth8205/code-review-graph",
     stars: 33331,
@@ -273,7 +273,7 @@ export const testedTools: TestedTool[] = [
     author: "zilliztech",
     category: "mcp",
     description:
-      "Recherche sémantique sur tout le codebase via Milvus/Zilliz Cloud. MCP officiel Zilliz. Requiert deux deps externes payantes (Zilliz Cloud + OpenAI API key) — trop d'attache pour usage perso solo. Pour des monorepos très gros, à reconsidérer. Revue radar 2026-09-18\u00a0: dormant depuis juillet, dépendances externes inchangées — skip. Veille du 2026-12-30\u00a0: développement repris (push le 2026-11-24), skip inchangé.",
+      "Recherche sémantique sur tout le codebase via Milvus/Zilliz Cloud. MCP officiel Zilliz. La doc recommande le service hébergé Zilliz Cloud\u202f; la FAQ du dépôt documente aussi un déploiement entièrement local (Milvus par Docker, embeddings par Ollama), non essayé. Dans les deux cas, une base vectorielle à faire tourner — trop d'attache pour usage perso solo. Pour des monorepos très gros, à reconsidérer. Revue radar 2026-09-18\u00a0: dormant depuis juillet — skip. Veille du 2026-12-30\u00a0: développement repris (push le 2026-11-24)\u202f; les services payants ne sont pas obligatoires, skip gardé sans essai local.",
     tags: ["claude-code", "mcp", "semantic-search", "vector-db", "zilliz"],
     url: "https://github.com/zilliztech/claude-context",
     stars: 12800,

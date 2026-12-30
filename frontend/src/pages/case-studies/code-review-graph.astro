@@ -78,7 +78,7 @@ const lessons = [
             <span><strong class="text-ink">Évitement explicite</strong> de
               <code class="font-mono text-claude-soft text-[0.9em] px-1 py-0.5 rounded bg-white/5">code-review-graph install --platform claude-code</code> —
               le README annonce <em>"injects graph-aware instructions into your platform rules"</em>
-              sans <code class="font-mono text-claude-soft text-[0.9em] px-1 py-0.5 rounded bg-white/5">--dry-run</code> documenté.
+              sans <code class="font-mono text-claude-soft text-[0.9em] px-1 py-0.5 rounded bg-white/5">--dry-run</code> documenté au moment du test (v2.3.3).
               Test du wrapping CLI standalone uniquement.</span>
           </li>
           <li class="flex gap-3">
@@ -119,8 +119,9 @@ const lessons = [
               Caveats
             </p>
             <ul class="text-sm text-ink-muted leading-relaxed space-y-1.5">
-              <li>• <code class="font-mono text-caution text-[0.9em]">install --platform claude-code</code> non testé — modifie probablement <code class="font-mono text-caution text-[0.9em]">settings.json</code> + injecte du CLAUDE.md, pas de <code class="font-mono text-caution text-[0.9em]">--dry-run</code></li>
-              <li>• Pas de <code class="font-mono text-caution text-[0.9em]">uninstall</code> standalone — rollback = <code class="font-mono text-caution text-[0.9em]">rm -rf sandbox/</code> (335 MB)</li>
+              <li>• <code class="font-mono text-caution text-[0.9em]">install --platform claude-code</code> non testé — modifie probablement <code class="font-mono text-caution text-[0.9em]">settings.json</code> + injecte du CLAUDE.md, pas de <code class="font-mono text-caution text-[0.9em]">--dry-run</code> au test (v2.3.3)</li>
+              <li>• Au test (v2.3.3), pas de <code class="font-mono text-caution text-[0.9em]">uninstall</code> standalone — rollback = <code class="font-mono text-caution text-[0.9em]">rm -rf sandbox/</code> (335 MB)</li>
+              <li>• Au 30 décembre 2026, la v2.4.0.1 documente <code class="font-mono text-caution text-[0.9em]">install --dry-run</code> et <code class="font-mono text-caution text-[0.9em]">code-review-graph uninstall</code> : non essayés</li>
               <li>• Claim <strong>8,2×</strong> tokens benché sur 6 repos publics, pas mesuré chez nous (à confirmer par usage prolongé)</li>
               <li>• Stockage SQLite des signatures + embeddings → ne pas builder sur des repos privés sensibles tant qu'on n'a pas inspecté le contenu</li>
             </ul>

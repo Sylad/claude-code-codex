@@ -35,7 +35,7 @@ const tools: Array<{
     claim: "8,2× moins de tokens vs ingestion brute",
     verdict: "adopt-conditional",
     verdictLabel: "Adopt-conditional",
-    reason: "Build 4,7 s sur maritime-atlas (929 nodes), detect-changes ultra-utile. Conditional : venv-only, éviter `install --platform claude-code` (modifie ~/.claude/ sans dry-run).",
+    reason: "Build 4,7 s sur maritime-atlas (929 nodes), detect-changes ultra-utile. Conditional : venv-only, `install --platform claude-code` évité au test (modifie ~/.claude/ ; `install --dry-run` documenté depuis, non essayé).",
     caseStudyHref: "/case-studies/code-review-graph",
     repoHref: "https://github.com/tirth8205/code-review-graph",
   },
@@ -98,7 +98,7 @@ const tools: Array<{
     claim: "Vector search sur tout le codebase",
     verdict: "browsed",
     verdictLabel: "Skip (deps externes)",
-    reason: "Requiert Zilliz Cloud + OpenAI API key (deux deps externes payantes). Trop d'attache pour usage perso solo. À reconsidérer pour gros monorepos.",
+    reason: "Zilliz Cloud recommandé par la doc ; déploiement local documenté par la FAQ (Milvus par Docker + Ollama), non essayé. Une base vectorielle à faire tourner dans les deux cas : trop d'attache pour usage perso solo. À reconsidérer pour gros monorepos.",
     repoHref: "https://github.com/zilliztech/claude-context",
   },
   {
@@ -238,7 +238,7 @@ const lessons = [
           <ul class="text-sm text-ink-muted space-y-2">
             <li>• <strong>4 adoptés</strong> : RTK + code-review-graph + token-savior + ccusage (compaction, code review, MCP navigation, mesure coût — scopes complémentaires)</li>
             <li>• <strong>2 piqués sans adopter</strong> : drona23 (7 règles) + nadimtuhin (.claudeignore pattern)</li>
-            <li>• <strong>3 écartés</strong> : ooples (double-up RTK), zilliztech (deps payantes externes), alexgreensh (license PolyForm)</li>
+            <li>• <strong>3 écartés</strong> : ooples (double-up RTK), zilliztech (base vectorielle à faire tourner), alexgreensh (license PolyForm)</li>
           </ul>
           <p class="text-ink leading-relaxed mt-4 text-sm">
             Le ROI du bench global : ~3 h pour écarter 4 candidats, valider 2
