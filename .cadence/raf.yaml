@@ -782,6 +782,7 @@ lots:
       - { date: 2026-11-17, verdict: "conforme : 0 bloquant ; aucune majeure directe (Tailwind 4.2.4 → 4.3.5) ; override vite unique sous npm 10 ; 111 tests unitaires ; non vérifié : e2e, build Cloudflare", commit: 4185b924fe4fd862e031196ef16632fc9658c855 }
     notes:
       - { date: 2026-12-30, text: "rouvert (était done) : maintenance : porte rouge ou faille sans correctif automatique" }
+      - { date: 2026-12-30, text: "30-12 : domutils et css-select (hautes) jugés sans effet : outil de construction, absent du site en ligne, aucun correctif accepté par Astro ; relecture le 29-01 (securite/sans-effet.tsv)" }
   - id: L70
     title: "Astro 6 → 7.4 avec @astrojs/vue 7.1 (Vite 8, sharp 0.35) : seule voie pour fermer la faille CRITIQUE restante ; retirer l'override de Vite ; puis mermaid 12 (failles basses katex/mermaid, revérifier les diagrammes) — proposé par L69 le 17-11"
     status: done
