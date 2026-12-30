@@ -15,3 +15,4 @@
 - Le mode « en retard » de README.md:99 change aussi l’horloge des pages ouvertes directement par browser.newPage(). (L150, 2026-12-30)
 - `l146-etude-figee` et `l146-passage-suivant` lisent `frontend/dist` sans suffixe `.e2e` ; sans build, leur rouge n'est pas un défaut. (L146, 2026-12-30)
 - Dans la simulation sans horloge, le second échec vient de la variable `premier` restée vide après le premier échec. (L150, 2026-12-30)
+- `--test-skip-pattern` filtre aussi les sous-tests. Leur nom peut empêcher la préparation du test sélectionné. (L152, 2026-12-30)
