@@ -95,3 +95,192 @@ test('formes fermées refusées : chemin absolu (Unix, ~, lecteur Windows, parta
   }
 });
 
+// ── Cas voisins (passe du 30-12, 3e) ─────────────────────────────────────────
+// Le fichier de revue qui les liste n'était pas lisible depuis la machine du run : ces cas viennent d'une sonde du
+// filtre sur les formes voisines de celles déjà refusées, chacun posé dans la vraie leçon 1 de la copie de la source
+// (`refuse`, `refuseNom` : par la production entière) ; les cas « relecture A… » viennent de la relecture de cette passe.
+// Chaque garde note son écart ; le test les affirme tous d'un coup, en fin de test : `assert.deepEqual(ecarts.splice(0), [])`.
+const ecarts = [];
+const refusDe = (mecanisme) => {
+  try {
+    produire(`${SOURCE_RELUE}${avec({ mecanisme })}`, JOUR, NOMS);
+    return 'aucun refus';
+  } catch (e) {
+    return e.message;
+  }
+};
+const refuse = (mecanisme, attendu) => {
+  const formes = problemesFormes(mecanisme);
+  if (!formes.some((p) => p.startsWith(attendu))) ecarts.push(`${JSON.stringify(mecanisme)} : attendu « ${attendu} », obtenu ${JSON.stringify(formes)}`);
+  if (!refusDe(mecanisme).startsWith(`ligne 5 : champ « mecanisme » : ${attendu}`)) ecarts.push(`${JSON.stringify(mecanisme)} à la production : ${refusDe(mecanisme)}`);
+};
+const refuseNom = (mecanisme, nom) => {
+  const attendu = `mot de la liste privée de noms « ${nom} »`;
+  const noms = problemesNoms(mecanisme, NOMS);
+  if (noms.length !== 1 || noms[0] !== attendu) ecarts.push(`${JSON.stringify(mecanisme)} : attendu ${attendu}, obtenu ${JSON.stringify(noms)}`);
+  if (refusDe(mecanisme) !== `ligne 5 : champ « mecanisme » : ${attendu}`) ecarts.push(`${JSON.stringify(mecanisme)} à la production : ${refusDe(mecanisme)}`);
+};
+const permis = (t) => {
+  const refus = [...problemesFormes(t), ...problemesNoms(t, NOMS)];
+  if (refus.length > 0) ecarts.push(`${JSON.stringify(t)} refusé à tort : ${JSON.stringify(refus)}`);
+};
+
+test('voisin 1 — nom de la liste coupé par un caractère invisible, quel qu’il soit (séparateur invisible, marque de sens)', () => {
+  for (const t of ['Du\u2063pont a validé', 'D\u200eupont a validé', 'Du\u061cpont', 'Du\u180epont', 'Dupont\u202e', 'le lot de `Du\u2063pont`']) refuseNom(t, 'dupont');
+  assert.deepEqual(problemesNoms('du\u2063 pont', NOMS), []);
+  assert.deepEqual(ecarts.splice(0), []);
+});
+
+test('voisin 2 — forme fermée coupée par un caractère invisible : chemin (Unix, lecteur, partage), courriel, IP, adresse web', () => {
+  refuse('lire /ho\u200bme/sylad/notes.md', 'chemin absolu « /home/sylad/notes.md »');
+  refuse('lire C\u200b:\\Users\\x', 'chemin absolu');
+  refuse('copier vers \\\\n\u2060as\\partage', 'chemin absolu');
+  refuse('écrire à jean@exe\u200bmple.fr', 'adresse électronique « jean@exemple.fr »');
+  refuse('écrire à jean\u00ad@exemple.fr', 'adresse électronique');
+  refuse('joindre 192.168\u200b.1.20', 'adresse IP « 192.168.1.20 »');
+  refuse('voir h\u200bttps://exemple.fr/page', 'adresse web hors');
+  refuse('dans `/ho\u200bme/sylad`', 'chemin absolu');
+  assert.deepEqual(ecarts.splice(0), []);
+});
+
+test('voisin 3 — forme fermée écrite en caractères de compatibilité (pleine largeur)', () => {
+  refuse('lire ／home／sylad／notes.md', 'chemin absolu « /home/sylad/notes.md »');
+  refuse('lire Ｃ：＼Users＼x', 'chemin absolu');
+  refuse('copier vers ＼＼nas＼partage', 'chemin absolu');
+  refuse('écrire à jean.dupond＠exemple.fr', 'adresse électronique « jean.dupond@exemple.fr »');
+  refuse('joindre １９２.１６８.１.２０', 'adresse IP « 192.168.1.20 »');
+  refuse('voir ｈttps：//exemple.fr/page', 'adresse web hors');
+  for (const t of ['un écart de 10 % … puis 2 m²', 'le n° 3 ; ½ des essais', 'lire CLAUDE.md']) permis(t);
+  assert.deepEqual(ecarts.splice(0), []);
+});
+
+test('voisin 4 — nom de plusieurs mots écrit collé, ou joint par « _ » ou « . » (identifiant, nom de fichier)', () => {
+  for (const t of ['vu avec Jean_Martin', 'compte jean.martin', 'dossier JeanMartin', 'export jean_martin_2026.csv', 'dans `jean.martin`']) refuseNom(t, 'jean martin');
+  for (const t of ['avec easy_jet', 'avec easy.jet']) refuseNom(t, 'easyjet');
+  for (const t of ['Jean, Martin', 'Jean a dit à Martin', 'jeanmartinet', 'pierre martin', 'un jet easy']) assert.deepEqual(problemesNoms(t, NOMS), [], t);
+  assert.deepEqual(ecarts.splice(0), []);
+});
+
+test('voisin 5 — chemin sous le dossier personnel écrit par une variable d’environnement (Unix, Windows, PowerShell)', () => {
+  refuse('lire $HOME/notes.md', 'chemin absolu « $HOME/notes.md »');
+  refuse('lire ${HOME}/projets/x', 'chemin absolu');
+  refuse('lire %USERPROFILE%\\Documents\\client', 'chemin absolu « %USERPROFILE%\\Documents\\client »');
+  refuse('lire %APPDATA%\\outil', 'chemin absolu');
+  refuse('lire $env:USERPROFILE\\Documents', 'chemin absolu');
+  refuse('dans `$HOME/.config/x`', 'chemin absolu');
+  refuse('avec --sortie=$HOME/x', 'chemin absolu');
+  for (const t of ['la variable $HOME vaut le dossier personnel', 'lire %USERPROFILE% puis $PATH', 'le prix : 10 $/mois', '$HOMEBREW_PREFIX/bin reste relatif à l’outil']) permis(t);
+  assert.deepEqual(ecarts.splice(0), []);
+});
+
+test('voisin 6 — chemin absolu sous une racine oubliée : /run, lecteur Windows vu de Git Bash ou de Cygwin', () => {
+  refuse('lire /run/user/1000/x', 'chemin absolu « /run/user/1000/x »');
+  refuse('lire /run/media/sylad/CLE', 'chemin absolu');
+  refuse('lire /c/Users/sylad/Documents', 'chemin absolu « /c/Users/sylad/Documents »');
+  refuse('lire /cygdrive/c/projets', 'chemin absolu');
+  refuse('lancer cmd >/run/user/1000/x.sock', 'chemin absolu');
+  for (const t of ['npm run build', 'la route /c/ du site', 'lancer /run puis /clear', 'sous /en/ et /api/users']) permis(t);
+  assert.deepEqual(ecarts.splice(0), []);
+});
+
+test('voisin 7 — adresse IP écrite avec des zéros de tête', () => {
+  refuse('joindre 192.168.001.020', 'adresse IP « 192.168.001.020 »');
+  refuse('joindre 010.000.000.001:8080', 'adresse IP');
+  for (const t of ['la version 01.02.03 du paquet', 'le 01.02.2026', 'la version 2.1.63 puis 1.2.3.4.5']) permis(t);
+  assert.deepEqual(ecarts.splice(0), []);
+});
+
+test('voisin 8 — adresse web écrite avec une seule barre, ou sans barre, après http(s):', () => {
+  refuse('voir https:/exemple.fr/page', 'adresse web hors');
+  refuse('voir https:exemple.fr/page', 'adresse web hors');
+  refuse('voir HTTP:/intranet.exemple.fr', 'adresse web hors');
+  for (const t of ['passer de http:// à https://', 'en https: toujours', 'voir https:/github.com/anthropics/skills', 'le schéma https:, pas http:']) permis(t);
+  assert.deepEqual(ecarts.splice(0), []);
+});
+
+test('voisin 9 — adresse IP d’un réseau privé écrite après « version » : refusée ; un numéro de version à quatre nombres passe', () => {
+  for (const t of ['la version 10.0.0.1 du serveur', 'la version 192.168.1.20 du serveur', 'la version 172.16.4.2 du serveur', 'la version 172.31.255.1 du serveur',
+    'la version 127.0.0.1 du serveur', 'la version 169.254.1.1 du serveur']) refuse(t, `adresse IP « ${t.split(' ')[2]} »`);
+  for (const t of ['la version 1.2.3.4 du paquet', 'la version 172.32.0.1 du paquet', 'la version 11.0.0.1 du paquet', 'Version 7.4.12.1']) permis(t);
+  assert.deepEqual(ecarts.splice(0), []);
+});
+
+// ── Défauts vus à la relecture de cette passe ───────────────────────────────
+test('relecture A1 — caractère invisible hors catégorie Cf (sélecteur de variante, CGJ) : la forme reste refusée', () => {
+  refuse('lire /ho\ufe0fme/sylad/notes.md', 'chemin absolu « /home/sylad/notes.md »');
+  refuse('écrire à jean@exe\u034fmple.fr', 'adresse électronique « jean@exemple.fr »');
+  refuse('joindre 192.168\ufe0f.1.20', 'adresse IP « 192.168.1.20 »');
+  refuse('lire C\u034f:\\Users\\x', 'chemin absolu');
+  refuse('copier vers \\\\n\ufe0fas\\partage', 'chemin absolu');
+  refuseNom('Du\u034fpont a validé', 'dupont');
+  assert.deepEqual(ecarts.splice(0), []);
+});
+
+test('relecture A2 — ce que la lecture « comme un lecteur » ne doit pas laisser passer : chemin après « … », chemin après une espace de largeur nulle', () => {
+  refuse('lire …/home/sylad/notes.md', 'chemin absolu « /home/sylad/notes.md »');
+  refuse('lire …／home／sylad／notes.md', 'chemin absolu « /home/sylad/notes.md »');
+  refuse('copié dans\u200b/home/sylad/notes.md', 'chemin absolu « /home/sylad/notes.md »');
+  refuse('copié dans\u200bC:\\Users\\x', 'chemin absolu');
+  refuse('copié dans\u200b\\\\nas\\partage', 'chemin absolu');
+  // chaque lecture a son cas : espace de largeur nulle devant un chemin en pleine largeur ; césure invisible devant un chemin
+  refuse('copié dans\u200b／home／sylad／notes.md', 'chemin absolu « /home/sylad/notes.md »');
+  refuse('copié dans\u00ad/home/sylad/notes.md', 'chemin absolu « /home/sylad/notes.md »');
+  for (const t of ['et ainsi de suite… puis src/lib/x.mjs', 'lire ../x … ou ./y']) permis(t);
+  assert.deepEqual(ecarts.splice(0), []);
+});
+
+test('relecture A3 — « http: » suivi d’un port ou d’un mot n’est pas une adresse ; suivi d’un hôte à point, si', () => {
+  for (const t of ['le port http:80 est fermé', 'servir en https:443', 'proxy http:proxy', 'le schéma (http:ou https:)', 'voir https:github.com/anthropics/skills']) permis(t);
+  refuse('voir https:exemple.fr/page', 'adresse web hors de la liste permise « https://exemple.fr/page »');
+  refuse('voir http:intranet.exemple.fr', 'adresse web hors');
+  refuse('voir xhttps:/exemple.fr/page', 'adresse web hors');
+  assert.deepEqual(ecarts.splice(0), []);
+});
+
+test('relecture A4 — dossier personnel par variable : entre guillemets, $env:, ${env:…}, %HOME%, sans tenir compte de la casse', () => {
+  for (const t of ['lire "$HOME"/projets/client', "lire '$HOME'/projets", 'lire $env:HOME/projets', 'lire $USERPROFILE/Documents', 'lire %HOME%\\Documents', 'lire ${env:USERPROFILE}\\Documents',
+    'lire $home/x', 'lire %userprofile%\\x', 'lire %HOMEPATH%\\x', 'lire %LOCALAPPDATA%\\outil', 'lire $env:LOCALAPPDATA\\outil', 'lire a$HOME/x']) refuse(t, 'chemin absolu');
+  for (const t of ['"$HOME" puis /clear', 'la variable ${HOME}, puis %APPDATA%', '$HOMEBREW_PREFIX/bin et $HOMEPAGE/x']) permis(t);
+  assert.deepEqual(ecarts.splice(0), []);
+});
+
+test('relecture A5 — lecteur Windows vu de Git Bash quel que soit le dossier et la casse ; /run et /cygdrive collés à une option', () => {
+  refuse('lire /c/users/sylad/Documents', 'chemin absolu « /c/users/sylad/Documents »');
+  refuse('lire /d/projets/client', 'chemin absolu « /d/projets/client »');
+  refuse('lire /C/Windows/System32', 'chemin absolu');
+  refuse('gcc -I/run/user/1000/inc', 'chemin absolu « /run/user/1000/inc »');
+  refuse('gcc -I/d/projets/inc', 'chemin absolu');
+  refuse('tar -C/cygdrive/c/projets', 'chemin absolu');
+  for (const t of ['lire src/d/projets', 'lire src/run/user/x', 'lire ./cygdrive/c', 'le drapeau /g/ du motif', 'remplacer s/a/b/ partout', 'option -I/inc/x']) permis(t);
+  assert.deepEqual(ecarts.splice(0), []);
+});
+
+test('relecture A6 — un nom n’est pas reconnu à travers une fin de phrase : « . » ou « _ » ne joint que deux mots collés', () => {
+  for (const t of ['c’est easy. Jet d’eau ensuite', 'validé par Jean. Martin a relu', 'easy ._ jet', 'jean ._martin', 'Jean . Martin']) assert.deepEqual(problemesNoms(t, NOMS), [], t);
+  permis('validé par Jean. Martin a relu');
+  refuseNom('compte jean.martin.', 'jean martin');
+  assert.deepEqual(ecarts.splice(0), []);
+});
+
+test('relecture A7 — une route ou une commande sous /run/ passe : seuls /run/user, /run/media et /run/secrets sont des dossiers de système', () => {
+  for (const t of ['appeler POST /run/123 sur l’API', 'la commande /run/tests du dépôt', 'lancer /run/users', 'voir /cygdrive seul']) permis(t);
+  refuse('lire /run/secrets/jeton', 'chemin absolu « /run/secrets/jeton »');
+  assert.deepEqual(ecarts.splice(0), []);
+});
+
+test('relecture A8 — un numéro à quatre nombres n’est pas une adresse IP : zéros de tête comptés seulement sur trois chiffres', () => {
+  for (const t of ['le chapitre 01.02.03.04', 'à 12.30.00.000', 'la section 1.02.3.04']) permis(t);
+  refuse('joindre 192.168.001.020', 'adresse IP « 192.168.001.020 »');
+  refuse('joindre 010.000.000.001', 'adresse IP');
+  refuse('la version 010.0.0.1 du serveur', 'adresse IP « 010.0.0.1 »');
+  refuse('la version 172.020.4.2 du serveur', 'adresse IP');
+  for (const t of ['la version 172.20.4.2 du serveur', 'la version 172.29.0.1 du serveur']) refuse(t, `adresse IP « ${t.split(' ')[2]} »`);
+  for (const t of ['la version 172.15.0.1 du paquet', 'la version 172.200.0.1 du paquet', 'la version 192.169.0.1 du paquet']) permis(t);
+  assert.deepEqual(ecarts.splice(0), []);
+});
+
+test('relecture A9 — zéros de tête dans une adresse IPv4 portée par une adresse IPv6', () => {
+  refuse('joindre ::ffff:192.168.001.020', 'adresse IP « ::ffff:192.168.001.020 »');
+  refuse('joindre ::ffff:192.168.1.20', 'adresse IP');
+  assert.deepEqual(ecarts.splice(0), []);
+});

@@ -137,16 +137,24 @@ La troisième commande garde les leçons relues des 30 derniers jours, la plus r
 qu'aucune leçon n'est relue, le JSON est vide et la page affiche sa phrase d'attente. Elle ne juge plus le sens d'un
 mot ; elle refuse seulement (`frontend/src/lib/lecons-formes.mjs`) :
 
-- des **formes fermées** : adresse électronique ; adresse IP ; chemin absolu — Unix sous une racine de système
+- des **formes fermées** : adresse électronique ; adresse IP (zéros de tête compris quand ils tiennent sur trois
+  chiffres : `192.168.001.020`, pas `01.02.03.04` ; après « version », seule une adresse d'un réseau privé est
+  refusée) ; chemin absolu — Unix sous une racine de système
   (`/home/…`, `/srv/…`, `/etc/…`, liste `RACINES` ; `/en/` ou `/api/users` sont des adresses du site et passent), même
-  collé à une option (`-I/home/…`), `~/…`, lecteur Windows, `\Users\…`, partage réseau `\\serveur` ou
+  collé à une option (`-I/home/…`), `/run/user/…`, `/run/media/…`, `/run/secrets/…` (pas `/run/123`), `~/…`, dossier
+  personnel écrit par une variable (`$HOME/…`, `"$HOME"/…`, `$env:HOME/…`, `%USERPROFILE%\…`), lecteur Windows (aussi
+  vu de Git Bash ou de Cygwin : `/c/Users/…`, `/d/projets/…`, `/cygdrive/…`), `\Users\…`, partage réseau `\\serveur` ou
   `//serveur/partage` ; adresse web (schéma ou `www.`) dont l'hôte est hors de `HOTES_PERMIS`, qui n'est pas en
   http(s), qui porte un identifiant, ou qui cache une autre forme fermée dans ses paramètres ; hôte nu suivi d'un
   chemin ou d'un port (`intranet.exemple.fr/wiki`). Un nom d'hôte seul, sans schéma, chemin ni port, n'est pas une
-  forme fermée : s'il est privé, il va dans la liste de noms ;
+  forme fermée : s'il est privé, il va dans la liste de noms. Une forme coupée par un caractère invisible ou écrite
+  en caractères de pleine largeur (`／home／…`) est lue comme un lecteur la voit, et `https:/hôte` ou `https:hôte.tld`
+  comme `https://hôte` (`http:80` n'est pas une adresse) ;
 - tout mot de la **liste privée de noms** : un fichier texte en UTF-8 gardé hors du dépôt, donné par `--noms` — un nom
   par ligne, ligne `#…` ou fin de ligne ` # …` en commentaire. Le nom est cherché en mot entier, sans tenir compte
-  des majuscules, des accents ni de la forme de l'apostrophe ; espace et trait d'union se valent.
+  des majuscules, des accents, des caractères invisibles ni de la forme de l'apostrophe ; espace et trait d'union se
+  valent, et un nom de plusieurs mots est aussi trouvé collé ou joint par un seul `_` ou `.` (`jean.martin`,
+  `JeanMartin`), jamais à travers une fin de phrase (`Jean. Martin a relu`).
 
 Sans cette liste, la commande le dit et n'écrit rien ; la liste n'est jamais copiée dans le dépôt, et un refus ne cite
 que le mot trouvé dans la leçon. Une seule ligne refusée (forme fermée, nom de la liste, champ manquant ou inconnu,
