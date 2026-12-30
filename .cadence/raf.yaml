@@ -1616,13 +1616,15 @@ lots:
   - id: L145
     title: "Page en retard de revue : l'avertissement ne pousse plus la liste sous le pli à 390 × 844, et aucun test du site ne dépend de la date du jour"
     public: Les pages restent lisibles sur téléphone même quand leur revue est en retard
-    status: doing
+    status: done
     estimate: 1
     visible: true
     screen: component
     created: 2026-12-30
     started: 2026-12-30
     ux: { date: 2026-12-30, verdict: "aucun défaut visible introduit : l'avertissement de retard ne pousse plus la liste sous le pli à 390 × 844, l145/l21/l114 verts à jour et en retard, captures vues ; reste : titre de la première carte sous le pli à 390 px quand la page est en retard", time: "13:33", instant: "2026-12-30T12:33:07.166Z" }
+    review: { date: 2026-12-30, verdict: "conforme : revue auto 997f587160f607af1e60f762c3581d9eb74546a9 (.cadence/revues/claude-code-codex-L145.md), reporté sur main 182fdf7", commit: 182fdf7bd928bc3a446685cf103f35fc862d862e, time: "13:36", instant: "2026-12-30T12:36:55.606Z" }
+    finished: 2026-12-30
   - id: L146
     title: "Revue mensuelle des cinq pages de contenu (due le 22-12) : écosystème, théorie, apprentissage, vidéos, études de cas"
     public: "Contenus revus en décembre : écosystème, théorie, apprentissage, vidéos, études de cas"
