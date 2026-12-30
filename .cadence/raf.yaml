@@ -1648,6 +1648,8 @@ lots:
     status: todo
     estimate: 1
     created: 2026-12-30
+    notes:
+      - { date: 2026-12-30, text: "Décision prise d'office (recommandation du run), à tenir pour acquise en revue : DÉCISION-LEAD : le test du JSON des leçons fixe le jour du relevé (2026-12-30) et quatre leçons ; dès la publication du lundi suivant il sera rouge, même copie rafraîchie. Lui faire lire le jour dans lecons.json et séparer la copie publiée des données d'essai ? Recommandation : oui, dans un petit lot avant lundi." }
   - id: L147
     title: "Veille mensuelle des outils des études de cas et de Tools tested : chaque outil existe, dépôt actif, version citée juste, lien vivant, verdict toujours valable (au doute : test-tool en bac à sable) ; rapport daté + corrections ; un verdict qui change devient une entrée du livre de bord"
     status: todo
