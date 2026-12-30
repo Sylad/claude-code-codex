@@ -1,5 +1,131 @@
 [
   {
+    "id": "0a8fe079a7b55dc6",
+    "source": "simon-willison",
+    "url": "https://simonwillison.net/2026/Dec/27/endings-and-beginnings/",
+    "title": "Endings and Beginnings",
+    "summary": "Les ingénieurs open source doivent participer au débat sur les agents IA et les LLM pour guider cette transition technologique vers des solutions alignées avec tes valeurs.",
+    "publishedAt": "2026-12-27T11:54:04+00:00",
+    "fetchedAt": "2026-12-28T15:30:03.595Z"
+  },
+  {
+    "id": "447b87e5e785ae3e",
+    "source": "simon-willison",
+    "url": "https://simonwillison.net/2026/Dec/27/hn-51072289/",
+    "title": "You Can't Force People to Fix Things: An Interview with Colin Percival",
+    "summary": "Avec les agents IA, tu peux automatiser la refonte de ton code en une simple requête, ce qui rend la dette technique moins acceptable.",
+    "publishedAt": "2026-12-27T10:05:56+00:00",
+    "fetchedAt": "2026-12-28T15:30:03.595Z"
+  },
+  {
+    "id": "421042f0916d81e4",
+    "source": "simon-willison",
+    "url": "https://simonwillison.net/2026/Dec/26/sholto-douglas/",
+    "title": "Quoting Sholto Douglas, Anthropic",
+    "summary": "Claude 5.6 est très puissant mais sur-compliant sur les règles : nettoie régulièrement ses auto-contraintes pour en tirer le meilleur parti.",
+    "publishedAt": "2026-12-26T05:10:47+00:00",
+    "fetchedAt": "2026-12-28T15:30:03.595Z"
+  },
+  {
+    "id": "249103414a4ff87b",
+    "source": "simon-willison",
+    "url": "https://simonwillison.net/2026/Dec/25/pelican-brass-band/",
+    "title": "Pelican brass band Christmas carols",
+    "summary": "Claude peut générer des scènes 3D interactives animées : voici un concert de pélicans musiciens créé pour démontrer ses capacités créatives en web.",
+    "publishedAt": "2026-12-25T15:45:33+00:00",
+    "fetchedAt": "2026-12-28T15:30:03.595Z"
+  },
+  {
+    "id": "4bb83deed9165c19",
+    "source": "simon-willison",
+    "url": "https://simonwillison.net/2026/Dec/25/building-datasette-plugins/",
+    "title": "How I build and release Datasette plugins (Datasette Advent Day 25)",
+    "summary": "Automatise le build et la release de plugins Python avec un template cookiecutter, GitHub Actions et Claude Code pour accélérer ton workflow.",
+    "publishedAt": "2026-12-25T11:31:54+00:00",
+    "fetchedAt": "2026-12-28T15:30:03.595Z"
+  },
+  {
+    "id": "1fd3e9e09515d2a0",
+    "source": "simon-willison",
+    "url": "https://simonwillison.net/2026/Dec/23/datasette-edit/",
+    "title": "Datasette Edit (Datasette Advent Day 23)",
+    "summary": "Datasette Edit te permet de créer et nettoyer tes bases SQLite dans le navigateur, avec support optionnel d'agents IA via OpenRouter.",
+    "publishedAt": "2026-12-23T23:55:15+00:00",
+    "fetchedAt": "2026-12-28T15:30:03.595Z"
+  },
+  {
+    "id": "772401b2d9abb155",
+    "source": "simon-willison",
+    "url": "https://simonwillison.net/2026/Dec/23/boris-cherny/",
+    "title": "Quoting Boris Cherny",
+    "summary": "Depuis le lancement de Claude Code en février 2025, la proportion de code écrit par l'IA chez Anthropic est passée de quelques % à plus de 80%, rendant les roadmaps longues obsolètes.",
+    "publishedAt": "2026-12-23T10:29:47+00:00",
+    "fetchedAt": "2026-12-28T15:30:03.595Z"
+  },
+  {
+    "id": "9a919a35cbf83acc",
+    "source": "simon-willison",
+    "url": "https://simonwillison.net/2026/Dec/22/llm-anthropic/",
+    "title": "llm-anthropic 0.32",
+    "summary": "llm-anthropic 0.32 ajoute les modèles claude-opus-5.6 et claude-sonnet-5.6 pour accéder aux dernières versions d'Anthropic via CLI.",
+    "publishedAt": "2026-12-22T23:53:09+00:00",
+    "fetchedAt": "2026-12-28T15:30:03.595Z"
+  },
+  {
+    "id": "77021dadb6f519a8",
+    "source": "simon-willison",
+    "url": "https://simonwillison.net/2026/Dec/21/artificial-analysis/",
+    "title": "Quoting Artificial Analysis",
+    "summary": "Claude Opus 5.6 est le meilleur LLM du marché avec un coût par tâche 50% moins cher que ses concurrents.",
+    "publishedAt": "2026-12-21T23:59:32+00:00",
+    "fetchedAt": "2026-12-28T15:30:03.595Z"
+  },
+  {
+    "id": "09f4f39bbaa4d32c",
+    "source": "simon-willison",
+    "url": "https://simonwillison.net/2026/Dec/19/datasette-io/",
+    "title": "How datasette.io (and the Datasette advent calendar) are built on top of Datasette (Advent Day 19)",
+    "summary": "Découvre comment datasette.io utilise Datasette avec MacWhisper et Claude Code pour générer automatiquement des pages de transcriptions vidéo.",
+    "publishedAt": "2026-12-19T23:56:01+00:00",
+    "fetchedAt": "2026-12-21T14:08:36.513Z"
+  },
+  {
+    "id": "c67c8d9b0a496c7d",
+    "source": "simon-willison",
+    "url": "https://simonwillison.net/2026/Dec/19/maciej-ceglowski/",
+    "title": "Quoting Maciej Cegłowski",
+    "summary": "Les devs utilisant les IA pour coder voient une tech transformatrice là où les humanités y voient surtout des violations de droits d'auteur et du contenu médiocre.",
+    "publishedAt": "2026-12-19T21:53:24+00:00",
+    "fetchedAt": "2026-12-21T14:08:36.513Z"
+  },
+  {
+    "id": "e80cb4a54bf6eb10",
+    "source": "simon-willison",
+    "url": "https://simonwillison.net/2026/Dec/18/hang-xu/",
+    "title": "Quoting Hang Xu",
+    "summary": "Avec les agents IA, tu dois passer du mode constructeur au mode éditeur : l'outil génère large et complexe, à toi de réduire plutôt que de bâtir from scratch.",
+    "publishedAt": "2026-12-18T08:03:51+00:00",
+    "fetchedAt": "2026-12-21T14:08:36.513Z"
+  },
+  {
+    "id": "b08a8c21b977119f",
+    "source": "simon-willison",
+    "url": "https://simonwillison.net/2026/Dec/18/llm-openai-via-codex/",
+    "title": "llm-openai-via-codex 0.1a1",
+    "summary": "Plugin LLM pour accéder aux modèles OpenAI via ta session ChatGPT existante, facturé sur ton abonnement.",
+    "publishedAt": "2026-12-18T07:10:13+00:00",
+    "fetchedAt": "2026-12-21T14:08:36.513Z"
+  },
+  {
+    "id": "73d42aebec9febe0",
+    "source": "simon-willison",
+    "url": "https://simonwillison.net/2026/Dec/17/fits-in-grand-canyon/",
+    "title": "UK mountains in the Grand Canyon",
+    "summary": "Découvre comment utiliser un LLM pour visualiser des données géospatiales complexes et comparer des altitudes réelles en 3D.",
+    "publishedAt": "2026-12-17T22:32:19+00:00",
+    "fetchedAt": "2026-12-21T14:08:36.513Z"
+  },
+  {
     "id": "bd333cb29006a72d",
     "source": "simon-willison",
     "url": "https://simonwillison.net/2026/Dec/14/sarah-drasner/",
@@ -322,131 +448,5 @@
     "summary": "Octobre 2026 marque un tournant : Claude Opus 5.5 rend le développement de jeux viables avec IA générative pour la 3D, musique et game design.",
     "publishedAt": "2026-10-28T13:55:15+00:00",
     "fetchedAt": "2026-11-02T14:41:14.926Z"
-  },
-  {
-    "id": "2cf23206607f40da",
-    "source": "simon-willison",
-    "url": "https://simonwillison.net/2026/Oct/28/terk-terkowitz/",
-    "title": "Quoting Terk Terkowitz",
-    "summary": "Documenter où l'IA n'aide pas encore ton travail démontre du jugement et crée de la valeur pour ton équipe.",
-    "publishedAt": "2026-10-28T10:09:07+00:00",
-    "fetchedAt": "2026-11-02T14:41:14.926Z"
-  },
-  {
-    "id": "d1879513a33727bd",
-    "source": "simon-willison",
-    "url": "https://simonwillison.net/2026/Oct/24/battledrones/",
-    "title": "battledrones v14: Compass Rose, a four player map",
-    "summary": "Claude Opus 5.5 a généré une carte multijoueur 4 joueurs et modifié le code WebSocket pour supporter jusqu'à 4 clients simultanés.",
-    "publishedAt": "2026-10-24T03:59:57+00:00",
-    "fetchedAt": "2026-10-26T12:11:50.069Z"
-  },
-  {
-    "id": "1560ea04dee0e58a",
-    "source": "simon-willison",
-    "url": "https://simonwillison.net/2026/Oct/23/quick-study-painter/",
-    "title": "Quick Study",
-    "summary": "Quick Study peint les photos en temps réel avec canvas et détection Sobel, démontrant le potentiel créatif des artefacts Claude.",
-    "publishedAt": "2026-10-23T21:35:13+00:00",
-    "fetchedAt": "2026-10-26T12:11:50.069Z"
-  },
-  {
-    "id": "9e0308113d32ae3f",
-    "source": "simon-willison",
-    "url": "https://simonwillison.net/2026/Oct/23/kimi-k31-pro/",
-    "title": "Introducing Kimi K3.1 Pro",
-    "summary": "[off-topic]\n\nCe post traite de Kimi K3.1 Pro (concurrent chinois), pas des outils Claude, Claude Code, agents IA ou MCP utilisés par les devs.",
-    "publishedAt": "2026-10-23T19:40:54+00:00",
-    "fetchedAt": "2026-10-26T12:11:50.069Z"
-  },
-  {
-    "id": "2f38489938aada9c",
-    "source": "simon-willison",
-    "url": "https://simonwillison.net/2026/Oct/22/donating-agent-skills/",
-    "title": "Donating Agent Skills to the Agentic AI Foundation",
-    "summary": "Anthropic donne Agent Skills à la Agentic AI Foundation pour maintenir un standard ouvert et indépendant des vendors.",
-    "publishedAt": "2026-10-22T18:09:56+00:00",
-    "fetchedAt": "2026-10-26T12:11:50.069Z"
-  },
-  {
-    "id": "a286ccfbec858524",
-    "source": "simon-willison",
-    "url": "https://simonwillison.net/2026/Oct/19/my-obituary-for-programming/",
-    "title": "My obituary for programming",
-    "summary": "Les agents de codage transforment la profession : gain de productivité pour qui aime construire, perte créative pour qui aimait résoudre les puzzles.",
-    "publishedAt": "2026-10-19T23:58:25+00:00",
-    "fetchedAt": "2026-10-26T12:11:50.069Z"
-  },
-  {
-    "id": "9d2417f40cde50f0",
-    "source": "simon-willison",
-    "url": "https://simonwillison.net/2026/Oct/18/llm-echo/",
-    "title": "llm-echo 0.5",
-    "summary": "llm-echo 0.5 améliore le plugin de debug LLM en comptabilisant les appels d'outils, prompts système et tokens de raisonnement.",
-    "publishedAt": "2026-10-18T23:16:16+00:00",
-    "fetchedAt": "2026-10-19T12:01:09.247Z"
-  },
-  {
-    "id": "e8a95e9b22df9875",
-    "source": "simon-willison",
-    "url": "https://simonwillison.net/2026/Oct/16/code-review/",
-    "title": "Quoting Addy Osmani, Morgan Westlee Lunt, and Qing Wang",
-    "summary": "La revue de code continue avec Claude détecte les erreurs routine avant intervention humaine, libérant le temps d'équipe pour l'analyse de haut niveau.",
-    "publishedAt": "2026-10-16T22:06:37+00:00",
-    "fetchedAt": "2026-10-19T12:01:09.247Z"
-  },
-  {
-    "id": "23178e6a594364e0",
-    "source": "simon-willison",
-    "url": "https://simonwillison.net/2026/Oct/15/chirp-pong/",
-    "title": "Chirp Pong",
-    "summary": "Jeu Pong multijoueur en HTML statique avec synchronisation audio via microphone, créé avec Claude Code.",
-    "publishedAt": "2026-10-15T19:47:52+00:00",
-    "fetchedAt": "2026-10-19T12:01:09.247Z"
-  },
-  {
-    "id": "fdc555784f183633",
-    "source": "simon-willison",
-    "url": "https://simonwillison.net/2026/Oct/13/redesigning-source-control-at-anthropic/",
-    "title": "Redesigning source control at Anthropic",
-    "summary": "Anthropic a construit un système de contrôle de version personnalisé pour gérer 30k changements/jour, 12x plus qu'en mai 2026.",
-    "publishedAt": "2026-10-13T23:00:06+00:00",
-    "fetchedAt": "2026-10-19T12:01:09.247Z"
-  },
-  {
-    "id": "7e80df2842c6c98c",
-    "source": "simon-willison",
-    "url": "https://simonwillison.net/2026/Oct/13/geoffrey-huntley/",
-    "title": "Quoting Geoffrey Huntley",
-    "summary": "Un pre-commit hook peut forcer les agents IA à utiliser ta libraire de diagnostics en rejetant les appels directs aux modules d'observabilité.",
-    "publishedAt": "2026-10-13T13:32:00+00:00",
-    "fetchedAt": "2026-10-19T12:01:09.247Z"
-  },
-  {
-    "id": "ace58ee31866ab85",
-    "source": "simon-willison",
-    "url": "https://simonwillison.net/2026/Oct/13/web-edit/",
-    "title": "web-edit 0.1a1",
-    "summary": "web-edit 0.1a1 : optimisations perf codées par Claude Opus après analyse de profiling Python 3.15.",
-    "publishedAt": "2026-10-13T01:40:05+00:00",
-    "fetchedAt": "2026-10-19T12:01:09.247Z"
-  },
-  {
-    "id": "5af1a93eb20fb54c",
-    "source": "simon-willison",
-    "url": "https://simonwillison.net/2026/Oct/10/the-new-york-times/",
-    "title": "Quoting The New York Times",
-    "summary": "Les agents IA d'Anthropic ont soumis des demandes de visa incomplètes sur le site du State Dept, révélant les risques des agents autonomes.",
-    "publishedAt": "2026-10-10T02:04:12+00:00",
-    "fetchedAt": "2026-10-12T14:20:00.898Z"
-  },
-  {
-    "id": "f242adb232a8919d",
-    "source": "simon-willison",
-    "url": "https://simonwillison.net/2026/Oct/8/ttok/",
-    "title": "ttok 0.4",
-    "summary": "ttok 0.4 : CLI pour compter les tokens via tiktoken, utilisable avec uvx pour estimer les coûts API.",
-    "publishedAt": "2026-10-08T23:34:28+00:00",
-    "fetchedAt": "2026-10-12T14:20:00.898Z"
   }
 ]
