@@ -8,6 +8,7 @@ import { createRequire } from 'node:module';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { DIST, setupBrowser, lancement } from './lib/e2e-dist.mjs';
+import { fixerHorloge } from './lib/horloge.mjs';
 import { ENTRIES } from '../src/data/livre-de-bord.ts';
 import { entryId } from '../src/lib/livre-de-bord.ts';
 
@@ -26,11 +27,11 @@ for (const barres of [false, true]) {
     let browser = env.browser;
     if (barres) {
       const { chromium } = createRequire(new URL('../package.json', import.meta.url))('playwright-core');
-      browser = await chromium.launch(lancement({ ignoreDefaultArgs: ['--hide-scrollbars'] }));
+      browser = fixerHorloge(await chromium.launch(lancement({ ignoreDefaultArgs: ['--hide-scrollbars'] }))); // L145 : jamais à la date réelle
       t.after(() => browser.close());
     }
     for (const [width, height] of [[390, 844], [1440, 900]]) {
-      const page = await browser.newPage({ viewport: { width, height } });
+      const page = await (await browser.newContext({ viewport: { width, height } })).newPage();
       await page.goto(`${env.base}/livre-de-bord/`, { timeout: 60_000 });
       const m = await page.evaluate(() => {
         const d = document.documentElement;

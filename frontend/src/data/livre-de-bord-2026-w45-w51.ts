@@ -24,7 +24,7 @@ export const ENTRIES_W45_W51: BookEntry[] = [
       {
         titre: "Un plan de plus de 1 Mo a fait tomber nos commandes",
         texte:
-          "La commande npm run service de cadence s'est arrêtée à 15 h 05 sur l'erreur « spawnSync git ENOBUFS ». Dans un appel synchrone, Node garde par défaut 1 Mio de la sortie du programme lancé : c'est son tampon. Le plan avait dépassé cette taille. La 3.3.0 ajoute une fonction qui lance git avec un tampon de 1 Gio. Son journal des versions annonce un test qui échoue si un appel à git sans taille de tampon revient.",
+          "La commande npm run service de cadence s'est arrêtée à 15 h 05 sur l'erreur « spawnSync git ENOBUFS ». Dans un appel synchrone, Node garde par défaut 1 Mio de la sortie du programme lancé : c'est son tampon. Le plan avait dépassé cette taille. La 3.3.0 ajoute une fonction qui lance git avec un tampon de 1 Gio. Son journal des versions annonce un test qui échoue si un appel à git sans taille de tampon revient.",
         liens: [CHANGELOG],
       },
     ],
@@ -118,7 +118,7 @@ export const ENTRIES_W45_W51: BookEntry[] = [
       {
         titre: "Avec le texte agrandi à 200 %, des liens du haut de page sortaient de l'écran",
         texte:
-          "Sur un écran de 1 440 px, « Guides », « Ressources » et « Nouveautés » devenaient impossibles à atteindre. La barre mesure maintenant sa place et cède au bouton du menu quand ses liens ne tiennent pas sur une ligne.",
+          "Sur un écran de 1 440 px, « Guides », « Ressources » et « Nouveautés » devenaient impossibles à atteindre. La barre mesure maintenant sa place et cède au bouton du menu quand ses liens ne tiennent pas sur une ligne.",
         liens: [{ label: "Nouveautés du site", href: "/nouveautes" }],
       },
     ],
@@ -199,7 +199,7 @@ export const ENTRIES_W45_W51: BookEntry[] = [
       {
         titre: "Un contrôle des phrases trop longues",
         texte:
-          "Le 23 novembre, les vingt Nouveautés de cadence comptaient en moyenne 24,9 mots par phrase. La 2.0.19 ajoute la commande cadence ecriture. Elle signale une phrase de plus de 25 mots et le passif, y compris le passif nié avec élision, comme « n'est pas livré ».",
+          "Le 23 novembre, les vingt Nouveautés de cadence comptaient en moyenne 24,9 mots par phrase. La 2.0.19 ajoute la commande cadence ecriture. Elle signale une phrase de plus de 25 mots et le passif, y compris le passif nié avec élision, comme « n'est pas livré ».",
         liens: [CHANGELOG],
       },
       {
@@ -240,7 +240,7 @@ export const ENTRIES_W45_W51: BookEntry[] = [
     semaine: "2026-W47",
     date: "2026-11-22",
     resume:
-      "Huit versions de cadence, de 2.0.11 à 2.0.18. Le fil de la semaine : voir un défaut plus tôt, et savoir exactement ce qu'on a mesuré. Ce site gagne une page « Pourquoi cadence » et des textes orange enfin lisibles.",
+      "Huit versions de cadence, de 2.0.11 à 2.0.18. Le fil de la semaine : voir un défaut plus tôt, et savoir exactement ce qu'on a mesuré. Ce site gagne une page « Pourquoi cadence » et des textes orange enfin lisibles.",
     appris: [
       {
         titre: "Une phrase de documentation a fait baisser une note, vue 7 heures trop tard",
@@ -255,7 +255,7 @@ export const ENTRIES_W45_W51: BookEntry[] = [
         liens: [CHANGELOG],
       },
       {
-        titre: "Le nom court « fable » a changé de modèle le 9 novembre",
+        titre: "Le nom court « fable » a changé de modèle le 9 novembre",
         texte:
           "Le changement est venu avec la version 2.1.321 de Claude Code. Depuis la 2.0.13, le banc d'essai et la commande cadence run notent l'identifiant exact du modèle, lu dans la sortie des sessions.",
         liens: [CHANGELOG],
@@ -263,7 +263,7 @@ export const ENTRIES_W45_W51: BookEntry[] = [
     ],
     fabrique: [
       {
-        titre: "Une page « Pourquoi cadence »",
+        titre: "Une page « Pourquoi cadence »",
         texte:
           "Elle part de cinq besoins, avec des preuves datées. Elle dit aussi ce que les mesures ne prouvent pas.",
         liens: [{ label: "Pourquoi cadence", href: "/case-studies/pourquoi-cadence" }],
