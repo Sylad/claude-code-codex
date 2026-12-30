@@ -326,6 +326,7 @@
   Mesures par fichier : `docs/mesures/l150/`.
 - L150, correction de revue (30-12) — un test qui lit l'horloge par défaut attend `HORLOGE_PAR_DEFAUT`, jamais
   `ETATS_REVUE['à jour']` en dur : la suite se rejoue aussi avec `CCC_ETAT_REVUE='en retard'` (README).
-  `l150-etats-horloge.test.mjs` rejoue `l150-navigateur-partage.e2e` dans chaque état, sans Chromium
-  (`lib/faux-navigateur.mjs` : vraie horloge, faux contextes). Décision : le code de L150, resté hors de main,
+  `l150-etats-horloge.test.mjs` rejoue dans chaque état, sans Chromium, les deux tests de
+  `l150-navigateur-partage.e2e` qui lisent l'horloge (pas le troisième) : `lib/faux-navigateur.mjs`, vraie horloge,
+  faux contextes, jour « réel » des fausses pages décalé de 400 jours (une page sans horloge se voit même un jour de revue). Décision : le code de L150, resté hors de main,
   a été repris par cherry-pick (trois commits) avant la correction ; mineurs et « à suivre » de la revue laissés.

@@ -21,6 +21,15 @@ function dansLaPage(monde, f, arg) {
   }
 }
 
+// Le jour « réel » d'une fausse page n'est ni celui de Node ni un jour de test (400 jours plus tard) : une page née
+// sans l'horloge des tests se voit, même le jour d'une revue, où « à jour » est la date du jour (vécu le 30-12).
+const SANS_HORLOGE = 400 * 86_400_000;
+const Reelle = Date; // celle de Node : pendant un appel « dans la page », `Date` désigne celle de la page
+class DateDePage extends Reelle {
+  constructor(...args) { super(...(args.length ? args : [Reelle.now() + SANS_HORLOGE])); }
+  static now() { return Reelle.now() + SANS_HORLOGE; }
+}
+
 function fauxContexte(fermer) {
   const scripts = [];
   const stockage = new Map();
@@ -30,7 +39,7 @@ function fauxContexte(fermer) {
     newPage: async () => {
       let ferme = false;
       const monde = {
-        Date,
+        Date: DateDePage,
         localStorage: { getItem: (k) => stockage.get(k) ?? null, setItem: (k, v) => stockage.set(k, String(v)) },
         document: { cookie: '' },
       };
@@ -47,11 +56,14 @@ function fauxContexte(fermer) {
   };
 }
 
-/** Même contrat que `setupBrowser` d'e2e-dist.mjs : { browser, base }, contextes du test refermés à sa fin. */
-export async function setupBrowser(t) {
+/**
+ * Même contrat que `setupBrowser` d'e2e-dist.mjs : { browser, base }, contextes du test refermés à sa fin.
+ * `fixer` : ce qui pose l'horloge des tests sur le navigateur (une identité = la panne « page sans horloge »).
+ */
+export async function setupBrowser(t, { fixer = fixerHorloge } = {}) {
   const ouverts = new Set();
   let fini = false;
-  const browser = fixerHorloge({
+  const browser = fixer({
     newContext: async () => {
       if (fini) throw new Error('test terminé : plus de contexte dans le navigateur partagé');
       const c = fauxContexte(() => ouverts.delete(c));

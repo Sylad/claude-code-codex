@@ -1,35 +1,43 @@
 // L150 (revue du 30-12, défaut majeur) — `l150-navigateur-partage.e2e` se rejoue dans les DEUX états documentés de
 // l'horloge des tests (README, « Revue du contenu » : `CCC_ETAT_REVUE='en retard'`). Vécu : son second test
-// attendait le jour « à jour » en dur et rougissait en mode « en retard » (2027-02-03 reçu, 2026-11-22 attendu).
+// attendait le jour « à jour » en dur et rougissait en mode « en retard » (au sha 787db41 : 2027-02-03 reçu, 2026-11-22 attendu).
 // Sans Chromium : les vrais tests du fichier, la vraie horloge (`lib/horloge.mjs`), un navigateur de remplacement
-// (`lib/faux-navigateur.mjs`). États : les clés d'ETATS_REVUE, pas une liste recopiée.
+// (`lib/faux-navigateur.mjs`). États : les clés d'ETATS_REVUE (tirées de PAGES_REVUES, `src/lib/revue-contenu.mjs`),
+// pas une liste recopiée : un état ajouté est rejoué sans toucher à ce fichier.
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { spawnSync } from 'node:child_process';
 import { ETATS_REVUE } from './lib/horloge.mjs';
+import { setupBrowser } from './lib/faux-navigateur.mjs';
 
 const url = (f) => new URL(f, import.meta.url).href;
-const SCRIPT = `
+/** `sansHorloge` : la panne exprès, des pages qui naissent sans l'horloge des tests. */
+const script = (sansHorloge) => `
 import { mock } from 'node:test';
 import * as faux from ${JSON.stringify(url('./lib/faux-navigateur.mjs'))};
-mock.module(${JSON.stringify(url('./lib/e2e-dist.mjs'))}, { namedExports: { setupBrowser: faux.setupBrowser } });
+const setupBrowser = (t) => faux.setupBrowser(t${sansHorloge ? ', { fixer: (b) => b }' : ''});
+mock.module(${JSON.stringify(url('./lib/e2e-dist.mjs'))}, { namedExports: { setupBrowser } });
 await import(${JSON.stringify(url('./l150-navigateur-partage.e2e.test.mjs'))});
 `;
 
-/** Rejoue les deux premiers tests du fichier (horloge et stockage) dans l'état donné ; rend la sortie de node. */
-function rejouer(etat) {
+/**
+ * Rejoue dans l'état donné les deux tests du fichier qui lisent l'horloge et le stockage (le troisième, sur deux
+ * tests en même temps, ne lit pas l'horloge : il reste au vrai navigateur) ; rend la sortie de node.
+ */
+function rejouer(etat, { sansHorloge = false } = {}) {
   const env = { ...process.env };
   delete env.NODE_TEST_CONTEXT; // sinon le node lancé se croit sous-processus de la porte et change de rapporteur
   delete env.CCC_ETAT_REVUE;
   if (etat) env.CCC_ETAT_REVUE = etat;
   const r = spawnSync(process.execPath, [
     '--experimental-test-module-mocks', '--no-warnings', '--test-reporter=tap',
-    '--test-name-pattern=^(premier|second) test', '--input-type=module', '-e', SCRIPT,
+    '--test-name-pattern=^(premier|second) test', '--input-type=module', '-e', script(sansHorloge),
   ], { env, encoding: 'utf8' });
   return `${r.stdout}\n${r.stderr}`;
 }
 
-for (const etat of [undefined, ...Object.keys(ETATS_REVUE)]) {
+const ETATS = [undefined, ...Object.keys(ETATS_REVUE)];
+for (const etat of ETATS) {
   const nom = etat ? `« ${etat} »` : 'absent';
   test(`CCC_ETAT_REVUE ${nom} : les deux tests de l'horloge partagée passent`, () => {
     const sortie = rejouer(etat);
@@ -39,8 +47,39 @@ for (const etat of [undefined, ...Object.keys(ETATS_REVUE)]) {
   });
 }
 
-test('les deux états sont bien deux jours différents, et un état inconnu est refusé', () => {
-  assert.deepEqual(Object.keys(ETATS_REVUE), ['à jour', 'en retard']);
-  assert.notEqual(ETATS_REVUE['à jour'], ETATS_REVUE['en retard']);
+const iso = (ms) => new Date(ms).toISOString().slice(0, 10);
+const jourDe = (page) => page.evaluate(() => new Date().toISOString().slice(0, 10));
+
+test('panne exprès : des pages sans l\'horloge des tests font rougir chaque état, même un jour de revue', () => {
+  for (const etat of ETATS) assert.match(rejouer(etat, { sansHorloge: true }), /^# fail 2$/m, `état ${etat}`);
+});
+
+test('faux navigateur : une page sans horloge ne vit à aucun jour de test ni au jour réel', async (t) => {
+  const { browser } = await setupBrowser(t, { fixer: (b) => b });
+  const page = await browser.newPage();
+  await page.goto('');
+  const jour = await jourDe(page);
+  assert.ok(![...Object.values(ETATS_REVUE).map(iso), iso(Date.now())].includes(jour), jour);
+});
+
+test('faux navigateur : les globales de Node sont remises après chaque appel, même si la fonction lève', async (t) => {
+  const GLOBALES = ['Date', 'localStorage', 'document'];
+  const releve = () => GLOBALES.map((g) => Object.getOwnPropertyDescriptor(globalThis, g));
+  const avant = releve();
+  const { browser } = await setupBrowser(t);
+  const page = await (await browser.newContext({ horloge: ETATS_REVUE['en retard'] })).newPage();
+  await page.goto('');
+  assert.deepEqual(releve(), avant, 'après goto');
+  assert.equal(await jourDe(page), iso(ETATS_REVUE['en retard']));
+  assert.deepEqual(releve(), avant, 'après evaluate');
+  await assert.rejects(page.evaluate(() => { throw new Error('panne'); }), /panne/);
+  assert.deepEqual(releve(), avant, 'après une fonction qui lève');
+  assert.equal(iso(Date.now()), iso(new Date()), 'le jour de Node');
+});
+
+test('les états sont des jours tous différents, et un état inconnu est refusé', () => {
+  const jours = Object.values(ETATS_REVUE).map(iso);
+  assert.ok(jours.length >= 2, `${jours.length} état(s)`);
+  assert.equal(new Set(jours).size, jours.length, jours.join(', '));
   assert.match(rejouer('demain'), /CCC_ETAT_REVUE : « demain » inconnu/);
 });
