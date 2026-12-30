@@ -18,8 +18,9 @@ const fiche = (id) => testedTools.find((t) => t.id === id).description;
 const etude = (nom) => readFileSync(new URL(`../src/pages/case-studies/${nom}.astro`, import.meta.url), 'utf8');
 const ligne = (id) => releveDuRapport(JOUR).find((l) => l.outil === id);
 const section = (jour, titre) => lireRapport(jour).split('\n## ').find((x) => x.startsWith(`${titre}\n`));
-const sans = (texte, ...faux) => { for (const f of faux) assert.ok(!texte.includes(f), `encore là : « ${f} »`); };
-const relu = (...noms) => { for (const n of noms) assert.ok(textesRelus(JOUR).some((t) => t.texte === n), `hors des textes relus : ${n}`); };
+// Rendent les fautes (phrases fausses encore là, textes hors de la liste relue) : l'assertion reste dans le test.
+const encore = (texte, ...faux) => faux.filter((f) => texte.includes(f));
+const nonRelus = (...noms) => noms.filter((n) => !textesRelus(JOUR).some((t) => t.texte === n));
 
 test('L53 — motifs revérifiés du dernier rapport : champ « motif » fermé, source chez l’éditeur, constat au relevé', () => {
   const releve = releveDuRapport(TOOLS_SURVEYED_AT);
@@ -98,65 +99,65 @@ test('L53 — le tableau d’un rapport se lit strictement : formes voisines du 
 });
 
 test('Défaut 1 — encart de revue : la société de Vibe Kanban ferme, le projet continue', () => {
-  sans(PAGES_REVUES.outils.corrige.join('\n'), 'annoncé l’arrêt du projet', 'arrêt du projet');
-  relu('encart de revue');
+  assert.deepEqual(encore(PAGES_REVUES.outils.corrige.join('\n'), 'annoncé l’arrêt du projet', 'arrêt du projet'), []);
+  assert.deepEqual(nonRelus('encart de revue'), []);
 });
 
 test('Cas 1 — fiche Vibe Kanban : société, service hébergé et projet distingués', () => {
-  sans(fiche('vibe-kanban'), 'annoncé l\'arrêt du projet', 'arrêt du projet');
-  relu('fiche vibe-kanban');
+  assert.deepEqual(encore(fiche('vibe-kanban'), 'annoncé l\'arrêt du projet', 'arrêt du projet'), []);
+  assert.deepEqual(nonRelus('fiche vibe-kanban'), []);
 });
 
 test('Cas 2 — rapport, Vibe Kanban : même distinction, annonce citée', () => {
-  sans(ligne('vibe-kanban').constat, 'arrêt du projet');
+  assert.deepEqual(encore(ligne('vibe-kanban').constat, 'arrêt du projet'), []);
   assert.equal(motifsRevus(JOUR).find((m) => m.outil === 'vibe-kanban').source, '<https://www.vibekanban.com/blog/shutdown>');
 });
 
 test('Défaut 2 — claude-context : services hébergés non obligatoires, déploiement local documenté (rapport, fiche, index)', () => {
   const { constat, verdict } = ligne('claude-context');
-  sans(constat, 'dépendances payantes inchangées', 'services payants');
+  assert.deepEqual(encore(constat, 'dépendances payantes inchangées', 'services payants'), []);
   assert.equal(verdict, 'skip');
-  sans(fiche('claude-context'), 'Requiert deux deps externes payantes', 'dépendances externes inchangées', 'services payants');
-  relu('fiche claude-context');
+  assert.deepEqual(encore(fiche('claude-context'), 'Requiert deux deps externes payantes', 'dépendances externes inchangées', 'services payants'), []);
+  assert.deepEqual(nonRelus('fiche claude-context'), []);
 });
 
 test('Cas 5 — étude token-optimizers et index des études : claude-context ne « requiert » plus Zilliz Cloud + OpenAI', () => {
-  sans(etude('token-optimizers-2026'), 'Requiert Zilliz Cloud + OpenAI', 'deux deps externes payantes', 'deps payantes externes', 'Skip (deps externes)');
-  sans(readFileSync(new URL('../src/pages/case-studies.astro', import.meta.url), 'utf8'), 'deps externes');
-  relu('étude token-optimizers-2026');
+  assert.deepEqual(encore(etude('token-optimizers-2026'), 'Requiert Zilliz Cloud + OpenAI', 'deux deps externes payantes', 'deps payantes externes', 'Skip (deps externes)'), []);
+  assert.deepEqual(encore(readFileSync(new URL('../src/pages/case-studies.astro', import.meta.url), 'utf8'), 'deps externes'), []);
+  assert.deepEqual(nonRelus('étude token-optimizers-2026'), []);
 });
 
 test('Cas 3 — SuperClaude : seul le guide du plugin est en japonais, l’installation est documentée en anglais', () => {
-  sans(etude('superclaude'), 'doc officielle d\'install est uniquement en japonais', 'doc canonique d\'install qui n\'existe qu\'en JP',
-    'Chacun fait des choses différentes, aucun n\'est documenté de bout en bout.');
-  sans(ligne('superclaude-framework').constat, 'doc d’install toujours en japonais');
-  relu('étude superclaude', 'fiche superclaude-framework');
+  assert.deepEqual(encore(etude('superclaude'), 'doc officielle d\'install est uniquement en japonais', 'doc canonique d\'install qui n\'existe qu\'en JP',
+    'Chacun fait des choses différentes, aucun n\'est documenté de bout en bout.'), []);
+  assert.deepEqual(encore(ligne('superclaude-framework').constat, 'doc d’install toujours en japonais'), []);
+  assert.deepEqual(nonRelus('étude superclaude', 'fiche superclaude-framework'), []);
 });
 
 test('Cas 4 — ccproxy : sans autre clé, Claude reste servi par l’authentification en place', () => {
-  sans(etude('ccproxy'), 'ne fait rien d\'utile sans clés', 'Value requires API keys OpenAI/Gemini/Perplexity');
-  relu('étude ccproxy');
+  assert.deepEqual(encore(etude('ccproxy'), 'ne fait rien d\'utile sans clés', 'Value requires API keys OpenAI/Gemini/Perplexity'), []);
+  assert.deepEqual(nonRelus('étude ccproxy'), []);
 });
 
 test('Cas 6 — ccproxy : uv recommandé, pas requis (fiche, étude, rapport)', () => {
-  sans(fiche('ccproxy'), 'uv requis');
-  sans(etude('ccproxy'), 'uv requis', 'curl-bootstrap requis', 'Bootstrap nécessaire avant même de tenter', 'toolchain Python manquante');
-  relu('fiche ccproxy', 'étude ccproxy');
+  assert.deepEqual(encore(fiche('ccproxy'), 'uv requis'), []);
+  assert.deepEqual(encore(etude('ccproxy'), 'uv requis', 'curl-bootstrap requis', 'Bootstrap nécessaire avant même de tenter', 'toolchain Python manquante'), []);
+  assert.deepEqual(nonRelus('fiche ccproxy', 'étude ccproxy'), []);
 });
 
 test('Cas 7 — code-review-graph : `install --dry-run` existe en v2.4.0.1 (fiche, étude token-optimizers, rapport)', () => {
-  sans(fiche('code-review-graph'), '(modifie config sans dry-run)');
-  sans(etude('token-optimizers-2026'), 'sans dry-run)');
+  assert.deepEqual(encore(fiche('code-review-graph'), '(modifie config sans dry-run)'), []);
+  assert.deepEqual(encore(etude('token-optimizers-2026'), 'sans dry-run)'), []);
   assert.notEqual(ligne('code-review-graph').constat, 'inchangé');
-  relu('fiche code-review-graph', 'étude token-optimizers-2026');
+  assert.deepEqual(nonRelus('fiche code-review-graph', 'étude token-optimizers-2026'), []);
 });
 
 test('Cas 8 — étude code-review-graph : les manques sont datés du test, `code-review-graph uninstall` cité', () => {
-  sans(etude('code-review-graph'), 'Pas de <code class="font-mono text-caution text-[0.9em]">uninstall</code> standalone');
-  relu('étude code-review-graph');
+  assert.deepEqual(encore(etude('code-review-graph'), 'Pas de <code class="font-mono text-caution text-[0.9em]">uninstall</code> standalone'), []);
+  assert.deepEqual(nonRelus('étude code-review-graph'), []);
 });
 
 test('Cas 9 — claude-code-setup : version 1.0.1 au rapport, la fiche garde la version testée et dit la nouvelle', () => {
   assert.equal(ligne('claude-code-setup')['dernière version'], '1.0.1');
-  relu('fiche claude-code-setup');
+  assert.deepEqual(nonRelus('fiche claude-code-setup'), []);
 });
