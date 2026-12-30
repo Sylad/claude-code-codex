@@ -1576,11 +1576,14 @@ lots:
     created: 2026-12-29
   - id: L143
     title: "Failles connues (D-32 du registre parent), relevé du 30-12 : Dependabot 4 hautes, npm audit 1 critique 3 hautes. Corriger ou justifier chaque critique et chaque haute : npm audit fix sans --force ; une montée majeure devient un lot à part ; build et tests verts"
-    status: todo
+    status: done
     estimate: 0.5
     created: 2026-12-30
     notes:
       - { date: 2026-12-30, text: "Décision du lead (30-12 08 h 10), à tenir pour acquise en revue : attendre une version de svgo qui prenne css-select 7 ; pas d'overrides." }
+    review: { date: 2026-12-30, verdict: "conforme : revue auto ecbe887abd7fcc8460ad39f2f74dc0584a19c01e (.cadence/revues/claude-code-codex-L143.md), reporté sur main 7313537", commit: 73135371ba17882384662d20aedfa779c74fdab7, time: "09:06", instant: "2026-12-30T08:06:08.646Z" }
+    started: 2026-12-30
+    finished: 2026-12-30
 acknowledged:
   - { sha: f826a82bbee8f2dca88b22c5626e7c1ed12ab4d0, subject: "chore(L144): skill sync-site-docs retiré, remplacé par docs.articles de cadence (lot « Article <projet> à rafraîchir »)", date: 2026-10-09, reason: "retrait du skill sync-site-docs fait par la vague cadence 2026-10-09-1303 (lot du dépôt cadence, mécanisme docs.articles) ; l'id cité appartient à cadence" }
   - { sha: ce68cfd54f23613f8c1414916140292e1fb5cd2f, subject: "plan: visible: true sur les lots « Revue UX — » (règle raf check de cadence L271)", date: 2026-10-23, reason: "plan seul : pose visible: true sur les revues UX, cite un lot du dépôt cadence" }
