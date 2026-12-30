@@ -1,0 +1,47 @@
+---
+/*
+  L142 — Ce qu'on apprend : les leçons des 30 derniers jours (règle, quand elle s'applique, mécanisme posé,
+  chiffre). Contenu : data/lecons.json, produit chaque lundi par scripts/lecons.mjs, contrôlé de nouveau AU
+  BUILD (lib/lecons.mjs) : une leçon incomplète ou privée fait échouer le build.
+*/
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import DateLongue from "@/components/site/DateLongue.astro";
+import PageHero from "@/components/site/PageHero.astro";
+import releve from "@/data/lecons.json";
+import { problemesReleve } from "@/lib/lecons.mjs";
+
+const problemes = problemesReleve(releve);
+if (problemes.length > 0) {
+  throw new Error(`Leçons non publiables (frontend/src/data/lecons.json) :\n- ${problemes.join("\n- ")}`);
+}
+---
+
+<BaseLayout
+  title="Ce qu'on apprend"
+  description="Les leçons des 30 derniers jours de développement avec l'IA : la règle, quand elle s'applique, le mécanisme posé et le chiffre."
+>
+  <PageHero
+    titleScale="text"
+    eyebrow="Développement avec l’IA"
+    title="Ce qu’on apprend"
+    intro="Les leçons des 30 derniers jours, tirées de ce qui nous a coûté du temps : la règle, quand elle s’applique, le mécanisme qui la fait tenir et le chiffre mesuré."
+  />
+
+  <div class="mx-auto max-w-3xl px-borne-5 sm:px-8 py-16">
+    <p class="mb-8 text-sm text-ink-muted" data-releve>Relevé du <DateLongue day={releve.releve} />, refait chaque lundi.</p>
+    {releve.lecons.length === 0 && (
+      <p class="italic text-ink-muted" data-vide>Aucune leçon nouvelle sur les 30 jours de ce relevé.</p>
+    )}
+    {releve.lecons.map((l, i) => (
+      <article class="mb-8 rounded-xl border border-white/10 bg-paper-elevated p-borne-6 sm:p-8" data-lecon aria-labelledby={`lecon-${i + 1}`}>
+        <h2 id={`lecon-${i + 1}`} class="text-xl sm:text-2xl font-semibold text-ink leading-snug">{l.regle}</h2>
+        <p class="mt-1 font-mono text-sm text-ink-muted"><DateLongue day={l.date} /></p>
+        <dl class="mt-5 space-y-4 leading-relaxed [overflow-wrap:anywhere]">
+          <div><dt class="text-sm font-semibold text-claude-soft">Quand</dt><dd class="text-ink">{l.quand}</dd></div>
+          <div><dt class="text-sm font-semibold text-claude-soft">Mécanisme</dt><dd class="text-ink">{l.mecanisme}</dd></div>
+          <div><dt class="text-sm font-semibold text-claude-soft">Chiffre</dt><dd class="text-ink">{l.chiffre}</dd></div>
+        </dl>
+      </article>
+    ))}
+  </div>
+</BaseLayout>

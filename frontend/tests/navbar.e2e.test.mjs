@@ -180,13 +180,13 @@ test('captures des Nouveautés (CCC_E2E_SHOTS) : accueil 1440×500 « Ressources
 });
 
 // ── Pied de page et accueil ─────────────────────────────────────────────────
-test('pied de page de toutes les pages : rangée Nouveautés, Plan de travail, Livre de bord, À propos (sans séparateur)', () => {
+test('pied de page de toutes les pages : rangée Nouveautés, Plan de travail, Livre de bord, Ce qu’on apprend, À propos (sans séparateur)', () => {
   for (const p of ['index.html', 'about/index.html', 'nouveautes/index.html', 'plan-de-travail/index.html', 'case-studies/ruflo/index.html', 'videos/index.html']) {
     const html = readFileSync(join(DIST, p), 'utf8');
     const footer = html.slice(html.indexOf('<footer'));
     const row = footer.slice(footer.indexOf('aria-label="Le site"'), footer.indexOf('</nav>'));
     const hrefs = [...row.matchAll(/href="([^"]+)"/g)].map((m) => m[1]);
-    assert.deepEqual(hrefs, ['/nouveautes', '/plan-de-travail', '/livre-de-bord', '/about'], p);
+    assert.deepEqual(hrefs, ['/nouveautes', '/plan-de-travail', '/livre-de-bord', '/ce-qu-on-apprend', '/about'], p);
     assert.doesNotMatch(row.replace(/<[^>]+>/g, ''), /[·|•]/, `${p} : séparateur`);
   }
   // L'accueil mène aussi aux deux pages hors du pied de page.
@@ -195,13 +195,13 @@ test('pied de page de toutes les pages : rangée Nouveautés, Plan de travail, L
   for (const h of ['/nouveautes', '/plan-de-travail']) assert.match(main, new RegExp(`href="${h}"`), `accueil → ${h}`);
 });
 
-test('pied de page : la page courante est marquée (aria-current + style actif) sur Nouveautés, Plan de travail, Livre de bord, À propos ; aucune ailleurs', () => {
+test('pied de page : la page courante est marquée (aria-current + style actif) sur Nouveautés, Plan de travail, Livre de bord, Ce qu’on apprend, À propos ; aucune ailleurs', () => {
   const row = (p) => {
     const html = readFileSync(join(DIST, p), 'utf8');
     const footer = html.slice(html.indexOf('<footer'));
     return footer.slice(footer.indexOf('aria-label="Le site"'), footer.indexOf('</nav>'));
   };
-  for (const [p, href] of [['nouveautes/index.html', '/nouveautes'], ['plan-de-travail/index.html', '/plan-de-travail'], ['livre-de-bord/index.html', '/livre-de-bord'], ['about/index.html', '/about']]) {
+  for (const [p, href] of [['nouveautes/index.html', '/nouveautes'], ['plan-de-travail/index.html', '/plan-de-travail'], ['livre-de-bord/index.html', '/livre-de-bord'], ['ce-qu-on-apprend/index.html', '/ce-qu-on-apprend'], ['about/index.html', '/about']]) {
     const current = [...row(p).matchAll(/<a [^>]*aria-current="page"[^>]*>/g)].map((m) => m[0]);
     assert.equal(current.length, 1, `${p} : ${current.length} lien(s) courant(s)`);
     assert.match(current[0], new RegExp(`href="${href}"`), p);

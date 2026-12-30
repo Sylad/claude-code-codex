@@ -2,6 +2,10 @@
 
 ## Écrans
 
+- `/ce-qu-on-apprend/` (L142) — une carte par leçon des 30 derniers jours (`data-lecon` : règle, date, quand,
+  mécanisme, chiffre), date du relevé (`data-releve`), phrase d'attente si la liste est vide (`data-vide`). Contenu :
+  `src/data/lecons.json`, produit par `scripts/lecons.mjs`. Lien dans le pied de page.
+
 - `/case-studies/pourquoi-cadence/` (L73, D-2) — « Pourquoi cadence » : les cinq besoins de Sylvain (8 nov. 2026),
   la définition en une phrase (`data-definition`), un schéma besoin → pièce (`data-schema="besoins-mecanismes"`,
   viewBox 340 de large, plafonné à 26rem au bureau), les preuves chiffrées (`data-chiffre`, chacune avec date et

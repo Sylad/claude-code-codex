@@ -209,8 +209,8 @@ test('L12 (3) — en remontant au clavier (Maj+Tab), aucun élément ne finit en
 // Un seul passage pour le défilement horizontal (L12) et les dates (L81) : chaque page est chargée une
 // fois par configuration, dans un contexte par configuration (porte rouge de L81 : la suite dépassait le
 // délai de la porte sous charge ; mêmes pages, mêmes configurations, mêmes mesures).
-const ROUTES_DEFILEMENT = ['/', '/about/', '/theory/', '/learning/', '/plan-de-travail/', '/nouveautes/', '/livre-de-bord/'];
-const ROUTES_DATES = ['/plan-de-travail/', '/nouveautes/', '/livre-de-bord/', '/theory/', '/videos/'];
+const ROUTES_DEFILEMENT = ['/', '/about/', '/theory/', '/learning/', '/plan-de-travail/', '/nouveautes/', '/livre-de-bord/', '/ce-qu-on-apprend/'];
+const ROUTES_DATES = ['/plan-de-travail/', '/nouveautes/', '/livre-de-bord/', '/ce-qu-on-apprend/', '/theory/', '/videos/'];
 let passage;
 function mesurerPages(env) {
   passage ??= (async () => {

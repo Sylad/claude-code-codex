@@ -34,6 +34,7 @@ officielle avec Anthropic.
 | `/nouveautes` | Journal des évolutions visibles du site, la plus récente en premier (pastille sur le lien quand il y a du neuf) |
 | `/plan-de-travail` | Ce qui est en cours, prévu et récemment livré — titres publics du plan `.cadence/raf.yaml`, générés au build ; le titre de la Nouveauté d'un lot visible (≤ 80 caractères, aucun nom de technique) est vérifié dès la vague par `frontend/tests/l62-titres-publics.test.mjs`, non plus seulement au build après `raf done` |
 | `/livre-de-bord` | Livre de bord du développement avec l'IA : une entrée par semaine (appris, fabriqué, testé) et, en plus, des entrées thématiques (champ `theme`, rubriques titrées à part ; la première, du 30-10, commente une vidéo à la lumière de nos dépôts), liens vers cadence, la chaîne de cette vidéo, études de cas et Tools tested. Une entrée peut porter un `schema` et chaque élément une `illustration` (identifiants de `frontend/src/data/livre-de-bord-schemas.ts`, inconnu = build en échec) ; un `texte` se découpe en paragraphes par une ligne vide (l'entrée thématique du 30-10 : schéma de la boucle vérifier plutôt que croire, une illustration par épisode) ; au téléphone, un schéma prend toute la largeur de l'écran, par marges négatives et non en `100vw` (la page ne défile pas de côté avec une barre de défilement classique), pour que son texte soit rendu à 11 px ou plus jusqu'à 360 px ; la boucle de reprise part de la QA et sa légende cite la revue et la QA). Contenu dans `frontend/src/data/livre-de-bord.ts`, filtré au build (rien de privé) |
+| `/ce-qu-on-apprend` | Ce qu'on apprend : les leçons des 30 derniers jours (règle, quand, mécanisme, chiffre), lues dans `frontend/src/data/lecons.json`, produit chaque lundi (voir « Leçons du lundi ») |
 | `/404` | Page « introuvable » (`frontend/src/pages/404.astro` → `dist/404.html`) : Cloudflare Pages la sert avec le **statut 404** pour toute adresse inconnue (sans 404.html à la racine, Pages renverrait l'accueil en 200). Lien vers l'accueil et quatre pistes, `noindex`, sans URL canonique ; aucun repli `/* /index.html 200` dans `_redirects` (`frontend/tests/l28-page-404.e2e.test.mjs`) |
 
 ## Stack
@@ -111,6 +112,22 @@ build.
   source, ou des actualités dans le désordre font échouer le build. Tests :
   `frontend/tests/l21-revue-contenu.test.mjs` et
   `frontend/tests/l21-revue-contenu.e2e.test.mjs`.
+
+## Leçons du lundi
+
+La page `/ce-qu-on-apprend` se met à jour depuis un fichier JSON Lines, `lecons-publiques.jsonl`, gardé hors du
+dépôt sur la machine du lead. Une leçon par ligne, cinq champs obligatoires et aucun autre : `date` (AAAA-MM-JJ),
+`regle`, `quand`, `mecanisme`, `chiffre`. Chaque lundi, depuis la racine :
+
+```bash
+scripts/avec-node.sh node frontend/scripts/lecons.mjs <chemin de lecons-publiques.jsonl>
+```
+
+La commande garde les 30 derniers jours, la leçon la plus récente en tête, et écrit `frontend/src/data/lecons.json`,
+à commiter. Une seule ligne refusée (champ manquant ou inconnu, date fausse ou future, chemin privé, nom propre
+absent de la liste d'outils permis `NOMS_PERMIS` de `frontend/src/lib/lecons.mjs`) : code 1, la raison avec le
+numéro de ligne, et rien n'est écrit. Le filtre ne reconnaît pas un nom propre en tête de phrase ou en minuscules :
+relire la source avant de l'alimenter. Le lancement du lundi se règle dans le moteur, pas dans ce dépôt.
 
 ## Mise à jour hebdo
 
