@@ -16,7 +16,9 @@ test('L146 — drona23 : les chiffres de la lecture de mai sont ceux de mai, pas
 });
 
 test('L146 — TanStack Start : la version essayée est celle du 11 mai, v1.167', () => {
-  assert.match(outil('tanstack-start').description, /v1\.167 à l['’]essai, v1\.170\.3 au 2026-12-30/);
+  // La version courante et sa date changent à chaque relevé : seule la version essayée est figée.
+  const essayees = [...outil('tanstack-start').description.matchAll(/v([0-9.]+) à l['’]essai/g)].map((m) => m[1]);
+  assert.deepEqual(essayees, ['1.167']);
 });
 
 test('L146 — un outil seulement parcouru ne parle pas d’un essai, ni sur sa carte ni dans sa fiche', () => {

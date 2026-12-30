@@ -76,18 +76,23 @@ test('L126 — témoin : nommer un dépôt qui ne contient pas l’outil est tou
   assert.notEqual(secondPlugin('https://github.com/anthropics/autre-depot').status, 0);
 });
 
-// Même faute sur la page : la date du dernier push attendue sur les cartes était écrite en dur. Ici le relevé
-// suivant d'UI SDK : la date avance dans le catalogue et sur sa carte construite. Lit dist : build avant.
+// Même faute sur la page : la date du dernier push attendue sur les cartes était écrite en dur. Ici un relevé
+// suivant d'UI SDK : la date avance dans le catalogue et sur sa carte construite, à partir de celle que les deux
+// disent aujourd'hui, quelle qu'elle soit. Lit dist : build avant.
 const CARTES = fileURLToPath(new URL('./l122-outils-vercel-labs.e2e.test.mjs', import.meta.url));
 const RELEVE_SUIVANT = `
-testedTools.find((t) => t.url === 'https://github.com/vercel-labs/ui').lastPush = '2026-12-30';
+const ui = testedTools.find((t) => t.url === 'https://github.com/vercel-labs/ui');
+const long = (jour) => new Intl.DateTimeFormat('fr-FR', { dateStyle: 'long', timeZone: 'UTC' })
+  .format(new Date(jour)).replace(/^1 /, '1er ');
+const publie = long(ui.lastPush);
+ui.lastPush = '2999-03-15';
 const fs = process.getBuiltinModule('node:fs');
 const lire = fs.readFileSync;
 fs.readFileSync = (f, ...a) => {
   const r = lire(f, ...a);
   if (!/case-studies.index[.]html$/.test(String(f))) return r;
   return String(r).replace(/<article[^]*?<[/]article>/g, (c) => (c.includes('href="https://github.com/vercel-labs/ui"')
-    ? c.replace(/29(?=\\sdécembre\\s2026)/, '30') : c));
+    ? c.replace(/\\s/g, ' ').replace(publie, long(ui.lastPush)) : c));
 };
 process.getBuiltinModule('node:module').syncBuiltinESMExports()`;
 
