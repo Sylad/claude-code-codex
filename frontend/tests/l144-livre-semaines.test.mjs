@@ -5,6 +5,7 @@
  */
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
 import { ENTRIES } from '../src/data/livre-de-bord.ts';
 import { testedTools } from '../src/data/tools-tested.ts';
 import { weekBounds, weekOf } from '../src/lib/livre-de-bord.ts';
@@ -41,13 +42,13 @@ const textes = (e) => [e.resume, ...points(e).flatMap((p) => [p.titre, p.texte, 
 
 /** Ce qu'un lecteur extérieur ne doit pas voir, en plus du filtre du build. */
 const INTERDITS = [
-  ['identifiant de lot', /(?<![\p{L}\d])L\d{1,4}(?:\/t\d+)?(?![\p{L}\d])/u],
-  ['identifiant de décision', /(?<![\p{L}\d])D-\d+/u],
-  ['chemin Unix', /(?<![\p{L}\d:/.])\/(?:home|mnt|root|Users|tmp|var|etc|opt|srv)\b/u],
+  ['identifiant de lot', /(?<![\p{L}\d])(?:L\d{2,4}(?:\/t\d+)?|L\d\/t\d+)(?![\p{L}\d])/iu],
+  ['identifiant de décision', /(?<![\p{L}\d])D-?\d{2,}(?!\p{L})/u],
+  ['chemin Unix', /(?:(?<![\p{L}\d/.])|file:\/\/)\/(?:home|mnt|root|Users|Volumes|usr|tmp|var|etc|opt|srv)\//u],
   ['lecteur Windows', /(?<![\p{L}\d])[A-Za-z]:[\\/](?!\/)/u],
-  ['partage UNC', /(?<!\\)\\\\[\w.$-]+\\/u],
+  ['partage UNC', /(?<!\\)\\\\[\w.$-]+\\|(?<![:/\w])\/\/[\w.$-]+\/\w/u],
   ['projet privé', /maritime/iu],
-  ['compte professionnel', /comptes? pro(?:fessionnels?)?(?!\p{L})|pro account/iu],
+  ['compte professionnel', /comptes?\s+(?:\S+\s+)?pro(?:fessionnels?)?(?!\p{L})|pro account/iu],
 ];
 const interdit = (texte) => INTERDITS.filter(([, re]) => re.test(texte)).map(([nom]) => nom);
 
@@ -76,29 +77,71 @@ test('C2, C5 : ni identifiant de lot, ni chemin, ni nom privé dans les champs p
 
 test('C5 : le contrôle voit les formes interdites et laisse passer les formes voisines', () => {
   for (const [texte, nom] of [
-    ['corrigé dans L144.', 'identifiant de lot'], ['voir `L85/t2`', 'identifiant de lot'], ['selon D-128', 'identifiant de décision'],
+    ['corrigé dans L144.', 'identifiant de lot'], ['selon l144', 'identifiant de lot'], ['selon D128', 'identifiant de décision'],
+    ['file:///home/x', 'chemin Unix'], ['chemin:/home/x', 'chemin Unix'], ['`/usr/local/bin`', 'chemin Unix'], ['/Volumes/x', 'chemin Unix'],
+    ['sur //srv/part', 'partage UNC'], ['`\\\\srv\\part`', 'partage UNC'], ['le compte Claude professionnel', 'compte professionnel'], ['le compte\u00a0pro', 'compte professionnel'],
+    ['voir `L85/t2`', 'identifiant de lot'], ['selon D-128', 'identifiant de décision'],
     ['dans /home/x/projet', 'chemin Unix'], ['le fichier `/mnt/c/x`', 'chemin Unix'],
     ['sous C:\\Users\\x', 'lecteur Windows'], ['sous D:/projets', 'lecteur Windows'],
     ['sur \\\\serveur\\partage', 'partage UNC'], ['le compte professionnel', 'compte professionnel'], ['deux comptes pro.', 'compte professionnel'],
   ]) assert.deepEqual(interdit(texte), [nom], texte);
-  for (const texte of ['https://github.com/Sylad/cadence', '/case-studies/ecc', 'WCAG 1.4.4', 'le compte progresse', 'Node 22', '20 h 42 : fin'])
+  for (const texte of ['https://github.com/Sylad/cadence', '/case-studies/ecc', 'WCAG 1.4.4', 'le cache L1', 'Le compte rendu progresse', 'la 3.2.0 et/ou la 3.2.1', 'le compte progresse', 'Node 22', '20 h 42 : fin'])
     assert.deepEqual(interdit(texte), [], texte);
 });
 
-test('C4 : chaque verdict de la semaine mène à sa carte, et la carte dit ce verdict et cette date', () => {
+/** Dates d'une description, sans celles d'un dernier push ou d'une création de dépôt. */
+const datesDeBanc = (texte) =>
+  [...texte.matchAll(/(dernier push le |créé le )?(2026-\d\d-\d\d)/g)].filter((m) => !m[1]).map((m) => m[2]);
+
+test('C4 : la date d’un dernier push n’est pas une date de banc', () => {
+  assert.deepEqual(datesDeBanc('Testé 2026-12-02 (MIT, dernier push le 2026-11-22, créé le 2026-10-29).'), ['2026-12-02']);
+});
+
+test('C4 : la table des verdicts est exactement celle du catalogue, ni oubli ni ajout', () => {
+  for (const s of NOUVELLES) {
+    const { from, to } = weekBounds(s);
+    const attendus = testedTools
+      .filter((t) => datesDeBanc(t.description).some((d) => d >= from && d <= to))
+      .map((t) => [t.id, t.verdict]);
+    assert.deepEqual(VERDICTS[s], Object.fromEntries(attendus), s);
+  }
+});
+
+test('C4 : chaque verdict de la semaine a son lien vers sa carte, et aucun autre', () => {
   for (const s of NOUVELLES) {
     const liens = entree(s).teste.flatMap((p) => p.liens ?? []).map((l) => l.href);
     const ids = liens.filter((h) => h.startsWith('/case-studies#outil-')).map((h) => h.slice('/case-studies#outil-'.length));
     assert.deepEqual([...ids].sort(), Object.keys(VERDICTS[s]).sort(), s);
-    const { from, to } = weekBounds(s);
-    for (const [id, verdict] of Object.entries(VERDICTS[s])) {
-      const carte = testedTools.find((t) => t.id === id);
-      assert.ok(carte, `carte ${id} absente du catalogue`);
-      assert.equal(carte.verdict, verdict, id);
-      const dates = JSON.stringify(carte).match(/2026-\d\d-\d\d/g) ?? [];
-      assert.ok(dates.some((d) => d >= from && d <= to), `${id} : aucune date dans ${s}`);
-    }
   }
+});
+
+test('C3 : un nombre cité dans un verdict figure sur l’une des cartes liées', () => {
+  // Écrits autrement sur la carte : « 21 k », « 210 k », « 5,4 k » ; « 60 % » y est « +60 % ».
+  const enMilliers = (n) => (/000$|400$/.test(n) ? String(Number(n) / 1000).replace('.', ',') : n);
+  for (const s of NOUVELLES) for (const p of entree(s).teste) {
+    const ids = (p.liens ?? []).map((l) => l.href.split('#outil-')[1]).filter(Boolean);
+    if (ids.length === 0) continue;
+    const cartes = ids.map((id) => testedTools.find((t) => t.id === id).description).join(' ').replace(/(\d)[\s\u00a0\u202f](?=\d{3}\b)/g, '$1');
+    const nombres = p.texte.replace(/(\d) (?=\d{3}\b)/g, '$1').match(/\d+(?:,\d+)?/g) ?? [];
+    for (const n of nombres) assert.ok([n, enMilliers(n)].some((x) => new RegExp(`(?<![\\d,])${x}(?!\\d|,\\d)`).test(cartes)), `${s}, « ${p.titre} » : ${n} absent des cartes`);
+  }
+});
+
+test('C3 : les phrases corrigées à la relecture ne disent pas plus que leur source', () => {
+  const texte = (s) => points(entree(s)).map((p) => p.texte).join('\n');
+  assert.doesNotMatch(texte('2026-W51'), /Encore faut-il voir|Sur nos deux tâches|fonctions récentes du Web|bonnes pratiques suivies/);
+  assert.doesNotMatch(texte('2026-W49'), /travail suivant|n'a pas pu être vérifié/);
+});
+
+test('C7 : la Nouveauté annonce le vrai nombre de points par entrée', () => {
+  const MOTS = { 3: 'trois', 4: 'quatre', 5: 'cinq', 6: 'six', 7: 'sept' };
+  const n = NOUVELLES.map((s) => points(entree(s)).length);
+  const attendu = `${MOTS[Math.min(...n)]} ou ${MOTS[Math.max(...n)]} points chacune`;
+  const lire = (f) => readFileSync(new URL(f, import.meta.url), 'utf8');
+  const slug = '2026-12-30-livre-de-bord-sept-semaines-de-plus-de-novembre-a-decembre';
+  assert.ok(lire(`../../docs/nouveautes/${slug}.md`).includes(attendu), attendu);
+  const e = JSON.parse(lire('../public/nouveautes-data/nouveautes.json')).entries.find((x) => x.slug === slug);
+  assert.ok(e.html.includes(attendu), attendu);
 });
 
 test('C4 : une semaine sans verdict le dit, comme W44', () => {

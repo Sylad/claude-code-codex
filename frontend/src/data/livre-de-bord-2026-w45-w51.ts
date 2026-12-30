@@ -18,7 +18,7 @@ export const ENTRIES_W45_W51: BookEntry[] = [
       {
         titre: "Une question de l'agent a attendu 1 h 50 sans réponse",
         texte:
-          "Un agent qui travaille seul s'arrête quand il a besoin d'une décision. Encore faut-il voir qu'il attend. La page de suivi de cadence compte maintenant les questions ouvertes à côté de son titre. Une bulle donne le texte de chacune et la commande pour y répondre.",
+          "Un agent qui travaille seul s'arrête quand il a besoin d'une décision, et il attend. La même semaine, la page de suivi de cadence a changé sa façon de montrer ces questions : une icône à côté du titre les compte. Sa bulle donne le texte de chacune et la commande pour y répondre.",
         liens: [{ label: "La page de suivi de cadence", href: `${CADENCE}/blob/main/docs/salle.md` }],
       },
       {
@@ -46,7 +46,7 @@ export const ENTRIES_W45_W51: BookEntry[] = [
       {
         titre: "Modern Web Guidance : à surveiller, rien à installer",
         texte:
-          "Ce skill donne à l'agent 214 guides sur les fonctions récentes du Web. Son éditeur annonce un passage de 54 % à 94 % de bonnes pratiques suivies. Sur nos deux tâches, l'agent ne l'a jamais appelé de lui-même, et le test d'origine passe avec comme sans lui. Son seul effet mesuré est un coût de 696 jetons par session.",
+          "Ce skill donne à l'agent 214 guides de bonnes pratiques pour le Web. Son éditeur annonce, sur son propre banc, 54 % de réussite sans guide et 94 % avec. Nous l'avons essayé sur deux tâches : l'agent ne l'a jamais appelé. Sur la première, notre test passe avec comme sans lui. Seul coût mesuré : 696 jetons par session.",
         liens: [{ label: "Modern Web Guidance", href: "/case-studies#outil-modern-web-guidance" }],
       },
     ],
@@ -55,7 +55,7 @@ export const ENTRIES_W45_W51: BookEntry[] = [
     semaine: "2026-W50",
     date: "2026-12-13",
     resume:
-      "cadence passe de 3.1.0 à 3.2.1, avec une page locale qui montre les travaux en cours. Trois incidents ont montré qu'un contrôle peut dépendre de l'endroit où il tourne, coûter cher ou effacer ce qu'il ne devait pas toucher.",
+      "cadence passe de 3.1.0 à 3.2.1, avec une page locale qui montre les travaux en cours. Trois leçons sur nos contrôles : un test peut dépendre de la machine, un banc complet peut coûter cher pour finir rouge, un navigateur de test peut cacher un défaut.",
     appris: [
       {
         titre: "Une version jamais publiée, à cause d'un test qui dépendait de la machine",
@@ -112,7 +112,7 @@ export const ENTRIES_W45_W51: BookEntry[] = [
       {
         titre: "Un verrou oublié a fait attendre 29 minutes de travail déjà payé",
         texte:
-          "Un git interrompu avait laissé son fichier de verrou, vide. L'intégration du travail suivant a été refusée. cadence retire maintenant un tel verrou s'il est vide, vieux de plus de 2 minutes et tenu par aucun git vivant.",
+          "Un git interrompu avait laissé son fichier de verrou, vide. L'intégration d'un travail terminé a été refusée. cadence retire maintenant un tel verrou s'il est vide, vieux de plus de 2 minutes et tenu par aucun git vivant.",
         liens: [CHANGELOG],
       },
       {
@@ -158,7 +158,7 @@ export const ENTRIES_W45_W51: BookEntry[] = [
       {
         titre: "Six outils écartés, dont trois à surveiller",
         texte:
-          "À surveiller : la bibliothèque d'interface de Vercel, son pilote d'applications de bureau, et SkillSpector, dont les 27 alertes hautes ou moyennes ne cachaient aucune vraie faille. Écartés : Native, claude-code-setup et Harness, dont le gain annoncé de 60 % n'a pas pu être vérifié.",
+          "À surveiller : la bibliothèque d'interface de Vercel, son pilote d'applications de bureau, et SkillSpector, dont les 27 alertes hautes ou moyennes ne cachaient aucune vraie faille. Écartés : Native, claude-code-setup et Harness, dont nous n'avons pas vérifié le gain annoncé de 60 %.",
         liens: [
           { label: "Vercel UI", href: "/case-studies#outil-vercel-ui" },
           { label: "agent-desktop", href: "/case-studies#outil-vercel-agent-desktop" },
