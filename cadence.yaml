@@ -33,6 +33,10 @@ porte:
   # La page Plan de travail lit .cadence/raf.yaml au build (titres publics) : verify --gate rejoue sous des commits de plan seuls (cadence L450). Oubli constaté le 31-10 : deux builds Cloudflare rouges (L50, L58) derrière une porte « verte » héritée.
   gate: { readsPlan: true }
 
+# 30-12 : 160 fichiers de test, la moitié avec un navigateur : 10,3 Go au plus haut, mesuré. À 8 Go (défaut), la porte de 80447ce a été tuée.
+run:
+  memoryMax: 16G
+
 # Documentation qui suit le code (cadence docs.sync, L307 de cadence, 24-10) : raf check et la revue signalent un lot dont le code laisse sa doc en retard ; docs.articles = étude de cas du projet dans claude-code-codex (le bibliothécaire propose un lot là-bas).
 docs:
   sync:
