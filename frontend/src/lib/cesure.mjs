@@ -29,7 +29,7 @@
 // Recalcul à chaque changement de taille du <body> (largeur de fenêtre, taille du texte, contenu filtré
 // par un catalogue, <details> ouvert) et après chaque navigation interne (transitions Astro) ; tout ce qui
 // a été posé est défait avant chaque calcul.
-// Mesure : tests/l88-cesure.e2e.test.mjs (oracle indépendant : tests/lib/coupures.mjs).
+// Mesure : tests/l88-cesure*.e2e.test.mjs (oracle indépendant : tests/lib/coupures.mjs).
 // Règles sur le texte seul : cesure-texte.mjs ; relevé des signes seuls sur une ligne : cesure-signes.mjs.
 
 import {

@@ -104,8 +104,12 @@ test('L87 — la recherche de /learning trouve une date tapée avec une espace o
   const page = await context.newPage();
   await page.goto(`${env.base}/learning/`, { waitUntil: 'load' });
   await pageStable(page);
+  // Le compteur « n / total sources » change quand la liste est filtrée ; la date cherchée, elle, est déjà là avant.
+  const compteur = page.locator('main [role=status]').first();
+  const avant = await compteur.innerText();
   await page.getByRole('searchbox').first().fill('10 juillet');
-  await page.waitForFunction(() => /relevé le 10\sjuillet 2026/.test(document.querySelector('main').innerText), null, { timeout: 5_000 }).catch(() => {}); // jugé juste après
+  await page.waitForFunction((a) => document.querySelector('main [role=status]').innerText !== a, avant, { timeout: 5_000 }).catch(() => {}); // jugé juste après
+  assert.notEqual(await compteur.innerText(), avant, 'la recherche n\'a pas filtré la liste');
   const texte = await page.locator('main').innerText();
   assert.match(texte.replace(/ /g, ' '), /relevé le 10 juillet 2026/);
   await context.close();

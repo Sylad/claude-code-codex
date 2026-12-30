@@ -40,10 +40,10 @@ async function ouvrir(env, path, width, { zoom = false, polices = true } = {}) {
 }
 
 /** Amène le schéma du tunnel à l'écran et attend son dessin (rejoué si le réseau coupe un script). */
-const tunnelDessine = (page) => pageStable(page, { geste: async (p) => {
-  await p.locator(TUNNEL).scrollIntoViewIfNeeded();
-  await p.waitForFunction((s) => document.querySelector(s)?.querySelector('[data-mermaid-inline] svg'), TUNNEL, { timeout: 20_000 });
-} });
+const tunnelDessine = (page) => pageStable(page, {
+  geste: (p) => p.locator(TUNNEL).scrollIntoViewIfNeeded(),
+  attendre: (p) => p.waitForFunction((s) => document.querySelector(s)?.querySelector('[data-mermaid-inline] svg'), TUNNEL, { timeout: 20_000 }),
+});
 
 /** Schéma du tunnel dessiné, avec la police réelle (sinon : test sans objet). */
 async function schemaTunnel(t, page) {

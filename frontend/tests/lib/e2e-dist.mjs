@@ -59,7 +59,8 @@ export function reprendreGoto(page, coupure = COUPURE_RESEAU) {
   let coupee = false;
   let feuillesCoupees = [];
   let prevenir = () => {};
-  const suivi = { coupee: () => coupee, survenue: null, relancer: null };
+  let essais = 0; // chargements depuis le dernier `goto` du test, relances de `pageStable` comprises
+  const suivi = { coupee: () => coupee, epuise: () => essais >= 3, survenue: null, relancer: null };
   REPRISES.set(page, suivi);
   page.on('requestfailed', (requete) => {
     if (!coupure.test(String(requete.failure()?.errorText))) return;
@@ -67,12 +68,9 @@ export function reprendreGoto(page, coupure = COUPURE_RESEAU) {
     prevenir();
     if (requete.resourceType() === 'stylesheet') feuillesCoupees.push(requete.url());
   });
-  page.goto = async (url, options) => {
-    suivi.relancer = async () => {
-      if (String(url).includes('#')) await goto('about:blank'); // même adresse avec une ancre : rien ne serait rechargé
-      return page.goto(url, options);
-    };
-    for (let essai = 0; ; essai++) {
+  const charger = async (url, options) => {
+    for (;;) {
+      essais++;
       coupee = false;
       feuillesCoupees = [];
       suivi.survenue = new Promise((ok) => { prevenir = ok; });
@@ -80,7 +78,7 @@ export function reprendreGoto(page, coupure = COUPURE_RESEAU) {
       try {
         reponse = await goto(url, options);
       } catch (e) {
-        if (essai >= 2 || !coupure.test(String(e?.message))) throw e;
+        if (suivi.epuise() || !coupure.test(String(e?.message))) throw e;
         // Chromium ouvre alors sa page d'erreur : relancer avant qu'elle ne soit chargée ferait échouer le
         // nouvel essai (« interrupted by another navigation to chrome-error://chromewebdata/ »).
         await page.waitForURL(/^chrome-error:/, { timeout: 5_000 }).catch(() => {});
@@ -88,13 +86,21 @@ export function reprendreGoto(page, coupure = COUPURE_RESEAU) {
         continue;
       }
       if (!coupee) return reponse;
-      if (essai >= 2) {
+      if (suivi.epuise()) {
         if (feuillesCoupees.length) {
           throw new Error(`${url} : feuille de style coupée après 3 essais (${feuillesCoupees.join(', ')}) — page non mesurable sans sa CSS`);
         }
         return reponse;
       }
     }
+  };
+  page.goto = (url, options) => {
+    essais = 0;
+    suivi.relancer = async () => {
+      if (String(url).includes('#')) await goto('about:blank'); // même adresse avec une ancre : rien ne serait rechargé
+      return charger(url, options);
+    };
+    return charger(url, options);
   };
   return page;
 }
@@ -142,9 +148,14 @@ async function navigateurPartage(chromium) {
 // naissent tous avec la reprise des coupures et l'horloge des tests. `newPage` passe par ce `newContext`.
 function vueDuTest(t, partage) {
   const ouverts = new Set();
+  let fini = false; // un test arrêté par son délai continue de tourner : il n'ouvre plus rien
   const vue = Object.create(partage);
   vue.newContext = async (...args) => {
-    const context = await partage.newContext(...args);
+    const context = fini ? null : await partage.newContext(...args);
+    if (fini) {
+      await context?.close();
+      throw new Error('test terminé : plus de contexte dans le navigateur partagé');
+    }
     ouverts.add(context);
     context.on('close', () => ouverts.delete(context));
     return context;
@@ -152,7 +163,10 @@ function vueDuTest(t, partage) {
   vue.contexts = () => [...ouverts];
   reprendreNavigationsCoupees(vue);
   fixerHorloge(vue); // L145 : aucune page mesurée à la date réelle
-  t.after(() => Promise.all([...ouverts].map((c) => c.close())));
+  t.after(() => {
+    fini = true;
+    return Promise.all([...ouverts].map((c) => c.close()));
+  });
   return vue;
 }
 
@@ -320,21 +334,29 @@ async function stabiliser(page, timeout) {
 }
 
 /**
- * Attend la page au repos. `geste(page)` (défiler jusqu'à un schéma, attendre son dessin) suit le premier repos.
- * Une requête coupée par le réseau depuis le dernier `goto` relance la page et rejoue le geste, deux fois au
- * plus, comme `reprendreGoto` ; toute autre erreur remonte telle quelle, sans rien relancer.
+ * Attend la page au repos, puis fait `geste(page)` (défiler jusqu'à un schéma : bref, sans attente) et `attendre(page)`
+ * (son dessin : ne touche pas à la page, une relance peut donc l'abandonner en route).
+ * Une requête coupée par le réseau depuis le dernier `goto` relance la page et rejoue le geste : trois
+ * chargements au plus, ceux de `goto` compris ; toute autre erreur remonte telle quelle, sans rien relancer.
+ * Une relance efface l'état posé dans la page depuis `goto` : le poser par `addInitScript` ou après cet appel.
  */
-export async function pageStable(page, { geste, timeout = 60_000 } = {}) {
+export async function pageStable(page, { geste = () => {}, attendre = () => {}, timeout = 60_000 } = {}) {
   const suivi = REPRISES.get(page);
-  for (let essai = 0; ; essai++) {
+  let gestes = Promise.resolve(); // un geste commencé avant une relance finit avant le suivant
+  for (;;) {
     let abandon = false;
+    const precedent = gestes;
     const repos = (async () => {
       await stabiliser(page, timeout);
-      if (!geste || abandon) return;
-      await geste(page);
+      await precedent;
+      if (abandon) return;
+      const encours = Promise.resolve(geste(page));
+      gestes = encours.catch(() => {}); // son erreur remonte par `repos`
+      await encours;
+      await attendre(page);
       await stabiliser(page, timeout);
     })();
-    if (essai >= 2 || !suivi?.survenue) return repos;
+    if (!suivi?.survenue || suivi.epuise()) return repos;
     // Une coupure peut laisser un îlot sans script : ne pas attendre alors un repos qui ne viendra pas.
     const erreur = await Promise.race([repos.then(() => null, (e) => e), suivi.survenue]);
     if (!suivi.coupee()) {

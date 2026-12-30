@@ -1,6 +1,6 @@
 // L88 — règles de la césure sur le texte seul, sans DOM (src/lib/cesure.mjs les applique à la page) : bords
 // d'un bloc, bornes naturelles d'un nom, frontières de syllabe, position de la césure de repli.
-// Tests : tests/l88-cesure-regles.test.mjs (règles), tests/l88-cesure.e2e.test.mjs (rendu).
+// Tests : tests/l88-cesure-regles.test.mjs (règles), tests/l88-cesure*.e2e.test.mjs (rendu).
 
 const HORS_MOT = /[^\p{L}\p{M}\p{N}]/u;
 // Le texte sans ses signes de bord (ni lettre, ni marque, ni chiffre) au début et à la fin.

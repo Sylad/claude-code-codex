@@ -63,10 +63,10 @@ test('L7 r1/2 — une zone de schéma qui défile est une région nommée, à l\
     await drawn(page);
     // L9 : depuis que le premier schéma de Cloudflare tient à 390 px, on prend le premier schéma qui DÉFILE
     // (celui de l'atelier, le diagramme de séquence de Cloudflare). Tous les schémas sont amenés à l'écran.
-    await pageStable(page, { geste: async (p) => {
-      for (const f of await p.locator(FIG).all()) await f.scrollIntoViewIfNeeded();
-      await p.waitForFunction(() => [...document.querySelectorAll('[data-mermaid-inline]')].every((c) => c.querySelector('svg')), null, { timeout: 20_000 });
-    } });
+    await pageStable(page, {
+      geste: async (p) => { for (const f of await p.locator(FIG).all()) await f.scrollIntoViewIfNeeded(); },
+      attendre: (p) => p.waitForFunction(() => [...document.querySelectorAll('[data-mermaid-inline]')].every((c) => c.querySelector('svg')), null, { timeout: 20_000 }),
+    });
     const index = await page.evaluate(() => [...document.querySelectorAll('[data-mermaid-inline]')].findIndex((c) => c.scrollWidth > c.clientWidth));
     assert.ok(index >= 0, `${path} : aucun schéma ne défile à 390 px, test sans objet`);
     await page.waitForFunction((i) => document.querySelectorAll('[data-mermaid-inline]')[i].getAttribute('role') === 'region', index, { timeout: 5000 }).catch(() => {});

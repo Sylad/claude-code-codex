@@ -120,3 +120,38 @@ test('L150 — morceau de script coupé à chaque essai : trois essais, puis la 
   assert.equal(r.requetes(), 3);
   assert.equal(await r.page.locator('figure [role=alert]').count(), 1);
 });
+
+// Relecture de L150 : les essais de `goto` et les relances de `pageStable` se comptent ensemble, et un geste
+// commencé avant une relance finit avant que le suivant ne parte.
+test('L150 — police coupée à chaque essai : trois chargements en tout, goto et pageStable compris', { timeout: 120_000 }, async (t) => {
+  const env = await setupBrowser(t);
+  if (!env) return;
+  const page = reprendreGoto(await env.browser.newPage(), COUPURE);
+  let chargements = 0;
+  page.on('request', (r) => { if (r.isNavigationRequest()) chargements++; });
+  await page.route(/\.woff2(\?|$)/, (route) => route.abort('failed'));
+  await page.goto(`${env.base}/theory/`, { waitUntil: 'load' });
+  await pageStable(page);
+  assert.equal(chargements, 3);
+});
+
+test('L150 — page relancée pendant un geste : jamais deux gestes à la fois', { timeout: 120_000 }, async (t) => {
+  const env = await setupBrowser(t);
+  if (!env) return;
+  const page = reprendreGoto(await env.browser.newPage(), COUPURE);
+  let coupures = 0;
+  await page.route(/\/_astro\/mermaid\.core\./, (route) => (coupures++ < 1 ? route.abort('failed') : route.continue()));
+  await page.goto(`${env.base}/cloudflare-pour-les-nuls/`, { waitUntil: 'load' });
+  const suite = [];
+  const tous = () => [...document.querySelectorAll('[data-mermaid-inline]')].every((c) => c.querySelector('svg'));
+  await pageStable(page, {
+    geste: async (p) => {
+      suite.push('début');
+      for (const f of await p.locator('figure:has([data-mermaid-inline])').all()) await f.scrollIntoViewIfNeeded();
+      suite.push('fin');
+    },
+    attendre: (p) => p.waitForFunction(tous, null, { timeout: 20_000 }),
+  });
+  assert.deepEqual(suite, ['début', 'fin', 'début', 'fin']);
+  assert.equal(await page.evaluate(tous), true, 'schéma non dessiné après la relance');
+});

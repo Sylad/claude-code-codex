@@ -18,7 +18,7 @@ test('premier test : laisse un contexte ouvert, un stockage écrit, une horloge 
   await page.goto(`${env.base}/about/`);
   await page.evaluate(() => { localStorage.setItem('l150', 'vu'); document.cookie = 'l150=vu'; });
   assert.equal(await jour(page), iso(ETATS_REVUE['en retard']));
-  premier = { base: env.base, page };
+  premier = { base: env.base, page, browser: env.browser };
 });
 
 test('second test : même serveur, rien du premier', async (t) => {
@@ -28,6 +28,9 @@ test('second test : même serveur, rien du premier', async (t) => {
   assert.equal(env.base, premier.base, 'serveur relancé');
   assert.equal(premier.page.isClosed(), true, 'contexte du premier test resté ouvert');
   assert.equal(env.browser.contexts().length, 0);
+  // Un test arrêté par son délai continue de tourner : il n'ouvre plus rien dans le navigateur des suivants.
+  await assert.rejects(premier.browser.newContext(), /test terminé/);
+  await assert.rejects(premier.browser.newPage(), /test terminé/);
   // newPage passe par la même préparation que newContext (horloge, reprise des coupures).
   const page = await env.browser.newPage();
   await page.goto(`${env.base}/about/`);

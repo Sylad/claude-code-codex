@@ -107,6 +107,7 @@ test('L5 — /theory au bureau : contraste du sommaire, focus des blocs de code 
   const cible = ids()[2];
   await page.locator(`#${cible}`).evaluate((e) => e.scrollIntoView({ block: 'start' }));
   await page.waitForFunction((c) => document.querySelector(`nav[aria-label="Table des matières"] a[href="#${c}"][aria-current="true"]`), cible, { timeout: 5_000 }).catch(() => {}); // jugé juste après
+  await settleAfterScroll(page); // un changement parasite qui suit se voit encore
   const actifs = await page.locator('nav[aria-label="Table des matières"] a[aria-current="true"]').evaluateAll((l) => l.map((a) => a.getAttribute('href')));
   if (actifs.length !== 1 || actifs[0] !== `#${cible}`) failures.push(`aria-current : ${JSON.stringify(actifs)} au lieu de #${cible}`);
   await context.close();

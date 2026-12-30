@@ -41,13 +41,13 @@ async function ouvrir(env, path, width, { zoom = false } = {}) {
 }
 
 /** Amène chaque schéma à l'écran (client:visible) et attend qu'ils soient tous dessinés. */
-const schemas = (page) => pageStable(page, { geste: async (p) => {
-  for (const f of await p.locator(FIG).all()) await f.scrollIntoViewIfNeeded();
-  await p.waitForFunction(() => {
+const schemas = (page) => pageStable(page, {
+  geste: async (p) => { for (const f of await p.locator(FIG).all()) await f.scrollIntoViewIfNeeded(); },
+  attendre: (p) => p.waitForFunction(() => {
     const c = [...document.querySelectorAll('[data-mermaid-inline]')];
     return c.length > 0 && c.every((n) => n.querySelector('svg'));
-  }, null, { timeout: 20_000 });
-} });
+  }, null, { timeout: 20_000 }),
+});
 
 test('M1 — chaque section a un id, le sommaire les liste toutes dans l\'ordre, chacune ramène au sommaire', () => {
   for (const g of GUIDES) {
