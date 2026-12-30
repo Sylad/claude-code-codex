@@ -774,6 +774,7 @@ lots:
     status: todo
     estimate: 0.5
     every: 30
+    last: 2026-12-30
     delivered: { date: 2026-11-17, sha: 325ef618233df773029ce5c02bf752a4343178fd }
     created: 2026-11-16
     started: 2026-11-17
