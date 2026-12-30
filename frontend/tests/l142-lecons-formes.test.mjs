@@ -350,3 +350,42 @@ test('arbitrage — chaque champ publié refuse un chemin Unix sous une racine �
     assert.equal(produire(avec({ [champ]: 'vu sous /en/ et /api/users' }), JOUR, NOMS).releve.lecons.length, 1, champ);
   }
 });
+
+// Relecture du 30-12 (sous-agent neuf) : défauts montrés sur l'arbitrage, un test par défaut.
+const debutRefus = (t) => (problemesFormes(t)[0] ?? '').replace(/ : s'il est public.*/, '');
+
+test('relecture B1 — option collée : option longue, option à chiffre ou « _ », tiret typographique', () => {
+  for (const [t, chemin] of [['sauver avec tar --exclude/srv/paie/x', '/srv/paie/x'], ['tar --directory/srv/paie', '/srv/paie'], ['gcc -I2/srv/paie/inc', '/srv/paie/inc'],
+    ['tar -C9/srv/paie', '/srv/paie'], ['rsync --dry-run/srv/paie', '/srv/paie'], ['cmd -D_x/srv/paie', '/srv/paie'], ['tar \u2013czf/srv/paie/x.tgz', '/srv/paie/x.tgz'], ['tar \u2014czf/srv/x', '/srv/x'], ['tar \u2212czf/srv/x', '/srv/x']]) {
+    assert.deepEqual(problemesFormes(t), [`chemin absolu « ${chemin} »`], t);
+  }
+  for (const t of ['peut-être/ou pas', 'un sous-dossier/fichier', 'le rapport -5/3', 'la plage 10\u201320/30', 'option --a=b/c']) assert.deepEqual(problemesFormes(t), [], t);
+});
+
+test('relecture A10 — « /mot » dont le premier dossier commence par un signe : refusé comme tout chemin absolu', () => {
+  for (const [t, chemin] of [['monter /@home/jean/paie/decembre.csv', '/@home/jean/paie/decembre.csv'], ['lire /@clients', '/@clients'], ['lire /-prive', '/-prive'],
+    ['lire /+paie/x', '/+paie/x'], ['lire /$USER/paie', '/$USER/paie'], ['lire /%paie', '/%paie'], ['lire /#paie', '/#paie']]) {
+    assert.deepEqual(problemesFormes(t), [`chemin absolu « ${chemin} »`], t);
+  }
+  for (const t of ['la balise <br/>', 'la balise <br />', 'a / b', '// commentaire', '/* note */', 'la racine (/)']) assert.deepEqual(problemesFormes(t), [], t);
+});
+
+test('relecture C1 — le conseil nomme un mot simple (lettres, chiffres, « _ », « - »), sans la ponctuation collée ; la liste n’a que de tels mots', () => {
+  for (const [t, morceau, mot] of [['lancer /loop.', '/loop.', 'loop'], ['la commande (/deploy)', '/deploy)', 'deploy'], ['la commande `/deploy`', '/deploy`', 'deploy'],
+    ['lancer /deploy, puis', '/deploy,', 'deploy'], ['lire /paie.csv', '/paie.csv', 'paie'], ['fermer </li>', '/li>', 'li'], ['lire /mon-dossier/x', '/mon-dossier/x', 'mon-dossier']]) {
+    assert.deepEqual(problemesFormes(t), [`chemin absolu « ${morceau} »${AJOUT(mot)}`], t);
+  }
+  assert.deepEqual(problemesFormes('lire /.ssh/config'), ['chemin absolu « /.ssh/config »']);
+  for (const mot of CHEMINS_PERMIS) assert.match(mot, /^[\p{L}\p{N}_][\p{L}\p{N}_-]*$/u, mot);
+});
+
+test('relecture D1 — règle A tenue à la lettre : un « /mot » après un signe hors de « _ . ~ - / » est refusé, même dans un texte sans chemin privé', () => {
+  // Décision laissée au lead (DÉCISION-LEAD du commit) : ces textes étaient permis avant l'arbitrage.
+  for (const [t, chemin] of [['lire tests/**/x.test.mjs', '/x.test.mjs'], ['ignorer **/node_modules', '/node_modules'], ['cron */5 * * * *', '/5'], ['la moyenne (a+b)/2', '/2'],
+    ['100 %/an', '/an'], ['lire ${TMPDIR}/x', '/x'], ['lire "$DIR"/x', '/x'], ['lire $(pwd)/x', '/x'], ['lire %TEMP%/x', '/x']]) {
+    assert.equal(debutRefus(t), `chemin absolu « ${chemin} »`, t);
+  }
+  assert.deepEqual(problemesFormes('voir https://github.com/x?next=/accueil'), [`chemin absolu « /accueil »${AJOUT('accueil')}`]);
+  assert.deepEqual(problemesFormes('voir https://github.com/x#/route'), [`chemin absolu « /route »${AJOUT('route')}`]);
+  for (const t of ['lire $TMPDIR/x', 'lire $PWD/x', 'voir https://github.com/x?next=accueil', 'voir https://github.com/Sylad/cadence']) assert.deepEqual(problemesFormes(t), [], t);
+});

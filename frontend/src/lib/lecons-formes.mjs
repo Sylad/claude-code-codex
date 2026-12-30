@@ -32,9 +32,9 @@ const CHEMINS = [
   /(?<![\p{L}\p{N}])[A-Za-z]:[\\/]\S*/u, // lecteur Windows
   /(?<![\p{L}\p{N}\\])\\[\p{L}\p{N}_.-]{2,}\\\S*/u, // chemin Windows sans lecteur : \Users\nom
   /(?<![\p{L}\p{N}])~(?:[\p{L}_][\p{L}\p{N}_.-]*)?[\\/]\S*/u, // dossier personnel (« ~2/3 » est une fraction)
-  /(?<=(?<![\p{L}\p{N}-])-\p{L}+)\/\S*/u, // collé à une option, quelle qu'elle soit : -I/home/…, -czf/srv/…
-  // tout « /mot » que rien ne rend relatif (« src/x », « ./x », « ~/x ») ; (1) son premier mot, à ajouter à CHEMINS_PERMIS s'il est public
-  new RegExp(String.raw`(?<![\p{L}\p{N}_.~/-])\/(?!(?:${CHEMINS_PERMIS.join('|')})(?![\p{L}\p{N}_-]))([\p{L}\p{N}_.][^\s/]*)\S*`, 'u'),
+  /(?<![\p{L}\p{N}\p{Pd}\u2212])[\p{Pd}\u2212]{1,2}\p{L}[\p{L}\p{N}_-]*(?<chemin>\/\S*)/u, // collé à une option, tiret typographique compris : -I/home/…, --exclude/srv/…
+  // tout « /mot » que rien ne rend relatif (« src/x », « ./x », « ~/x »), signe en tête compris (« /@home ») ; « mot » : son premier mot, à ajouter à CHEMINS_PERMIS s'il est public
+  new RegExp(String.raw`(?<![\p{L}\p{N}_.~/-])\/(?!(?:${CHEMINS_PERMIS.join('|')})(?![\p{L}\p{N}_-]))(?:(?<mot>[\p{L}\p{N}_][\p{L}\p{N}_-]*)|[.@+$%#~-])\S*`, 'u'),
 ];
 /** « https:/hôte » et « https:hôte.tld » : un navigateur les ouvre comme « https://hôte ». « http:80 », « http:proxy » n'en sont pas. */
 const SCHEMAS_ABREGES = [/(https?):\/(?=[\p{L}\p{N}])/giu, /(https?):(?=[\p{L}\p{N}-]+(?:\.[\p{L}\p{N}-]+)*\.\p{L}{2,})/giu];
@@ -106,7 +106,9 @@ function autresFormes(texte, sansChemin = false) {
   const ip = adresseIp(texte);
   if (ip) out.push(`adresse IP « ${ip} »`);
   const chemin = sansChemin ? undefined : CHEMINS.map((re) => re.exec(texte)).find(Boolean);
-  if (chemin) out.push(`chemin absolu « ${chemin[0]} »${chemin[1] ? ` : s'il est public, ajouter « ${chemin[1]} » à CHEMINS_PERMIS (frontend/src/lib/lecons-formes.mjs)` : ''}`);
+  const mot = chemin?.groups?.mot;
+  const conseil = mot ? ` : s'il est public, ajouter « ${mot} » à CHEMINS_PERMIS (frontend/src/lib/lecons-formes.mjs)` : '';
+  if (chemin) out.push(`chemin absolu « ${chemin.groups?.chemin ?? chemin[0]} »${conseil}`);
   return out;
 }
 
