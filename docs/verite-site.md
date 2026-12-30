@@ -261,7 +261,7 @@ classe et une source, décomptes exacts).
 ## `/ce-qu-on-apprend`
 
 - **ok** — (L142, 30-12) contenu produit par `frontend/scripts/lecons.mjs`, daté, contrôlé de nouveau au build, aucune leçon écrite à la main dans la page (source : `frontend/src/data/lecons.json`, `frontend/tests/l142-lecons.test.mjs`)
-- **non sourcé** — les chiffres des leçons (« 6 gardes fermées », « 69 minutes ») viennent de la source tenue par le lead ; ils n'ont pas été recoupés (source : aucune)
+- **non sourcé** — les chiffres des leçons viennent de la source tenue par le lead ; ils n'ont pas été recoupés (source : aucune)
 
 ## `/livre-de-bord`
 

@@ -48,13 +48,16 @@ test('ligne incomplète, champ inconnu, date fausse ou future, JSON illisible : 
 test('ligne privée refusée : chemin, nom propre hors outils, motifs du Livre de bord', () => {
   const prives = [
     ['lire /home/sylad/notes.md', 'chemin privé'], ['lire /srv/dev/projets', 'chemin privé'],
+    ['lire file:///srv/dev/projets/x', 'chemin privé'], ['source:/srv/dev/projets/x', 'chemin privé'], ['lire /srv', 'chemin privé'],
+    ['lire /données/projet', 'chemin privé'], ['lire c:\\projets\\x', 'chemin privé'],
+    ['M. Dupont a bloqué la livraison', 'nom propre « Dupont »'], ['J. Dupont a validé', 'nom propre « Dupont »'], ['vu avec Dr. Dupont', 'nom propre « Dupont »'],
     ['la livraison de Dupont a échoué', 'nom propre « Dupont »'], ["l'équipe d'Élodie attendait", 'nom propre « Élodie »'],
     ['un lot pour ACME', 'nom propre « ACME »'], ['vu sur mini-blue', 'texte privé'], ['écrire à a.b@exemple.fr', 'texte privé'],
   ];
   for (const [mecanisme, attendu] of prives) {
     assert.throws(() => produire(`${SOURCE}${avec({ mecanisme })}`, JOUR), (e) => e.message.startsWith('ligne 5 : champ « mecanisme »') && e.message.includes(attendu), mecanisme);
   }
-  for (const permis of ['un hook PreToolUse de Claude Code', 'lancer /clear, puis lire src/lib/x.mjs', 'Fermer. Puis relancer', 'voir https://github.com/anthropics/skills']) {
+  for (const permis of ['un hook PreToolUse de Claude Code', 'lancer /clear, puis lire src/lib/x.mjs', 'Fermer. Puis relancer', 'Fermer la CI. Puis relancer', 'lire ../src/lib/x.mjs et/ou ./docs/x.md', 'voir https://github.com/anthropics/skills']) {
     assert.deepEqual(problemesPrives(permis), [], permis);
   }
 });

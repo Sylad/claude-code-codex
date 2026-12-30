@@ -31,9 +31,17 @@ export const NOMS_PERMIS = new Set([
   'RAM', 'SDK', 'SQL', 'SSH', 'SVG', 'TSV', 'UI', 'URL', 'UX', 'WCAG', 'YAML',
 ]);
 
-const CHEMIN_ABSOLU = /(?<![\p{L}\d:/.<])\/[\w.-]+\/[\w.-]*/u;
+/** Deux segments ou plus, ou une racine du système seule ; « /clear » (commande) et les adresses https restent permis. */
+const CHEMINS_ABSOLUS = [
+  /file:\/\/\S*/iu,
+  /(?<![\p{L}\d/.<])\/[\p{L}\d_.-]+\/[\p{L}\d_.-]*/u,
+  /(?<![\p{L}\d/.<])\/(?:home|srv|root|etc|var|opt|mnt|media|tmp|usr|run|data|Users|Volumes)(?![\p{L}\d_-])/u,
+  /(?<![\p{L}\d])[a-z]:\\\S*/iu,
+];
 const MOT_A_MAJUSCULE = /(?<![\p{L}\d_])\p{Lu}[\p{L}\d_]*/gu;
 const DEBUT_DE_PHRASE = /(?:^|[.!?…]\s)[«"“(\s]*$/u;
+/** Point d'initiale ou de civilité (« J. », « M. », « Dr. ») : il n'ouvre pas de phrase. */
+const ABREVIATION = /(?<![\p{L}\d])(?:\p{Lu}|MM|Mme|Mmes|Mlle|Dr|Pr|Me)\.\s+$/u;
 
 /** Jour calendaire « AAAA-MM-JJ » qui existe. @param {unknown} v @returns {v is string} */
 export function estJour(v) {
@@ -49,14 +57,15 @@ const ecart = (a, b) => (Date.parse(`${b}T00:00:00Z`) - Date.parse(`${a}T00:00:0
 export function problemesPrives(texte) {
   const t = texte.normalize('NFC');
   const out = [];
-  const chemin = CHEMIN_ABSOLU.exec(t);
+  const chemin = CHEMINS_ABSOLUS.map((re) => re.exec(t)).find(Boolean);
   if (chemin) out.push(`chemin privé « ${chemin[0]} »`);
   for (const re of PRIVATE_PATTERNS) {
     const m = re.exec(t);
     if (m && !chemin?.[0].includes(m[0])) out.push(`texte privé « ${m[0]} »`);
   }
   for (const m of t.matchAll(MOT_A_MAJUSCULE)) {
-    if (NOMS_PERMIS.has(m[0]) || DEBUT_DE_PHRASE.test(t.slice(0, m.index))) continue;
+    const avant = t.slice(0, m.index);
+    if (NOMS_PERMIS.has(m[0]) || (DEBUT_DE_PHRASE.test(avant) && !ABREVIATION.test(avant))) continue;
     out.push(`nom propre « ${m[0]} » hors des outils permis (reformuler, ou l'ajouter à NOMS_PERMIS de frontend/src/lib/lecons.mjs si c'est un outil public)`);
   }
   return out;

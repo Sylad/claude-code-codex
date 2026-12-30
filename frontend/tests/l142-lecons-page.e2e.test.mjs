@@ -10,8 +10,12 @@ import { espacesOrdinaires } from '../src/lib/jour-mois.mjs';
 
 const releve = JSON.parse(readFileSync(new URL('../src/data/lecons.json', import.meta.url), 'utf8'));
 const texte = (html) => espacesOrdinaires(html.replace(/<[^<>]+>/g, ''))
-  .replace(/&#(\d+);/g, (_, n) => String.fromCharCode(Number(n))).replace(/&quot;/g, '"').replace(/&amp;/g, '&')
+  .replace(/&#(\d+);/g, (_, n) => String.fromCharCode(Number(n))).replace(/&quot;/g, '"').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&')
   .replace(/\u00ad/g, '').replace(/\s+/g, ' ');
+
+test('lecture du HTML : « < », « > » et « & » d’une leçon se relisent tels quels', () => {
+  assert.equal(texte('<p>un seuil &lt; 5 % &amp; une garde &gt; 2, &amp;lt; compris</p>'), 'un seuil < 5 % & une garde > 2, &lt; compris');
+});
 
 for (const page of ['ce-qu-on-apprend', 'en/ce-qu-on-apprend']) {
   test(`/${page}/ : une carte par leçon, dans l’ordre, avec règle, quand, mécanisme, chiffre et date`, () => {
