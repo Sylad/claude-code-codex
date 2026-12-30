@@ -1598,6 +1598,21 @@ lots:
     visible: true
     every: 7
     created: 2026-12-30
+  - id: L145
+    title: "Page en retard de revue : l'avertissement ne pousse plus la liste sous le pli à 390 × 844, et aucun test du site ne dépend de la date du jour"
+    public: Les pages restent lisibles sur téléphone même quand leur revue est en retard
+    status: doing
+    estimate: 1
+    visible: true
+    screen: component
+    created: 2026-12-30
+    started: 2026-12-30
+  - id: L146
+    title: "Revue mensuelle des cinq pages de contenu (due le 22-12) : écosystème, théorie, apprentissage, vidéos, études de cas"
+    public: "Contenus revus en décembre : écosystème, théorie, apprentissage, vidéos, études de cas"
+    status: todo
+    estimate: 1
+    created: 2026-12-30
 acknowledged:
   - { sha: f826a82bbee8f2dca88b22c5626e7c1ed12ab4d0, subject: "chore(L144): skill sync-site-docs retiré, remplacé par docs.articles de cadence (lot « Article <projet> à rafraîchir »)", date: 2026-10-09, reason: "retrait du skill sync-site-docs fait par la vague cadence 2026-10-09-1303 (lot du dépôt cadence, mécanisme docs.articles) ; l'id cité appartient à cadence" }
   - { sha: ce68cfd54f23613f8c1414916140292e1fb5cd2f, subject: "plan: visible: true sur les lots « Revue UX — » (règle raf check de cadence L271)", date: 2026-10-23, reason: "plan seul : pose visible: true sur les revues UX, cite un lot du dépôt cadence" }
