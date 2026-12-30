@@ -1682,6 +1682,7 @@ lots:
     title: "La porte de tests dure 8 à 15 min : la ramener sous 5 min sans perdre un contrôle utile (D-135)"
     status: done
     estimate: 1
+    delivered: { date: 2026-12-30, sha: a8eafd1a8b1c610a118054e4cef2ce183bda3e39 }
     created: 2026-12-30
     notes:
       - { date: 2026-12-30, text: "Décision prise d'office (recommandation du run), à tenir pour acquise en revue : DÉCISION-LEAD : le Chromium attendu par playwright-core 1.66.1 (headless shell 1260) manque au cache partagé de la machine ; sans lui, les tests navigateur se sautent et la porte passe au vert. L'installer, et faire échouer la porte quand il manque ? Recommandation : oui aux deux, l'installation d'abord, le garde dans un lot à part." }
@@ -1699,6 +1700,7 @@ lots:
     title: "Lot à part de l'arbitrage de L150 (.cadence/revues/claude-code-codex-L150.md) : reprendre les 4 défaut(s) « à suivre » de sa relecture, le lot étant entré sans attendre (D-136)"
     status: done
     estimate: 0.3
+    delivered: { date: 2026-12-30, sha: a8eafd1a8b1c610a118054e4cef2ce183bda3e39 }
     created: 2026-12-30
     notes:
       - { date: 2026-12-30, text: "défauts, scénarios et preuves rejouables : /home/sylvain_ladoire/projects/developpeur/.cadence/revues/claude-code-codex-L150.md" }
