@@ -46,10 +46,13 @@ for (const [cas, [module, ajout]] of Object.entries(APRES)) {
   });
 }
 
+// Une date qu'aucune revue n'atteindra : celle de la revue due finira par avoir son étude.
+const SANS_ETUDE = '9999-12-31';
+
 test('L146 — témoin : une page revue sans étude est toujours refusée', () => {
-  const r = rejouer('/lib/revue-contenu.mjs', "PAGES_REVUES.theory.derniereRevue = '2027-01-29'");
+  const r = rejouer('/lib/revue-contenu.mjs', `PAGES_REVUES.theory.derniereRevue = '${SANS_ETUDE}'`);
   assert.notEqual(r.status, 0);
-  assert.match(r.stdout, /étude du 2027-01-29 absente/);
+  assert.match(r.stdout, new RegExp(`étude du ${SANS_ETUDE} absente`));
 });
 
 // La même faute hors de l'étude : la garde du dépôt partagé n'admettait que la seule fiche du jour de la revue.
