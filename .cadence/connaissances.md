@@ -13,3 +13,4 @@
 - Le champ `date` d’EtudeFraicheur indique la dernière mise à jour de l’étude, pas le jour de l’essai. (L146, 2026-12-30)
 - `prochaineRevue('2026-12-30')` renvoie exactement le 29 janvier 2027, date supposée sans étude par le nouveau témoin. (L146, 2026-12-30)
 - Le mode « en retard » de README.md:99 change aussi l’horloge des pages ouvertes directement par browser.newPage(). (L150, 2026-12-30)
+- `l146-etude-figee` et `l146-passage-suivant` lisent `frontend/dist` sans suffixe `.e2e` ; sans build, leur rouge n'est pas un défaut. (L146, 2026-12-30)
