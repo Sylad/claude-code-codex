@@ -611,6 +611,7 @@ lots:
     estimate: 0.25
     every: 30
     last: 2026-12-30
+    delivered: { date: 2026-12-30, sha: d331abdbc8dccb47411b9a3c2774d67a3517abb4 }
     created: 2026-10-30
     notes:
       - { date: 2026-12-30, text: "Décision prise d'office (recommandation du run), à tenir pour acquise en revue : DÉCISION-LEAD : claude-context (skip) et ccproxy (reject + watchlist) gardent-ils leur verdict alors que leurs motifs écrits (services payants obligatoires, uv requis, inutile sans clés) sont tombés ? Recommandation : garder jusqu'à un essai en bac à sable à la prochaine veille (Milvus + Ollama ; ccproxy par pip), un verdict changé demandant une entrée au livre de bord." }
@@ -1582,6 +1583,7 @@ lots:
     status: done
     estimate: 1
     visible: true
+    delivered: { date: 2026-12-30, sha: d331abdbc8dccb47411b9a3c2774d67a3517abb4 }
     created: 2026-12-29
     notes:
       - { date: 2026-12-30, text: "Décision prise d'office (recommandation du run), à tenir pour acquise en revue : DÉCISION-LEAD : déclarer L142 `visible` avec un titre public et faire faire la revue UX avant de le clore ? Recommandation : oui, avec `public: Ce qu'on apprend, les leçons des 30 derniers jours`. " }
@@ -1601,6 +1603,7 @@ lots:
     title: "Failles connues (D-32 du registre parent), relevé du 30-12 : Dependabot 4 hautes, npm audit 1 critique 3 hautes. Corriger ou justifier chaque critique et chaque haute : npm audit fix sans --force ; une montée majeure devient un lot à part ; build et tests verts"
     status: done
     estimate: 0.5
+    delivered: { date: 2026-12-30, sha: d331abdbc8dccb47411b9a3c2774d67a3517abb4 }
     created: 2026-12-30
     notes:
       - { date: 2026-12-30, text: "Décision du lead (30-12 08 h 10), à tenir pour acquise en revue : attendre une version de svgo qui prenne css-select 7 ; pas d'overrides." }
@@ -1614,6 +1617,7 @@ lots:
     estimate: 0.5
     visible: true
     every: 7
+    delivered: { date: 2026-12-30, sha: d331abdbc8dccb47411b9a3c2774d67a3517abb4 }
     created: 2026-12-30
     notes:
       - { date: 2026-12-30, text: "Décision prise d'office (recommandation du run), à tenir pour acquise en revue : DÉCISION-LEAD : qui fait la revue de contenu due depuis le 22-12 (/ecosystem/, /theory/, /learning/, /videos/, /case-studies/), et qui stabilise L134 et R6 sous charge ? Recommandation : deux lots séparés, la revue d'abord, car le site affiche « Revue en retard » jusque-là ; et une revue UX de l'avertissement déplacé sur téléphone." }
@@ -1629,6 +1633,7 @@ lots:
     estimate: 1
     visible: true
     screen: component
+    delivered: { date: 2026-12-30, sha: d331abdbc8dccb47411b9a3c2774d67a3517abb4 }
     created: 2026-12-30
     started: 2026-12-30
     ux: { date: 2026-12-30, verdict: "aucun défaut visible introduit : l'avertissement de retard ne pousse plus la liste sous le pli à 390 × 844, l145/l21/l114 verts à jour et en retard, captures vues ; reste : titre de la première carte sous le pli à 390 px quand la page est en retard", time: "13:33", instant: "2026-12-30T12:33:07.166Z" }
