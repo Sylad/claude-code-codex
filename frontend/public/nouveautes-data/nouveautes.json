@@ -1,6 +1,6 @@
 {
   "project": "claude-code-codex",
-  "generated": "2026-12-30 13:58",
+  "generated": "2026-12-30 14:04",
   "entries": [
     {
       "slug": "2026-12-30-ce-qu-on-apprend-les-lecons-des-30-derniers-jours",
@@ -16,6 +16,21 @@
         "Le haut de la page « Ce qu'on apprend » : son titre, la date du relevé, puis une fiche de leçon, « Une garde qui plante doit bloquer, pas laisser passer », avec ses lignes Quand, Mécanisme et Chiffre"
       ],
       "html": "<p>Une nouvelle page, <a href=\"/ce-qu-on-apprend/\">Ce qu'on apprend</a>, donne les leçons tirées de ce qui nous a coûté du temps en développant avec l'IA.</p>\n<p>Chaque leçon tient en quatre lignes : la règle, quand elle s'applique, le mécanisme qui la fait tenir et le chiffre mesuré. La page garde les 30 derniers jours et se met à jour chaque lundi ; une leçon n'y paraît qu'après avoir été relue. Les quatre premières portent sur les gardes qui plantent, les questions des agents en fond, les évaluations sans résultat et les alertes de surveillance.</p>\n<p>On y arrive par le pied de toutes les pages.</p>"
+    },
+    {
+      "slug": "2026-12-30-livre-de-bord-sept-semaines-de-plus-de-novembre-a-decembre",
+      "title": "Livre de bord : sept semaines de plus, de novembre à décembre",
+      "date": "2026-12-30",
+      "lots": [
+        "L144"
+      ],
+      "captures": [
+        "captures/L144-livre-de-bord.png"
+      ],
+      "alts": [
+        "Le haut du livre de bord : le sommaire mène aux semaines 51 à 43, puis l'entrée de la semaine 51, datée du 19 décembre 2026, commence par son résumé"
+      ],
+      "html": "<p>Le <a href=\"/livre-de-bord/\">livre de bord</a> reprend. Il s'était arrêté à la semaine 44 ; il va maintenant jusqu'à la semaine 51, du 2 novembre au 20 décembre.</p>\n<ul><li><strong>Une entrée par semaine</strong> : six ou sept points chacune, avec ce que nous avons appris, fabriqué et testé.</li><li><strong>Des faits mesurés</strong> : par exemple 33 minutes perdues à jouer deux fois le même contrôle, ou des sessions qui partent avec 25 000 jetons au lieu de 70 000.</li><li><strong>Les outils testés dans la semaine</strong> : chaque verdict mène à la carte de l'outil dans le catalogue. Les semaines 46 et 50, sans verdict, le disent.</li><li><strong>La semaine 52 n'a pas d'entrée</strong> : nos sources n'y relèvent aucun fait.</li></ul>"
     },
     {
       "slug": "2026-12-30-page-ecosysteme-l-avertissement-de-revue-ne-cache-plus-la-liste",
