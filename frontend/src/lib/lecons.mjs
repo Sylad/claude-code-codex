@@ -6,15 +6,18 @@
  * 1. relecture — une leçon n'est publiée que si son champ `relu` vaut l'empreinte SHA-256 de ses champs publiés
  *    (`empreinte`). Champ absent ou empreinte différente (texte changé depuis la relecture) : elle attend, les
  *    autres sont publiées ;
- * 2. formes fermées (`problemesFormes`) — adresse électronique, adresse IP, chemin absolu (Unix, `~`, lecteur
- *    Windows, partage réseau), adresse web hors de HOTES_PERMIS : la ligne est refusée ;
+ * 2. formes fermées (`problemesFormes`, lecons-formes.mjs) — adresse électronique, adresse IP, chemin absolu (Unix,
+ *    `~`, lecteur Windows, partage réseau), adresse web hors de HOTES_PERMIS : la ligne est refusée ;
  * 3. liste privée de noms (`problemesNoms`), lue hors du dépôt par le script : la ligne est refusée.
+ * Une leçon écrite deux fois est refusée aussi : jamais deux cartes pour une leçon.
  *
  * Module pur (aucune lecture de fichier) : lu par scripts/lecons.mjs (production du JSON), par
  * scripts/lecons-relire.mjs (relecture) et par la page (contrôle au build, gardes 1 et 2 seulement).
  */
 import { createHash } from 'node:crypto';
-import { isIP } from 'node:net';
+import { problemesFormes, problemesNoms } from './lecons-formes.mjs';
+
+export { HOTES_PERMIS, lireNoms, problemesFormes, problemesNoms } from './lecons-formes.mjs';
 
 /** @typedef {{ date: string, regle: string, quand: string, mecanisme: string, chiffre: string, relu?: string }} Lecon */
 /** @typedef {{ releve: string, lecons: Lecon[] }} Releve */
@@ -26,9 +29,6 @@ export const PUBLIES = /** @type {const} */ (['date', ...TEXTES]);
 export const CHAMPS = /** @type {const} */ ([...PUBLIES, 'relu']);
 /** Fenêtre publiée, jour du relevé compris. */
 export const JOURS = 30;
-/** Seuls hôtes permis dans une adresse web (et leurs sous-domaines), en http ou https. */
-export const HOTES_PERMIS = ['github.com', 'anthropic.com', 'claude.com', 'claude.ai', 'npmjs.com', 'claude-code-codex-25m.pages.dev'];
-
 /** Jour calendaire « AAAA-MM-JJ » qui existe. @param {unknown} v @returns {v is string} */
 export function estJour(v) {
   if (typeof v !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(v)) return false;
@@ -49,108 +49,6 @@ const ecart = (a, b) => (Date.parse(`${b}T00:00:00Z`) - Date.parse(`${a}T00:00:0
  */
 export const empreinte = (l) =>
   createHash('sha256').update(JSON.stringify([l.regle, l.quand, l.mecanisme, l.chiffre, l.date])).digest('hex');
-
-// ── Formes fermées ──────────────────────────────────────────────────────────
-const ADRESSE_WEB = /(?<![\p{L}\p{N}])(?:[a-z][a-z\d+.-]*:\/\/|www\.(?=[\p{L}\p{N}]))[^\s«»"'`<>]*/giu;
-const CANDIDAT_IP = /(?<![\p{L}\p{N}.:])[\dA-Fa-f:.]*[\dA-Fa-f](?![\p{L}\p{N}])/gu;
-/** Un chemin relatif (« src/lib/x.mjs », « ../x », « et/ou ») et une commande (« /clear ») restent permis. */
-const CHEMINS = [
-  /\\\\[^\s\\]\S*/u, // partage réseau \\serveur\partage
-  /(?<![\p{L}\p{N}:/])\/\/[^\s/]\S*/u, // partage réseau écrit //serveur/partage
-  /(?<![\p{L}\p{N}])[A-Za-z]:[\\/]\S*/u, // lecteur Windows
-  /(?<![\p{L}\p{N}])~[\p{L}\p{N}_.-]*[\\/]\S*/u, // dossier personnel
-  /(?<![\p{L}\p{N}./])\/[^\s/]+\/\S*/u, // chemin Unix d'au moins deux segments, même collé à « > », « = » ou « : »
-  /(?<![\p{L}\p{N}./])\/(?:home|srv|root|etc|var|opt|mnt|media|tmp|usr|dev|proc|sys|boot|Users|Volumes)(?![\p{L}\p{N}_-])/u,
-];
-
-/** @param {string} adresse */
-function adressePermise(adresse) {
-  let u;
-  try {
-    u = new URL(/^www\./i.test(adresse) ? `https://${adresse}` : adresse);
-  } catch {
-    return false;
-  }
-  if (!['http:', 'https:'].includes(u.protocol) || u.username || u.password) return false;
-  const hote = u.hostname.replace(/\.$/, '');
-  return HOTES_PERMIS.some((p) => hote === p || hote.endsWith(`.${p}`));
-}
-
-/** Sans la ponctuation de fin de phrase. @param {string} t @param {string} fins */
-function sansFin(t, fins) {
-  let fin = t.length;
-  while (fin > 0 && fins.includes(t[fin - 1])) fin -= 1;
-  return t.slice(0, fin);
-}
-
-/**
- * Première adresse électronique d'un texte : « qui@domaine.tld », domaine fait de mots à lettres, chiffres et
- * tirets, terminé par au moins deux lettres. « astro@7.4.12 », « eslint@latest » et « @anthropic-ai/sdk » n'en sont pas.
- * @param {string} texte @returns {string | undefined}
- */
-function courriel(texte) {
-  for (const bloc of texte.split(/[^\p{L}\p{N}._%+@-]/u)) {
-    const parts = bloc.split('@');
-    for (let i = 1; i < parts.length; i += 1) {
-      const domaine = sansFin(parts[i], '.-');
-      const mots = domaine.split('.');
-      const estDomaine = mots.length > 1 && mots.every((m) => /^[\p{L}\p{N}-]+$/u.test(m)) && /^\p{L}{2,}$/u.test(mots.at(-1) ?? '');
-      if (parts[i - 1] && estDomaine) return `${parts[i - 1]}@${domaine}`;
-    }
-  }
-  return undefined;
-}
-
-/** @param {string} candidat */
-const estAdresseIp = (candidat) => isIP(candidat) !== 0 || isIP(candidat.replace(/:\d+$/, '')) !== 0;
-
-/**
- * Formes fermées qui rendent un texte impubliable ; vide = aucune. Les adresses web sont jugées d'abord, puis
- * retirées : le reste du contrôle ne lit pas l'intérieur d'une adresse permise.
- * @param {string} texte @returns {string[]}
- */
-export function problemesFormes(texte) {
-  const out = [];
-  const reste = texte.normalize('NFC').replace(ADRESSE_WEB, (brute) => {
-    const adresse = sansFin(brute, '.,;:!?)]');
-    if (!adressePermise(adresse)) out.push(`adresse web hors de la liste permise « ${adresse} »`);
-    return ' ';
-  });
-  const adresse = courriel(reste);
-  if (adresse) out.push(`adresse électronique « ${adresse} »`);
-  const ip = [...reste.matchAll(CANDIDAT_IP)].find((m) => estAdresseIp(m[0]));
-  if (ip) out.push(`adresse IP « ${ip[0]} »`);
-  const chemin = CHEMINS.map((re) => re.exec(reste)).find(Boolean);
-  if (chemin) out.push(`chemin absolu « ${chemin[0]} »`);
-  return out;
-}
-
-// ── Liste privée de noms ────────────────────────────────────────────────────
-/** Sans casse, sans accent, sans caractère invisible : « ÉLODIE », « Élodie » et « elodie » sont le même mot. */
-const plier = (/** @type {string} */ t) =>
-  t.normalize('NFKD').replace(/\p{M}+/gu, '').replace(/[\u00ad\u200b-\u200d\u2060\ufeff]/g, '').toLowerCase();
-
-/** Les noms d'une liste privée : un par ligne, lignes vides et « # … » ignorées. @param {string} texte */
-export function lireNoms(texte) {
-  const noms = texte.replace(/^\uFEFF/, '').split(/\r?\n/).map((l) => l.trim()).filter((l) => l && !l.startsWith('#'));
-  return [...new Set(noms.map((n) => plier(n).replace(/\s+/g, ' ')).filter(Boolean))];
-}
-
-/** @param {string} nom nom plié */
-function motifNom(nom) {
-  const corps = nom.split(' ').map((m) => m.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('\\s+');
-  const bord = (/** @type {string | undefined} */ c) => /[\p{L}\p{N}]/u.test(c ?? '');
-  return new RegExp(`${bord(nom[0]) ? '(?<![\\p{L}\\p{N}])' : ''}${corps}${bord(nom.at(-1)) ? '(?![\\p{L}\\p{N}])' : ''}`, 'u');
-}
-
-/**
- * Noms de la liste privée présents dans un texte, en mot entier. @param {string} texte
- * @param {readonly string[]} noms rendus par lireNoms @returns {string[]}
- */
-export function problemesNoms(texte, noms) {
-  const plie = plier(texte);
-  return noms.filter((n) => motifNom(n).test(plie)).map((n) => `mot de la liste privée de noms « ${n} »`);
-}
 
 // ── Une leçon ───────────────────────────────────────────────────────────────
 /** @param {Record<string, unknown>} o @param {string} champ @param {readonly string[]} noms @returns {string[]} */
@@ -184,10 +82,25 @@ export function problemesLecon(o, jour, noms = []) {
   ];
 }
 
-/** État de relecture, lu dans le seul champ `relu`. @param {Lecon} l @returns {'relue' | 'jamais relue' | 'modifiée depuis sa relecture'} */
+const INCONNUE = 'relecture inconnue (champ « relu » qui n’est pas une empreinte)';
+
+/**
+ * État de relecture, lu dans le seul champ `relu` : absent, jamais relue ; empreinte du texte, relue ; autre
+ * empreinte, modifiée depuis ; toute autre valeur ne dit rien : état inconnu. Seule « relue » publie.
+ * @param {{ relu?: unknown } & Pick<Lecon, 'date' | 'regle' | 'quand' | 'mecanisme' | 'chiffre'>} l
+ */
 export function etatRelecture(l) {
   if (!('relu' in l)) return 'jamais relue';
+  if (typeof l.relu !== 'string' || !/^[\da-f]{64}$/.test(l.relu)) return INCONNUE;
   return l.relu === empreinte(l) ? 'relue' : 'modifiée depuis sa relecture';
+}
+
+/** Les leçons écrites plusieurs fois : pour chaque rang (à partir de 1), les autres rangs de la même leçon. @param {Lecon[]} lecons */
+function doublons(lecons) {
+  /** @type {Map<string, number[]>} */
+  const rangs = new Map();
+  lecons.forEach((l, i) => rangs.set(empreinte(l), [...(rangs.get(empreinte(l)) ?? []), i]));
+  return lecons.map((l, i) => (rangs.get(empreinte(l)) ?? []).filter((r) => r !== i));
 }
 
 // ── La source ───────────────────────────────────────────────────────────────
@@ -220,6 +133,8 @@ export function produire(source, jour, noms) {
   const refus = lignes.flatMap((l) => l.problemes.map((p) => `ligne ${l.n} : ${p}`));
   if (refus.length > 0) throw new Error(refus.join('\n'));
   const lues = lignes.map((l) => ({ n: l.n, lecon: /** @type {Lecon} */ (l.o) })).map((l) => ({ ...l, etat: etatRelecture(l.lecon) }));
+  const memes = doublons(lues.map((l) => l.lecon)).flatMap((autres, i) => (autres.length > 0 && autres[0] > i ? [[i, ...autres].map((r) => lues[r].n)] : []));
+  if (memes.length > 0) throw new Error(memes.map((ns) => `lignes ${ns.join(' et ')} : la même leçon est écrite plusieurs fois, en retirer une`).join('\n'));
   const lecons = lues
     .filter((l) => l.etat === 'relue' && ecart(l.lecon.date, jour) < JOURS)
     .map((l) => l.lecon)
@@ -236,9 +151,15 @@ export function produire(source, jour, noms) {
  * @returns {{ n: number, o: unknown, problemes: string[], etat?: string, empreinte?: string }[]}
  */
 export function enAttente(source, jour) {
-  return lireSource(source, jour).flatMap((l) => {
+  const lignes = lireSource(source, jour);
+  const saines = lignes.filter((l) => l.problemes.length === 0);
+  const memes = new Map(doublons(saines.map((l) => /** @type {Lecon} */ (l.o))).map((autres, i) => [saines[i].n, autres.map((r) => saines[r].n)]));
+  return lignes.flatMap((l) => {
     if (l.problemes.length > 0) return [{ n: l.n, o: l.o ?? l.brut.trim(), problemes: l.problemes }];
     const lecon = /** @type {Lecon} */ (l.o);
+    const autres = memes.get(l.n) ?? [];
+    // Écrite plusieurs fois : aucune empreinte à poser, la commande échouerait ; on dit quoi retirer.
+    if (autres.length > 0) return [{ n: l.n, o: lecon, problemes: [`même leçon que la ligne ${autres.join(' et ')}`], etat: 'écrite plusieurs fois, en retirer une' }];
     const etat = etatRelecture(lecon);
     return etat === 'relue' ? [] : [{ n: l.n, o: lecon, problemes: [], etat, empreinte: empreinte(lecon) }];
   });
@@ -255,7 +176,7 @@ export function poserRelu(source, voulue, jour) {
   const saines = lireSource(source, jour).filter((l) => l.problemes.length === 0).map((l) => ({ n: l.n, lecon: /** @type {Lecon} */ (l.o) }));
   const visees = saines.filter((l) => empreinte(l.lecon) === voulue);
   if (visees.length === 0) throw new Error('aucune leçon publiable ne porte cette empreinte : son texte a pu changer depuis l’affichage, réafficher les leçons à relire');
-  if (visees.length > 1) throw new Error(`lignes ${visees.map((l) => l.n).join(' et ')} : la même leçon est écrite plusieurs fois, en retirer une avant de la marquer relue`);
+  if (visees.length > 1) throw new Error(`lignes ${visees.map((l) => l.n).join(' et ')} : la même leçon est écrite plusieurs fois, en retirer une`);
   const { n, lecon } = visees[0];
   if (etatRelecture(lecon) === 'relue') throw new Error(`ligne ${n} : leçon déjà relue, rien à écrire`);
   const { date, regle, quand, mecanisme, chiffre } = lecon;
@@ -268,12 +189,19 @@ export function poserRelu(source, voulue, jour) {
 /** Texte affiché : « » et un nombre ne se séparent pas du mot voisin en fin de ligne. @param {string} t */
 export const lier = (t) => t.replace(/« /g, '«\u00a0').replace(/ »/g, '\u00a0»').replace(/(\d) (?=\p{L})/gu, '$1\u00a0');
 
-/** Contrôle du JSON versionné, au build : formes fermées et relecture, sans la liste privée. @param {Releve} r @returns {string[]} */
+/**
+ * Contrôle du JSON versionné, au build : formes fermées, relecture, fenêtre des JOURS jours et une seule carte par
+ * leçon — sans la liste privée (la CI ne l'a pas). @param {Releve} r @returns {string[]}
+ */
 export function problemesReleve(r) {
   if (!estJour(r?.releve) || !Array.isArray(r.lecons)) return ['relevé illisible'];
+  const memes = r.lecons.every((l) => problemesLecon(l, r.releve).length === 0) ? doublons(r.lecons) : [];
   return r.lecons.flatMap((l, i) => {
     const problemes = problemesLecon(l, r.releve);
-    if (problemes.length === 0 && etatRelecture(l) !== 'relue') problemes.push(`${etatRelecture(l)} (champ « relu » absent ou différent de l'empreinte)`);
+    if (problemes.length > 0) return problemes.map((p) => `leçon ${i + 1} : ${p}`);
+    if (etatRelecture(l) !== 'relue') problemes.push(`${etatRelecture(l)} (champ « relu » absent ou différent de l'empreinte)`);
+    if (ecart(l.date, r.releve) >= JOURS) problemes.push(`date « ${l.date} » hors des ${JOURS} derniers jours au ${r.releve}`);
+    if (memes[i]?.length > 0 && memes[i][0] < i) problemes.push(`même leçon que la leçon ${memes[i][0] + 1}`);
     return problemes.map((p) => `leçon ${i + 1} : ${p}`);
   });
 }

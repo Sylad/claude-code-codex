@@ -133,16 +133,31 @@ scripts/avec-node.sh node frontend/scripts/lecons.mjs <chemin de lecons-publique
 ```
 
 La troisième commande garde les leçons relues des 30 derniers jours, la plus récente en tête, écrit
-`frontend/src/data/lecons.json` (à commiter) et nomme les leçons qui attendent. Elle ne juge plus le sens d'un mot ;
-elle refuse seulement des formes fermées — adresse électronique, adresse IP, chemin absolu (Unix, `~`, lecteur
-Windows, partage réseau `\\`), adresse web hors de la liste `HOTES_PERMIS` de `frontend/src/lib/lecons.mjs` — et tout
-mot de la **liste privée de noms** : un fichier texte gardé hors du dépôt (un nom par ligne, `#` pour un
-commentaire), donné par `--noms`. Sans cette liste, la commande le dit et n'écrit rien ; la liste n'est jamais copiée
-dans le dépôt, et un refus ne cite que le mot trouvé dans la leçon. Une seule ligne refusée (forme fermée, nom de la
-liste, champ manquant ou inconnu, date fausse ou future) : code 1, la raison avec le numéro de ligne, rien n'est
-écrit. Le build revérifie `relu` et les formes fermées de chaque leçon publiée, sans la liste (la CI ne l'a pas) : ce
-qui protège un nom absent de la liste, c'est la relecture. `--jour AAAA-MM-JJ` rejoue un autre jour de relevé, dans
-les deux commandes. Le lancement du lundi se règle dans le moteur, pas dans ce dépôt.
+`frontend/src/data/lecons.json` (à commiter) et nomme les leçons qui attendent, avec la commande pour les lire. Tant
+qu'aucune leçon n'est relue, le JSON est vide et la page affiche sa phrase d'attente. Elle ne juge plus le sens d'un
+mot ; elle refuse seulement (`frontend/src/lib/lecons-formes.mjs`) :
+
+- des **formes fermées** : adresse électronique ; adresse IP ; chemin absolu — Unix sous une racine de système
+  (`/home/…`, `/srv/…`, `/etc/…`, liste `RACINES` ; `/en/` ou `/api/users` sont des adresses du site et passent), même
+  collé à une option (`-I/home/…`), `~/…`, lecteur Windows, `\Users\…`, partage réseau `\\serveur` ou
+  `//serveur/partage` ; adresse web (schéma ou `www.`) dont l'hôte est hors de `HOTES_PERMIS`, qui n'est pas en
+  http(s), qui porte un identifiant, ou qui cache une autre forme fermée dans ses paramètres ; hôte nu suivi d'un
+  chemin ou d'un port (`intranet.exemple.fr/wiki`). Un nom d'hôte seul, sans schéma, chemin ni port, n'est pas une
+  forme fermée : s'il est privé, il va dans la liste de noms ;
+- tout mot de la **liste privée de noms** : un fichier texte en UTF-8 gardé hors du dépôt, donné par `--noms` — un nom
+  par ligne, ligne `#…` ou fin de ligne ` # …` en commentaire. Le nom est cherché en mot entier, sans tenir compte
+  des majuscules, des accents ni de la forme de l'apostrophe ; espace et trait d'union se valent.
+
+Sans cette liste, la commande le dit et n'écrit rien ; la liste n'est jamais copiée dans le dépôt, et un refus ne cite
+que le mot trouvé dans la leçon. Une seule ligne refusée (forme fermée, nom de la liste, champ manquant ou inconnu,
+date fausse ou future, leçon écrite deux fois) : code 1, la raison avec le numéro de ligne, rien n'est écrit. Le build
+revérifie, sans la liste (la CI ne l'a pas), `relu`, les formes fermées, la fenêtre de 30 jours et l'absence de
+doublon : ce qui protège un nom absent de la liste, c'est la relecture.
+
+`--poser` relit la source juste avant d'écrire et tient un verrou `<source>.verrou` le temps de l'écriture : deux
+appels en même temps ne perdent aucune relecture ; un verrou resté d'un appel interrompu se supprime à la main (le
+message le dit). `--jour AAAA-MM-JJ` rejoue un autre jour de relevé, dans les deux commandes. Le lancement du lundi se
+règle dans le moteur, pas dans ce dépôt.
 
 ## Mise à jour hebdo
 

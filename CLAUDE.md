@@ -60,8 +60,11 @@ jamais lire de texte libre ni rien du compte pro. **Publiée seulement si relue*
 cinq champs, posé une leçon à la fois par `frontend/scripts/lecons-relire.mjs <source> --poser <empreinte>` (sans
 `--poser` : affiche celles qui attendent), jamais à la main ; texte modifié = à relire. `lecons.mjs` exige
 `--noms <liste privée de noms>`, fichier HORS du dépôt, jamais copié ni cité ; il refuse les formes fermées (e-mail, IP,
-chemin absolu, adresse web hors `HOTES_PERMIS`) et les mots de cette liste, sans juger le sens d'un mot. Le build
-(`problemesReleve`, `src/lib/lecons.mjs`) revérifie `relu` et les formes fermées, sans la liste. Tests : `tests/l142-lecons.test.mjs`, `tests/l142-lecons-page.e2e.test.mjs`
+chemin absolu, adresse web hors `HOTES_PERMIS`) et les mots de cette liste, sans juger le sens d'un mot. Formes et liste :
+`src/lib/lecons-formes.mjs` (chemin Unix = sous une racine de système `RACINES` ; toute forme ajoutée y reçoit un cas
+refusé ET un voisin permis). Le build (`problemesReleve`, `src/lib/lecons.mjs`) revérifie `relu`, les formes fermées, la fenêtre de
+30 jours et les doublons, sans la liste. JSON vide tant que le lead n'a rien relu : ne jamais poser `relu` à sa place.
+Tests : `tests/l142-lecons.test.mjs`, `tests/l142-lecons-formes.test.mjs`, `tests/l142-lecons-page.e2e.test.mjs`
 (données : `tests/donnees/lecons-publiques.jsonl`, copie de départ de la vraie source).
 
 **Deux langues** (L108, contenu partagé depuis L112) : le site est en français aux adresses de toujours, et **chaque

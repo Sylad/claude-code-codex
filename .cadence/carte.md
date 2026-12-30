@@ -8,7 +8,9 @@
   de page. Une leçon n'y paraît que relue : `relu` (empreinte SHA-256 de ses cinq champs) posé une à la fois par
   `scripts/lecons-relire.mjs <source> --poser <empreinte>` ; sans `relu`, ou texte modifié depuis, elle attend et la
   commande la nomme. Refus à l'ajout : formes fermées (e-mail, IP, chemin absolu, adresse web hors liste) et mots de
-  la liste privée ; le build revérifie `relu` et les formes, sans la liste. Plus de filtre de noms propres.
+  la liste privée ; le build revérifie `relu`, les formes, la fenêtre et les doublons, sans la liste
+  (`src/lib/lecons-formes.mjs`). Plus de filtre de noms propres. Au 30-12 : aucune leçon relue par le lead, la page
+  affiche sa phrase d'attente.
 
 - `/case-studies/pourquoi-cadence/` (L73, D-2) — « Pourquoi cadence » : les cinq besoins de Sylvain (8 nov. 2026),
   la définition en une phrase (`data-definition`), un schéma besoin → pièce (`data-schema="besoins-mecanismes"`,

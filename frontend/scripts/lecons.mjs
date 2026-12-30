@@ -12,7 +12,8 @@ import { parseArgs } from 'node:util';
 import { JOURS, aujourdHui, estJour, lireNoms, produire } from '../src/lib/lecons.mjs';
 import { commande, dansLeDepot, ecrire } from './lecons-cli.mjs';
 
-const USAGE = 'Usage : scripts/avec-node.sh node frontend/scripts/lecons.mjs <lecons-publiques.jsonl> --noms <liste privée de noms, hors du dépôt> [--jour AAAA-MM-JJ] [--sortie <fichier>]';
+// Chemins absolus : le rappel se rejoue depuis n'importe quel dossier, comme la commande conseillée.
+const USAGE = `Usage : ${commande('lecons.mjs')} <lecons-publiques.jsonl> --noms <liste privée de noms, hors du dépôt> [--jour AAAA-MM-JJ] [--sortie <fichier>]`;
 
 function lireArguments() {
   const { values, positionals } = parseArgs({
@@ -30,7 +31,10 @@ function listePrivee(fichier) {
   if (!fichier) throw new Error(`liste privée de noms absente : donner son chemin par --noms, aucune leçon n'est ajoutée sans elle\n${USAGE}`);
   if (!existsSync(fichier)) throw new Error(`liste privée de noms absente (« ${fichier} » n'existe pas) : aucune leçon n'est ajoutée sans elle`);
   if (dansLeDepot(fichier)) throw new Error(`la liste privée de noms « ${fichier} » est dans le dépôt : elle se garde hors du dépôt`);
-  const noms = lireNoms(readFileSync(fichier, 'utf8'));
+  const texte = readFileSync(fichier, 'utf8');
+  // Une liste en Latin-1 se lirait sans erreur et ne trouverait jamais « Élodie ».
+  if (texte.includes('\uFFFD')) throw new Error(`la liste privée de noms « ${fichier} » n'est pas en UTF-8 : la réenregistrer en UTF-8, aucune leçon n'est ajoutée`);
+  const noms = lireNoms(texte);
   if (noms.length === 0) throw new Error(`liste privée de noms vide (« ${fichier} ») : aucune leçon n'est ajoutée sans elle`);
   return noms;
 }

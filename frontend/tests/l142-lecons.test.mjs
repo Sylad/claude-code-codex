@@ -5,14 +5,15 @@
 // La liste de noms est une liste d'ESSAI, écrite hors du dépôt le temps du test (la vraie n'y entre jamais).
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { spawnSync } from 'node:child_process';
-import { chmodSync, existsSync, mkdtempSync, readFileSync, readdirSync, rmSync, statSync, symlinkSync, writeFileSync } from 'node:fs';
+import { spawn, spawnSync } from 'node:child_process';
+import { chmodSync, existsSync, appendFileSync, mkdtempSync, readFileSync, readdirSync, rmSync, statSync, symlinkSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import * as lib from '../src/lib/lecons.mjs';
+import { RACINE, marquerRelue } from '../scripts/lecons-cli.mjs';
 
-const { empreinte, enAttente, lier, lireNoms, poserRelu, problemesFormes, problemesNoms, problemesReleve, produire } = lib;
+const { empreinte, enAttente, etatRelecture, lier, lireNoms, poserRelu, problemesReleve, produire } = lib;
 const chemin = (r) => fileURLToPath(new URL(r, import.meta.url));
 const COPIE = chemin('./donnees/lecons-publiques.jsonl');
 const SCRIPT = chemin('../scripts/lecons.mjs');
@@ -66,6 +67,23 @@ test('empreinte : SHA-256 des cinq champs publiés ; un champ changé après rel
   }
 });
 
+test('état de relecture : lu dans le seul champ relu ; une valeur qui n’est pas une empreinte donne un état inconnu, pas « modifiée »', () => {
+  assert.equal(etatRelecture(REELLES[0]), 'jamais relue');
+  assert.equal(etatRelecture(RELUES[0]), 'relue');
+  assert.equal(etatRelecture({ ...REELLES[0], relu: RELUES[1].relu }), 'modifiée depuis sa relecture');
+  for (const relu of [123, { a: 1 }, 'OUI', null, '', true, ` ${RELUES[0].relu}`, RELUES[0].relu.toUpperCase()]) {
+    assert.equal(etatRelecture({ ...REELLES[0], relu }), 'relecture inconnue (champ « relu » qui n’est pas une empreinte)', JSON.stringify(relu));
+  }
+  const { releve, attente } = produire(JSON.stringify({ ...REELLES[0], relu: 'OUI' }), JOUR, NOMS);
+  assert.deepEqual([releve.lecons, attente.map((a) => a.etat)], [[], ['relecture inconnue (champ « relu » qui n’est pas une empreinte)']]);
+});
+
+test('la même leçon écrite deux fois : refus à la production, relue ou non — jamais deux cartes', () => {
+  for (const l of [RELUES[0], REELLES[0]]) {
+    assert.throws(() => produire(`${SOURCE_RELUE}${JSON.stringify(l)}\n`, JOUR, NOMS), { message: 'lignes 1 et 5 : la même leçon est écrite plusieurs fois, en retirer une' });
+  }
+});
+
 test('noms laissés passer par l’ancien filtre : non publiés sans relu ; refusés à l’ajout quand la liste d’essai les porte', () => {
   const cas = [
     ['1. Lemoine a validé la livraison', 'lemoine'], ['la panne venait d’easyJet', 'easyjet'], ['un lot pour 3M', '3m'],
@@ -82,65 +100,8 @@ test('noms laissés passer par l’ancien filtre : non publiés sans relu ; refu
   }
 });
 
-test('liste privée : mot entier, sans casse ni accent, formes voisines et code en ligne ; rien d’autre', () => {
-  const trouves = [
-    'vu avec dupont', 'vu avec DUPONT', "l'équipe d'Élodie attendait", 'avec ELODIE', 'avec Elodie', 'le lot de `Dupont`', 'M.Dupont', 'export dupont_2026.csv',
-    'Dupont-Durand a validé', '« Dupont »', 'Du\u00adpont a validé', 'vu avec Jean  Martin', 'vu avec Jean\u00a0Martin', 'lot (ACME)', 'mail de pierre.martin ? non : @pierre.martin',
-  ];
-  for (const t of trouves) assert.equal(problemesNoms(t, NOMS).length, 1, t);
-  for (const t of ['2 Mo en 3 Mois', 'un pont dupontel', 'les 3Mo du fichier', 'Jean a dit à Martin', 'acmeisme', 'pierre martin', ...REELLES.flatMap((l) => [l.regle, l.quand, l.mecanisme, l.chiffre])]) {
-    assert.deepEqual(problemesNoms(t, NOMS), [], t);
-  }
-  assert.deepEqual(lireNoms('\uFEFF# titre\r\n  Dupont  \r\n\r\ndupont\r\nJean   Martin\n'), ['dupont', 'jean martin']);
-  assert.deepEqual(lireNoms('# rien\n\n'), []);
-});
-
 test('sans liste privée (absente ou vide), rien n’est ajouté', () => {
   for (const noms of [undefined, [], lireNoms('# vide\n')]) assert.throws(() => produire(SOURCE_RELUE, JOUR, noms), /liste privée de noms absente ou vide/);
-});
-
-// ── Formes fermées ──────────────────────────────────────────────────────────
-test('refusés à tort par l’ancien filtre : sigles, noms d’outils, fichiers et unités passent', () => {
-  const permis = [
-    'la QA relit le PDF avant la livraison', 'git reset sur HEAD', 'ssh en BatchMode', 'la variable GITHUB_ACTIONS vaut true', 'lire CLAUDE.md en premier',
-    'un fichier de 2 Mo', 'Relire le PDF. QA ensuite', 'un hook PreToolUse de Claude Code', 'lancer /clear, puis lire src/lib/x.mjs', 'lire ../src/lib/x.mjs et/ou ./docs/x.md',
-    'voir https://github.com/anthropics/skills.', 'voir https://docs.claude.com/fr/hooks', 'le 30/12/2026, 10 $ / mois, 3 km/h, TCP/IP', 'astro@7.4.12 et eslint@latest', 'le paquet @anthropic-ai/sdk',
-    'la version 2.1.63 puis 1.2.3.4.5', 'à 20:42:10, ratio 16:9', 'std::vector et Foo::bar', 'environ ~10 000 lignes', 'la balise </article> et <br/>', 'le motif a|b',
-    ...REELLES.flatMap((l) => [l.regle, l.quand, l.mecanisme, l.chiffre]),
-  ];
-  for (const t of permis) {
-    assert.deepEqual(problemesFormes(t), [], t);
-    assert.deepEqual(problemesNoms(t, NOMS), [], t);
-  }
-});
-
-test('formes fermées refusées : chemin absolu (Unix, ~, lecteur Windows, partage réseau), courriel, IP, adresse web hors liste', () => {
-  const refuses = [
-    ['lire /home/sylad/notes.md', 'chemin absolu « /home/sylad/notes.md »'], ['lire /srv/dev/projets', 'chemin absolu'], ['lire /srv', 'chemin absolu « /srv »'],
-    ['lire /données/projet', 'chemin absolu'], ['source:/srv/dev/projets/x', 'chemin absolu « /srv/dev/projets/x »'],
-    // redirection collée
-    ['relancer avec 2>/home/sylad/journal.log', 'chemin absolu « /home/sylad/journal.log »'], ['lancer cmd >/tmp/sortie', 'chemin absolu'], ['lire </srv/dev/entree', 'chemin absolu'],
-    ['avec --sortie=/srv/x/y', 'chemin absolu'], ['dans `/var/log/x`', 'chemin absolu'], ['(/opt/outil/bin)', 'chemin absolu'],
-    ['lire ~/notes.md', 'chemin absolu « ~/notes.md »'], ['lire ~sylad/notes', 'chemin absolu'], ['lire ~\\notes', 'chemin absolu'],
-    ['lire c:\\projets\\x', 'chemin absolu « c:\\projets\\x »'], ['lire D:/projets/x', 'chemin absolu'], ['dans `C:\\Users\\x`', 'chemin absolu'],
-    // partage réseau
-    ['copier vers \\\\nas\\partage\\lecons', 'chemin absolu « \\\\nas\\partage\\lecons »'], ['copier vers \\\\nas', 'chemin absolu'], ['dans `\\\\nas\\partage`', 'chemin absolu'], ['copier vers //nas/partage/x', 'chemin absolu'],
-    ['écrire à a.b@exemple.fr', 'adresse électronique « a.b@exemple.fr »'], ['écrire à <jean@sous.exemple.com>', 'adresse électronique'], ['cloner git@github.com:x/y.git', 'adresse électronique'],
-    ['joindre 192.168.1.20', 'adresse IP « 192.168.1.20 »'], ['joindre 10.0.0.1:8080', 'adresse IP'], ['le réseau 10.0.0.0/8', 'adresse IP'], ['joindre fe80::1', 'adresse IP « fe80::1 »'], ['joindre 2001:db8::8a2e:370:7334.', 'adresse IP'],
-    ['voir https://exemple.fr/page', 'adresse web hors de la liste permise « https://exemple.fr/page »'], ['voir http://10.0.0.1/x', 'adresse web hors'], ['voir www.exemple.fr', 'adresse web hors'],
-    ['lire file:///srv/dev/projets/x', 'adresse web hors'], ['voir ssh://nas/x', 'adresse web hors'], ['voir https://github.com.exemple.fr/x', 'adresse web hors'],
-    ['voir https://exemple.fr/github.com', 'adresse web hors'], ['voir https://github.com@exemple.fr/x', 'adresse web hors'], ['voir HTTPS://EXEMPLE.FR', 'adresse web hors'],
-  ];
-  for (const [mecanisme, attendu] of refuses) {
-    assert.ok(problemesFormes(mecanisme).some((p) => p.startsWith(attendu)), `${mecanisme} → ${JSON.stringify(problemesFormes(mecanisme))}`);
-    assert.throws(() => produire(`${SOURCE_RELUE}${avec({ mecanisme })}`, JOUR, NOMS), (e) => e.message.startsWith('ligne 5 : champ « mecanisme » : '), mecanisme);
-  }
-  // Chaque champ publié est contrôlé, pas seulement le mécanisme.
-  for (const champ of ['regle', 'quand', 'mecanisme', 'chiffre']) {
-    for (const prive of ['/home/x/y', 'C:\\x\\y', '\\\\nas\\x']) {
-      assert.throws(() => produire(avec({ [champ]: `vu dans ${prive}` }), JOUR, NOMS), new RegExp(`ligne 1 : champ « ${champ} » : chemin absolu`), `${champ} ${prive}`);
-    }
-  }
 });
 
 // ── Structure et fenêtre ────────────────────────────────────────────────────
@@ -260,6 +221,19 @@ test('commande de relecture : affiche chaque leçon non relue en entier ; la com
 
   writeFileSync(source, SOURCE_RELUE);
   assert.match(passe(RELIRE, source).stdout, /^Aucune leçon en attente de relecture\.\n$/);
+
+  // Une leçon écrite deux fois : l'affichage le dit et ne conseille pas une commande qui échouerait.
+  writeFileSync(source, `${SOURCE}${JSON.stringify(REELLES[0])}\n`);
+  const doublon = passe(RELIRE, source).stdout;
+  assert.match(doublon, /ligne 1 — écrite plusieurs fois, en retirer une\n[\s\S]*✗ même leçon que la ligne 5\n\nligne 2 — jamais relue/);
+  assert.match(doublon, /ligne 5 — écrite plusieurs fois, en retirer une\n[\s\S]*✗ même leçon que la ligne 1\n/);
+  assert.equal(doublon.match(/la marquer relue : /g).length, 3);
+  assert.ok(!doublon.includes(empreinte(REELLES[0])));
+
+  // Le rappel d'usage se rejoue depuis n'importe quel dossier : chemins absolus, comme les commandes conseillées.
+  for (const [script, nom] of [[RELIRE, 'lecons-relire.mjs'], [SCRIPT, 'lecons.mjs']]) {
+    assert.ok(passe(script).stderr.includes(`Usage : ${RACINE}/scripts/avec-node.sh node ${RACINE}/frontend/scripts/${nom} <`), nom);
+  }
 });
 
 test('commande du lundi : une leçon ajoutée puis relue apparaît au passage suivant ; ligne privée ou liste absente, sortie intacte', (t) => {
@@ -307,6 +281,7 @@ test('commande du lundi : une leçon ajoutée puis relue apparaît au passage su
     [() => {}, ['--noms', join(dir, 'absente.txt')], /liste privée de noms absente \(« .*absente\.txt » n'existe pas\)/],
     [() => writeFileSync(join(dir, 'vide.txt'), '# rien\n'), ['--noms', join(dir, 'vide.txt')], /liste privée de noms vide/],
     [() => {}, ['--noms', COPIE], /est dans le dépôt : elle se garde hors du dépôt/],
+    [() => writeFileSync(join(dir, 'vide.txt'), Buffer.from('\xc9lodie\nDupont\n', 'latin1')), ['--noms', join(dir, 'vide.txt')], /n'est pas en UTF-8/],
   ];
   for (const [preparer, args, attendu] of refus) {
     preparer();
@@ -341,11 +316,57 @@ test('source qu’on ne peut pas écrire : la commande dit son refus, la source 
   assert.deepEqual(readdirSync(dir), ['lecons-publiques.jsonl']);
 });
 
+test('l’état est relu juste avant d’écrire : une source changée pendant l’appel n’est pas écrasée', (t) => {
+  const dir = dossier(t);
+  const source = join(dir, 'lecons-publiques.jsonl');
+  writeFileSync(source, SOURCE);
+  const ajout = `${JSON.stringify({ ...REELLES[1], regle: 'Ajoutée pendant l’appel' })}\n`;
+  assert.throws(() => marquerRelue(source, empreinte(REELLES[0]), JOUR, () => appendFileSync(source, ajout)), /la source a changé pendant l’appel : rien n’est écrit/);
+  assert.equal(readFileSync(source, 'utf8'), SOURCE + ajout);
+  assert.deepEqual(readdirSync(dir), ['lecons-publiques.jsonl']);
+  assert.equal(marquerRelue(source, empreinte(REELLES[0]), JOUR), 1);
+  assert.deepEqual(JSON.parse(readFileSync(source, 'utf8').split('\n')[0]), RELUES[0]);
+});
+
+test('une seule relecture écrit à la fois : verrou refusé s’il est pris ; deux appels simultanés n’annoncent jamais un relu perdu', async (t) => {
+  const dir = dossier(t);
+  const source = join(dir, 'lecons-publiques.jsonl');
+  writeFileSync(source, SOURCE);
+  writeFileSync(`${source}.verrou`, '');
+  const pris = passe(RELIRE, source, '--poser', empreinte(REELLES[0]));
+  assert.equal(pris.status, 1);
+  assert.match(pris.stderr, /une autre relecture écrit cette source \(verrou « .*\.verrou »\)/);
+  assert.equal(readFileSync(source, 'utf8'), SOURCE);
+  assert.ok(existsSync(`${source}.verrou`), 'le verrou d’un autre n’est pas retiré');
+  rmSync(`${source}.verrou`);
+
+  const lance = (e) => new Promise((fini) => {
+    const p = spawn(process.execPath, [RELIRE, source, '--poser', e]);
+    let sortie = '';
+    p.stdout.on('data', (d) => { sortie += d; });
+    p.on('close', () => fini(sortie));
+  });
+  for (let tour = 0; tour < 12; tour += 1) {
+    writeFileSync(source, SOURCE);
+    const sorties = await Promise.all([lance(empreinte(REELLES[0])), lance(empreinte(REELLES[1]))]);
+    const annonces = sorties.filter((x) => x.includes('marquée relue')).length;
+    assert.equal(readFileSync(source, 'utf8').match(/"relu"/g)?.length ?? 0, annonces, `tour ${tour}`);
+    assert.ok(annonces >= 1);
+    assert.deepEqual(readdirSync(dir), ['lecons-publiques.jsonl']);
+  }
+});
+
 // ── Build ───────────────────────────────────────────────────────────────────
-test('le JSON versionné est le produit de la vraie source une fois relue ; chaque leçon y porte son empreinte', () => {
+test('le JSON versionné : aucun relu qui ne soit dans la source — la copie de la vraie source n’en porte pas, la page attend', () => {
   const releve = JSON.parse(readFileSync(chemin('../src/data/lecons.json'), 'utf8'));
-  assert.deepEqual(releve, { releve: JOUR, lecons: RELUES });
   assert.deepEqual(problemesReleve(releve), []);
+  // Une leçon publiée qui est une ligne de la copie doit y être relue, par la commande, avec la même empreinte :
+  // un `relu` ne se fabrique ni dans le JSON ni dans un test.
+  for (const l of releve.lecons) {
+    const ligne = REELLES.find((r) => empreinte(r) === empreinte(l));
+    if (ligne) assert.equal(ligne.relu, l.relu, l.regle);
+  }
+  assert.deepEqual(releve, { releve: JOUR, lecons: produire(SOURCE, JOUR, NOMS).releve.lecons });
 });
 
 test('contrôle du build : relu absent ou différent, forme fermée, sans la liste privée', () => {
@@ -360,13 +381,24 @@ test('contrôle du build : relu absent ou différent, forme fermée, sans la lis
   // Pas de liste privée au build (la CI ne l'a pas) : un nom relu par le lead n'y est pas rejugé.
   assert.deepEqual(de(relue({ ...REELLES[0], chiffre: '2 lots pour ACME' })), []);
   assert.deepEqual(problemesReleve({ releve: 'hier', lecons: [] }), ['relevé illisible']);
+  assert.deepEqual(problemesReleve({ releve: JOUR, lecons: 'aucune' }), ['relevé illisible']);
+  // Ni deux cartes pour une leçon, ni une leçon hors de la fenêtre des 30 jours.
+  assert.deepEqual(problemesReleve({ releve: JOUR, lecons: [RELUES[0], RELUES[1], RELUES[0]] }), ['leçon 3 : même leçon que la leçon 1']);
+  assert.deepEqual(de(relue({ ...REELLES[0], date: '2026-11-30' })), ['leçon 2 : date « 2026-11-30 » hors des 30 derniers jours au 2026-12-30']);
+  assert.deepEqual(de(relue({ ...REELLES[0], date: '2026-12-01' })), []);
 });
 
 test('l’ancien moyen est retiré : ni NOMS_PERMIS, ni DEBUT_DE_PHRASE, ni détection de noms propres', () => {
   for (const nom of ['NOMS_PERMIS', 'DEBUT_DE_PHRASE', 'problemesPrives']) assert.ok(!(nom in lib), nom);
   const racine = chemin('../..');
-  for (const f of ['frontend/src/lib/lecons.mjs', 'frontend/scripts/lecons.mjs', 'frontend/scripts/lecons-relire.mjs', 'README.md', 'CLAUDE.md']) {
-    assert.doesNotMatch(readFileSync(join(racine, f), 'utf8'), /NOMS_PERMIS|DEBUT_DE_PHRASE|MOT_A_MAJUSCULE|problemesPrives|PRIVATE_PATTERNS/, f);
+  const fichiers = [
+    'README.md', 'CLAUDE.md',
+    ...['frontend/src', 'frontend/scripts', 'docs'].flatMap((d) => readdirSync(join(racine, d), { recursive: true, withFileTypes: true })
+      .filter((f) => f.isFile() && /\.(mjs|ts|astro|vue|md|json)$/.test(f.name)).map((f) => join(f.parentPath, f.name))),
+  ];
+  assert.ok(fichiers.length > 50);
+  for (const f of fichiers) {
+    assert.doesNotMatch(readFileSync(f.startsWith('/') ? f : join(racine, f), 'utf8'), /NOMS_PERMIS|DEBUT_DE_PHRASE|MOT_A_MAJUSCULE|problemesPrives/, f);
   }
 });
 

@@ -1,37 +1,4 @@
 {
   "releve": "2026-12-30",
-  "lecons": [
-    {
-      "date": "2026-12-30",
-      "regle": "Une garde qui plante doit bloquer, pas laisser passer",
-      "quand": "un hook PreToolUse protège d'une commande dangereuse",
-      "mecanisme": "onFailure: block sur l'entrée du hook, après l'avoir essayé sur des entrées tordues",
-      "chiffre": "6 gardes fermées",
-      "relu": "73d043762480663c3c5d8fa2e9d37a201ff74e2ea0025f138f24b964fdd439c7"
-    },
-    {
-      "date": "2026-12-30",
-      "regle": "Quand un agent recommande une réponse réversible à sa propre question, on l'applique",
-      "quand": "un agent en fond s'arrête sur une question",
-      "mecanisme": "le moteur applique la recommandation et la note au plan ; production, dépense, suppression et secrets restent à l'humain",
-      "chiffre": "6 runs avaient attendu jusqu'à 69 minutes",
-      "relu": "a63c67a68d4377f60e04b093b86a812347569b9c9755718c82bb839f3f42bd01"
-    },
-    {
-      "date": "2026-12-30",
-      "regle": "Une évaluation qui n'a rien pu juger n'est pas rouge",
-      "quand": "tous les essais finissent en erreur de connexion",
-      "mecanisme": "lire le champ d'erreur des essais avant le verdict",
-      "chiffre": "1 lot conforme refusé à tort",
-      "relu": "0b2052069afed547f8c954ddc2f2511283e279e1517e37581853820fa4eced23"
-    },
-    {
-      "date": "2026-12-30",
-      "regle": "Une alerte de surveillance ne fait pas partie de la livraison",
-      "quand": "une sonde rouge rend l'application « Degraded » et fait échouer la synchronisation suivante",
-      "mecanisme": "la sonde alerte par son propre canal et ne rend en échec que sa propre panne",
-      "chiffre": "1 livraison en ligne annoncée bloquée",
-      "relu": "0f83a627d282e25bb865b540864c87f4cd55633354303b6cd294a59f66e38341"
-    }
-  ]
+  "lecons": []
 }
