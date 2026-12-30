@@ -40,7 +40,7 @@ export const testedTools: TestedTool[] = [
     author: "thedotmack",
     category: "plugin",
     description:
-      "Plugin de mémoire persistante cross-session pour Claude Code (capture tool usage + résumés sémantiques). Concept solide, exécution non-adoptable au test (v13.0.1)\u00a0: `--help` lançait l'install, pas de uninstall. Veille du 2026-12-30\u00a0: en v18.2.0, `--help` affiche l'aide et un `uninstall` est annoncé (non essayé)\u202f; l'install n'a toujours ni `--dry-run` ni retour arrière.",
+      "Plugin de mémoire persistante cross-session pour Claude Code (capture tool usage + résumés sémantiques). Concept solide, exécution non-adoptable au test (v13.0.1)\u00a0: `install --help` lançait l'install entière, sans `--dry-run` ni retour arrière en cas d'échec. La commande `uninstall` existait déjà (lue dans le code, non essayée). Veille du 2026-12-30\u00a0: en v18.2.0, `install --help` affiche l'aide\u202f; l'install n'a toujours ni `--dry-run` ni retour arrière.",
     tags: ["claude-code", "plugin", "memory", "context"],
     url: "https://github.com/thedotmack/claude-mem",
     stars: 124614,
@@ -229,7 +229,7 @@ export const testedTools: TestedTool[] = [
     author: "tirth8205",
     category: "mcp",
     description:
-      "MCP server Python + Tree-sitter AST + blast-radius graph SQLite. Testé 2026-05-20 sur maritime-atlas via venv isolé\u00a0: build 4,7\u00a0s pour 127 files / 929 nodes / 7\u00a0939 edges / 94 flows. detect-changes sur commit cascade WMS = 11 fns modifiées + 11 test gaps + risk 0,65, output ultra-utile vs re-lire 6\u00a0000 lignes. Adopt-conditional\u00a0: venv-only\u202f; au test (v2.3.3), `install --platform claude-code` modifiait la config sans mode à blanc. Veille du 2026-12-30\u00a0: la v2.4.0.1 documente `install --dry-run` et `uninstall`, non essayés. Pour sprint 0 rebrand maritime→aetherwx, parfait compagnon detect-changes pre-commit.",
+      "MCP server Python + Tree-sitter AST + blast-radius graph SQLite. Testé 2026-05-20 sur maritime-atlas via venv isolé\u00a0: build 4,7\u00a0s pour 127 files / 929 nodes / 7\u00a0939 edges / 94 flows. detect-changes sur commit cascade WMS = 11 fns modifiées + 11 test gaps + risk 0,65, output ultra-utile vs re-lire 6\u00a0000 lignes. Adopt-conditional\u00a0: venv-only, éviter `install --platform claude-code`, qui écrit sa config dans le dépôt\u202f; la v2.3.3 testée avait un mode à blanc (`--dry-run`, non essayé) mais pas d'`uninstall`. Veille du 2026-12-30\u00a0: la v2.4.0.1 documente `uninstall`, non essayé. Pour sprint 0 rebrand maritime→aetherwx, parfait compagnon detect-changes pre-commit.",
     tags: ["claude-code", "mcp", "code-review", "tree-sitter", "ast", "tokens", "tested"],
     url: "https://github.com/tirth8205/code-review-graph",
     stars: 33331,
@@ -244,7 +244,7 @@ export const testedTools: TestedTool[] = [
     author: "alexgreensh",
     category: "plugin",
     description:
-      "Plugin marketplace Claude Code avec compaction-survival, dashboard live, hooks SessionStart, daemon port 24843. Concept intéressant mais license **PolyForm Noncommercial** bloque tout usage pro futur + pattern d'install invasive (cf Ruflo/SuperClaude déjà rejetés). Skip. Revue radar 2026-09-18\u00a0: 2,3\u00a0k étoiles mais licence toujours PolyForm NC — skip confirmé. Veille du 2026-12-30\u00a0: idem.",
+      "Plugin marketplace Claude Code avec compaction-survival, dashboard live, hooks SessionStart, daemon port 24843. Concept intéressant, mais license **PolyForm Noncommercial**\u00a0: usage non commercial libre, plus une permission de l'éditeur pour l'usage interne des entreprises de moins de 5 personnes et de moins de 20\u00a0000\u00a0$ de revenus par mois\u202f; au-delà, ou pour l'intégrer à un produit, licence commerciale. S'y ajoute un pattern d'install invasive (cf Ruflo/SuperClaude déjà rejetés). Skip. Revue radar 2026-09-18\u00a0: 2,3\u00a0k étoiles mais licence toujours PolyForm NC — skip confirmé. Veille du 2026-12-30\u00a0: licence relue (v5.13.90), skip gardé.",
     tags: ["claude-code", "plugin", "tokens", "dashboard", "polyform"],
     url: "https://github.com/alexgreensh/token-optimizer",
     stars: 3431,

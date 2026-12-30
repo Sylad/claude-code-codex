@@ -35,7 +35,7 @@ const tools: Array<{
     claim: "8,2× moins de tokens vs ingestion brute",
     verdict: "adopt-conditional",
     verdictLabel: "Adopt-conditional",
-    reason: "Build 4,7 s sur maritime-atlas (929 nodes), detect-changes ultra-utile. Conditional : venv-only, `install --platform claude-code` évité au test (modifie ~/.claude/ ; `install --dry-run` documenté depuis, non essayé).",
+    reason: "Build 4,7 s sur maritime-atlas (929 nodes), detect-changes ultra-utile. Conditional : venv-only, `install --platform claude-code` évité au test (d'après le code de la v2.3.3, écrit `.mcp.json`, `.claude/` et CLAUDE.md dans le dépôt ; son mode à blanc `--dry-run` existait déjà, non essayé).",
     caseStudyHref: "/case-studies/code-review-graph",
     repoHref: "https://github.com/tirth8205/code-review-graph",
   },
@@ -108,7 +108,7 @@ const tools: Array<{
     claim: "Compaction-survival cross-session",
     verdict: "skip",
     verdictLabel: "Skip (license)",
-    reason: "License **PolyForm Noncommercial** bloque tout usage pro futur. Pattern install invasive (cf Ruflo/SuperClaude déjà rejetés). Deal-breaker license avant tout test.",
+    reason: "License **PolyForm Noncommercial**, plus une permission de l'éditeur pour l'usage interne des entreprises de moins de 5 personnes et de moins de 20 000 $ de revenus par mois ; au-delà, licence commerciale. Pattern install invasive (cf Ruflo/SuperClaude déjà rejetés). Écarté sur la license avant tout test.",
     repoHref: "https://github.com/alexgreensh/token-optimizer",
   },
 ];
@@ -124,7 +124,7 @@ const verdictStyle: Record<Verdict, string> = {
 const lessons = [
   {
     title: "Screening license avant tout test",
-    body: "PolyForm Noncommercial = deal-breaker pour usage pro futur (même perso). Avant de cloner / installer, vérifier la license. 1 tool écarté avant test (alexgreensh).",
+    body: "PolyForm Noncommercial = usage pro soumis à condition : selon l'outil, licence commerciale ou permission de l'éditeur sous des seuils de taille. Avant de cloner / installer, lire la license et les permissions qu'elle cite. 1 tool écarté avant test (alexgreensh).",
   },
   {
     title: "Sandbox venv > install global pour Python MCPs",

@@ -17,7 +17,7 @@ const lessons = [
   },
   {
     title: "PLUGIN_INSTALL.md en japonais seulement",
-    body: "Pour un projet anglophone à 24 k étoiles, le guide d'installation du plugin, `PLUGIN_INSTALL.md`, n'existe qu'en japonais (`公式インストール方法 (推奨)`). C'est désorientant et signal d'un projet en transition mal documentée. À distinguer de README multi-langue (en/zh/ja/kr) — ça c'est sain. L'installation de la version stable, elle, est documentée en anglais sur PyPI (`pipx install superclaude`, puis `superclaude install` ; v4.3.1 relue le 30 décembre 2026, https://pypi.org/project/superclaude/) : le red flag ne vaut que pour le plugin.",
+    body: "Pour un projet anglophone à 24 k étoiles, le guide d'installation du plugin, `PLUGIN_INSTALL.md`, n'existe qu'en japonais (`公式インストール方法 (推奨)`). C'est désorientant et signal d'un projet en transition mal documentée. À distinguer de README multi-langue (en/zh/ja/kr) — ça c'est sain. L'installation de la version stable, elle, est documentée en anglais sur PyPI (`pipx install superclaude`, puis `superclaude install` ; déjà le cas de la v4.3.0 testée, relu le 30 décembre 2026 : https://pypi.org/project/superclaude/4.3.0/) : le red flag ne vaut que pour le plugin.",
   },
   {
     title: "Demande à désactiver les builtins Claude Code",
@@ -29,7 +29,7 @@ const lessons = [
   },
   {
     title: "Multi-distribution = chaos d'install",
-    body: "5 chemins documentés : `pipx install`, `./install.sh`, `make reinstall-plugin-dev`, `npm install @bifrost_inc/superclaude`, et plugin marketplace via `/plugin install`. Chacun fait des choses différentes ; au test, aucun ne nous a paru documenté de bout en bout (au 30 décembre 2026, la page PyPI de la v4.3.1 documente le chemin `pipx` : installation, puis vérification par `superclaude install --list` et `superclaude doctor`). Heuristique : quand un projet propose 5 façons de s'installer, aucune n'est solide. Préférer les outils qui documentent UN chemin propre.",
+    body: "5 chemins documentés : `pipx install`, `./install.sh`, `make reinstall-plugin-dev`, `npm install @bifrost_inc/superclaude`, et plugin marketplace via `/plugin install`. Chacun fait des choses différentes ; la page PyPI de la v4.3.0 testée documente le chemin `pipx` : installation, puis vérification par `superclaude install --list` et `superclaude doctor`, mais pas la désinstallation. Heuristique : quand un projet propose 5 façons de s'installer, aucune n'est solide. Préférer les outils qui documentent UN chemin propre.",
   },
 ];
 ---

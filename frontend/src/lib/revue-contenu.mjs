@@ -87,14 +87,14 @@ export const PAGES_REVUES = {
     derniereRevue: '2026-12-30',
     corrige: [
       'Étoiles, licences et dates de dernier push des 49 outils relevées par l’API GitHub le 30 décembre 2026 : tous existent, aucun verdict ne change.',
-      'Deux défauts corrigés par leurs auteurs, vérifiés en bac à sable : l’aide de claude-mem n’installe plus rien, le mode à blanc de claude-code-templates n’écrit plus rien.',
+      'Deux défauts corrigés par leurs auteurs, vérifiés en bac à sable : l’aide de l’installation de claude-mem n’installe plus rien, le mode à blanc de claude-code-templates n’écrit plus rien.',
       'Vibe Kanban : la société éditrice, bloop, a annoncé sa fermeture ; le projet continue en open source, maintenu par la communauté.',
-      'Motifs de verdict relus dans la documentation des éditeurs et réécrits : claude-context (déploiement local documenté), ccproxy (pip possible), code-review-graph (mode à blanc et désinstallation documentés), SuperClaude (installation documentée en anglais).',
+      'Motifs de verdict relus dans la documentation des éditeurs et réécrits : claude-context (déploiement local documenté), ccproxy (pip possible), code-review-graph (mode à blanc déjà présent au test, désinstallation ajoutée depuis), SuperClaude (installation documentée en anglais, déjà au test), claude-mem (désinstallation déjà présente au test), Token Optimizer (licence non commerciale, avec une permission pour les petites structures).',
       'Études de cas : deux liens morts retirés ou corrigés, quatre adresses déplacées mises à jour.',
     ],
     perimes: [],
     nonVerifie: ['Quatre outils seulement ont été relancés en bac à sable (claude-mem, claude-code-templates, skills, SkillSpector) : les autres verdicts gardent la date de leur essai.',
-      'Le motif de 45 verdicts sur 49 n’a pas été relu dans la documentation de l’éditeur.'],
+      'Au 30 décembre 2026, le motif de 42 verdicts sur 48 n’a pas été relu dans la documentation de l’éditeur.'],
   },
 };
 

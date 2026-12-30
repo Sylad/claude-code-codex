@@ -1,8 +1,8 @@
 // L53 (2e passe, revue Codex, puis relecture) — le motif d'un verdict se relit chez l'éditeur, pas dans la fiche précédente.
 // Données : le rapport docs/veille-outils/2026-12-30.md (sections « Relevé », « Motifs revérifiés chez l’éditeur » et
 // « Textes relus » ; sources lues le 30-12-2026 : annonce de bloop, FAQ et README de claude-context, pages PyPI de
-// superclaude 4.3.1 et claude-ccproxy 1.2.0, README et docs/USAGE.md de code-review-graph v2.4.0.1, manifeste du
-// plugin claude-code-setup) et les vraies fiches, études et encart de revue du site.
+// superclaude 4.3.0 et 4.3.1 et claude-ccproxy 1.2.0, README et docs/USAGE.md de code-review-graph v2.4.0.1, manifeste du
+// plugin claude-code-setup, code de claude-mem v13.0.1 et de code-review-graph v2.3.3, licence de token-optimizer v5.13.90) et les vraies fiches, études et encart de revue du site.
 // Moyen : un texte relu n'est pas jugé par des mots cherchés dedans (une reformulation fausse passait, une vraie
 // tombait) : son empreinte est au rapport, tout changement demande une relecture. Les phrases fausses de la revue,
 // nommées une à une, restent refusées telles quelles (preuve de chaque cas).
@@ -10,6 +10,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { testedTools, TOOLS_SURVEYED_AT } from '../src/data/tools-tested.ts';
+import { formatDay } from '../src/lib/format-date.mjs';
 import { PAGES_REVUES } from '../src/lib/revue-contenu.mjs';
 import { COLONNES_MOTIFS, MOTIFS, empreinte, lireRapport, motifsRevus, releveDuRapport, tableauDe, texteRelu, textesRelus } from './lib/veille-outils.mjs';
 
@@ -43,17 +44,21 @@ test('L53 — motifs revérifiés du dernier rapport : champ « motif » fermé,
 });
 
 test('L53 — les nombres du rapport et de l’encart suivent le tableau des motifs', () => {
-  const total = releveDuRapport(TOOLS_SURVEYED_AT).length;
-  const n = motifsRevus(TOOLS_SURVEYED_AT).filter((m) => m.motif === 'réécrit').length;
+  // Un outil sans verdict (Omnara) n'a pas de motif à relire ; un outil testé après le relevé (releveBanc) entre au suivant.
+  const total = testedTools.filter((t) => t.verdict && !t.releveBanc).length;
+  assert.equal(releveDuRapport(TOOLS_SURVEYED_AT).filter((l) => l.verdict !== 'sans verdict').length, total, 'verdicts du relevé');
+  const relus = motifsRevus(TOOLS_SURVEYED_AT).filter((m) => m.motif === 'réécrit');
+  assert.deepEqual(relus.filter((m) => !testedTools.find((t) => t.id === m.outil)?.verdict), [], 'motif relu sans verdict');
+  const n = relus.length;
   const plat = (t) => t.replace(/\s+/g, ' ');
   const rapport = plat(lireRapport(TOOLS_SURVEYED_AT));
   assert.ok(rapport.includes(`${n} motifs de verdict, relus dans la documentation de leur éditeur`), 'bilan');
   assert.ok(plat(section(TOOLS_SURVEYED_AT, 'Ce qui n’a pas été vérifié')).includes(
-    `- Les motifs des ${total - n} autres verdicts n’ont pas été confrontés à la documentation de leur éditeur : ${n} l’ont été`), 'non vérifié');
+    `- Les motifs des ${total - n} autres verdicts n’ont pas été confrontés à la documentation de leur éditeur : ${n} l’ont été, tous les ${n} étaient à réécrire (${total} verdicts en tout`), 'non vérifié');
   assert.ok(plat(section(TOOLS_SURVEYED_AT, 'Sources')).includes(
     '- Constat « inchangé » : rien vu dans cette passe qui touche le verdict ; l’outil n’a pas été relancé, et le motif de son verdict n’a pas été relu chez son éditeur.'), 'définition de « inchangé »');
   assert.ok(PAGES_REVUES.outils.nonVerifie.includes(
-    `Le motif de ${total - n} verdicts sur ${total} n’a pas été relu dans la documentation de l’éditeur.`), 'encart');
+    `Au ${plat(formatDay(TOOLS_SURVEYED_AT))}, le motif de ${total - n} verdicts sur ${total} n’a pas été relu dans la documentation de l’éditeur.`), 'encart');
 });
 
 test('L53 — textes relus du dernier rapport : la fiche et l’étude de chaque outil relu y sont, aucune empreinte dépassée', () => {
@@ -76,16 +81,17 @@ test('L53 — textes relus du dernier rapport : la fiche et l’étude de chaque
 test('L53 — rapport du 30-12-2026 : ce qui a été relu chez l’éditeur est figé (outils, motifs, sources, constats)', () => {
   const motifs = motifsRevus(JOUR);
   assert.deepEqual(motifs.map((m) => `${m.outil} : ${m.motif}`), ['vibe-kanban : hors motif', 'claude-context : réécrit',
-    'superclaude-framework : réécrit', 'ccproxy : réécrit', 'code-review-graph : réécrit', 'claude-code-setup : hors motif']);
+    'superclaude-framework : réécrit', 'ccproxy : réécrit', 'code-review-graph : réécrit', 'claude-code-setup : hors motif',
+    'claude-mem : réécrit', 'alexgreensh-token-optimizer : réécrit', 'skillspector : hors motif']);
   const fige = section(JOUR, 'Motifs revérifiés chez l’éditeur') + motifs.map((m) => JSON.stringify(ligne(m.outil))).join('\n');
   assert.equal(empreinte(fige), EMPREINTE_DU_30_12, 'le relevé de la relecture du 30-12 a changé : source, constat ou suite');
 });
-const EMPREINTE_DU_30_12 = '9e232f0f394e'; // relevé du commit de la relecture
+const EMPREINTE_DU_30_12 = 'd5c7f67e250f'; // relevé du commit de la relecture
 
 test('L53 — le tableau d’un rapport se lit strictement : formes voisines du vrai rapport refusées, jamais devinées', () => {
   const vrai = lireRapport(JOUR);
   const lire = (t) => tableauDe(t, 'Motifs revérifiés chez l’éditeur', COLONNES_MOTIFS);
-  assert.equal(lire(vrai).length, 6);
+  assert.equal(lire(vrai).length, 9);
   const debut = '| vibe-kanban | hors motif |';
   assert.ok(vrai.includes(debut));
   const fin = vrai.split('\n').find((l) => l.startsWith(debut));
@@ -94,7 +100,7 @@ test('L53 — le tableau d’un rapport se lit strictement : formes voisines du 
   assert.throws(() => lire(vrai.replace(debut, '| vibe-kanban |  hors motif |')), /cellule/, 'cellule bordée d’espaces');
   assert.throws(() => lire(vrai.replace(fin, `| --- | --- | --- | --- | --- |\n${fin}`)), /second séparateur/, 'séparateur répété');
   assert.throws(() => lire(vrai.replace(fin, `${fin} | reste`)), /colonnes|mal formée/, 'colonne en trop');
-  assert.equal(lire(vrai.replace(fin, `\`\`\`\n| a | b | c | d | e |\n\`\`\`\n${fin}`)).length, 6, 'bloc de code lu comme une ligne');
+  assert.equal(lire(vrai.replace(fin, `\`\`\`\n| a | b | c | d | e |\n\`\`\`\n${fin}`)).length, 9, 'bloc de code lu comme une ligne');
   assert.throws(() => lire(vrai.replace('## Motifs revérifiés chez l’éditeur\n', '## Motifs revérifiés\n')), /absente/);
 });
 
@@ -145,14 +151,15 @@ test('Cas 6 — ccproxy : uv recommandé, pas requis (fiche, étude, rapport)', 
   assert.deepEqual(nonRelus('fiche ccproxy', 'étude ccproxy'), []);
 });
 
-test('Cas 7 — code-review-graph : `install --dry-run` existe en v2.4.0.1 (fiche, étude token-optimizers, rapport)', () => {
-  assert.deepEqual(encore(fiche('code-review-graph'), '(modifie config sans dry-run)'), []);
-  assert.deepEqual(encore(etude('token-optimizers-2026'), 'sans dry-run)'), []);
+test('Cas 7 — code-review-graph : `install --dry-run` existait déjà dans la v2.3.3 testée (fiche, études, rapport)', () => {
+  assert.deepEqual(encore(fiche('code-review-graph'), '(modifie config sans dry-run)', 'sans mode à blanc'), []);
+  assert.deepEqual(encore(etude('token-optimizers-2026'), 'sans dry-run)', '`install --dry-run` documenté depuis'), []);
+  assert.deepEqual(encore(etude('code-review-graph'), 'documenté au moment du test', '--dry-run</code> au test (v2.3.3)'), []);
   assert.notEqual(ligne('code-review-graph').constat, 'inchangé');
   assert.deepEqual(nonRelus('fiche code-review-graph', 'étude token-optimizers-2026'), []);
 });
 
-test('Cas 8 — étude code-review-graph : les manques sont datés du test, `code-review-graph uninstall` cité', () => {
+test('Cas 8 — étude code-review-graph : le manque d’`uninstall` est daté du test, la commande venue depuis est citée', () => {
   assert.deepEqual(encore(etude('code-review-graph'), 'Pas de <code class="font-mono text-caution text-[0.9em]">uninstall</code> standalone'), []);
   assert.deepEqual(nonRelus('étude code-review-graph'), []);
 });
@@ -160,4 +167,26 @@ test('Cas 8 — étude code-review-graph : les manques sont datés du test, `cod
 test('Cas 9 — claude-code-setup : version 1.0.1 au rapport, la fiche garde la version testée et dit la nouvelle', () => {
   assert.equal(ligne('claude-code-setup')['dernière version'], '1.0.1');
   assert.deepEqual(nonRelus('fiche claude-code-setup'), []);
+});
+
+test('Cas 10 — claude-mem : `uninstall` existait dès la v13.0.1 testée (fiche, études, rapport)', () => {
+  assert.deepEqual(encore(fiche('claude-mem'), 'pas de uninstall', 'un `uninstall` est annoncé'), []);
+  assert.deepEqual(encore(etude('claude-mem'), 'n\'en avait pas au test', 'pas de uninstall', 'Pas de commande', 'en v18.2.0, pas encore essayée'), []);
+  assert.deepEqual(encore(etude('claude-code-templates'), 'pas d\'uninstall'), []);
+  assert.deepEqual(nonRelus('fiche claude-mem', 'étude claude-mem'), []);
+});
+
+test('Cas 11 — Token Optimizer : la licence est dite avec la permission des petites structures, seuils compris', () => {
+  const textes = [fiche('alexgreensh-token-optimizer'), etude('token-optimizers-2026'), etude('alexgreensh-polyform')].map((t) => t.replace(/\s/g, ' '));
+  for (const t of textes) {
+    assert.deepEqual(encore(t, 'tout usage pro', 'deal-breaker pour usage pro', '10 000 $/an', 'interdit tout usage'), []);
+    assert.ok(t.includes('moins de 5 personnes') && t.includes('moins de 20 000 $'), 'seuils absents');
+  }
+  assert.deepEqual(nonRelus('fiche alexgreensh-token-optimizer', 'étude alexgreensh-polyform'), []);
+});
+
+test('Cas 12 — SkillSpector et SuperClaude : ce qui existait déjà au test n’est pas présenté comme venu depuis', () => {
+  assert.deepEqual(encore(fiche('skillspector'), 'gagne un fichier de suppression', 'a bien un fichier de suppression'), []);
+  assert.deepEqual(encore(etude('superclaude'), 'aucun ne nous a paru documenté'), []);
+  assert.deepEqual(nonRelus('fiche skillspector'), []);
 });

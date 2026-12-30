@@ -301,4 +301,6 @@
   revue) ; constat « inchangé » = valeur réservée, seule. Un texte relu qui change fait rougir
   `tests/l53-motifs-editeurs.test.mjs` : relire la source, puis reporter la ligne de
   `cd frontend && ../scripts/avec-node.sh node tests/lib/veille-outils.mjs`. L'index des études n'a pas d'empreinte.
+- « Manquait au test », « venu depuis » : ouvrir le code ou le CHANGELOG à l'étiquette de la version testée avant de
+  l'écrire, et l'inscrire au rapport (section « Au test » et « depuis »).
 - Reste ouvert : claude-context (skip) et ccproxy (reject + watchlist) gardent leur verdict sans essai local.

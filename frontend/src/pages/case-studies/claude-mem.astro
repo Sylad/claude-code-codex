@@ -17,7 +17,7 @@ const lessons = [
   },
   {
     title: "Pas de uninstall = pas d'adoption",
-    body: "Critère minimal d'adoption : le tool doit fournir une commande `uninstall` qui retire 100 % des artefacts. Sinon on accumule la pollution dans `~/.claude/` au fil des tests. claude-mem n'en avait pas au test — donc reject par défaut. (La v18.2.0 en annonce une ; nous ne l'avons pas essayée.)",
+    body: "Critère minimal d'adoption : le tool doit fournir une commande `uninstall` qui retire 100 % des artefacts. Sinon on accumule la pollution dans `~/.claude/` au fil des tests. claude-mem en fournissait une dès la v13.0.1 testée : son code, relu le 30 décembre 2026, retire le plugin, la marketplace, les caches et l'entrée de `settings.json`, et conserve le dossier de données `~/.claude-mem`. Nous ne l'avons pas essayée ; ce critère n'est donc pas un motif du rejet.",
   },
   {
     title: "Bun comme runtime requis = friction",
@@ -36,7 +36,7 @@ const lessons = [
 
 <BaseLayout
   title="Test bench · claude-mem"
-  description="Retour d'expérience sur thedotmack/claude-mem, plugin Claude Code de mémoire persistante. Concept séduisant, exécution non-adoptable au test : --help lançait l'install, pas de uninstall, Bun requis, install non-atomique."
+  description="Retour d'expérience sur thedotmack/claude-mem, plugin Claude Code de mémoire persistante. Concept séduisant, exécution non-adoptable au test : install --help lançait l'install, sans --dry-run ni retour arrière, Bun requis."
 >
   <PageHero
     eyebrow="Test bench"
@@ -99,6 +99,7 @@ const lessons = [
               <li>• 124,6 k étoiles + Apache-2.0 + push récent</li>
               <li>• Site dédié <a href="https://cmem.ai" target="_blank" rel="noopener" class="text-emerald-300 hover:text-emerald-200 underline">cmem.ai</a> + 30+ traductions README</li>
               <li>• Multi-IDE (Claude Code / Gemini CLI / OpenCode)</li>
+              <li>• Commande <code class="font-mono text-positive text-[0.9em]">claude-mem uninstall</code> dès la v13.0.1 (lue dans le code, non essayée)</li>
             </ul>
           </div>
           <div class="rounded-xl border border-rose-500/20 bg-rose-500/5 p-borne-5">
@@ -106,9 +107,8 @@ const lessons = [
               Ce qui pète
             </p>
             <ul class="text-sm text-ink-muted leading-relaxed space-y-1.5">
-              <li>• <code class="font-mono text-negative text-[0.9em]">--help</code> lance l'install entière sans confirmation (corrigé en v18.2.0)</li>
-              <li>• Pas de flag <code class="font-mono text-negative text-[0.9em]">--dry-run</code></li>
-              <li>• Pas de commande <code class="font-mono text-negative text-[0.9em]">claude-mem uninstall</code> (présente en v18.2.0)</li>
+              <li>• <code class="font-mono text-negative text-[0.9em]">install --help</code> lance l'install entière sans confirmation (corrigé : v18.2.0 essayée)</li>
+              <li>• Pas de flag <code class="font-mono text-negative text-[0.9em]">--dry-run</code> pour l'install</li>
               <li>• Bun runtime requis (échoue si <code class="font-mono text-negative text-[0.9em]">unzip</code> absent)</li>
               <li>• Install non-atomique : pas de rollback en cas d'échec</li>
             </ul>
@@ -122,7 +122,7 @@ const lessons = [
           <p class="text-ink leading-relaxed">
             <strong>Reject + watchlist.</strong> Près de 125 000 étoiles ne suffisent pas
             quand l'install ne respecte pas les garde-fous opérationnels minimums
-            (dry-run, uninstall, atomicité). À reconsidérer quand un changelog
+            (aide sans effet, dry-run, atomicité). À reconsidérer quand un changelog
             mentionnera explicitement ces fixes.
           </p>
         </div>
@@ -154,7 +154,7 @@ const lessons = [
         <ul class="list-none space-y-1.5 text-sm text-ink-muted">
           <li>✓ <code class="font-mono text-claude-soft text-[0.9em] px-1 py-0.5 rounded bg-white/5">--help</code> devient un vrai help (pas une install) — fait en v18.2.0, essayée le 30 décembre 2026</li>
           <li>✓ Flag <code class="font-mono text-claude-soft text-[0.9em] px-1 py-0.5 rounded bg-white/5">--dry-run</code> documenté — toujours absent de l'install au 30 décembre 2026</li>
-          <li>✓ Commande <code class="font-mono text-claude-soft text-[0.9em] px-1 py-0.5 rounded bg-white/5">claude-mem uninstall</code> fournie et complète — fournie en v18.2.0, pas encore essayée</li>
+          <li>✓ Commande <code class="font-mono text-claude-soft text-[0.9em] px-1 py-0.5 rounded bg-white/5">claude-mem uninstall</code> fournie et complète — fournie dès la v13.0.1 testée, pas encore essayée</li>
           <li>✓ Bun pas requis OU bootstrap propre (fallback si <code class="font-mono text-claude-soft text-[0.9em] px-1 py-0.5 rounded bg-white/5">unzip</code> absent)</li>
           <li>✓ Install atomique (rollback automatique si échec) — rien trouvé de tel au 30 décembre 2026, le verdict tient</li>
         </ul>
