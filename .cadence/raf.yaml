@@ -1600,6 +1600,7 @@ lots:
     created: 2026-12-30
     notes:
       - { date: 2026-12-30, text: "Décision prise d'office (recommandation du run), à tenir pour acquise en revue : DÉCISION-LEAD : qui fait la revue de contenu due depuis le 22-12 (/ecosystem/, /theory/, /learning/, /videos/, /case-studies/), et qui stabilise L134 et R6 sous charge ? Recommandation : deux lots séparés, la revue d'abord, car le site affiche « Revue en retard » jusque-là ; et une revue UX de l'avertissement déplacé sur téléphone." }
+      - { date: 2026-12-30, text: "Décision prise d'office (recommandation du run), à tenir pour acquise en revue : DÉCISION-LEAD : qui traite les deux tests rouges antérieurs à L144 (L21 et L114) ? Recommandation : un lot séparé qui fait la revue de contenu en retard (pages revues le 2026-11-22), fixe l'horloge dans la seconde moitié du test L21, puis rejoue L114, dont la cause probable est le bandeau de retard (non prouvé)." }
   - id: L145
     title: "Page en retard de revue : l'avertissement ne pousse plus la liste sous le pli à 390 × 844, et aucun test du site ne dépend de la date du jour"
     public: Les pages restent lisibles sur téléphone même quand leur revue est en retard
