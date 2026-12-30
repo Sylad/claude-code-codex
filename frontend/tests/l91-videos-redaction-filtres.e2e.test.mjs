@@ -11,7 +11,8 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { DIST, setupBrowser, pageReady, settleAfterScroll } from './lib/e2e-dist.mjs';
+import { DIST, setupBrowser, pageStable, settleAfterScroll } from './lib/e2e-dist.mjs';
+import { pagesDeFront } from './lib/de-front.mjs';
 
 const main = () => {
   const h = readFileSync(join(DIST, 'videos', 'index.html'), 'utf8');
@@ -155,40 +156,36 @@ async function placer(page, trouver, pos) {
 }
 
 async function charger({ page, base }) {
-  await page.goto(`${base}/videos/`, { waitUntil: 'networkidle' });
-  await pageReady(page);
+  await page.goto(`${base}/videos/`, { waitUntil: 'load' });
+  await pageStable(page);
 }
 
-async function parLargeur(env, corps) {
-  const ecarts = [];
-  for (const [largeur, hauteur, positions] of LARGEURS) {
-    const context = await env.browser.newContext({ viewport: { width: largeur, height: hauteur } });
-    const page = await context.newPage();
+// Chaque cas de `casDe(positions)` à chaque largeur, page rechargée à chaque cas, quelques pages de front (L150).
+async function parLargeur(env, casDe, corps) {
+  const cas = LARGEURS.flatMap(([largeur, hauteur, positions]) => casDe(positions).map((c) => ({ largeur, hauteur, c })));
+  const ecarts = await pagesDeFront(env.browser, {}, cas, async (page, { largeur, hauteur, c }) => {
+    await page.setViewportSize({ width: largeur, height: hauteur });
     const ctx = { page, base: env.base, filtres: filtresDe(page), hauteur, largeur };
-    ecarts.push(...(await corps(ctx, positions)));
-    await context.close();
-  }
-  return ecarts;
+    await charger(ctx);
+    return corps(ctx, c);
+  });
+  return ecarts.flat();
 }
 
 test('L91 (3) / L130 — cocher puis décocher un filtre ne déplace aucun filtre visible (320, 390 et 1280 px)', { timeout: 240_000 }, async (t) => {
   const env = await setupBrowser(t);
   if (!env) return;
-  const ecarts = await parLargeur(env, async (ctx, positions) => {
+  const ecarts = await parLargeur(env, (positions) => NOMS.flatMap((nom) => positions.map((pos) => ({ nom, pos }))), async (ctx, { nom, pos }) => {
     const r = [];
-    for (const [nom, trouver] of ctx.filtres) {
-      for (const pos of positions) {
-        const ou = `${ctx.largeur} px, « ${nom} » @${pos}`;
-        await charger(ctx);
-        await placer(ctx.page, async () => (await trouver().elementHandle()).evaluateHandle((e) => e.closest('label') ?? e), pos);
-        const avant = await mesurer(ctx.filtres);
-        r.push(...(await constater(ctx, avant, [], `${ou}, état initial`)));
-        await toucher(ctx, nom);
-        r.push(...(await constater(ctx, avant, [nom], `${ou}, coché`)));
-        await toucher(ctx, nom);
-        r.push(...(await constater(ctx, avant, [], `${ou}, décoché`)));
-      }
-    }
+    const trouver = ctx.filtres.find(([n]) => n === nom)[1];
+    const ou = `${ctx.largeur} px, « ${nom} » @${pos}`;
+    await placer(ctx.page, async () => (await trouver().elementHandle()).evaluateHandle((e) => e.closest('label') ?? e), pos);
+    const avant = await mesurer(ctx.filtres);
+    r.push(...(await constater(ctx, avant, [], `${ou}, état initial`)));
+    await toucher(ctx, nom);
+    r.push(...(await constater(ctx, avant, [nom], `${ou}, coché`)));
+    await toucher(ctx, nom);
+    r.push(...(await constater(ctx, avant, [], `${ou}, décoché`)));
     return r;
   });
   assert.deepEqual(ecarts, []);
@@ -198,26 +195,24 @@ test('L130 — enchaînement sans rechargement (cocher A, cocher B, décocher A)
   const env = await setupBrowser(t);
   if (!env) return;
   const paires = NOMS.flatMap((a) => NOMS.filter((b) => b !== a).map((b) => [a, b]));
-  const ecarts = await parLargeur(env, async (ctx, positions) => {
+  const casDe = (positions) => paires.map(([a, b], i) => ({ a, b, position: positions[i % positions.length] }));
+  const ecarts = await parLargeur(env, casDe, async (ctx, { a, b, position }) => {
     const r = [];
-    for (const [i, [a, b]] of paires.entries()) {
-      await charger(ctx);
-      // Haut du bloc des filtres à `pos`, ramené pour que tout le bloc tienne dans la fenêtre.
-      const bloc = await ctx.filtres[0][1]().evaluate((e) => e.closest('label').parentElement.getBoundingClientRect().height);
-      const pos = Math.min(positions[i % positions.length], ctx.hauteur - bloc - 8);
-      await placer(ctx.page, async () => (await ctx.filtres[2][1]().elementHandle()).evaluateHandle((e) => e.parentElement), pos);
-      const avant = await mesurer(ctx.filtres);
-      for (const [nom, m] of Object.entries(avant)) {
-        if (m.y < 0 || m.y + m.h > ctx.hauteur) r.push(`${ctx.largeur} px : « ${nom} » hors de la fenêtre avant l'enchaînement`);
-      }
-      const ou = `${ctx.largeur} px, @${pos}, A = « ${a} », B = « ${b} »`;
-      await toucher(ctx, a);
-      r.push(...(await constater(ctx, avant, [a], `${ou}, A coché`)));
-      await toucher(ctx, b);
-      r.push(...(await constater(ctx, avant, [a, b], `${ou}, A et B cochés`)));
-      await toucher(ctx, a);
-      r.push(...(await constater(ctx, avant, [b], `${ou}, A décoché`)));
+    // Haut du bloc des filtres à `pos`, ramené pour que tout le bloc tienne dans la fenêtre.
+    const bloc = await ctx.filtres[0][1]().evaluate((e) => e.closest('label').parentElement.getBoundingClientRect().height);
+    const pos = Math.min(position, ctx.hauteur - bloc - 8);
+    await placer(ctx.page, async () => (await ctx.filtres[2][1]().elementHandle()).evaluateHandle((e) => e.parentElement), pos);
+    const avant = await mesurer(ctx.filtres);
+    for (const [nom, m] of Object.entries(avant)) {
+      if (m.y < 0 || m.y + m.h > ctx.hauteur) r.push(`${ctx.largeur} px : « ${nom} » hors de la fenêtre avant l'enchaînement`);
     }
+    const ou = `${ctx.largeur} px, @${pos}, A = « ${a} », B = « ${b} »`;
+    await toucher(ctx, a);
+    r.push(...(await constater(ctx, avant, [a], `${ou}, A coché`)));
+    await toucher(ctx, b);
+    r.push(...(await constater(ctx, avant, [a, b], `${ou}, A et B cochés`)));
+    await toucher(ctx, a);
+    r.push(...(await constater(ctx, avant, [b], `${ou}, A décoché`)));
     return r;
   });
   assert.deepEqual(ecarts, []);

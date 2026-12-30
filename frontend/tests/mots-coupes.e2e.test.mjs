@@ -14,6 +14,7 @@ import { readdirSync, existsSync } from 'node:fs';
 import { join, relative, sep } from 'node:path';
 import { DIST, attendreCesure, setupBrowser } from './lib/e2e-dist.mjs';
 import { motsCoupes } from './lib/mots-coupes.mjs';
+import { largeursEtRoutes, pagesDeFront } from './lib/de-front.mjs';
 
 function pages(dir) {
   if (!existsSync(dir)) return [];
@@ -39,18 +40,14 @@ test('aucun mot court coupé sur deux lignes à 390 et 320 px, texte 100 %', { t
   const env = await setupBrowser(t);
   if (!env) return;
   const failures = [];
-  for (const width of [390, 320]) {
-    const context = await env.browser.newContext({ viewport: { width, height: 844 } });
-    const page = await context.newPage();
-    for (const route of ROUTES) {
-      await page.goto(`${env.base}${route}`, { waitUntil: 'load' });
-      await page.evaluate(() => document.fonts.ready);
-      await attendreCesure(page);
-      const coupes = await page.evaluate(motsCoupes);
-      if (coupes.length) failures.push(`${route} @${width}px : ${coupes.slice(0, 6).join(', ')}${coupes.length > 6 ? ` (+${coupes.length - 6})` : ''}`);
-    }
-    await context.close();
-  }
+  await pagesDeFront(env.browser, {}, largeursEtRoutes([390, 320], ROUTES), async (page, { width, route }) => {
+    await page.setViewportSize({ width, height: 844 });
+    await page.goto(`${env.base}${route}`, { waitUntil: 'load' });
+    await page.evaluate(() => document.fonts.ready);
+    await attendreCesure(page);
+    const coupes = await page.evaluate(motsCoupes);
+    if (coupes.length) failures.push(`${route} @${width}px : ${coupes.slice(0, 6).join(', ')}${coupes.length > 6 ? ` (+${coupes.length - 6})` : ''}`);
+  });
   assert.deepEqual(failures, []);
 });
 

@@ -18,7 +18,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { DIST, setupBrowser, pageReady } from './lib/e2e-dist.mjs';
+import { DIST, setupBrowser, pageReady, pageStable } from './lib/e2e-dist.mjs';
 import { jetons } from './lib/contraste.mjs';
 
 const html = (route) => readFileSync(join(DIST, route, 'index.html'), 'utf8');
@@ -47,8 +47,8 @@ async function ouvrir(env, { width, zoom = false, fontSize = 16 }, route = '/abo
       document.head.append(s);
     });
   });
-  await page.goto(`${env.base}${route}`, { waitUntil: 'networkidle' });
-  await pageReady(page);
+  await page.goto(`${env.base}${route}`, { waitUntil: 'load' });
+  await pageStable(page);
   return { context, page };
 }
 
@@ -219,7 +219,8 @@ function mesurerPages(env) {
       const { context, page } = await ouvrir(env, cfg, ROUTES_DEFILEMENT[0]);
       for (const route of [...new Set([...ROUTES_DEFILEMENT, ...ROUTES_DATES])]) {
         if (route !== ROUTES_DEFILEMENT[0]) {
-          await page.goto(`${env.base}${route}`, { waitUntil: 'networkidle' });
+          await page.goto(`${env.base}${route}`, { waitUntil: 'load' });
+          await pageStable(page);
           await pageReady(page);
         }
         const m = await page.evaluate(() => {

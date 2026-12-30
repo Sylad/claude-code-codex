@@ -12,7 +12,7 @@
 // Mesuré sur le site CONSTRUIT (`npx astro build` avant), polices web bloquées.
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { setupBrowser } from './lib/e2e-dist.mjs';
+import { setupBrowser, pageStable } from './lib/e2e-dist.mjs';
 import { ETATS_REVUE } from './lib/horloge.mjs';
 
 const BASCULES = 'button[aria-pressed]';
@@ -26,7 +26,8 @@ async function open(env, { width, height, fontSize, etat = 'à jour' }) {
       document.addEventListener('DOMContentLoaded', () => { document.documentElement.style.fontSize = z; });
     }, fontSize);
   }
-  await page.goto(`${env.base}/ecosystem/`, { waitUntil: 'networkidle' });
+  await page.goto(`${env.base}/ecosystem/`, { waitUntil: 'load' });
+  await pageStable(page);
   await page.waitForFunction(() => [...document.querySelectorAll('astro-island')].every((i) => !i.hasAttribute('ssr')));
   assert.equal(await page.locator('[data-revue-retard]').isVisible(), etat === 'en retard', `état « ${etat} » non joué`);
   return { context, page };

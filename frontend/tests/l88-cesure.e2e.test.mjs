@@ -14,56 +14,21 @@
 //     seul sur sa ligne, insécables et code en ligne compris (m-a-bis : « -- | dry-run », « 46,9 | % »).
 // Oracle : tests/lib/coupures.mjs, qui juge chaque coupure sur le rendu (trait dessiné ou mot entier), sans
 // rien reprendre de src/lib/cesure.mjs. Texte agrandi simulé comme dans la revue : html { font-size: N % }.
+// Le balayage de toutes les pages est dans l88-cesure-balayage.e2e.test.mjs (L150).
 // Lit le site CONSTRUIT : `npx astro build` avant.
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { readdirSync, existsSync, readFileSync } from 'node:fs';
-import { join, relative, sep } from 'node:path';
+import { readdirSync, readFileSync } from 'node:fs';
+import { join, relative } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { DIST, attendreCesure, setupBrowser } from './lib/e2e-dist.mjs';
 import { chargerImages, releverCoupures, releverSignesSeuls, verifierCoupures } from './lib/coupures.mjs';
+import { largeursEtRoutes, pagesDeFront } from './lib/de-front.mjs';
+import { ROUTES, ouvrir, taille } from './lib/cesure-pages.mjs';
 
-function pages(dir) {
-  if (!existsSync(dir)) return [];
-  return readdirSync(dir, { withFileTypes: true }).flatMap((e) => {
-    const p = join(dir, e.name);
-    if (e.isDirectory()) return pages(p);
-    return e.name === 'index.html' ? [`/${relative(DIST, dir).split(sep).join('/')}/`.replace(/^\/\/$/, '/')] : [];
-  });
-}
-const ROUTES = pages(DIST);
-const LARGEURS = [320, 390, 768];
-const TAILLES = [100, 125, 150, 175, 200];
 const CITEES = ['/nouveautes/', '/livre-de-bord/', '/plan-de-travail/', '/learning/', '/case-studies/k8s-migration-overnight/'];
 // Ce que le script de césure peut poser dans la page.
 const POSE = '[data-cesure], [data-cesure-vu], [data-cesure-copie]';
-
-
-async function ouvrir(page, url) {
-  await page.goto(url, { waitUntil: 'load' });
-  await page.evaluate(() => document.fonts.ready);
-  await attendreCesure(page);
-  // Le texte des <details> fermés compte aussi (revue L87, m2) : on les ouvre tous.
-  await page.evaluate(() => document.querySelectorAll('details').forEach((d) => { d.open = true; }));
-  await chargerImages(page);
-  await attendreCesure(page);
-}
-
-async function taille(page, n) {
-  await page.evaluate((v) => { document.documentElement.style.fontSize = v ? `${v}%` : ''; }, n);
-  await attendreCesure(page);
-}
-
-// U+00AD dans le texte que lisent les aides techniques et que copie le lecteur (hors <script>, hors texte vu
-// d'un mot doublé, masqué aux aides techniques et non sélectionnable).
-function shyLisibles() {
-  let n = 0;
-  const w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, {
-    acceptNode: (t) => (t.parentElement.closest('script, style, [data-cesure-vu]') ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT),
-  });
-  for (let t = w.nextNode(); t; t = w.nextNode()) n += t.data.split('­').length - 1;
-  return n;
-}
 
 test('les pages citées par les revues sont dans dist', () => {
   for (const r of CITEES) assert.ok(ROUTES.includes(r), `${r} absent de dist : lancer astro build`);
@@ -191,68 +156,32 @@ test('l\'oracle voit une coupure sans trait, une césure trop courte, une césur
   await page.close();
 });
 
-test('aucun mot coupé sans trait, aucune césure inutile ni trop courte, aucun U+00AD lisible ni défilement latéral — 320, 390 et 768 px, texte de 100 à 200 %', { timeout: 1_500_000 }, async (t) => {
-  const env = await setupBrowser(t);
-  if (!env) return;
-  const fautes = [];
-  const exemptees = new Set();
-  for (const width of LARGEURS) {
-    const context = await env.browser.newContext({ viewport: { width, height: 844 } });
-    const page = await context.newPage();
-    for (const route of ROUTES) {
-      await ouvrir(page, `${env.base}${route}`);
-      for (const n of TAILLES) {
-        await taille(page, n);
-        const ici = `${route} @${width}px ${n} %`;
-        // Un nom (commande, chemin) dans un îlot Vue hors titre : le script n'y touche pas au DOM (Vue le
-        // réécrit), sa coupure reste celle d'overflow-wrap ; de même pour une ponctuation seule (« -- » d'une
-        // option) dans un îlot, hors du champ de la revue r2. Compté à part, pas jugé.
-        const ex = [];
-        const f = await verifierCoupures(page, { exempter: (c) => (c.nom || c.ponctuation) && c.ilot && !c.titre, exemptees: ex });
-        for (const x of ex) exemptees.add(`${route} ${x}`);
-        if (f.length) fautes.push(`${ici} : ${f.slice(0, 5).join(' ; ')}${f.length > 5 ? ` (+${f.length - 5})` : ''}`);
-        const shy = await page.evaluate(shyLisibles);
-        if (shy) fautes.push(`${ici} : ${shy} U+00AD dans le texte lisible`);
-        const deborde = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
-        if (deborde > 0) fautes.push(`${ici} : défilement latéral de ${deborde} px`);
-      }
-    }
-    await context.close();
-  }
-  t.diagnostic(`noms coupés sans trait dans un îlot Vue (non jugés) : ${exemptees.size}`);
-  assert.deepEqual(fautes, []);
-});
-
 test('réglage normal (texte 100 %, 390 à 1440 px) : aucune césure posée ; des <wbr> ou un signe collé seulement là où la prod coupe un nom sans trait ou laisse un signe seul', { timeout: 600_000 }, async (t) => {
   const env = await setupBrowser(t);
   if (!env) return;
   const marques = [];
   const corriges = [];
-  for (const width of [390, 768, 1440]) {
-    const context = await env.browser.newContext({ viewport: { width, height: 900 } });
-    const page = await context.newPage();
-    for (const route of ROUTES) {
-      await ouvrir(page, `${env.base}${route}`);
-      const servi = (readFileSync(join(DIST, route, 'index.html'), 'utf8').match(/<wbr/g) ?? []).length;
-      // Les <wbr> et les signes collés (« -- » d'une option de code, revue r3) comptent ensemble.
-      const n = await page.evaluate((sel) => ({ pose: document.querySelectorAll(sel).length, wbr: document.querySelectorAll('wbr, [data-cesure-colle]').length }), POSE);
-      if (n.pose) marques.push(`${route} @${width}px : ${n.pose} élément(s) posé(s) à 100 %`);
-      if (n.wbr === servi) continue;
-      // Des <wbr> ajoutés ne se justifient que si la page servie, sans le script, coupe un mot ici : sans le
-      // script, ni U+00AD ni césure automatique, toute coupure au milieu d'un mot y est donc sans trait.
-      const fautes = await verifierCoupures(page);
-      if (fautes.length) marques.push(...fautes.map((f) => `${route} @${width}px : ${f}`));
-      const brut = await env.browser.newContext({ viewport: { width, height: 900 }, javaScriptEnabled: false });
-      const pb = await brut.newPage();
-      await pb.goto(`${env.base}${route}`);
-      await pb.evaluate(() => document.fonts.ready);
-      const avant = [...await pb.evaluate(releverCoupures), ...await pb.evaluate(releverSignesSeuls)];
-      await brut.close();
-      if (!avant.length) marques.push(`${route} @${width}px : ${n.wbr - servi} <wbr> ou signe collé ajouté(s) sans coupure à corriger`);
-      corriges.push(`${route} @${width}px : ${n.wbr - servi} (${avant.map((c) => c.vu).join(' ; ')})`);
-    }
-    await context.close();
-  }
+  await pagesDeFront(env.browser, {}, largeursEtRoutes([390, 768, 1440], ROUTES), async (page, { width, route }) => {
+    await page.setViewportSize({ width, height: 900 });
+    await ouvrir(page, `${env.base}${route}`);
+    const servi = (readFileSync(join(DIST, route, 'index.html'), 'utf8').match(/<wbr/g) ?? []).length;
+    // Les <wbr> et les signes collés (« -- » d'une option de code, revue r3) comptent ensemble.
+    const n = await page.evaluate((sel) => ({ pose: document.querySelectorAll(sel).length, wbr: document.querySelectorAll('wbr, [data-cesure-colle]').length }), POSE);
+    if (n.pose) marques.push(`${route} @${width}px : ${n.pose} élément(s) posé(s) à 100 %`);
+    if (n.wbr === servi) return;
+    // Des <wbr> ajoutés ne se justifient que si la page servie, sans le script, coupe un mot ici : sans le
+    // script, ni U+00AD ni césure automatique, toute coupure au milieu d'un mot y est donc sans trait.
+    const fautes = await verifierCoupures(page);
+    if (fautes.length) marques.push(...fautes.map((f) => `${route} @${width}px : ${f}`));
+    const brut = await env.browser.newContext({ viewport: { width, height: 900 }, javaScriptEnabled: false });
+    const pb = await brut.newPage();
+    await pb.goto(`${env.base}${route}`);
+    await pb.evaluate(() => document.fonts.ready);
+    const avant = [...await pb.evaluate(releverCoupures), ...await pb.evaluate(releverSignesSeuls)];
+    await brut.close();
+    if (!avant.length) marques.push(`${route} @${width}px : ${n.wbr - servi} <wbr> ou signe collé ajouté(s) sans coupure à corriger`);
+    corriges.push(`${route} @${width}px : ${n.wbr - servi} (${avant.map((c) => c.vu).join(' ; ')})`);
+  });
   t.diagnostic(`<wbr> et signes collés posés à 100 % (coupures de la page servie sans le script) : ${corriges.join(' ; ') || 'aucun'}`);
   assert.deepEqual(marques, []);
 });

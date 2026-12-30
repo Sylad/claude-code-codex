@@ -5,7 +5,7 @@
 // autre erreur (`connectionrefused`) ne doit rien relancer. Lit le site CONSTRUIT (`npx astro build` avant).
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { setupBrowser, reprendreGoto } from './lib/e2e-dist.mjs';
+import { setupBrowser, pageStable, reprendreGoto } from './lib/e2e-dist.mjs';
 
 const COUPURE = /net::ERR_FAILED/;
 const CSS = '**/_astro/*.css';
@@ -84,4 +84,39 @@ test('L130 — navigation coupée : relancée ; navigation en échec pour une au
   await page.route('**/about/', (route) => route.abort('connectionrefused'));
   await assert.rejects(page.goto(`${env.base}/about/`), /ERR_CONNECTION_REFUSED/);
   await context.close();
+});
+
+// L150 — le schéma se charge APRÈS `load` (îlot client:visible, puis import de mermaid) : coupé là, `goto` a déjà
+// rendu la main. Vécu à la porte de L150 : l7-t1 attendait 20 s un schéma resté en erreur. `pageStable` relance.
+async function atelierCoupe(t, erreur, n) {
+  const env = await setupBrowser(t);
+  if (!env) return null;
+  const context = await env.browser.newContext({ viewport: { width: 1440, height: 900 } });
+  const page = reprendreGoto(await context.newPage(), COUPURE);
+  let requetes = 0;
+  await page.route(/\/_astro\/mermaid\.core\./, (route) => (requetes++ < n ? route.abort(erreur) : route.continue()));
+  await page.goto(`${env.base}/atelier-ia/`, { waitUntil: 'load' });
+  await pageStable(page, { geste: (p) => p.locator('figure:has([data-mermaid-inline])').first().scrollIntoViewIfNeeded() });
+  return { page, requetes: () => requetes };
+}
+
+test('L150 — morceau de script coupé après le chargement : pageStable relance la page, le schéma est dessiné', { timeout: 120_000 }, async (t) => {
+  const r = await atelierCoupe(t, 'failed', 1);
+  if (!r) return;
+  await r.page.waitForSelector('[data-mermaid-inline] svg', { timeout: 20_000 });
+  assert.equal(r.requetes(), 2);
+});
+
+test('L150 — morceau de script en échec pour une autre raison : rien n\'est relancé, l\'erreur reste visible', { timeout: 120_000 }, async (t) => {
+  const r = await atelierCoupe(t, 'connectionrefused', Infinity);
+  if (!r) return;
+  assert.equal(r.requetes(), 1);
+  assert.equal(await r.page.locator('figure [role=alert]').count(), 1);
+});
+
+test('L150 — morceau de script coupé à chaque essai : trois essais, puis la page reste telle quelle', { timeout: 120_000 }, async (t) => {
+  const r = await atelierCoupe(t, 'failed', Infinity);
+  if (!r) return;
+  assert.equal(r.requetes(), 3);
+  assert.equal(await r.page.locator('figure [role=alert]').count(), 1);
 });

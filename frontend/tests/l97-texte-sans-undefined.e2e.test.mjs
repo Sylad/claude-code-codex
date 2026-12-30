@@ -8,6 +8,7 @@ import assert from 'node:assert/strict';
 import { readdirSync, existsSync } from 'node:fs';
 import { join, relative } from 'node:path';
 import { DIST, setupBrowser } from './lib/e2e-dist.mjs';
+import { pagesDeFront } from './lib/de-front.mjs';
 
 const INTERDITS = /\bundefined\b|\bNaN\b|\[object Object\]/;
 
@@ -26,10 +27,8 @@ test('aucune page construite n’affiche undefined, NaN ou [object Object], îlo
   const env = await setupBrowser(t);
   if (!env) return;
   assert.ok(liste.length >= 30, `seulement ${liste.length} pages dans dist`);
-  const ctx = await env.browser.newContext({ viewport: { width: 1440, height: 900 } });
   const trouves = [];
-  for (const path of liste) {
-    const page = await ctx.newPage();
+  await pagesDeFront(env.browser, { viewport: { width: 1440, height: 900 } }, liste, async (page, path) => {
     await page.goto(env.base + path, { waitUntil: 'load' });
     // client:visible : amener chaque îlot à l'écran pour l'hydrater, puis attendre les schémas.
     // Défilement par pas d'un écran (un <astro-island> est en display: contents, sans boîte : on ne
@@ -64,7 +63,6 @@ test('aucune page construite n’affiche undefined, NaN ou [object Object], îlo
     // Garde : un schéma resté sans svg rendrait le test vide pour lui.
     const nonDessines = await page.$$eval('[data-mermaid-inline]', (f) => f.filter((x) => !x.querySelector('svg')).length);
     if (nonDessines) trouves.push(`${path} : ${nonDessines} schéma(s) non dessiné(s), texte non vérifié`);
-    await page.close();
-  }
+  });
   assert.deepEqual(trouves, []);
 });

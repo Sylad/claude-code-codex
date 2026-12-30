@@ -10,7 +10,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync, readdirSync, statSync } from 'node:fs';
 import { join } from 'node:path';
-import { DIST, setupBrowser, pageReady } from './lib/e2e-dist.mjs';
+import { DIST, setupBrowser, pageStable } from './lib/e2e-dist.mjs';
 
 const CONFIGS = [
   { name: '1440 px', width: 1440 },
@@ -29,8 +29,8 @@ async function ouvrir(env, { width, zoom = false }, route) {
       document.head.append(s);
     });
   });
-  await page.goto(`${env.base}${route}`, { waitUntil: 'networkidle' });
-  await pageReady(page);
+  await page.goto(`${env.base}${route}`, { waitUntil: 'load' });
+  await pageStable(page);
   return { context, page };
 }
 
@@ -73,7 +73,7 @@ test('L81 (2) — le champ de recherche de /videos et /learning : aucun texte d�
     // contextes Chromium sous la charge de la porte ; mêmes mesures).
     const { context, page } = await ouvrir(env, cfg, '/videos/');
     for (const route of ['/videos/', '/learning/']) {
-      if (route !== '/videos/') { await page.goto(`${env.base}${route}`, { waitUntil: 'networkidle' }); await pageReady(page); }
+      if (route !== '/videos/') { await page.goto(`${env.base}${route}`, { waitUntil: 'load' }); await pageStable(page); }
       const m = await page.evaluate(() => {
         const i = document.querySelector('main input[type="search"]');
         const s = getComputedStyle(i);

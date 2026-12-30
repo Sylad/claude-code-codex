@@ -7,7 +7,7 @@
 // défilement latéral à 390 px police 200 % (M6). Un test par sous-tâche (L6/t1 à t8).
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { setupBrowser, worstPixelContrast } from './lib/e2e-dist.mjs';
+import { setupBrowser, worstPixelContrast, pageStable } from './lib/e2e-dist.mjs';
 
 // Couleur CSS composée sur un fond opaque → luminance relative (dans la page).
 const LUM = `(c, sous = '#000') => { const x = document.createElement('canvas').getContext('2d');
@@ -30,7 +30,8 @@ async function open(env, { width = 1440, height = 900, fontSize } = {}) {
       document.addEventListener('DOMContentLoaded', () => { document.documentElement.style.fontSize = z; });
     }, fontSize);
   }
-  await page.goto(`${env.base}/ecosystem/`, { waitUntil: 'networkidle' });
+  await page.goto(`${env.base}/ecosystem/`, { waitUntil: 'load' });
+  await pageStable(page);
   // Attendre l'hydratation des deux catalogues (client:load).
   await page.waitForFunction(() => [...document.querySelectorAll('astro-island')].every((i) => !i.hasAttribute('ssr')));
   return { context, page };

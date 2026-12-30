@@ -8,6 +8,7 @@ import assert from 'node:assert/strict';
 import { readdirSync, readFileSync, statSync } from 'node:fs';
 import { join, relative, sep } from 'node:path';
 import { setupBrowser, pageReady, DIST } from './lib/e2e-dist.mjs';
+import { deFront } from './lib/de-front.mjs';
 
 const LARGEURS = [320, 375, 390];
 const SURTITRE_ACCUEIL = 'main section.codex-noise > div.relative > p:first-child';
@@ -77,12 +78,10 @@ test('sur-titres à « · » : aucune ligne ne finit par « · » (accueil + Pag
   const cibles = [['/', SURTITRE_ACCUEIL], ...routesAvecPoint().map((r) => [r, SURTITRE_PAGEHERO])];
   assert.ok(cibles.length > 1, 'aucun sur-titre de PageHero à « · » trouvé dans dist');
   const fautes = [];
-  for (const [route, selector] of cibles) {
-    for (const width of LARGEURS) {
-      const { fautes: f } = await verifier(env, route, selector, width);
-      for (const texte of f) fautes.push(`${route} @${width}px : « ${texte} »`);
-    }
-  }
+  await deFront(cibles.flatMap(([route, selector]) => LARGEURS.map((width) => ({ route, selector, width }))), async ({ route, selector, width }) => {
+    const { fautes: f } = await verifier(env, route, selector, width);
+    for (const texte of f) fautes.push(`${route} @${width}px : « ${texte} »`);
+  });
   t.diagnostic(`${cibles.length} sur-titres × ${LARGEURS.length} largeurs`);
   assert.deepEqual(fautes, []);
 });

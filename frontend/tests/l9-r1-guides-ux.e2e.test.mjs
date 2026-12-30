@@ -15,7 +15,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { createRequire } from 'node:module';
-import { DIST, setupBrowser, lancement } from './lib/e2e-dist.mjs';
+import { DIST, settleAfterScroll, setupBrowser, lancement, pageStable } from './lib/e2e-dist.mjs';
 import { fixerHorloge } from './lib/horloge.mjs';
 
 const CF = '/cloudflare-pour-les-nuls/';
@@ -33,16 +33,21 @@ async function ouvrir(env, path, width, { zoom = false, polices = true } = {}) {
       document.head.append(s);
     });
   });
-  await page.goto(`${env.base}${path}`, { waitUntil: 'networkidle' });
+  await page.goto(`${env.base}${path}`, { waitUntil: 'load' });
+  await pageStable(page);
   await page.evaluate(() => document.fonts.ready);
   return { context, page };
 }
 
+/** Amène le schéma du tunnel à l'écran et attend son dessin (rejoué si le réseau coupe un script). */
+const tunnelDessine = (page) => pageStable(page, { geste: async (p) => {
+  await p.locator(TUNNEL).scrollIntoViewIfNeeded();
+  await p.waitForFunction((s) => document.querySelector(s)?.querySelector('[data-mermaid-inline] svg'), TUNNEL, { timeout: 20_000 });
+} });
+
 /** Schéma du tunnel dessiné, avec la police réelle (sinon : test sans objet). */
 async function schemaTunnel(t, page) {
-  const fig = page.locator(TUNNEL);
-  await fig.scrollIntoViewIfNeeded();
-  await page.waitForFunction((s) => document.querySelector(s)?.querySelector('[data-mermaid-inline] svg'), TUNNEL, { timeout: 20_000 });
+  await tunnelDessine(page);
   const police = await page.evaluate(() => document.fonts.check("13px 'JetBrains Mono'"));
   if (!police) t.skip('JetBrains Mono non chargée (public/fonts) : débord non mesurable');
   return police;
@@ -65,9 +70,7 @@ test('R1 — dans le dessin, les requêtes passent par le tunnel : même trait q
   const env = await setupBrowser(t);
   if (!env) return;
   const { context, page } = await ouvrir(env, CF, 1440, { polices: false });
-  const fig = page.locator(TUNNEL);
-  await fig.scrollIntoViewIfNeeded();
-  await page.waitForFunction((s) => document.querySelector(s)?.querySelector('[data-mermaid-inline] svg'), TUNNEL, { timeout: 20_000 });
+  await tunnelDessine(page);
   const r = await page.evaluate((s) => {
     const svg = document.querySelector(s).querySelector('[data-mermaid-inline] svg');
     const aretes = [...svg.querySelectorAll('path.flowchart-link')]
@@ -207,7 +210,8 @@ test('m4 — « Revenir au sommaire » place le focus sur le sommaire', { timeou
     await lien.scrollIntoViewIfNeeded();
     await lien.focus();
     await page.keyboard.press('Enter');
-    await page.waitForTimeout(300);
+    await page.waitForFunction(() => document.activeElement?.closest('#sommaire'), null, { timeout: 5_000 }).catch(() => {}); // jugé juste après
+    await settleAfterScroll(page);
     const r = await page.evaluate(() => {
       const a = document.activeElement;
       return {

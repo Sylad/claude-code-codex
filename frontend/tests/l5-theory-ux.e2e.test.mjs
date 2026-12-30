@@ -8,7 +8,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { DIST, setupBrowser, worstPixelContrast } from './lib/e2e-dist.mjs';
+import { DIST, setupBrowser, settleAfterScroll, worstPixelContrast, pageStable } from './lib/e2e-dist.mjs';
 
 const html = () => readFileSync(join(DIST, 'theory', 'index.html'), 'utf8');
 const ids = () => [...html().matchAll(/<section id="([^"]+)"/g)].map((m) => m[1]);
@@ -41,7 +41,8 @@ async function plusLongueLigne(browser, base, { web }) {
   const context = await browser.newContext({ viewport: { width: 1440, height: 900 } });
   if (!web) await context.route(/\.woff2(\?|$)/, (r) => r.abort());
   const page = await context.newPage();
-  await page.goto(`${base}/theory/`, { waitUntil: 'networkidle' });
+  await page.goto(`${base}/theory/`, { waitUntil: 'load' });
+  await pageStable(page);
   const inter = await page.evaluate(async () => {
     await document.fonts.ready;
     return [...document.fonts].some((f) => /Inter/.test(f.family) && f.weight === '400' && f.status === 'loaded');
@@ -67,7 +68,8 @@ test('L5 — /theory au bureau : contraste du sommaire, focus des blocs de code 
   const failures = [];
   const context = await env.browser.newContext({ viewport: { width: 1440, height: 900 } });
   const page = await context.newPage();
-  await page.goto(`${env.base}/theory/`, { waitUntil: 'networkidle' });
+  await page.goto(`${env.base}/theory/`, { waitUntil: 'load' });
+  await pageStable(page);
 
   // 1.4.3 — numéros du sommaire (11 px) ≥ 4,5:1 au pire pixel (image de fond derrière).
   const num = 'nav[aria-label="Table des matières"] a span:first-child';
@@ -104,7 +106,7 @@ test('L5 — /theory au bureau : contraste du sommaire, focus des blocs de code 
   // 4.1.2 / 1.4.1 — l'entrée active du sommaire est exposée (aria-current), pas seulement colorée.
   const cible = ids()[2];
   await page.locator(`#${cible}`).evaluate((e) => e.scrollIntoView({ block: 'start' }));
-  await page.waitForTimeout(400);
+  await page.waitForFunction((c) => document.querySelector(`nav[aria-label="Table des matières"] a[href="#${c}"][aria-current="true"]`), cible, { timeout: 5_000 }).catch(() => {}); // jugé juste après
   const actifs = await page.locator('nav[aria-label="Table des matières"] a[aria-current="true"]').evaluateAll((l) => l.map((a) => a.getAttribute('href')));
   if (actifs.length !== 1 || actifs[0] !== `#${cible}`) failures.push(`aria-current : ${JSON.stringify(actifs)} au lieu de #${cible}`);
   await context.close();
@@ -132,7 +134,8 @@ test('L5 — /theory au téléphone : sommaire repliable, cibles, aucun défilem
   for (const width of [320, 390, 840]) {
     const context = await env.browser.newContext({ viewport: { width, height: 844 }, reducedMotion: 'reduce' });
     const page = await context.newPage();
-    await page.goto(`${env.base}/theory/`, { waitUntil: 'networkidle' });
+    await page.goto(`${env.base}/theory/`, { waitUntil: 'load' });
+    await pageStable(page);
     const at = `@${width}px`;
     const summary = page.locator('[data-sommaire-mobile] summary');
     if (!(await summary.isVisible())) { failures.push(`${at} sommaire absent`); await context.close(); continue; }
@@ -163,7 +166,8 @@ test('L5 — /theory au téléphone : sommaire repliable, cibles, aucun défilem
     // Un lien mène à sa section, titre visible sous la barre de navigation fixe.
     const cible = ids()[3];
     await liens.nth(3).click();
-    await page.waitForTimeout(300);
+    await page.waitForFunction((c) => location.hash === `#${c}`, cible, { timeout: 5_000 }).catch(() => {}); // jugé juste après
+    await settleAfterScroll(page);
     const top = await page.locator(`#${cible} h2`).evaluate((e) => e.getBoundingClientRect().top);
     if (top < 64 || top > 844) failures.push(`${at} titre de #${cible} à ${Math.round(top)} px après le lien`);
     // 1.4.10 — pas de défilement horizontal.

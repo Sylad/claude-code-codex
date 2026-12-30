@@ -5,7 +5,7 @@
 // Attendu : l'oracle (tests/lib/coupures.mjs) voit toujours la coupure avant le tiret comme une faute « sans
 // trait » et permet la coupure après lui ; le script, chargé seul sur une page d'essai, fait couper la ligne
 // après le tiret (ou passer le mot entier à la ligne) sans césurer le mot.
-// Le parcours de toutes les pages construites reste dans tests/l88-cesure.e2e.test.mjs.
+// Le parcours de toutes les pages construites reste dans tests/l88-cesure-balayage.e2e.test.mjs.
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';

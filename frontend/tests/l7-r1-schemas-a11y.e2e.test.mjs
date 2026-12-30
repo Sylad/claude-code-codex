@@ -13,7 +13,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { DIST, setupBrowser } from './lib/e2e-dist.mjs';
+import { DIST, settleAfterScroll, setupBrowser, pageStable } from './lib/e2e-dist.mjs';
 
 const FIG = 'figure:has([data-mermaid-inline])';
 
@@ -22,8 +22,8 @@ async function open(env, path, width, height = 900, route) {
   await context.route(/\.woff2(\?|$)/, (r) => r.abort());
   if (route) await context.route(route, (r) => r.abort());
   const page = await context.newPage();
-  await page.goto(`${env.base}${path}`, { waitUntil: 'networkidle' });
-  await page.locator(FIG).first().scrollIntoViewIfNeeded();
+  await page.goto(`${env.base}${path}`, { waitUntil: 'load' });
+  await pageStable(page, { geste: (p) => p.locator(FIG).first().scrollIntoViewIfNeeded() });
   return { context, page };
 }
 
@@ -63,8 +63,10 @@ test('L7 r1/2 — une zone de schéma qui défile est une région nommée, à l\
     await drawn(page);
     // L9 : depuis que le premier schéma de Cloudflare tient à 390 px, on prend le premier schéma qui DÉFILE
     // (celui de l'atelier, le diagramme de séquence de Cloudflare). Tous les schémas sont amenés à l'écran.
-    for (const f of await page.locator(FIG).all()) await f.scrollIntoViewIfNeeded();
-    await page.waitForFunction(() => [...document.querySelectorAll('[data-mermaid-inline]')].filter((c) => c.querySelector('svg')).length === document.querySelectorAll('[data-mermaid-inline]').length, null, { timeout: 20_000 });
+    await pageStable(page, { geste: async (p) => {
+      for (const f of await p.locator(FIG).all()) await f.scrollIntoViewIfNeeded();
+      await p.waitForFunction(() => [...document.querySelectorAll('[data-mermaid-inline]')].every((c) => c.querySelector('svg')), null, { timeout: 20_000 });
+    } });
     const index = await page.evaluate(() => [...document.querySelectorAll('[data-mermaid-inline]')].findIndex((c) => c.scrollWidth > c.clientWidth));
     assert.ok(index >= 0, `${path} : aucun schéma ne défile à 390 px, test sans objet`);
     await page.waitForFunction((i) => document.querySelectorAll('[data-mermaid-inline]')[i].getAttribute('role') === 'region', index, { timeout: 5000 }).catch(() => {});
@@ -98,7 +100,7 @@ test('L7 r1/3 — plein écran à 1440×900 : le schéma de l\'atelier est entie
   await drawn(page);
   await page.locator(FIG).first().getByRole('button', { name: /Agrandir/ }).click();
   await page.waitForSelector('[role=dialog] svg[id^=mermaid]');
-  await page.waitForTimeout(300);
+  await settleAfterScroll(page); // transition d'ouverture menée à sa fin
   const r = await page.evaluate(() => {
     const d = document.querySelector('[role=dialog]');
     const svg = d.querySelector('svg[id^=mermaid]');
@@ -132,7 +134,7 @@ test('L7 r1/4 — plein écran : focus déplacé dans la fenêtre, retenu, rendu
     await agrandir.focus();
     await page.keyboard.press('Enter');
     await page.waitForSelector('[role=dialog] svg[id^=mermaid]');
-    await page.waitForTimeout(250);
+    await page.waitForFunction(() => document.activeElement?.closest('[role=dialog][aria-modal=true]'), null, { timeout: 5_000 }).catch(() => {}); // jugé juste après
     const inside = () => page.evaluate(() => !!document.activeElement?.closest('[role=dialog][aria-modal=true]'));
     assert.ok(await inside(), `${path} ${width} : focus resté hors de la fenêtre à l'ouverture`);
     for (const key of ['Tab', 'Tab', 'Tab', 'Shift+Tab', 'Shift+Tab', 'Shift+Tab']) {

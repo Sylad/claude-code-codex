@@ -11,7 +11,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { DIST, setupBrowser } from './lib/e2e-dist.mjs';
+import { DIST, setupBrowser, pageStable } from './lib/e2e-dist.mjs';
 import { PRIVATE_PATTERNS } from '../src/lib/livre-de-bord.ts';
 
 const PAGE = 'nouveau-projet';
@@ -108,7 +108,8 @@ test('390 et 1440 px : pas de défilement horizontal, aucun bloc hors de la colo
     const context = await env.browser.newContext({ viewport: { width, height: 900 } });
     await context.route(/\.woff2(\?|$)/, (r) => r.abort());
     const page = await context.newPage();
-    await page.goto(`${env.base}/${PAGE}/`, { waitUntil: 'networkidle' });
+    await page.goto(`${env.base}/${PAGE}/`, { waitUntil: 'load' });
+    await pageStable(page);
     const r = await page.evaluate(() => {
       const art = document.querySelector('[data-guide]').getBoundingClientRect();
       const dehors = [...document.querySelectorAll('[data-guide] p, [data-guide] li, [data-guide] figure, [data-guide] aside')]

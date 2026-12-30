@@ -14,7 +14,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { DIST, setupBrowser, pageReady, worstPixelContrast } from './lib/e2e-dist.mjs';
+import { DIST, setupBrowser, worstPixelContrast, pageStable } from './lib/e2e-dist.mjs';
 import { motsCoupes } from './lib/mots-coupes.mjs';
 
 const html = () => readFileSync(join(DIST, 'about', 'index.html'), 'utf8');
@@ -31,8 +31,8 @@ async function ouvrir(env, width, { zoom = false } = {}) {
       document.head.append(s);
     });
   });
-  await page.goto(`${env.base}/about/`, { waitUntil: 'networkidle' });
-  await pageReady(page);
+  await page.goto(`${env.base}/about/`, { waitUntil: 'load' });
+  await pageStable(page);
   return { context, page };
 }
 

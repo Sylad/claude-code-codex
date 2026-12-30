@@ -11,6 +11,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { setupBrowser, pageReady } from './lib/e2e-dist.mjs';
+import { deFront } from './lib/de-front.mjs';
 
 // Chaque page et l'id du champ de recherche dont on mesure le libellé.
 const ROUTES = [
@@ -63,13 +64,13 @@ test('L124 — /learning et /videos (fr et en), 320 à 1280 px et 844 × 390, te
   const env = await setupBrowser(t);
   if (!env) return;
   const failures = [];
-  for (const c of CAS) {
+  await deFront(CAS, async (c) => {
     const { context, page } = await ouvrir(env, c);
     const { ecarts } = await mesurer(page, c.champ);
     await context.close();
     const ou = `${c.route} ${c.width}×${c.height}, police ${c.police} px, texte ${c.taille}${c.espacements ? ', espacements' : ''}`;
     failures.push(...ecarts.map((e) => `${ou} : ${e}`));
-  }
+  });
   assert.deepEqual(failures, []);
 });
 

@@ -9,7 +9,7 @@
 // bloc ; elle ne coupe jamais un nombre et son texte ne sort jamais de son bloc.
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { setupBrowser, pageReady } from './lib/e2e-dist.mjs';
+import { setupBrowser, pageStable } from './lib/e2e-dist.mjs';
 
 const zoom200 = () => document.addEventListener('DOMContentLoaded', () => {
   const s = document.createElement('style');
@@ -25,8 +25,8 @@ async function contexte(env, width, zoom) {
 }
 
 async function aller(env, page, route) {
-  await page.goto(`${env.base}${route}`, { waitUntil: 'networkidle' });
-  await pageReady(page);
+  await page.goto(`${env.base}${route}`, { waitUntil: 'load' });
+  await pageStable(page);
 }
 
 test('L83 (m1) — les trois libellés de « Copier le lien » restent dans leur bouton, 320, 390 et 1440 px, texte 100 et 200 %', { timeout: 300_000 }, async (t) => {

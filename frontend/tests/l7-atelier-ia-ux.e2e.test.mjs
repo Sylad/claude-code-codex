@@ -12,7 +12,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { DIST, setupBrowser } from './lib/e2e-dist.mjs';
+import { DIST, setupBrowser, pageStable } from './lib/e2e-dist.mjs';
 
 const html = () => readFileSync(join(DIST, 'atelier-ia', 'index.html'), 'utf8');
 
@@ -20,7 +20,8 @@ async function open(env, width, height = 900) {
   const context = await env.browser.newContext({ viewport: { width, height } });
   await context.route(/\.woff2(\?|$)/, (r) => r.abort());
   const page = await context.newPage();
-  await page.goto(`${env.base}/atelier-ia/`, { waitUntil: 'networkidle' });
+  await page.goto(`${env.base}/atelier-ia/`, { waitUntil: 'load' });
+  await pageStable(page);
   return { context, page };
 }
 
@@ -57,7 +58,7 @@ test('L7/t2 — le schéma de l\'atelier se lit à 75 % au moins sans défiler, 
   const env = await setupBrowser(t);
   if (!env) return;
   const { context, page } = await open(env, 1440);
-  await page.locator('main figure').first().scrollIntoViewIfNeeded();
+  await pageStable(page, { geste: (p) => p.locator('main figure').first().scrollIntoViewIfNeeded() });
   await page.waitForSelector('main figure svg[id^=mermaid]', { timeout: 20_000 });
   const { frame, scroll } = await page.evaluate(() => {
     const c = document.querySelector('main figure svg[id^=mermaid]').parentElement;

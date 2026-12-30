@@ -11,6 +11,7 @@ import { join, relative, sep } from 'node:path';
 import { DIST, attendreCesure, setupBrowser } from './lib/e2e-dist.mjs';
 import { releverSignesEnTete } from './lib/signes-en-tete.mjs';
 import { chargerImages, verifierCoupures } from './lib/coupures.mjs';
+import { largeursEtRoutes, pagesDeFront } from './lib/de-front.mjs';
 
 function pages(dir) {
   if (!existsSync(dir)) return [];
@@ -28,24 +29,20 @@ test('aucun signe « : ; ? ! » seul en tête de ligne — toutes les pages, 320
   assert.ok(ROUTES.length > 40, `dist incomplet (${ROUTES.length} pages) : lancer astro build`);
   const fautes = [];
   let vus = 0;
-  for (const width of [320, 390, 768]) {
-    const context = await env.browser.newContext({ viewport: { width, height: 844 } });
-    const page = await context.newPage();
-    for (const route of ROUTES) {
-      await page.goto(`${env.base}${route}`, { waitUntil: 'load' });
-      await page.evaluate(() => document.fonts.ready);
-      await page.waitForFunction(() => !document.querySelector('astro-island[ssr]:not([client="visible"])'), null, { timeout: 30_000 });
-      await page.evaluate(() => document.querySelectorAll('details').forEach((d) => { d.open = true; }));
-      for (const n of [100, 150, 200]) {
-        await page.evaluate((v) => { document.documentElement.style.fontSize = `${v}%`; }, n);
-        await attendreCesure(page);
-        const f = await page.evaluate(releverSignesEnTete);
-        vus += f.length;
-        for (const x of f) fautes.push(`${route} @${width}px ${n} % : « ${x.vu} » (${x.el})`);
-      }
+  await pagesDeFront(env.browser, {}, largeursEtRoutes([320, 390, 768], ROUTES), async (page, { width, route }) => {
+    await page.setViewportSize({ width, height: 844 });
+    await page.goto(`${env.base}${route}`, { waitUntil: 'load' });
+    await page.evaluate(() => document.fonts.ready);
+    await page.waitForFunction(() => !document.querySelector('astro-island[ssr]:not([client="visible"])'), null, { timeout: 30_000 });
+    await page.evaluate(() => document.querySelectorAll('details').forEach((d) => { d.open = true; }));
+    for (const n of [100, 150, 200]) {
+      await page.evaluate((v) => { document.documentElement.style.fontSize = `${v}%`; }, n);
+      await attendreCesure(page);
+      const f = await page.evaluate(releverSignesEnTete);
+      vus += f.length;
+      for (const x of f) fautes.push(`${route} @${width}px ${n} % : « ${x.vu} » (${x.el})`);
     }
-    await context.close();
-  }
+  });
   t.diagnostic(`signes seuls en tête de ligne : ${vus}`);
   assert.deepEqual(fautes.slice(0, 40), [], `${fautes.length} signe(s) seul(s) en tête de ligne`);
 });

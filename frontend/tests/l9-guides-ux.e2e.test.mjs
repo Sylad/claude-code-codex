@@ -14,7 +14,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { DIST, setupBrowser } from './lib/e2e-dist.mjs';
+import { DIST, settleAfterScroll, setupBrowser, pageStable } from './lib/e2e-dist.mjs';
 import { formatDay } from '../src/lib/format-date.mjs';
 
 const GUIDES = ['k8s-for-java-developers', 'argocd-k8s-pour-les-nuls', 'cloudflare-pour-les-nuls'];
@@ -35,18 +35,19 @@ async function ouvrir(env, path, width, { zoom = false } = {}) {
       document.head.append(s);
     });
   });
-  await page.goto(`${env.base}${path}`, { waitUntil: 'networkidle' });
+  await page.goto(`${env.base}${path}`, { waitUntil: 'load' });
+  await pageStable(page);
   return { context, page };
 }
 
 /** Amène chaque schéma à l'écran (client:visible) et attend qu'ils soient tous dessinés. */
-async function schemas(page) {
-  for (const f of await page.locator(FIG).all()) await f.scrollIntoViewIfNeeded();
-  await page.waitForFunction(() => {
+const schemas = (page) => pageStable(page, { geste: async (p) => {
+  for (const f of await p.locator(FIG).all()) await f.scrollIntoViewIfNeeded();
+  await p.waitForFunction(() => {
     const c = [...document.querySelectorAll('[data-mermaid-inline]')];
     return c.length > 0 && c.every((n) => n.querySelector('svg'));
   }, null, { timeout: 20_000 });
-}
+} });
 
 test('M1 — chaque section a un id, le sommaire les liste toutes dans l\'ordre, chacune ramène au sommaire', () => {
   for (const g of GUIDES) {
@@ -237,7 +238,8 @@ test('M1 — intertitres plus grands que le texte, sommaire en colonne dès 80em
   }));
   assert.ok(!r.colonne && r.replie, `390 px : ${JSON.stringify(r)}`);
   await page.locator('#cheat-sheet [data-retour-sommaire]').click();
-  await page.waitForTimeout(300);
+  await page.waitForFunction(() => location.hash === '#sommaire', null, { timeout: 5_000 }).catch(() => {}); // jugé juste après
+  await settleAfterScroll(page);
   const haut = await page.evaluate(() => document.getElementById('sommaire').getBoundingClientRect().top);
   assert.ok(haut >= 0 && haut < 200, `390 px : #sommaire à ${haut} px après « Revenir au sommaire »`);
   await context.close();

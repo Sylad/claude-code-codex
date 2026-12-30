@@ -19,6 +19,7 @@ import { join, relative, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { DIST, setupBrowser, pageReady } from './lib/e2e-dist.mjs';
 import { petitesPolices } from './lib/petites-polices.mjs';
+import { largeursEtRoutes, pagesDeFront } from './lib/de-front.mjs';
 
 function pages(dir) {
   if (!existsSync(dir)) return [];
@@ -119,25 +120,22 @@ test('textes de 10 et 11 px : 20 et 22 px à 200 %, ni chevauchés ni coupés, �
   if (!env) return;
   const echecs = [];
   const parPage = {};
-  for (const largeur of LARGEURS) {
-    const { context, page, cdp } = await ouvrir(env, largeur);
-    for (const route of ROUTES) {
-      await police(cdp, page, 16);
-      await page.goto(`${env.base}${route}`, { waitUntil: 'load' });
-      await pageReady(page);
-      await page.evaluate(() => document.querySelectorAll('details').forEach((d) => { d.open = true; }));
-      const n = await page.evaluate(marquer, PETITES);
-      if (largeur === 1440) parPage[route] = n;
-      if (!n) continue;
-      await police(cdp, page, 32);
-      for (const m of await page.evaluate(mesurer)) {
-        const attendu = `${parseFloat(m.origine) * 2}px`;
-        if (m.taille !== attendu) echecs.push(`${route} @${largeur} : ${m.nom} (${m.origine} à 100 %) à ${m.taille} à 200 %, ${attendu} attendus`);
-        for (const d of m.defauts) echecs.push(`${route} @${largeur} : ${m.nom} ${d}`);
-      }
+  await pagesDeFront(env.browser, {}, largeursEtRoutes(LARGEURS, ROUTES), async (page, { width: largeur, route }, cdp) => {
+    await page.setViewportSize({ width: largeur, height: 900 });
+    await police(cdp, page, 16);
+    await page.goto(`${env.base}${route}`, { waitUntil: 'load' });
+    await pageReady(page);
+    await page.evaluate(() => document.querySelectorAll('details').forEach((d) => { d.open = true; }));
+    const n = await page.evaluate(marquer, PETITES);
+    if (largeur === 1440) parPage[route] = n;
+    if (!n) return;
+    await police(cdp, page, 32);
+    for (const m of await page.evaluate(mesurer)) {
+      const attendu = `${parseFloat(m.origine) * 2}px`;
+      if (m.taille !== attendu) echecs.push(`${route} @${largeur} : ${m.nom} (${m.origine} à 100 %) à ${m.taille} à 200 %, ${attendu} attendus`);
+      for (const d of m.defauts) echecs.push(`${route} @${largeur} : ${m.nom} ${d}`);
     }
-    await context.close();
-  }
+  }, { preparer: (page, context) => context.newCDPSession(page) });
   for (const r of CITEES) assert.ok(parPage[r] > 0, `${r} : aucun texte de 10 ou 11 px trouvé à 100 %`);
   assert.deepEqual(echecs, []);
 });

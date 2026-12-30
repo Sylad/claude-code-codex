@@ -9,7 +9,8 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readdirSync, existsSync } from 'node:fs';
 import { join, relative, sep } from 'node:path';
-import { DIST, setupBrowser, pageReady } from './lib/e2e-dist.mjs';
+import { DIST, setupBrowser, pageStable } from './lib/e2e-dist.mjs';
+import { pagesDeFront } from './lib/de-front.mjs';
 
 function pages(dir) {
   if (!existsSync(dir)) return [];
@@ -40,12 +41,9 @@ test('L87 — jour et mois sur la même ligne partout, aucune page plus large qu
   const failures = [];
   let paires = 0;
   for (const cfg of CONFIGS) {
-    const context = await env.browser.newContext({ viewport: { width: cfg.width, height: 900 } });
-    const page = await context.newPage();
-    if (cfg.zoom) await page.addInitScript(zoom200);
-    for (const route of ROUTES) {
-      await page.goto(`${env.base}${route}`, { waitUntil: 'networkidle' });
-      await pageReady(page);
+    await pagesDeFront(env.browser, { viewport: { width: cfg.width, height: 900 } }, ROUTES, async (page, route) => {
+      await page.goto(`${env.base}${route}`, { waitUntil: 'load' });
+      await pageStable(page);
       const r = await page.evaluate(() => {
         const out = { n: 0, defauts: [] };
         const de = document.documentElement;
@@ -93,8 +91,7 @@ test('L87 — jour et mois sur la même ligne partout, aucune page plus large qu
       });
       paires += r.n;
       failures.push(...r.defauts.map((d) => `@${cfg.width} px ${cfg.zoom ? '200 %' : '100 %'} ${route} ${d}`));
-    }
-    await context.close();
+    }, { preparer: (page) => (cfg.zoom ? page.addInitScript(zoom200) : null) });
   }
   assert.ok(paires >= 300, `${paires} paire(s) jour + mois mesurée(s) seulement`);
   assert.deepEqual([...new Set(failures)], []);
@@ -105,10 +102,10 @@ test('L87 — la recherche de /learning trouve une date tapée avec une espace o
   if (!env) return;
   const context = await env.browser.newContext({ viewport: { width: 1440, height: 900 } });
   const page = await context.newPage();
-  await page.goto(`${env.base}/learning/`, { waitUntil: 'networkidle' });
-  await pageReady(page);
+  await page.goto(`${env.base}/learning/`, { waitUntil: 'load' });
+  await pageStable(page);
   await page.getByRole('searchbox').first().fill('10 juillet');
-  await page.waitForTimeout(300);
+  await page.waitForFunction(() => /relevé le 10\sjuillet 2026/.test(document.querySelector('main').innerText), null, { timeout: 5_000 }).catch(() => {}); // jugé juste après
   const texte = await page.locator('main').innerText();
   assert.match(texte.replace(/ /g, ' '), /relevé le 10 juillet 2026/);
   await context.close();

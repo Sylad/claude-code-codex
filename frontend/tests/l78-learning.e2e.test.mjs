@@ -11,7 +11,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { DIST, setupBrowser } from './lib/e2e-dist.mjs';
+import { DIST, setupBrowser, pageStable } from './lib/e2e-dist.mjs';
 import { entree, renderLatestNews, resumeDe, HOSTILES } from './lib/latest-news-fixture.mjs';
 
 const html = () => readFileSync(join(DIST, 'learning', 'index.html'), 'utf8');
@@ -35,7 +35,8 @@ test('L78 — /learning à 1440 et 390 px : curseur, état vide, langue des rés
   for (const width of [1440, 390]) {
     const context = await env.browser.newContext({ viewport: { width, height: 844 } });
     const page = await context.newPage();
-    await page.goto(`${env.base}/learning/`, { waitUntil: 'networkidle' });
+    await page.goto(`${env.base}/learning/`, { waitUntil: 'load' });
+    await pageStable(page);
     const at = `@${width}px`;
 
     // Point 5 (site construit) : un résumé n'a que lang absent (français, langue de la page) ou "en".

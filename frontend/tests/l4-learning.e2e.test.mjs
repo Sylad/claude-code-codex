@@ -7,7 +7,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { DIST, setupBrowser, worstPixelContrast } from './lib/e2e-dist.mjs';
+import { DIST, setupBrowser, worstPixelContrast, pageStable } from './lib/e2e-dist.mjs';
 
 const html = () => readFileSync(join(DIST, 'learning', 'index.html'), 'utf8');
 
@@ -37,7 +37,8 @@ test('L4 — /learning à 1440 et 390 px : contraste, nom, état, cible, focus',
   for (const width of [1440, 390]) {
     const context = await env.browser.newContext({ viewport: { width, height: 844 } });
     const page = await context.newPage();
-    await page.goto(`${env.base}/learning/`, { waitUntil: 'networkidle' });
+    await page.goto(`${env.base}/learning/`, { waitUntil: 'load' });
+    await pageStable(page);
     const at = `@${width}px`;
 
     // 1.4.3 — date des articles et nombre d'entrées du fil (10 px) ≥ 4,5:1 au pire pixel.

@@ -8,7 +8,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { DIST, setupBrowser, pageReady } from './lib/e2e-dist.mjs';
+import { DIST, setupBrowser, pageStable } from './lib/e2e-dist.mjs';
 
 const html = () => readFileSync(join(DIST, 'videos', 'index.html'), 'utf8');
 
@@ -42,8 +42,8 @@ test('L90 (1) — 320 px, texte 200 % : les cases à cocher des filtres gardent 
         document.head.append(s);
       });
     });
-    await page.goto(`${env.base}/videos/`, { waitUntil: 'networkidle' });
-    await pageReady(page);
+    await page.goto(`${env.base}/videos/`, { waitUntil: 'load' });
+    await pageStable(page);
     const tailles = await page.$$eval('main input[type="checkbox"]', (els) =>
       els.map((e) => { const r = e.getBoundingClientRect(); return { l: r.width, h: r.height, nom: e.parentElement.textContent.trim() }; }));
     await context.close();

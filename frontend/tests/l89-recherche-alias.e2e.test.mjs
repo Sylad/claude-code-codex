@@ -7,7 +7,7 @@
 // - un mot qui n'est dans aucune fiche ne trouve toujours rien.
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { setupBrowser } from './lib/e2e-dist.mjs';
+import { setupBrowser, pageStable } from './lib/e2e-dist.mjs';
 
 const ANCIENS_TERMES = ['llm', 'evals', 'patterns', 'tooling'];
 const peu = (n) => !Number.isInteger(n) || n < 2; // NaN (statut illisible) compte comme un échec
@@ -59,7 +59,8 @@ test('L89 — la recherche de /learning retrouve les anciens termes anglais et i
   for (const width of [1440, 390]) {
     const context = await env.browser.newContext({ viewport: { width, height: 844 } });
     const page = await context.newPage();
-    await page.goto(`${env.base}/learning/`, { waitUntil: 'networkidle' });
+    await page.goto(`${env.base}/learning/`, { waitUntil: 'load' });
+    await pageStable(page);
     await anciensTermes(page, `@${width}px`, failures);
     await accents(page, `@${width}px`, failures);
     await context.close();

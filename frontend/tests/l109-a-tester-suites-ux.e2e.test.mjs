@@ -6,7 +6,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { setupBrowser } from './lib/e2e-dist.mjs';
+import { setupBrowser, pageStable } from './lib/e2e-dist.mjs';
 import { langueDuTexte } from '../src/lib/nouveautes-a-tester.mjs';
 
 const FLUX = { 'github-anthropics-skills': 'skill', 'github-mcp-servers': 'mcp' };
@@ -19,7 +19,8 @@ for (const width of [768, 1024, 1440, 390]) {
     const context = await env.browser.newContext({ viewport: { width, height: 900 } });
     await context.route(/\.woff2(\?|$)/, (r) => r.abort());
     const page = await context.newPage();
-    await page.goto(`${env.base}/ecosystem/`, { waitUntil: 'networkidle' });
+    await page.goto(`${env.base}/ecosystem/`, { waitUntil: 'load' });
+    await pageStable(page);
     const section = page.locator('[data-a-tester]');
 
     // 1) Hauteur : bas de la carte − bas de son dernier enfant ≤ rembourrage bas + 1 px.

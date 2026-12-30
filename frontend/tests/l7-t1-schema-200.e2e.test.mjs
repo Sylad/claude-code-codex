@@ -5,7 +5,7 @@
 //  R3 — état d'erreur de MermaidDiagram : zone vide de 200 px (min-h du cadre) au-dessus du message.
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { setupBrowser } from './lib/e2e-dist.mjs';
+import { setupBrowser, pageStable } from './lib/e2e-dist.mjs';
 
 const FIG = 'figure:has([data-mermaid-inline])';
 
@@ -21,8 +21,8 @@ async function open(env, path, width, { zoom = false, route } = {}) {
       document.head.append(s);
     });
   });
-  await page.goto(`${env.base}${path}`, { waitUntil: 'networkidle' });
-  await page.locator(FIG).first().scrollIntoViewIfNeeded();
+  await page.goto(`${env.base}${path}`, { waitUntil: 'load' });
+  await pageStable(page, { geste: (p) => p.locator(FIG).first().scrollIntoViewIfNeeded() });
   return { context, page };
 }
 

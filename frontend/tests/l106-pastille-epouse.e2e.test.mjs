@@ -11,6 +11,7 @@ import assert from 'node:assert/strict';
 import { readdirSync, readFileSync, statSync } from 'node:fs';
 import { join, relative, sep } from 'node:path';
 import { setupBrowser, pageReady, DIST } from './lib/e2e-dist.mjs';
+import { deFront } from './lib/de-front.mjs';
 
 const LARGEURS = [320, 375, 390, 1440];
 const ECART_MAX = 12;
@@ -73,21 +74,20 @@ test('sur-titres : bord droit de la pastille ≤ 12 px après la ligne la plus l
   const cibles = [['/', SURTITRE_ACCUEIL, LARGEURS], ...routesPageHero().map((r) => [r, SURTITRE_PAGEHERO, [320, 390]])];
   const fautes = [];
   let surDeuxLignes = 0;
-  for (const [route, selector, largeurs] of cibles) {
-    for (const width of largeurs) {
-      const { context, page } = await ouvrir(env, route, width);
-      try {
-        const m = await mesurer(page, selector);
-        t.diagnostic(`${route} @${width}px : ${m.lignes} ligne(s), écart ${m.ecart.toFixed(1)} px`);
-        if (m.lignes > 1) surDeuxLignes++;
-        if (!Number.isFinite(m.ecart) || m.ecart > ECART_MAX) fautes.push(`${route} @${width}px (${m.lignes} lignes) : écart ${m.ecart.toFixed(1)} px`);
-        // Le texte ne déborde jamais de la pastille (padding de 8 px au moins à droite).
-        if (m.ecart < 4) fautes.push(`${route} @${width}px : texte collé au bord (${m.ecart.toFixed(1)} px)`);
-      } finally {
-        await context.close();
-      }
+  const cas = cibles.flatMap(([route, selector, largeurs]) => largeurs.map((width) => ({ route, selector, width })));
+  await deFront(cas, async ({ route, selector, width }) => {
+    const { context, page } = await ouvrir(env, route, width);
+    try {
+      const m = await mesurer(page, selector);
+      t.diagnostic(`${route} @${width}px : ${m.lignes} ligne(s), écart ${m.ecart.toFixed(1)} px`);
+      if (m.lignes > 1) surDeuxLignes++;
+      if (!Number.isFinite(m.ecart) || m.ecart > ECART_MAX) fautes.push(`${route} @${width}px (${m.lignes} lignes) : écart ${m.ecart.toFixed(1)} px`);
+      // Le texte ne déborde jamais de la pastille (padding de 8 px au moins à droite).
+      if (m.ecart < 4) fautes.push(`${route} @${width}px : texte collé au bord (${m.ecart.toFixed(1)} px)`);
+    } finally {
+      await context.close();
     }
-  }
+  });
   // Sans au moins un sur-titre sur deux lignes, la mesure ne prouverait rien.
   assert.ok(surDeuxLignes >= 3, `seulement ${surDeuxLignes} mesure(s) sur deux lignes`);
   assert.deepEqual(fautes, []);

@@ -1,6 +1,7 @@
 // Outils communs aux tests navigateur sur le site CONSTRUIT (frontend/dist) :
 // petit serveur statique + Chromium via playwright-core (skip propre s'il manque).
 // Repris d'evatosorus (L13).
+import { after } from 'node:test';
 import { createServer } from 'node:http';
 import { existsSync, readFileSync, statSync } from 'node:fs';
 import { extname, join, normalize } from 'node:path';
@@ -38,7 +39,6 @@ function serveDist() {
   return new Promise((resolve) => server.listen(0, '127.0.0.1', () => resolve(server)));
 }
 
-// Renvoie { browser, base } ou null (test passé en skip) ; ferme tout en fin de test.
 // Sur une machine où des interfaces réseau naissent et meurent sans cesse (nœud Kubernetes : veth des pods
 // sur cni0), Chromium abandonne la navigation en cours à chaque changement, même vers 127.0.0.1 :
 // `net::ERR_NETWORK_CHANGED` (un ou deux tests au hasard sur quatre passages de la suite le 2026-12-01). Ce n'est pas un défaut du
@@ -50,20 +50,32 @@ function serveDist() {
 // L131 : une feuille de style encore coupée au troisième essai fait échouer `goto` (sinon le test mesurait une
 // page sans CSS) ; une autre requête encore coupée (script, police) laisse la page telle quelle.
 const COUPURE_RESEAU = /net::ERR_NETWORK_CHANGED/;
+// L150 : une coupure APRÈS `load` (îlot hydraté à l'écran, puis import de mermaid) ne relance plus `goto`, déjà
+// rendu : elle est notée ici, et c'est `pageStable` qui relance la page.
+const REPRISES = new WeakMap();
 /** Relance `page.goto` (deux fois au plus) quand la navigation ou une de ses requêtes est coupée par `coupure`. */
 export function reprendreGoto(page, coupure = COUPURE_RESEAU) {
   const goto = page.goto.bind(page);
   let coupee = false;
   let feuillesCoupees = [];
+  let prevenir = () => {};
+  const suivi = { coupee: () => coupee, survenue: null, relancer: null };
+  REPRISES.set(page, suivi);
   page.on('requestfailed', (requete) => {
     if (!coupure.test(String(requete.failure()?.errorText))) return;
     coupee = true;
+    prevenir();
     if (requete.resourceType() === 'stylesheet') feuillesCoupees.push(requete.url());
   });
   page.goto = async (url, options) => {
+    suivi.relancer = async () => {
+      if (String(url).includes('#')) await goto('about:blank'); // même adresse avec une ancre : rien ne serait rechargé
+      return page.goto(url, options);
+    };
     for (let essai = 0; ; essai++) {
       coupee = false;
       feuillesCoupees = [];
+      suivi.survenue = new Promise((ok) => { prevenir = ok; });
       let reponse;
       try {
         reponse = await goto(url, options);
@@ -108,6 +120,43 @@ export const SANS_AFFICHAGE = Object.fromEntries(
 /** Options de `chromium.launch` des tests (headless, sans affichage), complétées par `options`. */
 export const lancement = (options = {}) => ({ env: SANS_AFFICHAGE, ...options });
 
+// L150 — un navigateur et un serveur par FICHIER de tests (node --test : un processus par fichier), lancés au
+// premier test qui en a besoin et fermés à la fin du fichier ; avant, chaque test lançait les siens (221 appels).
+let navigateur = null;
+let serveur = null;
+after(async () => {
+  await (await navigateur?.catch(() => null))?.close();
+  const s = await serveur;
+  if (s) await new Promise((r) => { s.close(r); s.closeAllConnections(); });
+});
+
+async function navigateurPartage(chromium) {
+  // Un navigateur mort (plantage) ne condamne pas les tests suivants du fichier : il est relancé.
+  const connu = navigateur;
+  if (connu && !(await connu.catch(() => null))?.isConnected() && navigateur === connu) navigateur = null;
+  navigateur ??= chromium.launch(lancement());
+  return navigateur;
+}
+
+// Le navigateur vu par un test : mêmes méthodes, mais ses contextes lui appartiennent (refermés à sa fin) et
+// naissent tous avec la reprise des coupures et l'horloge des tests. `newPage` passe par ce `newContext`.
+function vueDuTest(t, partage) {
+  const ouverts = new Set();
+  const vue = Object.create(partage);
+  vue.newContext = async (...args) => {
+    const context = await partage.newContext(...args);
+    ouverts.add(context);
+    context.on('close', () => ouverts.delete(context));
+    return context;
+  };
+  vue.contexts = () => [...ouverts];
+  reprendreNavigationsCoupees(vue);
+  fixerHorloge(vue); // L145 : aucune page mesurée à la date réelle
+  t.after(() => Promise.all([...ouverts].map((c) => c.close())));
+  return vue;
+}
+
+/** Renvoie { browser, base } pour le test `t`, ou null (test passé en skip) ; ses contextes se ferment avec lui. */
 export async function setupBrowser(t) {
   let chromium;
   try {
@@ -117,21 +166,15 @@ export async function setupBrowser(t) {
     t.skip('playwright-core non installé');
     return null;
   }
-  let browser;
+  let partage;
   try {
-    browser = await chromium.launch(lancement());
+    partage = await navigateurPartage(chromium);
   } catch (e) {
     t.skip(`Chromium indisponible (${String(e.message).split('\n')[0]})`);
     return null;
   }
-  reprendreNavigationsCoupees(browser);
-  fixerHorloge(browser); // L145 : aucune page mesurée à la date réelle
-  const server = await serveDist();
-  t.after(async () => {
-    await browser.close();
-    await new Promise((r) => server.close(r));
-  });
-  return { browser, base: `http://127.0.0.1:${server.address().port}` };
+  serveur ??= serveDist();
+  return { browser: vueDuTest(t, partage), base: `http://127.0.0.1:${(await serveur).address().port}` };
 }
 
 // L80 — page prête à être mesurée, sur signal et non après un délai (sous la charge de la porte,
@@ -220,6 +263,9 @@ export async function worstPixelContrast(page, selector, { ring = 0 } = {}) {
     const [a, b, W, Hh] = [A.data, Bf.data, A.w, A.h];
     const lin = (c) => { c /= 255; return c <= 0.03928 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4; };
     const lum = (R, G, B) => 0.2126 * lin(R) + 0.7152 * lin(G) + 0.0722 * lin(B);
+    // L150 : la luminance d'un pixel de capture (niveaux entiers) se lit dans une table ; mêmes valeurs que lum.
+    const LIN = Float64Array.from({ length: 256 }, (_, c) => lin(c));
+    const lumPixel = (j) => 0.2126 * LIN[a[j]] + 0.7152 * LIN[a[j + 1]] + 0.0722 * LIN[a[j + 2]];
     let worst = Infinity; let glyphs = 0;
     for (let i = 0; i < a.length; i += 4) {
       const diff = Math.abs(a[i] - b[i]) + Math.abs(a[i + 1] - b[i + 1]) + Math.abs(a[i + 2] - b[i + 2]);
@@ -237,7 +283,7 @@ export async function worstPixelContrast(page, selector, { ring = 0 } = {}) {
           const x = x0 + dx; const y = y0 + dy;
           if (x < 0 || y < 0 || x >= W || y >= Hh) continue;
           const j = (y * W + x) * 4;
-          const B = lum(a[j], a[j + 1], a[j + 2]);
+          const B = lumPixel(j);
           const ratio = (Math.max(L, B) + 0.05) / (Math.min(L, B) + 0.05);
           if (ratio < worst) worst = ratio;
         }
@@ -256,6 +302,48 @@ export async function attendreCesure(page, timeout = 15_000) {
     const r = document.body.getBoundingClientRect();
     return document.documentElement.dataset.cesureMesure === `${r.width}x${r.height}`;
   }, null, { timeout });
+}
+
+// L150 — page au repos, sur signaux : îlots chargés et polices prêtes (pageReady), îlots `client:visible` à
+// l'écran hydratés, leurs schémas dessinés ou en erreur, césure faite. Remplace `waitUntil: 'networkidle'`,
+// qui ajoutait 500 ms de silence du réseau à chaque page sans rien dire de l'hydratation ni du dessin.
+async function stabiliser(page, timeout) {
+  await pageReady(page, timeout);
+  await page.waitForFunction(() => {
+    const vu = (e) => { const r = e.getBoundingClientRect(); return r.width > 0 && r.height > 0 && r.bottom > 0 && r.top < innerHeight; };
+    return [...document.querySelectorAll('astro-island[client="visible"]')]
+      .filter((ilot) => [...ilot.children].some(vu)) // l'îlot est en display: contents : ses enfants ont la boîte
+      .every((ilot) => !ilot.hasAttribute('ssr') && [...ilot.querySelectorAll('[data-mermaid-inline]')]
+        .every((x) => x.querySelector('svg') || ilot.querySelector('[role=alert]')));
+  }, null, { timeout });
+  await attendreCesure(page);
+}
+
+/**
+ * Attend la page au repos. `geste(page)` (défiler jusqu'à un schéma, attendre son dessin) suit le premier repos.
+ * Une requête coupée par le réseau depuis le dernier `goto` relance la page et rejoue le geste, deux fois au
+ * plus, comme `reprendreGoto` ; toute autre erreur remonte telle quelle, sans rien relancer.
+ */
+export async function pageStable(page, { geste, timeout = 60_000 } = {}) {
+  const suivi = REPRISES.get(page);
+  for (let essai = 0; ; essai++) {
+    let abandon = false;
+    const repos = (async () => {
+      await stabiliser(page, timeout);
+      if (!geste || abandon) return;
+      await geste(page);
+      await stabiliser(page, timeout);
+    })();
+    if (essai >= 2 || !suivi?.survenue) return repos;
+    // Une coupure peut laisser un îlot sans script : ne pas attendre alors un repos qui ne viendra pas.
+    const erreur = await Promise.race([repos.then(() => null, (e) => e), suivi.survenue]);
+    if (!suivi.coupee()) {
+      if (erreur) throw erreur;
+      return undefined;
+    }
+    abandon = true;
+    await suivi.relancer();
+  }
 }
 
 // L24 — contraste de l'en-tête de page (PageHero : sur-titre, titre, chapeau posés sur l'image de fond
