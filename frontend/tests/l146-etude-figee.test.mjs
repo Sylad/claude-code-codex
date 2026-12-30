@@ -30,6 +30,8 @@ const APRES = {
   'une source Learning ajoutée': ['/data/learning.ts',
     "learningEntries.push({ ...learningEntries[0], name: 'Source de janvier' })"],
   'une source Learning renommée': ['/data/learning.ts', "learningEntries[0].name = 'Anthropic — actualités'"],
+  'la source Anthropic Research publiée après la revue': ['/data/learning.ts',
+    "learningEntries.push({ ...learningEntries[0], id: 'anthropic-research', name: 'Anthropic Research', url: 'https://www.anthropic.com/research' })"],
   'une actualité ajoutée avec une date antérieure à la revue': ['/data/veille-ecosysteme.mjs',
     "actualites.push({ ...actualites[0], date: '2026-11-20', titre: 'Kodza passé au banc' })"],
   'une actualité relue, renommée depuis': ['/data/veille-ecosysteme.mjs',
