@@ -20,12 +20,12 @@ const tools: Array<{
 }> = [
   {
     name: "RTK (Rust Token Killer)",
-    author: "syladoire",
+    author: "rtk-ai",
     approach: "CLI proxy Rust + hook Bash automatique",
-    claim: "60-90 % sur dev ops",
+    claim: "Jusqu'à 90 % sur la sortie des commandes",
     verdict: "adopt",
     verdictLabel: "Adopt",
-    reason: "Construit maison, intercepte Bash via hook PreToolUse, filtre les outputs git/ls/grep/find. Mesuré, observable via `rtk gain`.",
+    reason: "Projet open source de rtk-ai, adopté ici : intercepte Bash via hook PreToolUse, filtre les outputs git/ls/grep/find. Mesuré, observable via `rtk gain`.",
     repoHref: "https://github.com/rtk-ai/rtk",
   },
   {
@@ -74,7 +74,7 @@ const tools: Array<{
   {
     name: "ccusage",
     author: "ryoppippi",
-    approach: "CLI read-only : parse les logs JSONL locaux (15 agents) → coût/tokens",
+    approach: "CLI read-only : parse les logs JSONL locaux (20 agents) → coût/tokens",
     claim: "Analytics usage par jour/semaine/mois/session",
     verdict: "adopt",
     verdictLabel: "Adopt (le plus propre)",
@@ -147,7 +147,7 @@ const lessons = [
 
 <BaseLayout
   title="Test bench · Token-optimizers landscape 2026"
-  description="Bench de 9 outils token-optimizers (+ ccusage analytics) Claude Code (RTK adopté, code-review-graph adopt-conditional, drona23 + nadimtuhin piqués, alexgreensh/ooples/zilliz/Mibayy écartés). Méta-leçons sur le screening écosystème."
+  description="Bench de 9 outils token-optimizers pour Claude Code (RTK, code-review-graph, token-savior et ccusage adoptés, drona23 et nadimtuhin piqués, alexgreensh, ooples et zilliztech écartés). Méta-leçons sur le screening écosystème."
 >
   <PageHero
     eyebrow="Test bench"

@@ -103,26 +103,34 @@ for (const t of testedTools) {
 }
 
 // Étoiles « 41,8 k » de la description → relevé dont l'affichage donne « 41,8 k » ; « dernier push le jour même »
-// → jour du banc. Toute fiche qui cite un relevé du banc postérieur au relevé commun a son releveBanc.
+// → jour du banc. Toute fiche qui cite un relevé du banc postérieur au relevé commun a son releveBanc ; dès que le
+// relevé commun a rattrapé ce jour (L146, 30-12), la fiche porte stars/lastPush du relevé commun, sans releveBanc.
 const JOUR_BANC = /\b(?:Testé|Examiné|relu le)\s(\d{4}-\d{2}-\d{2})\b/;
-for (const t of testedTools) {
+const citeUnReleve = (t) => /\sk\sétoiles/.test(t.description) && JOUR_BANC.test(t.description);
+function controleReleve(t, commun) {
   const jour = t.description.match(JOUR_BANC)?.[1];
-  const cite = /\sk\sétoiles/.test(t.description) && jour > TOOLS_SURVEYED_AT;
-  if (!cite && !t.releveBanc) continue;
-  test(`L126 — ${t.id} : étoiles et dernier push du jour du banc, tels que la fiche les cite`, () => {
-    assert.ok(t.releveBanc, `relevé du ${jour} cité dans la fiche, absent de la carte`);
-    const { le, stars, lastPush, depot } = t.releveBanc;
-    assert.ok(le > TOOLS_SURVEYED_AT, 'un relevé antérieur au relevé commun irait dans stars/lastPush');
-    assert.equal(t.stars, undefined, 'deux relevés sur une carte');
-    assert.equal(t.lastPush, undefined, 'deux relevés sur une carte');
-    assert.match(t.description, new RegExp(`${le}\\b`), 'jour du banc absent de la fiche');
-    const i = t.description.search(/\sk\sétoiles/);
-    assert.ok(i > 0, 'étoiles absentes de la fiche');
-    const milliers = t.description.slice(0, i).split(/\s/).pop().replace(/[^\d,]/g, '');
-    assert.equal(formatEtoiles(stars, 'fr'), `${milliers} k`, 'étoiles de la carte ≠ étoiles de la fiche');
-    const push = t.description.match(/dernier push le (jour même|\d{4}-\d{2}-\d{2})/)?.[1];
-    assert.equal(lastPush, push === 'jour même' ? le : push, 'dernier push de la carte ≠ dernier push de la fiche');
-    if (depot) assert.match(t.description, new RegExp(`dépôt ${depot}\\b`), 'dépôt du relevé non nommé dans la fiche');
+  if (!t.releveBanc) {
+    assert.ok(jour <= commun, `relevé du ${jour} cité dans la fiche, absent de la carte`);
+    assert.ok(t.stars > 0 && /^\d{4}-\d{2}-\d{2}$/.test(t.lastPush ?? ''), 'relevé commun absent de la carte');
+    return;
+  }
+  const { le, stars, lastPush, depot } = t.releveBanc;
+  assert.ok(le > commun, 'un relevé antérieur au relevé commun irait dans stars/lastPush');
+  assert.equal(t.stars, undefined, 'deux relevés sur une carte');
+  assert.equal(t.lastPush, undefined, 'deux relevés sur une carte');
+  assert.match(t.description, new RegExp(`${le}\\b`), 'jour du banc absent de la fiche');
+  const i = t.description.search(/\sk\sétoiles/);
+  assert.ok(i > 0, 'étoiles absentes de la fiche');
+  const milliers = t.description.slice(0, i).split(/\s/).pop().replace(/[^\d,]/g, '');
+  assert.equal(formatEtoiles(stars, 'fr'), `${milliers}\u00a0k`, 'étoiles de la carte ≠ étoiles de la fiche');
+  const push = t.description.match(/dernier push le (jour même|\d{4}-\d{2}-\d{2})/)?.[1];
+  assert.equal(lastPush, push === 'jour même' ? le : push, 'dernier push de la carte ≠ dernier push de la fiche');
+  if (depot) assert.match(t.description, new RegExp(`dépôt ${depot}\\b`), 'dépôt du relevé non nommé dans la fiche');
+}
+for (const t of testedTools) {
+  if (!citeUnReleve(t) && !t.releveBanc) continue;
+  test(`L126 — ${t.id} : étoiles et dernier push de la carte = relevé le plus récent (banc ou commun)`, () => {
+    controleReleve(t, TOOLS_SURVEYED_AT);
   });
 }
 
@@ -131,6 +139,34 @@ test('L126 — les étoiles du jour du banc restent dans la fiche quand la veill
   assert.match(lu('vercel-ui'), /Testé 2026-12-02 .*8,3 k étoiles/);
   assert.match(lu('ecc'), /309 k étoiles, MIT, dernier push le jour même/);
   assert.match(lu('claude-code-setup'), /dépôt claude-plugins-official : 49 k étoiles/);
+});
+
+// Le relevé commun a rattrapé tous les bancs le 30-12 : la garde se joue aussi sur les vraies fiches, avec leur relevé
+// du banc tel que publié jusqu'au 30-12 (tools-tested-recents.ts, commit 15e412217) et le relevé commun d'alors.
+const AU_BANC = {
+  'vercel-ui': { le: '2026-12-02', stars: 8286, lastPush: '2026-12-01' },
+  ecc: { le: '2026-11-23', stars: 309000, lastPush: '2026-11-23' },
+  'claude-code-setup': { le: '2026-12-02', stars: 49000, lastPush: '2026-12-02', depot: 'claude-plugins-official' },
+};
+test('L126 — garde du relevé du banc : les fiches d’avant le 30-12 passent, chaque écart est refusé', () => {
+  const avant = '2026-11-22';
+  for (const [id, releveBanc] of Object.entries(AU_BANC)) {
+    const t = { ...testedTools.find((x) => x.id === id), stars: undefined, lastPush: undefined, depot: undefined, releveBanc };
+    controleReleve(t, avant);
+    controleReleve(t, new Date(Date.parse(releveBanc.le) - 86_400_000).toISOString().slice(0, 10));
+    assert.throws(() => controleReleve(t, releveBanc.le), /irait dans stars/, `${id} : relevé commun du jour du banc`);
+    assert.throws(() => controleReleve({ ...t, releveBanc: undefined }, avant), /absent de la carte/);
+    assert.throws(() => controleReleve({ ...t, releveBanc: undefined }, TOOLS_SURVEYED_AT), /relevé commun absent/);
+    assert.throws(() => controleReleve({ ...t, stars: 1 }, avant), /deux relevés/);
+    assert.throws(() => controleReleve({ ...t, lastPush: '2026-12-30' }, avant), /deux relevés/);
+    assert.throws(() => controleReleve({ ...t, releveBanc: { ...releveBanc, stars: releveBanc.stars * 2 } }, avant), /étoiles de la carte/);
+    assert.throws(() => controleReleve({ ...t, releveBanc: { ...releveBanc, lastPush: '2026-01-01' } }, avant), /dernier push de la carte/);
+    assert.throws(() => controleReleve({ ...t, releveBanc: { ...releveBanc, depot: 'un-autre-depot' } }, avant), /dépôt du relevé/);
+  }
+});
+
+test('L126 — le dépôt partagé de claude-code-setup est nommé, et par sa fiche seulement', () => {
+  assert.deepEqual(testedTools.filter((t) => t.depot).map((t) => [t.id, t.depot]), [['claude-code-setup', 'claude-plugins-official']]);
 });
 
 test('L126 — étoiles au format de la langue de la page', () => {

@@ -14,7 +14,7 @@ export const apps: CaseStudyApp[] = [
   {
     name: "warhammer40k",
     tagline: "Codex narratif sur l'univers Warhammer 40K",
-    stack: "Angular 19 · NestJS · Anthropic SDK",
+    stack: "Angular 22 · NestJS · Anthropic SDK",
     role: "Visual-first, lore consolidé, galaxy map Bézier",
     href: "/case-studies/warhammer40k",
     repo: "https://github.com/Sylad/warhammer40k",

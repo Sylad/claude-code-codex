@@ -11,12 +11,12 @@ export const testedTools: TestedTool[] = [
     author: "rtk-ai",
     category: "tool",
     description:
-      "CLI proxy Rust qui filtre et résume les sorties de commandes (git, ls, gh, find…) avant qu'elles atteignent le contexte LLM. Économie 60 à 90\u00a0% de tokens sur les opérations dev quotidiennes. Adopté en config globale.",
+      "CLI proxy Rust qui filtre et résume les sorties de commandes (git, ls, gh, find…) avant qu'elles atteignent le contexte LLM. Le projet annonce jusqu'à 90\u00a0% de moins sur la sortie des commandes (pas sur la facture, précise-t-il)\u202f; mesuré ici\u00a0: 46,9\u00a0% sur l'ensemble des commandes filtrées au 31 octobre 2026. Depuis, le paquet complet ajoute un moteur sous BUSL-1.1\u202f; l'édition rtk-oss reste Apache-2.0 seule. Adopté en config globale.",
     tags: ["claude-code", "tokens", "proxy", "rust", "essential"],
     url: "https://github.com/rtk-ai/rtk",
     stars: 91787,
     lastPush: "2026-12-30",
-    license: "Apache-2.0",
+    license: "Apache-2.0 + BUSL-1.1",
     status: "tested", verdict: "adopt",
   },
   {
@@ -25,7 +25,7 @@ export const testedTools: TestedTool[] = [
     author: "ruvnet",
     category: "framework",
     description:
-      "Plateforme d'orchestration multi-agent (32 plugins) avec intégration Claude Code native. Testé en sandbox sur 3.7-alpha + 3.6.30 — non-adopté mais 8 leçons à reprendre.",
+      "Plateforme d'orchestration multi-agent (48 plugins au 30 décembre 2026, 32 à l'essai) avec intégration Claude Code native. Testé en sandbox sur 3.7-alpha + 3.6.30 — non-adopté mais 8 leçons à reprendre.",
     tags: ["claude-code", "orchestration", "multi-agent", "swarm"],
     url: "https://github.com/ruvnet/ruflo",
     stars: 85670,
@@ -112,7 +112,7 @@ export const testedTools: TestedTool[] = [
     author: "winfunc",
     category: "tool",
     description:
-      "Application de bureau Tauri pour Claude Code\u00a0: navigateur de projets et de sessions (`~/.claude/projects`), historique, tableau de bord de consommation, éditeurs CLAUDE.md / hooks / MCP, «\u00a0CC Agents\u00a0» maison. Testé 2026-09-26 (v0.2.0, 22\u00a0k étoiles) sous WSL via WSLg — AppImage Linux extraite sans installation, empreinte SHA-256 vérifiée, aucune écriture dans `~/.claude` au lancement (données dans `~/.local/share/opcode*`). REJECT + watchlist\u00a0: dernière version publiée en août 2025 (dépôt actif, aucune release depuis 13 mois) → liste de modèles codée en dur (Sonnet 4 / Opus 4 seulement, ni Fable 5.1 ni Opus 5.5)\u202f; «\u00a0CC Agents\u00a0» lancés avec `--dangerously-skip-permissions`\u202f; télémétrie PostHog autorisée dans sa CSP\u202f; et surtout il ne montre ni les sous-agents d'une session, ni les skills, ni les mémoires en cours — seulement sessions et historique. Pas de build Windows\u202f; sous WSL c'est au contraire la bonne place (il lit les sessions WSL).",
+      "Application de bureau Tauri pour Claude Code\u00a0: navigateur de projets et de sessions (`~/.claude/projects`), historique, tableau de bord de consommation, éditeurs CLAUDE.md / hooks / MCP, «\u00a0CC Agents\u00a0» maison. Testé 2026-09-26 (v0.2.0, 22\u00a0k étoiles) sous WSL via WSLg — AppImage Linux extraite sans installation, empreinte SHA-256 vérifiée, aucune écriture dans `~/.claude` au lancement (données dans `~/.local/share/opcode*`). REJECT + watchlist\u00a0: dernière version publiée en août 2025 (dépôt actif, aucune release depuis 13 mois) → liste de modèles codée en dur (Sonnet 4 / Opus 4 seulement, ni Fable 5.1 ni Opus 5.5)\u202f; «\u00a0CC Agents\u00a0» lancés avec `--dangerously-skip-permissions`\u202f; télémétrie PostHog autorisée dans sa CSP\u202f; et surtout il ne montre ni les sous-agents d'une session, ni les skills, ni les mémoires en cours — seulement sessions et historique. Pas de build Windows\u202f; sous WSL c'est au contraire la bonne place (il lit les sessions WSL). Revue 2026-12-30\u00a0: toujours aucune version depuis la v0.2.0 du 31 août 2025.",
     tags: ["claude-code", "gui", "desktop", "tauri", "sessions", "usage", "tested"],
     url: "https://github.com/winfunc/opcode",
     stars: 22497,
@@ -126,7 +126,7 @@ export const testedTools: TestedTool[] = [
     author: "NousResearch",
     category: "tool",
     description:
-      "Agent self-improving + messaging gateway (Telegram/Discord/Slack/WhatsApp/Signal/email) + cron natural-language + hub 85\u00a0000 skills (100 official) + MCP first-class. Testé 2026-06-18 puis pilotage live réussi\u00a0: DM Telegram → Anthropic Sonnet 4.6 → skill discovery → `bash scripts/smoke.sh` sur Big-Blue → résumé sur Telegram, le tout en 59\u00a0s pour 0,10\u00a0$ environ (cache 99\u00a0%). ADOPT-CONDITIONAL. Sandbox 100\u00a0% contenu via `--hermes-home`/`--dir`/`--skip-setup`. uninstall.py 39\u00a0KB. 16 providers, zéro vendor lock. Différenciateur clé vs Claude Code Remote\u00a0: tourne sur ta propre infra, accès kubectl/git/ssh full. Skill compat agentskills.io partielle (frontmatter à convertir). Footprint 1,8\u00a0Go.",
+      "Agent self-improving + messaging gateway (Telegram/Discord/Slack/WhatsApp/Signal/email) + cron natural-language + hub de skills (85\u00a0000 annoncées à l'essai) + MCP first-class. Testé 2026-06-18 puis pilotage live réussi\u00a0: DM Telegram → Anthropic Sonnet 4.6 → skill discovery → `bash scripts/smoke.sh` sur Big-Blue → résumé sur Telegram, le tout en 59\u00a0s pour 0,10\u00a0$ environ (cache 99\u00a0%). ADOPT-CONDITIONAL. Sandbox 100\u00a0% contenu via `--hermes-home`/`--dir`/`--skip-setup`. uninstall.py 39\u00a0KB. Plus de 100 fournisseurs de modèles annoncés au 30 décembre 2026 (16 à l'essai), zéro vendor lock. Différenciateur clé vs Claude Code Remote\u00a0: tourne sur ta propre infra, accès kubectl/git/ssh full. Skill compat agentskills.io partielle (frontmatter à convertir). Footprint 1,8\u00a0Go.",
     tags: ["agent", "messaging-gateway", "telegram", "discord", "self-hosted", "skills", "mcp", "tested"],
     url: "https://github.com/NousResearch/hermes-agent",
     stars: 277838,
@@ -137,11 +137,11 @@ export const testedTools: TestedTool[] = [
   },
   {
     id: "fable-mode",
-    name: "fable-mode (+ fable-sonnet + fable-haiku)",
+    name: "fable-mode",
     author: "mrtooher",
     category: "framework",
     description:
-      "3 skills markdown pour Claude Code qui codifient un loop de discipline en 4 étapes (stage map → délégation conditionnelle → failable verification check → self-critique sceptique), avec 3 variantes pinnées par tier modèle (Opus inline / Sonnet via Agent / Haiku via Agent). Testé 2026-06-22\u00a0: install = `cp -r` dans `~/.claude/skills/`, zéro pollution (md5 CLAUDE.md + settings.json inchangés), hot-reload détecté instantanément (Claude Code a listé les 3 skills sans redémarrage). Verdict ADOPT pour 4 patterns vraiment uniques vs superpowers/apex\u00a0: (1) warning threshold @3 qui force un halt+report à 3 concerns accumulés, (2) sed word-boundary safety `\\bword\\b` + grep post-pass pour les compounds mangled, (3) variantes pinned-by-tier pour router workload cost/qualité, (4) anti-pattern \"manufactured doubt\" (warning raised because evidence wasn't found = error). Core loop ~80\u00a0% redondant avec mes superpowers existants. Caveat license=null\u00a0: usage perso OK, redistribution interdite par défaut.",
+      "3 skills markdown pour Claude Code qui codifient un loop de discipline en 4 étapes (stage map → délégation conditionnelle → failable verification check → self-critique sceptique), avec 3 variantes pinnées par tier modèle (Opus inline / Sonnet via Agent / Haiku via Agent). Testé 2026-06-22\u00a0: install = `cp -r` dans `~/.claude/skills/`, zéro pollution (md5 CLAUDE.md + settings.json inchangés), hot-reload détecté instantanément (Claude Code a listé les 3 skills sans redémarrage). Verdict ADOPT pour 4 patterns vraiment uniques vs superpowers/apex\u00a0: (1) warning threshold @3 qui force un halt+report à 3 concerns accumulés, (2) sed word-boundary safety `\\bword\\b` + grep post-pass pour les compounds mangled, (3) variantes pinned-by-tier pour router workload cost/qualité, (4) anti-pattern \"manufactured doubt\" (warning raised because evidence wasn't found = error). Core loop ~80\u00a0% redondant avec mes superpowers existants. Caveat license=null\u00a0: usage perso OK, redistribution interdite par défaut. Revue 2026-12-30\u00a0: le dépôt en est à la v6.6 — cinq skills et des agents nommés, plus de fable-haiku ni de fable-fable parmi les skills actives\u202f; non rejoué.",
     tags: ["claude-code", "skill", "discipline", "stage-map", "verification", "tested"],
     url: "https://github.com/mrtooher/fable-mode",
     stars: 895,
@@ -155,7 +155,7 @@ export const testedTools: TestedTool[] = [
     author: "SuperClaude-Org",
     category: "framework",
     description:
-      "Méta-framework Claude Code\u00a0: 30 commandes /sc:*, 20 agents, 7 personas, 8 MCPs. Worst-case d'invasion testé\u00a0: `superclaude install` injecte dans `~/.claude/commands/` + agents + plugin marketplace + SessionStart hook + pytest auto-discovery. Verdict\u00a0: reject + watchlist, quelques idées reprises en skills (skillify)\u00a0: nos skills/agents custom couvrent déjà 7/8 des features.",
+      "Méta-framework Claude Code\u00a0: 30 commandes /sc:*, 20 agents, 7 modes, 8 serveurs MCP. Worst-case d'invasion testé\u00a0: `superclaude install` injecte dans `~/.claude/commands/` + agents + plugin marketplace + SessionStart hook + pytest auto-discovery. Verdict\u00a0: reject + watchlist, quelques idées reprises en skills (skillify)\u00a0: nos skills/agents custom couvrent déjà 7/8 des features.",
     tags: ["claude-code", "framework", "personas", "commands", "invasive"],
     url: "https://github.com/SuperClaude-Org/SuperClaude_Framework",
     stars: 24035,
@@ -170,7 +170,7 @@ export const testedTools: TestedTool[] = [
     author: "ryoppippi",
     category: "tool",
     description:
-      "CLI qui parse les logs JSONL locaux de Claude Code (+ Codex, Gemini CLI, Copilot CLI — 15 agents au total) pour calculer consommation tokens, coût USD et tendances par jour/semaine/mois/session. Testé 2026-05-29 via `npx -y ccusage@latest claude daily/monthly/session --json`\u00a0: ZÉRO pollution (md5 CLAUDE.md + settings.json inchangés, aucun marketplace, rien dans ~/.config|~/.cache), pur read-only. Verdict ADOPT — le test-tool le plus propre du catalogue\u00a0: aucun install, MIT, mature (15\u00a0k étoiles, v20 pushé le jour même), multi-agent. Complément de RTK/token-savior\u00a0: ceux-ci réduisent les tokens, ccusage les mesure. Caveat\u00a0: coût affiché = pricing API public × tokens loggés, donc proxy de volume (sur-estime sous abonnement Max/Team).",
+      "CLI qui parse les logs JSONL locaux de Claude Code (+ Codex, Gemini CLI, Copilot CLI — 20 agents au 30 décembre 2026, 15 à l'essai) pour calculer consommation tokens, coût USD et tendances par jour/semaine/mois/session. Testé 2026-05-29 via `npx -y ccusage@latest claude daily/monthly/session --json`\u00a0: ZÉRO pollution (md5 CLAUDE.md + settings.json inchangés, aucun marketplace, rien dans ~/.config|~/.cache), pur read-only. Verdict ADOPT — le test-tool le plus propre du catalogue\u00a0: aucun install, MIT, mature (15\u00a0k étoiles, v20 pushé le jour même), multi-agent. Complément de RTK/token-savior\u00a0: ceux-ci réduisent les tokens, ccusage les mesure. Caveat\u00a0: coût affiché = pricing API public × tokens loggés, donc proxy de volume (sur-estime sous abonnement Max/Team).",
     tags: ["claude-code", "cli", "usage", "cost-tracking", "tested"],
     url: "https://github.com/ccusage/ccusage",
     stars: 20103,
@@ -185,7 +185,7 @@ export const testedTools: TestedTool[] = [
     author: "starbaser",
     category: "tool",
     description:
-      "Proxy LiteLLM-based qui intercepte les requêtes Claude Code et les route vers d'autres providers (Gemini et ses 2\u00a0M de contexte, Perplexity WebSearch). Footprint propre dans `~/.ccproxy/` — pas un plugin Claude Code. Reject + watchlist\u00a0: AGPL-3.0, ni `uninstall` ni `--dry-run` documentés, et le routage vers un autre provider demande sa clé d'API (sans elle, Claude reste servi par l'authentification en place). Install\u00a0: `uv` recommandé, `pip` possible.",
+      "Proxy qui intercepte les requêtes Claude Code et les route vers d'autres providers (Gemini, OpenAI, DeepSeek, Perplexity). Fondé sur LiteLLM lors de notre essai\u202f; réécrit depuis (v2.0, relevé 2026-12-30) sur mitmproxy et WireGuard, sans LiteLLM\u00a0: cette version n'a pas été essayée. Footprint propre dans `~/.ccproxy/` — pas un plugin Claude Code. Reject + watchlist\u00a0: AGPL-3.0, ni `uninstall` ni `--dry-run` documentés, et le routage vers un autre provider demande sa clé d'API (sans elle, Claude reste servi par l'authentification en place). Install\u00a0: `uv` recommandé, `pip` possible.",
     tags: ["claude-code", "proxy", "middleware", "litellm", "multi-provider"],
     url: "https://github.com/starbaser/ccproxy",
     stars: 359,
@@ -200,7 +200,7 @@ export const testedTools: TestedTool[] = [
     author: "TanStack",
     category: "framework",
     description:
-      "Framework full-stack React (TanStack Router + SSR + server functions RPC + Vite). v1.170.3 au 2026-12-30, MIT, repo actif. Footprint propre (1 fichier telemetry orphan, désactivable). Adopt conditionnel\u00a0: pour greenfield React → Cloudflare uniquement. Pas pour migrer finance/ol (changement d'archi NAS→CF + DB externe trop coûteux).",
+      "Framework full-stack React (TanStack Router + SSR + server functions RPC + Vite). v1.169.4 à l'essai, v1.170.3 au 2026-12-30, MIT, repo actif. Footprint propre (1 fichier telemetry orphan, désactivable). Adopt conditionnel\u00a0: pour greenfield React → Cloudflare uniquement. Pas pour migrer finance/ol (changement d'archi NAS→CF + DB externe trop coûteux).",
     tags: ["framework", "react", "ssr", "cloudflare", "vite", "tanstack"],
     url: "https://tanstack.com/start",
     stars: 15511,
@@ -259,7 +259,7 @@ export const testedTools: TestedTool[] = [
     author: "ooples",
     category: "mcp",
     description:
-      "MCP server TypeScript cache + compression tool outputs (claim 95\u00a0% reduction). Jeune projet, promesses floues. Double-up direct avec RTK qui couvre déjà la compaction Bash côté Rust. À surveiller mais pas prioritaire. Revue radar 2026-09-18\u00a0: skip — même levier (compression des sorties) que RTK, dont le benchmark JetBrains a montré qu'il ne réduit pas la facture\u202f; le levier réel est la taille du contexte relu.",
+      "MCP server TypeScript cache + compression tool outputs (95\u00a0% de réduction annoncés à l'essai\u202f; au 30 décembre 2026, le projet annonce jusqu'à 33,6\u00a0% de coût en moins sur ses propres mesures). Jeune projet, promesses floues. Double-up direct avec RTK qui couvre déjà la compaction Bash côté Rust. À surveiller mais pas prioritaire. Revue radar 2026-09-18\u00a0: skip — même levier (compression des sorties) que RTK, dont le benchmark JetBrains a montré qu'il ne réduit pas la facture\u202f; le levier réel est la taille du contexte relu.",
     tags: ["claude-code", "mcp", "tokens", "compression"],
     url: "https://github.com/ooples/token-optimizer-mcp",
     stars: 619,
@@ -331,7 +331,7 @@ export const testedTools: TestedTool[] = [
     author: "tt-a1i",
     category: "skill",
     description:
-      "Skill d'agent (Claude Code, Codex, Cursor, OpenCode) qui transforme un JSON IR typé — écrit par l'agent — en diagramme HTML autonome\u00a0: architecture, workflow, séquence, data-flow, lifecycle. Node.js zéro dépendance, validation déterministe (9 checks\u00a0: croisements, corridors, lisibilité des labels), vues guidées, thèmes dark/light, mode Delta before/after pour les revues de PR. Testé 2026-09-17 sur le pipeline GitOps d'AetherWX\u00a0: `git clone` en sandbox, `doctor` OK sans `npm install`, diagramme de 10 nœuds validé showcase du premier coup, ~/.claude intact. ADOPT. Caveats\u00a0: pas d'auto-layout (les `pos` sont placés par l'agent, la validation attrape les collisions), HTML de ~800\u00a0Ko par diagramme (police embarquée) et export SVG/PNG uniquement depuis le viewer, pas en CLI\u202f; SKILL.md de 16\u00a0Ko dans le contexte\u202f; version `-dev` à itération quotidienne\u202f; vérification de mise à jour réseau à couper avec `ARCHIFY_UPDATE_CHECK_DISABLED=1`.",
+      "Skill d'agent (Claude Code, Codex, Cursor, OpenCode) qui transforme un JSON IR typé — écrit par l'agent — en diagramme HTML autonome\u00a0: architecture, workflow, séquence, data-flow, lifecycle. Node.js zéro dépendance, validation déterministe (9 contrôles à l'essai\u00a0: croisements, corridors, lisibilité des labels), vues guidées, thèmes dark/light, mode Delta before/after pour les revues de PR. Testé 2026-09-17 sur le pipeline GitOps d'AetherWX\u00a0: `git clone` en sandbox, `doctor` OK sans `npm install`, diagramme de 10 nœuds validé showcase du premier coup, ~/.claude intact. ADOPT. Caveats\u00a0: pas d'auto-layout (les `pos` sont placés par l'agent, la validation attrape les collisions), HTML de ~800\u00a0Ko par diagramme (police embarquée) et export SVG/PNG uniquement depuis le viewer, pas en CLI\u202f; SKILL.md de 16\u00a0Ko dans le contexte\u202f; version `-dev` à itération quotidienne\u202f; vérification de mise à jour réseau à couper avec `ARCHIFY_UPDATE_CHECK_DISABLED=1`.",
     tags: ["claude-code", "skill", "diagrams", "architecture", "documentation", "tested"],
     url: "https://github.com/tt-a1i/archify",
     stars: 115654,
@@ -345,7 +345,7 @@ export const testedTools: TestedTool[] = [
     author: "nextlevelbuilder",
     category: "skill",
     description:
-      "Skill de «\u00a0design intelligence\u00a0»\u00a0: un moteur de recherche local en Python (zéro dépendance, zéro réseau) sur des CSV — 79 styles, 192 palettes de produit, 74 appariements de polices, 119 règles UX, 22 stacks — et un générateur de «\u00a0design system\u00a0» (motif de page, style, palette, typographie, liste de contrôle avant livraison). Testé 2026-11-01 en sandbox\u00a0: ~/.claude intact, `python3 -I search.py` fonctionne du premier coup. Mais le résultat est générique\u00a0: requêtes en français et mots clés (sombre, ambre, paléontologie) ignorés, palette claire par défaut, motif de page de conversion (Hero + CTA) même pour un tableau de bord. Verdict skillify partiel\u00a0: rien à installer\u202f; reprendre l'idée des jetons de couleur sémantiques avec leur couleur de texte et la liste de contrôle avant livraison dans la spec et la revue UX de cadence, qui travaillent déjà à la charte du projet.",
+      "Skill de «\u00a0design intelligence\u00a0»\u00a0: un moteur de recherche local en Python (zéro dépendance, zéro réseau) sur des CSV — 80 styles, 194 palettes de produit, 74 appariements de polices, 141 règles UX, 22 stacks au 30 décembre 2026 — et un générateur de «\u00a0design system\u00a0» (motif de page, style, palette, typographie, liste de contrôle avant livraison). Testé 2026-11-01 en sandbox\u00a0: ~/.claude intact, `python3 -I search.py` fonctionne du premier coup. Mais le résultat est générique\u00a0: requêtes en français et mots clés (sombre, ambre, paléontologie) ignorés, palette claire par défaut, motif de page de conversion (Hero + CTA) même pour un tableau de bord. Verdict skillify partiel\u00a0: rien à installer\u202f; reprendre l'idée des jetons de couleur sémantiques avec leur couleur de texte et la liste de contrôle avant livraison dans la spec et la revue UX de cadence, qui travaillent déjà à la charte du projet.",
     tags: ["claude-code", "skill", "design", "ui-ux", "typography", "palettes", "tested"],
     url: "https://github.com/nextlevelbuilder/ui-ux-pro-max-skill",
     stars: 176189,
@@ -415,7 +415,7 @@ export const testedTools: TestedTool[] = [
     author: "kodza-dev",
     category: "mcp",
     description:
-      "Bibliothèque de 271 composants d'interface en HTML, CSS et JavaScript sans dépendance (boutons, accordéons, frise, sélecteur de date…), servis par un serveur MCP gratuit, hébergé (kodza.dev/api/mcp) ou local (`npx kodza-mcp`)\u00a0: deux outils, `search_components` et `get_component`, et trois prompts. Testé 2026-11-20 sans rien ajouter à Claude Code\u00a0: serveur hébergé interrogé en JSON-RPC à la main, serveur local lancé dans un dossier jetable, ~/.claude intact (aucune trace de kodza). Ça marche\u00a0: réponses en 0,1 à 0,9\u00a0s, l'accordéon récupéré tourne dans une page locale aux couleurs de notre charte sombre par ses variables `--kz-*`, au clavier (focus visible, Entrée ouvre), avec le mouvement réduit respecté, sans débordement à 390\u00a0px ni appel réseau. Mais\u00a0: recherche en anglais seulement («\u00a0bouton qui se remplit au survol\u00a0» ne trouve rien), classement moyen («\u00a0timeline changelog\u00a0» sort d'abord un temps relatif et un pied de page), consignes du serveur d'environ 5,4\u00a0k caractères chargées à chaque session et poussant l'agent à prendre un composant Kodza pour chaque section sans en changer la structure, un composant coûte 10 à 44\u00a0k caractères de contexte. Licence maison (usage libre, revente et redistribution interdites), projet d'un seul développeur créé en octobre 2026. Les mots des recherches faites sur le serveur hébergé sont comptés (documenté)\u202f; le serveur local garde les recherches sur la machine. Verdict\u00a0: reject + watchlist, rien à installer\u202f; pour un composant précis, sa page Markdown (kodza.dev/components/<slug>.md) ou ses fichiers suffisent, sans MCP. À revoir si la recherche accepte d'autres langues et si le projet tient dans la durée.",
+      "Bibliothèque de 391 composants d'interface au 30 décembre 2026 (271 à l'essai), en HTML, CSS et JavaScript sans dépendance (boutons, accordéons, frise, sélecteur de date…), servis par un serveur MCP gratuit, hébergé (kodza.dev/api/mcp) ou local (`npx kodza-mcp`)\u00a0: deux outils, `search_components` et `get_component`, et trois prompts. Testé 2026-11-20 sans rien ajouter à Claude Code\u00a0: serveur hébergé interrogé en JSON-RPC à la main, serveur local lancé dans un dossier jetable, ~/.claude intact (aucune trace de kodza). Ça marche\u00a0: réponses en 0,1 à 0,9\u00a0s, l'accordéon récupéré tourne dans une page locale aux couleurs de notre charte sombre par ses variables `--kz-*`, au clavier (focus visible, Entrée ouvre), avec le mouvement réduit respecté, sans débordement à 390\u00a0px ni appel réseau. Mais\u00a0: recherche en anglais seulement («\u00a0bouton qui se remplit au survol\u00a0» ne trouve rien), classement moyen («\u00a0timeline changelog\u00a0» sort d'abord un temps relatif et un pied de page), consignes du serveur d'environ 5,4\u00a0k caractères chargées à chaque session et poussant l'agent à prendre un composant Kodza pour chaque section sans en changer la structure, un composant coûte 10 à 44\u00a0k caractères de contexte. Licence maison (usage libre, revente et redistribution interdites), projet d'un seul développeur créé en octobre 2026. Les mots des recherches faites sur le serveur hébergé sont comptés (documenté)\u202f; le serveur local garde les recherches sur la machine. Verdict\u00a0: reject + watchlist, rien à installer\u202f; pour un composant précis, sa page Markdown (kodza.dev/components/<slug>.md) ou ses fichiers suffisent, sans MCP. À revoir si la recherche accepte d'autres langues et si le projet tient dans la durée.",
     tags: ["claude-code", "mcp", "ui-components", "html-css", "vanilla-js", "tested"],
     url: "https://github.com/kodza-dev/kodza",
     stars: 31,

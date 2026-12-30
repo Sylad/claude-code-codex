@@ -46,6 +46,6 @@ test('L87 — les pages où la QA a mesuré un jour seul portent bien l\'inséca
   for (const [route, texte] of [
     ['nouveautes', '31 octobre 2026'], ['nouveautes', '3 novembre 2026'],
     ['livre-de-bord', '(29 octobre)'], ['livre-de-bord', '23 octobre'],
-    ['learning', 'du 22 novembre 2026'],
+    ['learning', 'le 10 juillet 2026'],
   ]) assert.ok(lire(route).includes(texte), `/${route}/ ne contient pas « ${texte} »`);
 });

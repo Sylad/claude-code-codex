@@ -1,12 +1,13 @@
 // L122 — sur /case-studies/ (dist) : les trois outils testés sont dans le groupe « Testé », Native SDK dans
-// « Sur le radar », chacun avec son verdict ; L126 : ses étoiles sont celles du jour du banc, datées sur la carte
-// (« relevé le 2 décembre 2026 »), jamais celles du relevé commun. Lit dist : build avant.
+// « Sur le radar », chacun avec son verdict ; L126 : ses étoiles sont celles du dernier relevé, du banc ou
+// commun ; depuis L146, le relevé commun du 30-12, daté en tête de la liste et non sur la carte. Lit dist : build avant.
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { DIST } from './lib/e2e-dist.mjs';
 import { testedTools } from '../src/data/tools-tested.ts';
+import { formatEtoiles } from '../src/lib/format-etoiles.mjs';
 
 const html = readFileSync(join(DIST, 'case-studies', 'index.html'), 'utf8');
 
@@ -41,7 +42,7 @@ test('L122 — chaque groupe annonce le nombre de cartes qu’il contient, d’a
 });
 
 for (const [url, [statut, verdict]] of Object.entries(PLACE)) {
-  test(`L122 — ${url} : carte dans « ${statut} » seulement, avec son verdict, étoiles du relevé commun`, () => {
+  test(`L122 — ${url} : carte dans « ${statut} » seulement, avec son verdict et les étoiles du dernier relevé`, () => {
     const g = groupes();
     for (const x of g) {
       const c = carteDe(x.corps, url);
@@ -49,8 +50,9 @@ for (const [url, [statut, verdict]] of Object.entries(PLACE)) {
         assert.ok(c, `carte absente de « ${statut} »`);
         assert.ok(c.includes(verdict), `verdict « ${verdict} » absent de la carte`);
         const t = c.split('<').map((m) => m.slice(m.indexOf('>') + 1)).join(' ').replaceAll('&nbsp;', ' ').split(/\s/).filter(Boolean).join(' ');
-        assert.match(t, /★ \d+(?:,\d)?\s?k étoiles/, 'étoiles absentes');
-        assert.doesNotMatch(t, /\(relevé le/, 'date du banc sur des étoiles du relevé commun');
+        const etoiles = formatEtoiles(testedTools.find((o) => o.url === url).stars, 'fr').replace('\u00a0', ' ');
+        assert.ok(t.includes(`★ ${etoiles} étoiles · dernier push le 29 décembre 2026`), `relevé du 30-12 absent : ${t.slice(0, 200)}`);
+        assert.doesNotMatch(t, /\(relevé le/, 'relevé du banc dépassé par le relevé commun');
         assert.doesNotMatch(c, /Case study/);
       } else {
         assert.equal(c, undefined, `carte aussi dans « ${x.statut} »`);

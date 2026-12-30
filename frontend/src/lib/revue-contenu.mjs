@@ -39,47 +39,58 @@ export const PAGES_REVUES = {
   ecosystem: {
     chemin: '/ecosystem/',
     titre: 'Écosystème',
-    derniereRevue: '2026-11-22',
+    derniereRevue: '2026-12-30',
     corrige: [
-      'Actualités de Claude Code des versions 2.1.327 à 2.1.330 ajoutées, chacune avec sa date de publication et sa note de version.',
-      'Les 24 adresses de source des 42 entrées répondent (contrôle des liens du 22 novembre 2026).',
+      'Descriptions de code-review et de security-guidance réécrites d’après le catalogue officiel d’Anthropic.',
+      'Versions 2.1.337, 2.1.349 et 2.1.354 de Claude Code ajoutées aux actualités, d’après leur note de version.',
+      'Les 42 adresses de source des 42 entrées ont été ouvertes : toutes répondent.',
     ],
     perimes: [],
-    nonVerifie: ['Les commandes d’installation n’ont pas été rejouées une à une à cette revue.'],
+    nonVerifie: [
+      'Les commandes d’installation n’ont pas été rejouées une à une.',
+    ],
   },
   theory: {
     chemin: '/theory/',
     titre: 'Théorie',
-    derniereRevue: '2026-11-22',
+    derniereRevue: '2026-12-30',
     corrige: [
-      'Prompt caching : longueurs minimales et tarifs de lecture remis à jour d’après la documentation Anthropic (Fable 5.2, Mythos 5.2, modèles 5.x à 512 tokens).',
-      'Exemple de requête : identifiant de modèle claude-opus-5-5, le modèle que la documentation conseille par défaut.',
+      'Modèles : Opus 5.6 et Sonnet 5.6 remplacent les 5.5 ; tarifs et longueurs minimales du cache relus dans la documentation.',
+      'Hooks, skills, serveurs MCP et plugins : une quinzaine de points mis à jour (code de sortie 2 selon l’événement, seul champ obligatoire du manifeste, outils Glob et Grep absents par défaut sur macOS et Linux).',
+      'Liens de source des plugins remis à leur adresse actuelle.',
     ],
     perimes: [],
     nonVerifie: [
-      'La version du renommage de l’outil Task en Agent (v2.1.63) : le journal des versions de Claude Code n’a pas été relu jusque-là.',
+      'La fin de la page de référence des hooks n’a pas été relue mot à mot : les événements et leurs champs l’ont été.',
+      'Les exemples de configuration n’ont pas été rejoués.',
     ],
   },
   learning: {
     chemin: '/learning/',
     titre: 'Learning',
-    derniereRevue: '2026-11-22',
+    derniereRevue: '2026-12-30',
     corrige: [
-      'Nouvelle source francophone : le blog The Bearded Bear (deux articles sur Claude Code les 12 et 15 novembre 2026).',
-      'Les 18 adresses (sites et flux) des 13 sources répondent (contrôle des liens du 22 novembre 2026).',
+      'Rythme de publication des 13 sources relevé sur leur flux ou leur page d’accueil : Chain of Thought, Source Code et le blog de Chip Huyen ont ralenti, la page le dit.',
+      'AINews est passé chez Latent Space ; adresses de Latent Space, de Hamel Husain et de The Bearded Bear mises à jour.',
     ],
     perimes: [],
-    nonVerifie: ['Le rythme de publication de chaque source n’a pas été mesuré.'],
+    nonVerifie: [
+      'Le contenu des articles n’a pas été relu : seuls les titres et les dates l’ont été.',
+    ],
   },
   videos: {
     chemin: '/videos/',
     titre: 'Vidéos',
-    derniereRevue: '2026-11-22',
+    derniereRevue: '2026-12-30',
     corrige: [
-      'Chaîne Anthropic : l’adresse @AnthropicAI répondait « page introuvable » ; remplacée par @anthropic-ai, celle que lie anthropic.com.',
+      'L’entretien sur le succès surprise de Claude Code est celui de Boris Cherny seul, dans The MAD Podcast (août 2025) : auteur, invité et date corrigés.',
+      'Chaînes d’Anthropic, d’IndyDevDan et de Cole Medin : description et rythme mis à jour.',
+      'Toutes les chaînes citées publient encore ; la plus ancienne dernière vidéo date du 11 octobre 2026.',
     ],
     perimes: [],
-    nonVerifie: ['Les vidéos n’ont pas été revisionnées : seul leur lien a été contrôlé.'],
+    nonVerifie: [
+      'Les vidéos n’ont pas été revisionnées : titre, auteur et date viennent de YouTube.',
+    ],
   },
   outils: {
     chemin: '/case-studies/',
@@ -91,10 +102,17 @@ export const PAGES_REVUES = {
       'Vibe Kanban : la société éditrice, bloop, a annoncé sa fermeture ; le projet continue en open source, maintenu par la communauté.',
       'Motifs de verdict relus dans la documentation des éditeurs et réécrits : claude-context (déploiement local documenté), ccproxy (pip possible), code-review-graph (mode à blanc déjà présent au test, désinstallation ajoutée depuis), SuperClaude (installation documentée en anglais, déjà au test), claude-mem (désinstallation déjà présente au test), Token Optimizer (licence non commerciale, avec une permission pour les petites structures).',
       'Études de cas : deux liens morts retirés ou corrigés, quatre adresses déplacées mises à jour.',
+      'Huit fiches : nombre de plugins, d’agents, de composants ou de styles comparé au README ou à la documentation du jour.',
+      'RTK : attribué à ses auteurs, rtk-ai, et licence complétée. ccproxy, drona23 et warhammer40k : état actuel ajouté.',
     ],
     perimes: [],
-    nonVerifie: ['Quatre outils seulement ont été relancés en bac à sable (claude-mem, claude-code-templates, skills, SkillSpector) : les autres verdicts gardent la date de leur essai.',
-      'Au 30 décembre 2026, le motif de 42 verdicts sur 48 n’a pas été relu dans la documentation de l’éditeur.'],
+    nonVerifie: [
+      'Quatre outils seulement ont été relancés en bac à sable (claude-mem, claude-code-templates, skills, SkillSpector) : les autres verdicts gardent la date de leur essai.',
+      'Au 30 décembre 2026, le motif de 42 verdicts sur 48 n’a pas été relu dans la documentation de l’éditeur.',
+      'Les économies mesurées avec RTK datent du 31 octobre 2026.',
+      'Outils essayés depuis novembre : leurs versions et leurs mesures restent celles du jour de l’essai.',
+      'Versions et chiffres de maritime-atlas : son dépôt est privé, ils n’ont pas pu être comparés.',
+    ],
   },
 };
 

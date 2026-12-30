@@ -107,9 +107,9 @@ test('L87 — la recherche de /learning trouve une date tapée avec une espace o
   const page = await context.newPage();
   await page.goto(`${env.base}/learning/`, { waitUntil: 'networkidle' });
   await pageReady(page);
-  await page.getByRole('searchbox').first().fill('22 novembre');
+  await page.getByRole('searchbox').first().fill('10 juillet');
   await page.waitForTimeout(300);
   const texte = await page.locator('main').innerText();
-  assert.match(texte.replace(/ /g, ' '), /revue du 22 novembre 2026/);
+  assert.match(texte.replace(/ /g, ' '), /relevé le 10 juillet 2026/);
   await context.close();
 });

@@ -60,10 +60,13 @@ test('L84 — fiche ECC : source, licence, statut, étude de cas, verdict', () =
   }
 });
 
-test('L84 — badge daté du relevé commun, qui suit le test ; étoiles du jour du test dans la description', () => {
+// L146 : le relevé commun du 30-12 suit le test du 23-11 ; la carte porte donc ses étoiles.
+test('L84 — badge daté : jamais un relevé commun antérieur au test', () => {
   const t = fiche();
-  assert.ok(TOOLS_SURVEYED_AT > '2026-11-23' && t.stars > 309_000, 'badge antérieur au test');
-  assert.equal(t.releveBanc, undefined, 'deux relevés sur une carte');
+  assert.ok(TOOLS_SURVEYED_AT >= '2026-11-23', 'le badge ★ daterait d’avant le test');
+  assert.ok(t.stars > 309_000, 'étoiles du relevé commun absentes ou antérieures au test');
+  assert.ok(t.lastPush <= TOOLS_SURVEYED_AT, 'dernier push du relevé commun absent ou postérieur au relevé');
+  assert.equal(t.releveBanc, undefined, 'relevé du banc dépassé par le relevé commun');
 });
 
 test('L84 — fiche : aucun nombre hors du rapport', () => {

@@ -1,15 +1,15 @@
 // L101 — unslop (heydamir/unslop) ajouté au catalogue Tools tested d'après la note de test du 25-11 : statut testé,
 // verdict skillify, ce qui marche, ce qui contredit nos règles, les 4 signes jugés intéressants (reprise proposée puis
 // écartée le 29-11, revue r1). Pas d'étude de cas (rien installé). Étoiles du jour du test dans la
-// description, pas de badge daté du relevé commun du 22-11. Rien de privé.
+// description ; sur la carte, celles du relevé commun dès qu'il suit le test (L146, 30-12). Rien de privé.
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { testedTools } from '../src/data/tools-tested.ts';
+import { testedTools, TOOLS_SURVEYED_AT } from '../src/data/tools-tested.ts';
 
 const URL = 'https://github.com/heydamir/unslop';
 const fiche = () => testedTools.find((x) => x.id === 'unslop');
 
-test('L101 — unslop : source, statut testé, licence, pas d’étude de cas ni de badge daté', () => {
+test('L101 — unslop : source, statut testé, licence, pas d’étude de cas ni de badge antérieur au test', () => {
   const t = fiche();
   assert.ok(t, 'fiche unslop absente');
   assert.equal(t.status, 'tested');
@@ -18,7 +18,10 @@ test('L101 — unslop : source, statut testé, licence, pas d’étude de cas ni
   assert.equal(t.url, URL);
   assert.equal(t.license, 'CC-BY-4.0');
   assert.equal(t.caseStudyHref, undefined, 'pas d’étude de cas');
-  assert.equal(t.releveBanc, undefined, 'relevé commun (L53) postérieur au test : un seul relevé sur la carte');
+  assert.ok(TOOLS_SURVEYED_AT >= '2026-11-25', 'le badge ★ daterait d’avant le test');
+  assert.ok(t.stars > 0, 'étoiles du relevé commun absentes');
+  assert.ok(t.lastPush <= TOOLS_SURVEYED_AT, 'dernier push du relevé commun absent ou postérieur au relevé');
+  assert.equal(t.releveBanc, undefined, 'relevé du banc dépassé par le relevé commun');
   assert.ok(t.tags.includes('skillify') && t.tags.includes('tested'));
   assert.equal(testedTools.filter((x) => x.id === 'unslop' || x.url === URL).length, 1, 'une seule fiche');
 });

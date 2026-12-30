@@ -53,6 +53,7 @@ test('L82 — les titres de vidéos et les noms propres restent tels quels', () 
     'A conversation on Claude Code — Boris Cherny &amp; Alex Albert',
     'Head of Claude Code — Boris Cherny',
     'Anthropic&#39;s Surprise Hit: How Claude Code Became an AI Coding Powerhouse',
-    'Code w/ Claude', 'AI Engineer World&#39;s Fair', 'Latent Space', 'IndyDevDan',
+    // « Code w/ Claude » est sorti avec l'ancienne description de la chaîne Anthropic (L146).
+    'The MAD Podcast', 'AI Engineer World&#39;s Fair', 'Latent Space', 'IndyDevDan',
   ]) assert.ok(h.includes(titre), `« ${titre} » a disparu`);
 });

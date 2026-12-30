@@ -1,0 +1,2466 @@
+{
+ "releve": "2026-12-30",
+ "liens": [
+  {
+   "url": "https://code.claude.com/docs/en/agent-sdk/overview",
+   "code": 200,
+   "finale": "https://code.claude.com/docs/en/agent-sdk/overview",
+   "pages": [
+    "theory"
+   ]
+  },
+  {
+   "url": "https://code.claude.com/docs/en/cli-reference",
+   "code": 200,
+   "finale": "https://code.claude.com/docs/en/cli-reference",
+   "pages": [
+    "theory"
+   ]
+  },
+  {
+   "url": "https://code.claude.com/docs/en/context-window",
+   "code": 200,
+   "finale": "https://code.claude.com/docs/en/context-window",
+   "pages": [
+    "theory"
+   ]
+  },
+  {
+   "url": "https://code.claude.com/docs/en/hooks",
+   "code": 200,
+   "finale": "https://code.claude.com/docs/en/hooks",
+   "pages": [
+    "theory"
+   ]
+  },
+  {
+   "url": "https://code.claude.com/docs/en/mcp",
+   "code": 200,
+   "finale": "https://code.claude.com/docs/en/mcp",
+   "pages": [
+    "theory"
+   ]
+  },
+  {
+   "url": "https://code.claude.com/docs/en/memory",
+   "code": 200,
+   "finale": "https://code.claude.com/docs/en/memory",
+   "pages": [
+    "theory"
+   ]
+  },
+  {
+   "url": "https://code.claude.com/docs/en/overview",
+   "code": 200,
+   "finale": "https://code.claude.com/docs/en/overview",
+   "pages": [
+    "learning",
+    "theory"
+   ]
+  },
+  {
+   "url": "https://code.claude.com/docs/en/plugin-marketplaces",
+   "code": 200,
+   "finale": "https://code.claude.com/docs/en/plugins/create-marketplace",
+   "pages": [],
+   "ancienneAdresseDe": "theory"
+  },
+  {
+   "url": "https://code.claude.com/docs/en/plugins",
+   "code": 200,
+   "finale": "https://code.claude.com/docs/en/plugins/overview",
+   "pages": [],
+   "ancienneAdresseDe": "theory"
+  },
+  {
+   "url": "https://code.claude.com/docs/en/settings",
+   "code": 200,
+   "finale": "https://code.claude.com/docs/en/settings",
+   "pages": [
+    "theory"
+   ]
+  },
+  {
+   "url": "https://code.claude.com/docs/en/skills",
+   "code": 200,
+   "finale": "https://code.claude.com/docs/en/skills",
+   "pages": [
+    "theory"
+   ]
+  },
+  {
+   "url": "https://code.claude.com/docs/en/slash-commands",
+   "code": 200,
+   "finale": "https://code.claude.com/docs/en/skills",
+   "pages": [],
+   "ancienneAdresseDe": "theory"
+  },
+  {
+   "url": "https://code.claude.com/docs/en/sub-agents",
+   "code": 200,
+   "finale": "https://code.claude.com/docs/en/sub-agents",
+   "pages": [
+    "theory"
+   ]
+  },
+  {
+   "url": "https://eugeneyan.com/",
+   "code": 200,
+   "finale": "https://eugeneyan.com/",
+   "pages": [
+    "learning"
+   ]
+  },
+  {
+   "url": "https://eugeneyan.com/rss/",
+   "code": 200,
+   "finale": "https://eugeneyan.com/rss/",
+   "pages": [
+    "learning"
+   ]
+  },
+  {
+   "url": "https://every.to/chain-of-thought",
+   "code": 200,
+   "finale": "https://every.to/chain-of-thought",
+   "pages": [
+    "learning"
+   ]
+  },
+  {
+   "url": "https://every.to/source-code",
+   "code": 200,
+   "finale": "https://every.to/source-code",
+   "pages": [
+    "learning"
+   ]
+  },
+  {
+   "url": "https://github.com/BloopAI/vibe-kanban",
+   "code": 200,
+   "finale": "https://github.com/BloopAI/vibe-kanban",
+   "pages": [
+    "outils"
+   ]
+  },
+  {
+   "url": "https://github.com/DietrichGebert/ponytail",
+   "code": 200,
+   "finale": "https://github.com/DietrichGebert/ponytail",
+   "pages": [
+    "outils"
+   ]
+  },
+  {
+   "url": "https://github.com/GoogleChrome/modern-web-guidance",
+   "code": 200,
+   "finale": "https://github.com/GoogleChrome/modern-web-guidance",
+   "pages": [
+    "outils"
+   ]
+  },
+  {
+   "url": "https://github.com/Mibayy/token-savior",
+   "code": 200,
+   "finale": "https://github.com/Mibayy/token-savior",
+   "pages": [
+    "outils"
+   ]
+  },
+  {
+   "url": "https://github.com/NVIDIA/SkillSpector",
+   "code": 200,
+   "finale": "https://github.com/NVIDIA/SkillSpector",
+   "pages": [
+    "outils"
+   ]
+  },
+  {
+   "url": "https://github.com/NousResearch/hermes-agent",
+   "code": 200,
+   "finale": "https://github.com/NousResearch/hermes-agent",
+   "pages": [
+    "outils"
+   ]
+  },
+  {
+   "url": "https://github.com/Nutlope/hallmark",
+   "code": 200,
+   "finale": "https://github.com/Nutlope/hallmark",
+   "pages": [
+    "outils"
+   ]
+  },
+  {
+   "url": "https://github.com/SuperClaude-Org/SuperClaude_Framework",
+   "code": 200,
+   "finale": "https://github.com/SuperClaude-Org/SuperClaude_Framework",
+   "pages": [
+    "outils"
+   ]
+  },
+  {
+   "url": "https://github.com/Sylad/avatar-pandora",
+   "code": 200,
+   "finale": "https://github.com/Sylad/avatar-pandora",
+   "pages": [
+    "outils"
+   ]
+  },
+  {
+   "url": "https://github.com/Sylad/claude-code-codex",
+   "code": 200,
+   "finale": "https://github.com/Sylad/claude-code-codex",
+   "pages": [
+    "outils"
+   ]
+  },
+  {
+   "url": "https://github.com/Sylad/claude-code-codex/issues",
+   "code": 200,
+   "finale": "https://github.com/Sylad/claude-code-codex/issues",
+   "pages": [
+    "ecosystem",
+    "learning",
+    "outils",
+    "theory",
+    "videos"
+   ]
+  },
+  {
+   "url": "https://github.com/Sylad/evatosorus",
+   "code": 200,
+   "finale": "https://github.com/Sylad/evatosorus",
+   "pages": [
+    "outils"
+   ]
+  },
+  {
+   "url": "https://github.com/Sylad/finance-tracker",
+   "code": 200,
+   "finale": "https://github.com/Sylad/finance-tracker",
+   "pages": [
+    "outils"
+   ]
+  },
+  {
+   "url": "https://github.com/Sylad/jobmail-assistant",
+   "code": 200,
+   "finale": "https://github.com/Sylad/jobmail-assistant",
+   "pages": [
+    "outils"
+   ]
+  },
+  {
+   "url": "https://github.com/Sylad/ol-companion",
+   "code": 200,
+   "finale": "https://github.com/Sylad/ol-companion",
+   "pages": [
+    "outils"
+   ]
+  },
+  {
+   "url": "https://github.com/Sylad/warhammer40k",
+   "code": 200,
+   "finale": "https://github.com/Sylad/warhammer40k",
+   "pages": [
+    "outils"
+   ]
+  },
+  {
+   "url": "https://github.com/affaan-m/ECC",
+   "code": 200,
+   "finale": "https://github.com/affaan-m/ECC",
+   "pages": [
+    "outils"
+   ]
+  },
+  {
+   "url": "https://github.com/alexgreensh/token-optimizer",
+   "code": 200,
+   "finale": "https://github.com/alexgreensh/token-optimizer",
+   "pages": [
+    "outils"
+   ]
+  },
+  {
+   "url": "https://github.com/anthropics/anthropic-sdk-go",
+   "code": 200,
+   "finale": "https://github.com/anthropics/anthropic-sdk-go",
+   "pages": [
+    "ecosystem"
+   ]
+  },
+  {
+   "url": "https://github.com/anthropics/claude-agent-sdk-python",
+   "code": 200,
+   "finale": "https://github.com/anthropics/claude-agent-sdk-python",
+   "pages": [
+    "ecosystem",
+    "theory"
+   ]
+  },
+  {
+   "url": "https://github.com/anthropics/claude-agent-sdk-typescript",
+   "code": 200,
+   "finale": "https://github.com/anthropics/claude-agent-sdk-typescript",
+   "pages": [
+    "ecosystem",
+    "theory"
+   ]
+  },
+  {
+   "url": "https://github.com/anthropics/claude-code",
+   "code": 200,
+   "finale": "https://github.com/anthropics/claude-code",
+   "pages": [
+    "ecosystem"
+   ]
+  },
+  {
+   "url": "https://github.com/anthropics/claude-code-action",
+   "code": 200,
+   "finale": "https://github.com/anthropics/claude-code-action",
+   "pages": [
+    "ecosystem"
+   ]
+  },
+  {
+   "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.327",
+   "code": 200,
+   "finale": "https://github.com/anthropics/claude-code/releases/tag/v2.1.327",
+   "pages": [
+    "ecosystem"
+   ]
+  },
+  {
+   "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.328",
+   "code": 200,
+   "finale": "https://github.com/anthropics/claude-code/releases/tag/v2.1.328",
+   "pages": [
+    "ecosystem"
+   ]
+  },
+  {
+   "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.329",
+   "code": 200,
+   "finale": "https://github.com/anthropics/claude-code/releases/tag/v2.1.329",
+   "pages": [
+    "ecosystem"
+   ]
+  },
+  {
+   "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.330",
+   "code": 200,
+   "finale": "https://github.com/anthropics/claude-code/releases/tag/v2.1.330",
+   "pages": [
+    "ecosystem"
+   ]
+  },
+  {
+   "url": "https://github.com/anthropics/claude-cookbooks",
+   "code": 200,
+   "finale": "https://github.com/anthropics/claude-cookbooks",
+   "pages": [
+    "ecosystem"
+   ]
+  },
+  {
+   "url": "https://github.com/anthropics/claude-plugins-official",
+   "code": 200,
+   "finale": "https://github.com/anthropics/claude-plugins-official",
+   "pages": [
+    "ecosystem"
+   ]
+  },
+  {
+   "url": "https://github.com/anthropics/claude-plugins-official/tree/main/plugins",
+   "code": 200,
+   "finale": "https://github.com/anthropics/claude-plugins-official/tree/main/plugins",
+   "pages": [
+    "ecosystem"
+   ]
+  },
+  {
+   "url": "https://github.com/anthropics/claude-plugins-official/tree/main/plugins/claude-code-setup",
+   "code": 200,
+   "finale": "https://github.com/anthropics/claude-plugins-official/tree/main/plugins/claude-code-setup",
+   "pages": [
+    "ecosystem",
+    "outils"
+   ]
+  },
+  {
+   "url": "https://github.com/anthropics/claude-plugins-official/tree/main/plugins/claude-md-management",
+   "code": 200,
+   "finale": "https://github.com/anthropics/claude-plugins-official/tree/main/plugins/claude-md-management",
+   "pages": [
+    "ecosystem"
+   ]
+  },
+  {
+   "url": "https://github.com/anthropics/claude-plugins-official/tree/main/plugins/code-review",
+   "code": 200,
+   "finale": "https://github.com/anthropics/claude-plugins-official/tree/main/plugins/code-review",
+   "pages": [
+    "ecosystem"
+   ]
+  },
+  {
+   "url": "https://github.com/anthropics/claude-plugins-official/tree/main/plugins/code-simplifier",
+   "code": 200,
+   "finale": "https://github.com/anthropics/claude-plugins-official/tree/main/plugins/code-simplifier",
+   "pages": [
+    "ecosystem"
+   ]
+  },
+  {
+   "url": "https://github.com/anthropics/claude-plugins-official/tree/main/plugins/commit-commands",
+   "code": 200,
+   "finale": "https://github.com/anthropics/claude-plugins-official/tree/main/plugins/commit-commands",
+   "pages": [
+    "ecosystem"
+   ]
+  },
+  {
+   "url": "https://github.com/anthropics/claude-plugins-official/tree/main/plugins/feature-dev",
+   "code": 200,
+   "finale": "https://github.com/anthropics/claude-plugins-official/tree/main/plugins/feature-dev",
+   "pages": [
+    "ecosystem"
+   ]
+  },
+  {
+   "url": "https://github.com/anthropics/claude-plugins-official/tree/main/plugins/frontend-design",
+   "code": 200,
+   "finale": "https://github.com/anthropics/claude-plugins-official/tree/main/plugins/frontend-design",
+   "pages": [
+    "ecosystem"
+   ]
+  },
+  {
+   "url": "https://github.com/anthropics/claude-plugins-official/tree/main/plugins/mcp-server-dev",
+   "code": 200,
+   "finale": "https://github.com/anthropics/claude-plugins-official/tree/main/plugins/mcp-server-dev",
+   "pages": [
+    "ecosystem"
+   ]
+  },
+  {
+   "url": "https://github.com/anthropics/claude-plugins-official/tree/main/plugins/pr-review-toolkit",
+   "code": 200,
+   "finale": "https://github.com/anthropics/claude-plugins-official/tree/main/plugins/pr-review-toolkit",
+   "pages": [
+    "ecosystem"
+   ]
+  },
+  {
+   "url": "https://github.com/anthropics/claude-plugins-official/tree/main/plugins/security-guidance",
+   "code": 200,
+   "finale": "https://github.com/anthropics/claude-plugins-official/tree/main/plugins/security-guidance",
+   "pages": [
+    "ecosystem"
+   ]
+  },
+  {
+   "url": "https://github.com/anthropics/claude-plugins-official/tree/main/plugins/skill-creator",
+   "code": 200,
+   "finale": "https://github.com/anthropics/claude-plugins-official/tree/main/plugins/skill-creator",
+   "pages": [
+    "ecosystem"
+   ]
+  },
+  {
+   "url": "https://github.com/anthropics/skills",
+   "code": 200,
+   "finale": "https://github.com/anthropics/skills",
+   "pages": [
+    "ecosystem"
+   ]
+  },
+  {
+   "url": "https://github.com/anthropics/skills/tree/main/skills/algorithmic-art",
+   "code": 200,
+   "finale": "https://github.com/anthropics/skills/tree/main/skills/algorithmic-art",
+   "pages": [
+    "ecosystem"
+   ]
+  },
+  {
+   "url": "https://github.com/anthropics/skills/tree/main/skills/brand-guidelines",
+   "code": 200,
+   "finale": "https://github.com/anthropics/skills/tree/main/skills/brand-guidelines",
+   "pages": [
+    "ecosystem"
+   ]
+  },
+  {
+   "url": "https://github.com/anthropics/skills/tree/main/skills/canvas-design",
+   "code": 200,
+   "finale": "https://github.com/anthropics/skills/tree/main/skills/canvas-design",
+   "pages": [
+    "ecosystem"
+   ]
+  },
+  {
+   "url": "https://github.com/anthropics/skills/tree/main/skills/claude-api",
+   "code": 200,
+   "finale": "https://github.com/anthropics/skills/tree/main/skills/claude-api",
+   "pages": [
+    "ecosystem"
+   ]
+  },
+  {
+   "url": "https://github.com/anthropics/skills/tree/main/skills/doc-coauthoring",
+   "code": 200,
+   "finale": "https://github.com/anthropics/skills/tree/main/skills/doc-coauthoring",
+   "pages": [
+    "ecosystem"
+   ]
+  },
+  {
+   "url": "https://github.com/anthropics/skills/tree/main/skills/docx",
+   "code": 200,
+   "finale": "https://github.com/anthropics/skills/tree/main/skills/docx",
+   "pages": [
+    "ecosystem"
+   ]
+  },
+  {
+   "url": "https://github.com/anthropics/skills/tree/main/skills/internal-comms",
+   "code": 200,
+   "finale": "https://github.com/anthropics/skills/tree/main/skills/internal-comms",
+   "pages": [
+    "ecosystem"
+   ]
+  },
+  {
+   "url": "https://github.com/anthropics/skills/tree/main/skills/mcp-builder",
+   "code": 200,
+   "finale": "https://github.com/anthropics/skills/tree/main/skills/mcp-builder",
+   "pages": [
+    "ecosystem"
+   ]
+  },
+  {
+   "url": "https://github.com/anthropics/skills/tree/main/skills/pdf",
+   "code": 200,
+   "finale": "https://github.com/anthropics/skills/tree/main/skills/pdf",
+   "pages": [
+    "ecosystem"
+   ]
+  },
+  {
+   "url": "https://github.com/anthropics/skills/tree/main/skills/pptx",
+   "code": 200,
+   "finale": "https://github.com/anthropics/skills/tree/main/skills/pptx",
+   "pages": [
+    "ecosystem"
+   ]
+  },
+  {
+   "url": "https://github.com/anthropics/skills/tree/main/skills/slack-gif-creator",
+   "code": 200,
+   "finale": "https://github.com/anthropics/skills/tree/main/skills/slack-gif-creator",
+   "pages": [
+    "ecosystem"
+   ]
+  },
+  {
+   "url": "https://github.com/anthropics/skills/tree/main/skills/theme-factory",
+   "code": 200,
+   "finale": "https://github.com/anthropics/skills/tree/main/skills/theme-factory",
+   "pages": [
+    "ecosystem"
+   ]
+  },
+  {
+   "url": "https://github.com/anthropics/skills/tree/main/skills/web-artifacts-builder",
+   "code": 200,
+   "finale": "https://github.com/anthropics/skills/tree/main/skills/web-artifacts-builder",
+   "pages": [
+    "ecosystem"
+   ]
+  },
+  {
+   "url": "https://github.com/anthropics/skills/tree/main/skills/webapp-testing",
+   "code": 200,
+   "finale": "https://github.com/anthropics/skills/tree/main/skills/webapp-testing",
+   "pages": [
+    "ecosystem"
+   ]
+  },
+  {
+   "url": "https://github.com/anthropics/skills/tree/main/skills/xlsx",
+   "code": 200,
+   "finale": "https://github.com/anthropics/skills/tree/main/skills/xlsx",
+   "pages": [
+    "ecosystem"
+   ]
+  },
+  {
+   "url": "https://github.com/ccusage/ccusage",
+   "code": 200,
+   "finale": "https://github.com/ccusage/ccusage",
+   "pages": [
+    "outils"
+   ]
+  },
+  {
+   "url": "https://github.com/chrismccoy/claude-design-styles",
+   "code": 200,
+   "finale": "https://github.com/chrismccoy/claude-design-styles",
+   "pages": [
+    "outils"
+   ]
+  },
+  {
+   "url": "https://github.com/cloudflare/security-audit-skill",
+   "code": 200,
+   "finale": "https://github.com/cloudflare/security-audit-skill",
+   "pages": [
+    "outils"
+   ]
+  },
+  {
+   "url": "https://github.com/davila7/claude-code-templates",
+   "code": 200,
+   "finale": "https://github.com/davila7/claude-code-templates",
+   "pages": [
+    "outils"
+   ]
+  },
+  {
+   "url": "https://github.com/dickwu/apple-design-skill",
+   "code": 200,
+   "finale": "https://github.com/dickwu/apple-design-skill",
+   "pages": [
+    "outils"
+   ]
+  },
+  {
+   "url": "https://github.com/drona23/claude-token-efficient",
+   "code": 200,
+   "finale": "https://github.com/drona23/claude-token-efficient",
+   "pages": [
+    "outils"
+   ]
+  },
+  {
+   "url": "https://github.com/emilkowalski/skills",
+   "code": 200,
+   "finale": "https://github.com/emilkowalski/skills",
+   "pages": [
+    "outils"
+   ]
+  },
+  {
+   "url": "https://github.com/google/elephant-goldfish-model",
+   "code": 200,
+   "finale": "https://github.com/google/elephant-goldfish-model",
+   "pages": [
+    "outils"
+   ]
+  },
+  {
+   "url": "https://github.com/heydamir/unslop",
+   "code": 200,
+   "finale": "https://github.com/heydamir/unslop",
+   "pages": [
+    "outils"
+   ]
+  },
+  {
+   "url": "https://github.com/jarrodwatts/claude-hud",
+   "code": 200,
+   "finale": "https://github.com/jarrodwatts/claude-hud",
+   "pages": [
+    "outils"
+   ]
+  },
+  {
+   "url": "https://github.com/kodza-dev/kodza",
+   "code": 200,
+   "finale": "https://github.com/kodza-dev/kodza",
+   "pages": [
+    "outils"
+   ]
+  },
+  {
+   "url": "https://github.com/modelcontextprotocol/servers",
+   "code": 200,
+   "finale": "https://github.com/modelcontextprotocol/servers",
+   "pages": [
+    "ecosystem",
+    "theory"
+   ]
+  },
+  {
+   "url": "https://github.com/modelcontextprotocol/servers/tree/main/src/everything",
+   "code": 200,
+   "finale": "https://github.com/modelcontextprotocol/servers/tree/main/src/everything",
+   "pages": [
+    "ecosystem"
+   ]
+  },
+  {
+   "url": "https://github.com/modelcontextprotocol/servers/tree/main/src/fetch",
+   "code": 200,
+   "finale": "https://github.com/modelcontextprotocol/servers/tree/main/src/fetch",
+   "pages": [
+    "ecosystem"
+   ]
+  },
+  {
+   "url": "https://github.com/modelcontextprotocol/servers/tree/main/src/filesystem",
+   "code": 200,
+   "finale": "https://github.com/modelcontextprotocol/servers/tree/main/src/filesystem",
+   "pages": [
+    "ecosystem"
+   ]
+  },
+  {
+   "url": "https://github.com/modelcontextprotocol/servers/tree/main/src/git",
+   "code": 200,
+   "finale": "https://github.com/modelcontextprotocol/servers/tree/main/src/git",
+   "pages": [
+    "ecosystem"
+   ]
+  },
+  {
+   "url": "https://github.com/modelcontextprotocol/servers/tree/main/src/memory",
+   "code": 200,
+   "finale": "https://github.com/modelcontextprotocol/servers/tree/main/src/memory",
+   "pages": [
+    "ecosystem"
+   ]
+  },
+  {
+   "url": "https://github.com/modelcontextprotocol/servers/tree/main/src/sequentialthinking",
+   "code": 200,
+   "finale": "https://github.com/modelcontextprotocol/servers/tree/main/src/sequentialthinking",
+   "pages": [
+    "ecosystem"
+   ]
+  },
+  {
+   "url": "https://github.com/modelcontextprotocol/servers/tree/main/src/time",
+   "code": 200,
+   "finale": "https://github.com/modelcontextprotocol/servers/tree/main/src/time",
+   "pages": [
+    "ecosystem"
+   ]
+  },
+  {
+   "url": "https://github.com/mrtooher/fable-mode",
+   "code": 200,
+   "finale": "https://github.com/mrtooher/fable-mode",
+   "pages": [
+    "ecosystem",
+    "outils"
+   ]
+  },
+  {
+   "url": "https://github.com/mrtooher/fable-mode.git",
+   "code": 200,
+   "finale": "https://github.com/mrtooher/fable-mode",
+   "pages": [
+    "ecosystem"
+   ]
+  },
+  {
+   "url": "https://github.com/musistudio/claude-code-router",
+   "code": 200,
+   "finale": "https://github.com/musistudio/claude-code-router",
+   "pages": [
+    "outils"
+   ]
+  },
+  {
+   "url": "https://github.com/nadimtuhin/claude-token-optimizer",
+   "code": 200,
+   "finale": "https://github.com/nadimtuhin/claude-token-optimizer",
+   "pages": [
+    "outils"
+   ]
+  },
+  {
+   "url": "https://github.com/nextlevelbuilder/ui-ux-pro-max-skill",
+   "code": 200,
+   "finale": "https://github.com/nextlevelbuilder/ui-ux-pro-max-skill",
+   "pages": [
+    "outils"
+   ]
+  },
+  {
+   "url": "https://github.com/obra/superpowers",
+   "code": 200,
+   "finale": "https://github.com/obra/superpowers",
+   "pages": [
+    "outils"
+   ]
+  },
+  {
+   "url": "https://github.com/omnara-ai/omnara",
+   "code": 200,
+   "finale": "https://github.com/omnara-ai/omnara",
+   "pages": [
+    "ecosystem",
+    "outils"
+   ]
+  },
+  {
+   "url": "https://github.com/ooples/token-optimizer-mcp",
+   "code": 200,
+   "finale": "https://github.com/ooples/token-optimizer-mcp",
+   "pages": [
+    "outils"
+   ]
+  },
+  {
+   "url": "https://github.com/open-jarvis/openjarvis",
+   "code": 200,
+   "finale": "https://github.com/open-jarvis/openjarvis",
+   "pages": [
+    "outils"
+   ]
+  },
+  {
+   "url": "https://github.com/pbakaus/impeccable",
+   "code": 200,
+   "finale": "https://github.com/pbakaus/impeccable",
+   "pages": [
+    "outils"
+   ]
+  },
+  {
+   "url": "https://github.com/revfactory/harness",
+   "code": 200,
+   "finale": "https://github.com/revfactory/harness",
+   "pages": [
+    "outils"
+   ]
+  },
+  {
+   "url": "https://github.com/rtk-ai/rtk",
+   "code": 200,
+   "finale": "https://github.com/rtk-ai/rtk",
+   "pages": [
+    "outils"
+   ]
+  },
+  {
+   "url": "https://github.com/ruvnet/ruflo",
+   "code": 200,
+   "finale": "https://github.com/ruvnet/ruflo",
+   "pages": [
+    "outils"
+   ]
+  },
+  {
+   "url": "https://github.com/ryanthedev/design-for-ai",
+   "code": 200,
+   "finale": "https://github.com/ryanthedev/design-for-ai",
+   "pages": [
+    "outils"
+   ]
+  },
+  {
+   "url": "https://github.com/starbaser/ccproxy",
+   "code": 200,
+   "finale": "https://github.com/starbaser/ccproxy",
+   "pages": [
+    "outils"
+   ]
+  },
+  {
+   "url": "https://github.com/superdesigndev/treg",
+   "code": 200,
+   "finale": "https://github.com/superdesigndev/treg",
+   "pages": [
+    "outils"
+   ]
+  },
+  {
+   "url": "https://github.com/thedotmack/claude-mem",
+   "code": 200,
+   "finale": "https://github.com/thedotmack/claude-mem",
+   "pages": [
+    "outils"
+   ]
+  },
+  {
+   "url": "https://github.com/tirth8205/code-review-graph",
+   "code": 200,
+   "finale": "https://github.com/tirth8205/code-review-graph",
+   "pages": [
+    "outils"
+   ]
+  },
+  {
+   "url": "https://github.com/tt-a1i/archify",
+   "code": 200,
+   "finale": "https://github.com/tt-a1i/archify",
+   "pages": [
+    "outils"
+   ]
+  },
+  {
+   "url": "https://github.com/vercel-labs/agent-browser",
+   "code": 200,
+   "finale": "https://github.com/vercel-labs/agent-browser",
+   "pages": [
+    "outils"
+   ]
+  },
+  {
+   "url": "https://github.com/vercel-labs/agent-desktop",
+   "code": 200,
+   "finale": "https://github.com/vercel-labs/agent-desktop",
+   "pages": [
+    "outils"
+   ]
+  },
+  {
+   "url": "https://github.com/vercel-labs/native",
+   "code": 200,
+   "finale": "https://github.com/vercel-labs/native",
+   "pages": [
+    "outils"
+   ]
+  },
+  {
+   "url": "https://github.com/vercel-labs/skills",
+   "code": 200,
+   "finale": "https://github.com/vercel-labs/skills",
+   "pages": [
+    "outils"
+   ]
+  },
+  {
+   "url": "https://github.com/vercel-labs/ui",
+   "code": 200,
+   "finale": "https://github.com/vercel-labs/ui",
+   "pages": [
+    "outils"
+   ]
+  },
+  {
+   "url": "https://github.com/winfunc/opcode",
+   "code": 200,
+   "finale": "https://github.com/winfunc/opcode",
+   "pages": [
+    "outils"
+   ]
+  },
+  {
+   "url": "https://github.com/zilliztech/claude-context",
+   "code": 200,
+   "finale": "https://github.com/zilliztech/claude-context",
+   "pages": [
+    "outils"
+   ]
+  },
+  {
+   "url": "https://hamel.dev/",
+   "code": 200,
+   "finale": "https://hamel.dev/",
+   "pages": [
+    "learning"
+   ]
+  },
+  {
+   "url": "https://huyenchip.com/blog/",
+   "code": 200,
+   "finale": "https://huyenchip.com/blog/",
+   "pages": [
+    "learning"
+   ]
+  },
+  {
+   "url": "https://huyenchip.com/feed.xml",
+   "code": 200,
+   "finale": "https://huyenchip.com/feed.xml",
+   "pages": [
+    "learning"
+   ]
+  },
+  {
+   "url": "https://jalammar.github.io/",
+   "code": 200,
+   "finale": "https://jalammar.github.io/",
+   "pages": [
+    "learning"
+   ]
+  },
+  {
+   "url": "https://mcp.notion.com/mcp",
+   "code": 401,
+   "finale": "https://mcp.notion.com/mcp",
+   "pages": [
+    "theory"
+   ]
+  },
+  {
+   "url": "https://modelcontextprotocol.io",
+   "code": 200,
+   "finale": "https://modelcontextprotocol.io/docs/2026-07-28/getting-started/intro",
+   "pages": [
+    "ecosystem"
+   ]
+  },
+  {
+   "url": "https://modelcontextprotocol.io/introduction",
+   "code": 200,
+   "finale": "https://modelcontextprotocol.io/docs/2026-07-28/getting-started/intro",
+   "pages": [
+    "theory"
+   ]
+  },
+  {
+   "url": "https://news.smol.ai/",
+   "code": 200,
+   "finale": "https://latent.space/news/",
+   "pages": [],
+   "ancienneAdresseDe": "learning"
+  },
+  {
+   "url": "https://platform.claude.com/docs/en/about-claude/models/overview",
+   "code": 200,
+   "finale": "https://platform.claude.com/docs/en/models/overview",
+   "pages": [],
+   "ancienneAdresseDe": "ecosystem"
+  },
+  {
+   "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-caching",
+   "code": 200,
+   "finale": "https://platform.claude.com/docs/en/build-with-claude/prompt-caching",
+   "pages": [
+    "theory"
+   ]
+  },
+  {
+   "url": "https://simonwillison.net/",
+   "code": 200,
+   "finale": "https://simonwillison.net/",
+   "pages": [
+    "learning"
+   ]
+  },
+  {
+   "url": "https://simonwillison.net/atom/everything/",
+   "code": 200,
+   "finale": "https://simonwillison.net/atom/everything/",
+   "pages": [
+    "learning"
+   ]
+  },
+  {
+   "url": "https://tanstack.com/start",
+   "code": 200,
+   "finale": "https://tanstack.com/start/latest",
+   "pages": [
+    "outils"
+   ]
+  },
+  {
+   "url": "https://the-bearded-bear.com/blog",
+   "code": 200,
+   "finale": "https://the-bearded-bear.com/blog",
+   "pages": [
+    "learning"
+   ]
+  },
+  {
+   "url": "https://the-bearded-bear.com/blog/harness-agentique-claude-code-planner-generateur-evaluateur",
+   "code": 200,
+   "finale": "https://the-bearded-bear.com/blog/harness-agentique-claude-code-planner-generateur-evaluateur",
+   "pages": [
+    "ecosystem"
+   ]
+  },
+  {
+   "url": "https://the-bearded-bear.com/blog/sous-agents-claude-code-consommation-quota",
+   "code": 200,
+   "finale": "https://the-bearded-bear.com/blog/sous-agents-claude-code-consommation-quota",
+   "pages": [
+    "ecosystem"
+   ]
+  },
+  {
+   "url": "https://the-bearded-bear.com/rss.xml",
+   "code": 200,
+   "finale": "https://the-bearded-bear.com/blog/rss.xml",
+   "pages": [],
+   "ancienneAdresseDe": "learning"
+  },
+  {
+   "url": "https://www.anthropic.com/engineering",
+   "code": 200,
+   "finale": "https://www.anthropic.com/engineering",
+   "pages": [
+    "learning"
+   ]
+  },
+  {
+   "url": "https://www.anthropic.com/news",
+   "code": 200,
+   "finale": "https://www.anthropic.com/news",
+   "pages": [
+    "learning"
+   ]
+  },
+  {
+   "url": "https://www.convex.dev",
+   "code": 200,
+   "finale": "https://www.convex.dev/",
+   "pages": [
+    "outils"
+   ]
+  },
+  {
+   "url": "https://www.latent.space/",
+   "code": 200,
+   "finale": "https://latent.space/",
+   "pages": [],
+   "ancienneAdresseDe": "learning"
+  },
+  {
+   "url": "https://www.latent.space/feed",
+   "code": 200,
+   "finale": "https://latent.space/feed",
+   "pages": [],
+   "ancienneAdresseDe": "learning"
+  },
+  {
+   "url": "https://www.youtube.com/@BenBK",
+   "code": 200,
+   "finale": "https://www.youtube.com/@BenBK",
+   "pages": [
+    "videos"
+   ]
+  },
+  {
+   "url": "https://www.youtube.com/@ColeMedin",
+   "code": 200,
+   "finale": "https://www.youtube.com/@ColeMedin",
+   "pages": [
+    "videos"
+   ]
+  },
+  {
+   "url": "https://www.youtube.com/@JulienSnsn",
+   "code": 200,
+   "finale": "https://www.youtube.com/@JulienSnsn",
+   "pages": [
+    "videos"
+   ]
+  },
+  {
+   "url": "https://www.youtube.com/@MikeCodeur_",
+   "code": 200,
+   "finale": "https://www.youtube.com/@MikeCodeur_",
+   "pages": [
+    "videos"
+   ]
+  },
+  {
+   "url": "https://www.youtube.com/@anthropic-ai",
+   "code": 200,
+   "finale": "https://www.youtube.com/@anthropic-ai",
+   "pages": [
+    "videos"
+   ]
+  },
+  {
+   "url": "https://www.youtube.com/@indydevdan",
+   "code": 200,
+   "finale": "https://www.youtube.com/@indydevdan",
+   "pages": [
+    "videos"
+   ]
+  },
+  {
+   "url": "https://www.youtube.com/@melvynxdev",
+   "code": 200,
+   "finale": "https://www.youtube.com/@melvynxdev",
+   "pages": [
+    "videos"
+   ]
+  },
+  {
+   "url": "https://www.youtube.com/@naiersaidane",
+   "code": 200,
+   "finale": "https://www.youtube.com/@naiersaidane",
+   "pages": [
+    "videos"
+   ]
+  },
+  {
+   "url": "https://www.youtube.com/channel/UCxBcwypKK-W3GHd_RZ9FZrQ",
+   "code": 200,
+   "finale": "https://www.youtube.com/channel/UCxBcwypKK-W3GHd_RZ9FZrQ",
+   "pages": [
+    "videos"
+   ]
+  },
+  {
+   "url": "https://www.youtube.com/watch?v=G4yZiAdOBJM",
+   "code": 200,
+   "finale": "https://www.youtube.com/watch?v=G4yZiAdOBJM",
+   "pages": [
+    "videos"
+   ]
+  },
+  {
+   "url": "https://www.youtube.com/watch?v=Lue8K2jqfKk",
+   "code": 200,
+   "finale": "https://www.youtube.com/watch?v=Lue8K2jqfKk",
+   "pages": [
+    "videos"
+   ]
+  },
+  {
+   "url": "https://www.youtube.com/watch?v=PplmzlgE0kg",
+   "code": 200,
+   "finale": "https://www.youtube.com/watch?v=PplmzlgE0kg",
+   "pages": [
+    "videos"
+   ]
+  },
+  {
+   "url": "https://www.youtube.com/watch?v=We7BZVKbCVw",
+   "code": 200,
+   "finale": "https://www.youtube.com/watch?v=We7BZVKbCVw",
+   "pages": [
+    "videos"
+   ]
+  },
+  {
+   "url": "https://www.youtube.com/watch?v=Yf_1w00qIKc",
+   "code": 200,
+   "finale": "https://www.youtube.com/watch?v=Yf_1w00qIKc",
+   "pages": [
+    "videos"
+   ]
+  },
+  {
+   "url": "https://www.youtube.com/watch?v=ZpZ7lFoWaT8",
+   "code": 200,
+   "finale": "https://www.youtube.com/watch?v=ZpZ7lFoWaT8",
+   "pages": [
+    "videos"
+   ]
+  },
+  {
+   "url": "https://claude.com/claude-code",
+   "code": 200,
+   "finale": "https://claude.com/product/claude-code",
+   "pages": [],
+   "ancienneAdresseDe": "outils"
+  },
+  {
+   "url": "https://code.claude.com/docs/en/plugins/create-marketplace",
+   "code": 200,
+   "finale": "https://code.claude.com/docs/en/plugins/create-marketplace",
+   "pages": [
+    "theory"
+   ]
+  },
+  {
+   "url": "https://code.claude.com/docs/en/plugins/overview",
+   "code": 200,
+   "finale": "https://code.claude.com/docs/en/plugins/overview",
+   "pages": [
+    "theory"
+   ]
+  },
+  {
+   "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.337",
+   "code": 200,
+   "finale": "https://github.com/anthropics/claude-code/releases/tag/v2.1.337",
+   "pages": [
+    "ecosystem"
+   ]
+  },
+  {
+   "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.348",
+   "code": 200,
+   "finale": "https://github.com/anthropics/claude-code/releases/tag/v2.1.348",
+   "pages": [
+    "ecosystem"
+   ]
+  },
+  {
+   "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.349",
+   "code": 200,
+   "finale": "https://github.com/anthropics/claude-code/releases/tag/v2.1.349",
+   "pages": [
+    "ecosystem"
+   ]
+  },
+  {
+   "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.354",
+   "code": 200,
+   "finale": "https://github.com/anthropics/claude-code/releases/tag/v2.1.354",
+   "pages": [
+    "ecosystem"
+   ]
+  },
+  {
+   "url": "https://github.com/anthropics/skills/tree/main/skills/academy-guide",
+   "code": 200,
+   "finale": "https://github.com/anthropics/skills/tree/main/skills/academy-guide",
+   "pages": [
+    "ecosystem"
+   ]
+  },
+  {
+   "url": "https://github.com/anthropics/skills/tree/main/skills/discernment-nudge",
+   "code": 200,
+   "finale": "https://github.com/anthropics/skills/tree/main/skills/discernment-nudge",
+   "pages": [
+    "ecosystem"
+   ]
+  },
+  {
+   "url": "https://hamel.dev/index.xml",
+   "code": 200,
+   "finale": "https://hamel.dev/index.xml",
+   "pages": [
+    "learning"
+   ]
+  },
+  {
+   "url": "https://latent.space/",
+   "code": 200,
+   "finale": "https://latent.space/",
+   "pages": [
+    "learning"
+   ]
+  },
+  {
+   "url": "https://latent.space/feed",
+   "code": 200,
+   "finale": "https://latent.space/feed",
+   "pages": [
+    "learning"
+   ]
+  },
+  {
+   "url": "https://latent.space/news/",
+   "code": 200,
+   "finale": "https://latent.space/news/",
+   "pages": [
+    "ecosystem",
+    "learning"
+   ]
+  },
+  {
+   "url": "https://platform.claude.com/docs/en/models/overview",
+   "code": 200,
+   "finale": "https://platform.claude.com/docs/en/models/overview",
+   "pages": [
+    "ecosystem"
+   ]
+  },
+  {
+   "url": "https://simonwillison.net/2026/Dec/21/artificial-analysis/",
+   "code": 200,
+   "finale": "https://simonwillison.net/2026/Dec/21/artificial-analysis/",
+   "pages": [
+    "learning"
+   ]
+  },
+  {
+   "url": "https://simonwillison.net/2026/Dec/22/llm-anthropic/",
+   "code": 200,
+   "finale": "https://simonwillison.net/2026/Dec/22/llm-anthropic/",
+   "pages": [
+    "learning"
+   ]
+  },
+  {
+   "url": "https://simonwillison.net/2026/Dec/23/boris-cherny/",
+   "code": 200,
+   "finale": "https://simonwillison.net/2026/Dec/23/boris-cherny/",
+   "pages": [
+    "learning"
+   ]
+  },
+  {
+   "url": "https://simonwillison.net/2026/Dec/23/datasette-edit/",
+   "code": 200,
+   "finale": "https://simonwillison.net/2026/Dec/23/datasette-edit/",
+   "pages": [
+    "learning"
+   ]
+  },
+  {
+   "url": "https://simonwillison.net/2026/Dec/25/building-datasette-plugins/",
+   "code": 200,
+   "finale": "https://simonwillison.net/2026/Dec/25/building-datasette-plugins/",
+   "pages": [
+    "learning"
+   ]
+  },
+  {
+   "url": "https://simonwillison.net/2026/Dec/25/pelican-brass-band/",
+   "code": 200,
+   "finale": "https://simonwillison.net/2026/Dec/25/pelican-brass-band/",
+   "pages": [
+    "learning"
+   ]
+  },
+  {
+   "url": "https://simonwillison.net/2026/Dec/26/sholto-douglas/",
+   "code": 200,
+   "finale": "https://simonwillison.net/2026/Dec/26/sholto-douglas/",
+   "pages": [
+    "learning"
+   ]
+  },
+  {
+   "url": "https://simonwillison.net/2026/Dec/27/endings-and-beginnings/",
+   "code": 200,
+   "finale": "https://simonwillison.net/2026/Dec/27/endings-and-beginnings/",
+   "pages": [
+    "learning"
+   ]
+  },
+  {
+   "url": "https://simonwillison.net/2026/Dec/27/hn-51072289/",
+   "code": 200,
+   "finale": "https://simonwillison.net/2026/Dec/27/hn-51072289/",
+   "pages": [
+    "learning"
+   ]
+  },
+  {
+   "url": "https://the-bearded-bear.com/blog/rss.xml",
+   "code": 200,
+   "finale": "https://the-bearded-bear.com/blog/rss.xml",
+   "pages": [
+    "learning"
+   ]
+  },
+  {
+   "url": "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6",
+   "code": 200,
+   "finale": "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6",
+   "pages": [
+    "ecosystem"
+   ]
+  },
+  {
+   "url": "https://www.anthropic.com/news/piloting-a-speed-limit",
+   "code": 200,
+   "finale": "https://www.anthropic.com/news/piloting-a-speed-limit",
+   "pages": [
+    "learning"
+   ]
+  }
+ ],
+ "depots": [
+  {
+   "depot": "BloopAI/vibe-kanban",
+   "etoiles": 29113,
+   "dernierPush": "2026-12-05",
+   "licenceApi": "Apache-2.0",
+   "archive": false,
+   "licenceLue": "Apache-2.0"
+  },
+  {
+   "depot": "DietrichGebert/ponytail",
+   "etoiles": 222325,
+   "dernierPush": "2026-12-14",
+   "licenceApi": "MIT",
+   "archive": false,
+   "licenceLue": "MIT"
+  },
+  {
+   "depot": "GoogleChrome/modern-web-guidance",
+   "etoiles": 32083,
+   "dernierPush": "2026-12-14",
+   "licenceApi": "Apache-2.0",
+   "archive": false,
+   "licenceLue": "Apache-2.0"
+  },
+  {
+   "depot": "Mibayy/token-savior",
+   "etoiles": 1260,
+   "dernierPush": "2026-12-02",
+   "licenceApi": "MIT",
+   "archive": false,
+   "licenceLue": "MIT"
+  },
+  {
+   "depot": "NVIDIA/SkillSpector",
+   "etoiles": 31214,
+   "dernierPush": "2026-12-29",
+   "licenceApi": "Apache-2.0",
+   "archive": false,
+   "licenceLue": "Apache-2.0"
+  },
+  {
+   "depot": "NousResearch/hermes-agent",
+   "etoiles": 277886,
+   "dernierPush": "2026-12-30",
+   "licenceApi": "NOASSERTION",
+   "archive": false,
+   "licenceLue": "MIT"
+  },
+  {
+   "depot": "Nutlope/hallmark",
+   "etoiles": 73765,
+   "dernierPush": "2026-11-11",
+   "licenceApi": "MIT",
+   "archive": false,
+   "licenceLue": "MIT"
+  },
+  {
+   "depot": "SuperClaude-Org/SuperClaude_Framework",
+   "etoiles": 24035,
+   "dernierPush": "2026-12-18",
+   "licenceApi": "MIT",
+   "archive": false,
+   "licenceLue": "MIT"
+  },
+  {
+   "depot": "TanStack/router",
+   "etoiles": 15511,
+   "dernierPush": "2026-12-30",
+   "licenceApi": "MIT",
+   "archive": false,
+   "licenceLue": "MIT"
+  },
+  {
+   "depot": "affaan-m/ECC",
+   "etoiles": 331993,
+   "dernierPush": "2026-12-30",
+   "licenceApi": "MIT",
+   "archive": false,
+   "licenceLue": "MIT"
+  },
+  {
+   "depot": "alexgreensh/token-optimizer",
+   "etoiles": 3432,
+   "dernierPush": "2026-12-30",
+   "licenceApi": "NOASSERTION",
+   "archive": false,
+   "licenceLue": "PolyForm-Noncommercial-1.0.0"
+  },
+  {
+   "depot": "anthropics/claude-plugins-official",
+   "etoiles": 50948,
+   "dernierPush": "2026-12-25",
+   "licenceApi": "Apache-2.0",
+   "archive": false,
+   "licenceLue": "Apache-2.0"
+  },
+  {
+   "depot": "ccusage/ccusage",
+   "etoiles": 20103,
+   "dernierPush": "2026-12-30",
+   "licenceApi": "MIT",
+   "archive": false,
+   "licenceLue": "MIT"
+  },
+  {
+   "depot": "chrismccoy/claude-design-styles",
+   "etoiles": 52,
+   "dernierPush": "2026-07-30",
+   "licenceApi": null,
+   "archive": false,
+   "licenceLue": "unlicensed"
+  },
+  {
+   "depot": "cloudflare/security-audit-skill",
+   "etoiles": 91281,
+   "dernierPush": "2026-12-17",
+   "licenceApi": "MIT",
+   "archive": false,
+   "licenceLue": "MIT"
+  },
+  {
+   "depot": "davila7/claude-code-templates",
+   "etoiles": 35331,
+   "dernierPush": "2026-12-30",
+   "licenceApi": "MIT",
+   "archive": false,
+   "licenceLue": "MIT"
+  },
+  {
+   "depot": "dickwu/apple-design-skill",
+   "etoiles": 10368,
+   "dernierPush": "2026-12-23",
+   "licenceApi": "MIT",
+   "archive": false,
+   "licenceLue": "MIT"
+  },
+  {
+   "depot": "drona23/claude-token-efficient",
+   "etoiles": 6398,
+   "dernierPush": "2026-12-21",
+   "licenceApi": "MIT",
+   "archive": false,
+   "licenceLue": "MIT"
+  },
+  {
+   "depot": "emilkowalski/skills",
+   "etoiles": 69341,
+   "dernierPush": "2026-12-28",
+   "licenceApi": "MIT",
+   "archive": false,
+   "licenceLue": "MIT"
+  },
+  {
+   "depot": "convex/convex-backend",
+   "etoiles": 12889,
+   "dernierPush": "2026-12-30",
+   "licenceApi": "NOASSERTION",
+   "archive": false,
+   "licenceLue": "FSL-1.1-Apache-2.0"
+  },
+  {
+   "depot": "google/elephant-goldfish-model",
+   "etoiles": 28705,
+   "dernierPush": "2026-12-29",
+   "licenceApi": "Apache-2.0",
+   "archive": false,
+   "licenceLue": "Apache-2.0"
+  },
+  {
+   "depot": "heydamir/unslop",
+   "etoiles": 35463,
+   "dernierPush": "2026-12-26",
+   "licenceApi": "CC-BY-4.0",
+   "archive": false,
+   "licenceLue": "CC-BY-4.0"
+  },
+  {
+   "depot": "jarrodwatts/claude-hud",
+   "etoiles": 29457,
+   "dernierPush": "2026-12-30",
+   "licenceApi": "MIT",
+   "archive": false,
+   "licenceLue": "MIT"
+  },
+  {
+   "depot": "kodza-dev/kodza",
+   "etoiles": 31,
+   "dernierPush": "2026-12-29",
+   "licenceApi": "NOASSERTION",
+   "archive": false,
+   "licenceLue": "proprietary"
+  },
+  {
+   "depot": "mrtooher/fable-mode",
+   "etoiles": 895,
+   "dernierPush": "2026-11-27",
+   "licenceApi": null,
+   "archive": false,
+   "licenceLue": "unlicensed"
+  },
+  {
+   "depot": "musistudio/claude-code-router",
+   "etoiles": 38763,
+   "dernierPush": "2026-12-30",
+   "licenceApi": "MIT",
+   "archive": false,
+   "licenceLue": "MIT"
+  },
+  {
+   "depot": "nadimtuhin/claude-token-optimizer",
+   "etoiles": 694,
+   "dernierPush": "2026-12-28",
+   "licenceApi": "MIT",
+   "archive": false,
+   "licenceLue": "MIT"
+  },
+  {
+   "depot": "nextlevelbuilder/ui-ux-pro-max-skill",
+   "etoiles": 176258,
+   "dernierPush": "2026-12-29",
+   "licenceApi": "MIT",
+   "archive": false,
+   "licenceLue": "MIT"
+  },
+  {
+   "depot": "obra/superpowers",
+   "etoiles": 345858,
+   "dernierPush": "2026-12-25",
+   "licenceApi": "MIT",
+   "archive": false,
+   "licenceLue": "MIT"
+  },
+  {
+   "depot": "omnara-ai/omnara",
+   "etoiles": 3528,
+   "dernierPush": "2026-12-29",
+   "licenceApi": "Apache-2.0",
+   "archive": false,
+   "licenceLue": "Apache-2.0"
+  },
+  {
+   "depot": "ooples/token-optimizer-mcp",
+   "etoiles": 619,
+   "dernierPush": "2026-12-28",
+   "licenceApi": "MIT",
+   "archive": false,
+   "licenceLue": "MIT"
+  },
+  {
+   "depot": "open-jarvis/OpenJarvis",
+   "etoiles": 24914,
+   "dernierPush": "2026-12-30",
+   "licenceApi": "Apache-2.0",
+   "archive": false,
+   "licenceLue": "Apache-2.0"
+  },
+  {
+   "depot": "pbakaus/impeccable",
+   "etoiles": 133573,
+   "dernierPush": "2026-12-29",
+   "licenceApi": "Apache-2.0",
+   "archive": false,
+   "licenceLue": "Apache-2.0"
+  },
+  {
+   "depot": "revfactory/harness",
+   "etoiles": 9490,
+   "dernierPush": "2026-12-15",
+   "licenceApi": "Apache-2.0",
+   "archive": false,
+   "licenceLue": "Apache-2.0"
+  },
+  {
+   "depot": "rtk-ai/rtk",
+   "etoiles": 91804,
+   "dernierPush": "2026-12-30",
+   "licenceApi": "Apache-2.0",
+   "archive": false,
+   "licenceLue": "Apache-2.0 + BUSL-1.1"
+  },
+  {
+   "depot": "ruvnet/ruflo",
+   "etoiles": 85680,
+   "dernierPush": "2026-12-30",
+   "licenceApi": "MIT",
+   "archive": false,
+   "licenceLue": "MIT"
+  },
+  {
+   "depot": "ryanthedev/design-for-ai",
+   "etoiles": 357,
+   "dernierPush": "2026-07-02",
+   "licenceApi": null,
+   "archive": false,
+   "licenceLue": "MIT"
+  },
+  {
+   "depot": "starbaser/ccproxy",
+   "etoiles": 359,
+   "dernierPush": "2026-08-10",
+   "licenceApi": "NOASSERTION",
+   "archive": false,
+   "licenceLue": "AGPL-3.0"
+  },
+  {
+   "depot": "superdesigndev/treg",
+   "etoiles": 11757,
+   "dernierPush": "2026-12-30",
+   "licenceApi": "NOASSERTION",
+   "archive": false,
+   "licenceLue": "proprietary"
+  },
+  {
+   "depot": "thedotmack/claude-mem",
+   "etoiles": 124617,
+   "dernierPush": "2026-12-30",
+   "licenceApi": "Apache-2.0",
+   "archive": false,
+   "licenceLue": "Apache-2.0"
+  },
+  {
+   "depot": "tirth8205/code-review-graph",
+   "etoiles": 33331,
+   "dernierPush": "2026-12-29",
+   "licenceApi": "MIT",
+   "archive": false,
+   "licenceLue": "MIT"
+  },
+  {
+   "depot": "tt-a1i/archify",
+   "etoiles": 115699,
+   "dernierPush": "2026-12-30",
+   "licenceApi": "Apache-2.0",
+   "archive": false,
+   "licenceLue": "Apache-2.0"
+  },
+  {
+   "depot": "vercel-labs/agent-browser",
+   "etoiles": 57076,
+   "dernierPush": "2026-12-29",
+   "licenceApi": "Apache-2.0",
+   "archive": false,
+   "licenceLue": "Apache-2.0"
+  },
+  {
+   "depot": "vercel-labs/agent-desktop",
+   "etoiles": 29751,
+   "dernierPush": "2026-12-29",
+   "licenceApi": "Apache-2.0",
+   "archive": false,
+   "licenceLue": "Apache-2.0"
+  },
+  {
+   "depot": "vercel-labs/native",
+   "etoiles": 7902,
+   "dernierPush": "2026-12-29",
+   "licenceApi": "Apache-2.0",
+   "archive": false,
+   "licenceLue": "Apache-2.0"
+  },
+  {
+   "depot": "vercel-labs/skills",
+   "etoiles": 45758,
+   "dernierPush": "2026-12-29",
+   "licenceApi": "MIT",
+   "archive": false,
+   "licenceLue": "MIT"
+  },
+  {
+   "depot": "vercel-labs/ui",
+   "etoiles": 9361,
+   "dernierPush": "2026-12-29",
+   "licenceApi": "Apache-2.0",
+   "archive": false,
+   "licenceLue": "Apache-2.0"
+  },
+  {
+   "depot": "winfunc/opcode",
+   "etoiles": 22497,
+   "dernierPush": "2026-11-06",
+   "licenceApi": "AGPL-3.0",
+   "archive": false,
+   "licenceLue": "AGPL-3.0"
+  },
+  {
+   "depot": "zilliztech/claude-context",
+   "etoiles": 12800,
+   "dernierPush": "2026-11-24",
+   "licenceApi": "MIT",
+   "archive": false,
+   "licenceLue": "MIT"
+  }
+ ],
+ "chaines": [
+  {
+   "chaine": "https://www.youtube.com/@anthropic-ai",
+   "nom": "Anthropic",
+   "videosRelevees": [
+    "2026-12-17",
+    "2026-12-17",
+    "2026-12-16",
+    "2026-12-11",
+    "2026-12-11",
+    "2026-12-11",
+    "2026-11-19",
+    "2026-11-19",
+    "2026-09-23",
+    "2026-09-01",
+    "2026-09-01",
+    "2026-08-28",
+    "2026-08-27",
+    "2026-08-27",
+    "2026-08-10"
+   ]
+  },
+  {
+   "chaine": "https://www.youtube.com/@indydevdan",
+   "nom": "IndyDevDan",
+   "videosRelevees": [
+    "2026-12-28",
+    "2026-12-21",
+    "2026-12-14",
+    "2026-12-07",
+    "2026-11-30",
+    "2026-11-23",
+    "2026-11-16",
+    "2026-11-09",
+    "2026-11-02",
+    "2026-10-26",
+    "2026-10-19",
+    "2026-10-12",
+    "2026-10-05",
+    "2026-09-28",
+    "2026-09-21"
+   ]
+  },
+  {
+   "chaine": "https://www.youtube.com/@ColeMedin",
+   "nom": "Cole Medin",
+   "videosRelevees": [
+    "2026-12-21",
+    "2026-12-18",
+    "2026-12-17",
+    "2026-12-16",
+    "2026-12-15",
+    "2026-12-15",
+    "2026-12-14",
+    "2026-12-11",
+    "2026-12-10",
+    "2026-12-07",
+    "2026-12-04",
+    "2026-12-04",
+    "2026-12-03",
+    "2026-11-30",
+    "2026-11-29"
+   ]
+  },
+  {
+   "chaine": "https://www.youtube.com/@melvynxdev",
+   "nom": "Melvynx",
+   "videosRelevees": [
+    "2026-12-30",
+    "2026-12-30",
+    "2026-12-29",
+    "2026-12-29",
+    "2026-12-29",
+    "2026-12-29",
+    "2026-12-28",
+    "2026-12-28",
+    "2026-12-28",
+    "2026-12-27",
+    "2026-12-27",
+    "2026-12-27",
+    "2026-12-27",
+    "2026-12-26",
+    "2026-12-26"
+   ]
+  },
+  {
+   "chaine": "https://www.youtube.com/@BenBK",
+   "nom": "Ben BK",
+   "videosRelevees": [
+    "2026-12-18",
+    "2026-12-13",
+    "2026-12-05",
+    "2026-12-01",
+    "2026-11-30",
+    "2026-11-27",
+    "2026-11-24",
+    "2026-11-23",
+    "2026-11-20",
+    "2026-11-19",
+    "2026-11-18",
+    "2026-11-17",
+    "2026-11-13",
+    "2026-11-12",
+    "2026-11-11"
+   ]
+  },
+  {
+   "chaine": "https://www.youtube.com/@JulienSnsn",
+   "nom": "Julien Sanson | Automatisation & AI",
+   "videosRelevees": [
+    "2026-10-11",
+    "2026-10-11",
+    "2026-10-05",
+    "2026-10-04",
+    "2026-10-04",
+    "2026-09-29",
+    "2026-09-27",
+    "2026-07-28",
+    "2026-07-27",
+    "2026-07-26",
+    "2026-07-19",
+    "2026-07-05",
+    "2026-06-18",
+    "2026-06-17",
+    "2026-06-16"
+   ]
+  },
+  {
+   "chaine": "https://www.youtube.com/@naiersaidane",
+   "nom": "Naier Saidane",
+   "videosRelevees": [
+    "2026-12-29",
+    "2026-12-28",
+    "2026-12-28",
+    "2026-12-27",
+    "2026-12-27",
+    "2026-12-23",
+    "2026-12-23",
+    "2026-12-22",
+    "2026-12-22",
+    "2026-12-21",
+    "2026-12-21",
+    "2026-12-20",
+    "2026-12-20",
+    "2026-12-19",
+    "2026-12-19"
+   ]
+  },
+  {
+   "chaine": "https://www.youtube.com/@MikeCodeur_",
+   "nom": "Mike Codeur",
+   "videosRelevees": [
+    "2026-12-29",
+    "2026-12-29",
+    "2026-12-28",
+    "2026-12-28",
+    "2026-12-26",
+    "2026-12-26",
+    "2026-12-25",
+    "2026-12-25",
+    "2026-12-24",
+    "2026-12-24",
+    "2026-12-24",
+    "2026-12-23",
+    "2026-12-23",
+    "2026-12-22",
+    "2026-12-22"
+   ]
+  },
+  {
+   "chaine": "https://www.youtube.com/channel/UCxBcwypKK-W3GHd_RZ9FZrQ",
+   "nom": "Latent Space",
+   "videosRelevees": [
+    "2026-12-29",
+    "2026-12-26",
+    "2026-12-24",
+    "2026-12-21",
+    "2026-12-18",
+    "2026-12-17",
+    "2026-12-17",
+    "2026-12-15",
+    "2026-12-13",
+    "2026-12-10",
+    "2026-12-08",
+    "2026-12-07",
+    "2026-12-06",
+    "2026-12-04",
+    "2026-12-04"
+   ]
+  }
+ ],
+ "flux": [
+  {
+   "flux": "https://simonwillison.net/atom/everything/",
+   "code": "200",
+   "dates": [
+    "2026-12-30T01:28:11+00:00 Jarvis",
+    "2026-12-30T01:19:23+00:00 Quoting Amos Wenger",
+    "2026-12-29T20:24:35+00:00 Datasette video advent calendar retrospective",
+    "2026-12-27T12:25:25+00:00 Publishing Git repos with a static site generator",
+    "2026-12-27T11:54:04+00:00 Endings and Beginnings",
+    "2026-12-27T10:05:56+00:00 You Can't Force People to Fix Things: An Interview with Colin Pe",
+    "2026-12-26T05:10:47+00:00 Quoting Sholto Douglas, Anthropic",
+    "2026-12-25T15:45:33+00:00 Pelican brass band Christmas carols"
+   ]
+  },
+  {
+   "flux": "https://latent.space/feed",
+   "code": "200",
+   "dates": [
+    "Wed, 30 Dec 2026 10:40:07 [AINews] AI Engineer Europe: the Major Themes of 2027",
+    "Tue, 29 Dec 2026 21:57:06 The Future of Computing Is a Conversation — Kwindla Hultman Kram",
+    "Tue, 29 Dec 2026 06:27:20 [AINews] #DeClaude — Developer sentiment toward Anthropic hits a",
+    "Mon, 28 Dec 2026 15:00:00 AI Media in 2026: The Rise of AI Entertainment and Interactive W",
+    "Sat, 26 Dec 2026 23:44:20 Do AI Models Know When They’re Cheating? — Daniel Balsam, Goodfi",
+    "Thu, 24 Dec 2026 19:22:22 The Death of Human Code Review? — Greptile CEO Daksh Gupta",
+    "Thu, 24 Dec 2026 08:09:05 [AINews] Agent Oversight at OpenAI (EIM-1), Anthropic and Thinki",
+    "Wed, 23 Dec 2026 15:00:00 OpenAI Best Practices for Persistent Mode, Skydive and Dots"
+   ]
+  },
+  {
+   "flux": "https://eugeneyan.com/rss/",
+   "code": "200",
+   "dates": [
+    "Sat, 26 Dec 2026 00:00:00 2026 Year in Review",
+    "Sat, 12 Dec 2026 00:00:00 NeurIPS 2026 Workshop Keynote - Evals: The Rest of the Iceberg a",
+    "Sun, 22 Nov 2026 00:00:00 Lessons from 12 Evals: Where They Break and What to Measure Inst",
+    "Tue, 30 Jun 2026 00:00:00 AI Engineer 2026 - Using LLMs to Secure Source Code",
+    "Sun, 21 Jun 2026 00:00:00 Patterns for Building Cybersecurity Evals",
+    "Wed, 27 May 2026 00:00:00 Using LLMs to Secure Source Code",
+    "Sun, 03 May 2026 00:00:00 How to Work and Compound with AI",
+    "Sun, 14 Dec 2025 00:00:00 2025 Year in Review"
+   ]
+  },
+  {
+   "flux": "https://huyenchip.com/feed.xml",
+   "code": "200",
+   "dates": [
+    "Thu, 16 Jan 2025 00:00:00 Common pitfalls when building generative AI applications",
+    "Tue, 07 Jan 2025 00:00:00 Agents",
+    "Thu, 25 Jul 2024 00:00:00 Building A Generative AI Platform",
+    "Wed, 17 Apr 2024 00:00:00 Measuring personal growth",
+    "Thu, 14 Mar 2024 00:00:00 What I learned from looking at 900 most popular open source AI t",
+    "Wed, 28 Feb 2024 00:00:00 Predictive Human Preference: From Model Ranking to Model Routing",
+    "Tue, 16 Jan 2024 00:00:00 Generation configurations: temperature, top-k, top-p, and test t",
+    "Tue, 10 Oct 2023 00:00:00 Multimodality and Large Multimodal Models (LMMs)"
+   ]
+  },
+  {
+   "flux": "https://the-bearded-bear.com/rss.xml",
+   "code": "200",
+   "dates": [
+    "Wed, 30 Dec 2026 00:00:00 Budget Claude Code 2027 : plans, API et garde-fous",
+    "Tue, 29 Dec 2026 00:00:00 Empêcher Claude Code de contourner PHPStan",
+    "Mon, 28 Dec 2026 00:00:00 Plan technique 2027 : inventorier son parc PHP en janvier",
+    "Sun, 27 Dec 2026 00:00:00 Fins de support PHP et Symfony en 2027 : le calendrier",
+    "Sat, 26 Dec 2026 00:00:00 Le blog en 2026 : nos articles classés par problème",
+    "Sat, 26 Dec 2026 00:00:00 Outils qualité PHP : quel outil à quel moment du cycle",
+    "Fri, 25 Dec 2026 00:00:00 Nos erreurs avec Claude Code en 2026, et ce qu’on a changé",
+    "Thu, 24 Dec 2026 00:00:00 Ce que Claude Code a changé pour une équipe Symfony en 2026"
+   ]
+  },
+  {
+   "flux": "https://every.to/chain-of-thought/feed",
+   "code": "200",
+   "dates": [
+    "Fri, 10 Jul 2026 15:37:39 How GPT-5.6 Changes Knowledge Work",
+    "Fri, 12 Jun 2026 19:00:00 The Moral of Fable",
+    "Thu, 07 May 2026 16:00:00 Inside Anthropic’s 2026 Developer Conference",
+    "Fri, 20 Mar 2026 14:00:00 When Your Vibe Coded App Goes Viral—And Then Goes Down",
+    "Fri, 13 Feb 2026 15:00:00 The Two-slice Team",
+    "Fri, 16 Jan 2026 15:00:00 OpenAI Has Some Catching Up to Do",
+    "Fri, 09 Jan 2026 15:00:00 Agent-native Architectures: How to Build Apps After the End of C",
+    "Thu, 11 Dec 2025 16:00:00 Compound Engineering: How Every Codes With Agents"
+   ]
+  },
+  {
+   "flux": "https://every.to/feeds/chain-of-thought.xml",
+   "code": "200",
+   "dates": []
+  },
+  {
+   "flux": "https://hamel.dev/index.xml",
+   "code": "200",
+   "dates": [
+    "Thu, 17 Dec 2026 08:00:00 Lies, Damned Lies, and AI Benchmarks",
+    "Tue, 20 Oct 2026 07:00:00 How To Use Decision Models for Evals",
+    "Wed, 30 Sep 2026 07:00:00 Claude’s new auto eval tool",
+    "Fri, 18 Sep 2026 07:00:00 AI Evals: Everything You Need to Know",
+    "Wed, 12 Aug 2026 07:00:00 AI Product Engineering Notes",
+    "Sat, 11 Jul 2026 07:00:00 Do Automated Evals Work?",
+    "Mon, 29 Jun 2026 07:00:00 “It’s Hard to Eval” Is a Product Smell",
+    "Thu, 26 Mar 2026 07:00:00 The Revenge of the Data Scientist"
+   ]
+  },
+  {
+   "flux": "https://jalammar.github.io/feed.xml",
+   "code": "200",
+   "dates": [
+    "2025-03-26T00:00:00+00:00 Moving To Substack",
+    "2023-05-09T00:00:00+00:00 Generative AI and AI Product Moats",
+    "2023-01-01T00:00:00+00:00 Remaking Old Computer Graphics With AI Image Generation",
+    "2022-10-04T00:00:00+00:00 The Illustrated Stable Diffusion",
+    "2022-03-07T00:00:00+00:00 Applying massive language models in the real world with Cohere",
+    "2022-01-03T00:00:00+00:00 The Illustrated Retrieval Transformer",
+    "2021-05-04T00:00:00+00:00 Explainable AI Cheat Sheet",
+    "2021-01-19T00:00:00+00:00 Finding the Words to Say: Hidden State Visualizations for Langua"
+   ]
+  },
+  {
+   "flux": "https://news.smol.ai/rss.xml",
+   "code": "200",
+   "dates": [
+    "Wed, 09 Sep 2026 05:44:39 not much happened today",
+    "Wed, 09 Sep 2026 05:44:39 not much happened today",
+    "Tue, 08 Sep 2026 05:44:39 OpenAI reports Navier-Stokes singularity find, a contender for s",
+    "Fri, 04 Sep 2026 05:44:39 collusion.wiki",
+    "Thu, 03 Sep 2026 05:44:39 OpenAI GPT-6 Astra",
+    "Tue, 01 Sep 2026 05:44:39 Claude Fable 5.1 and Claude Mythos 5.1",
+    "Mon, 31 Aug 2026 05:44:39 not much happened today",
+    "Wed, 26 Aug 2026 05:44:39 not much happened today"
+   ]
+  },
+  {
+   "flux": "https://newsletter.languagemodels.co/feed",
+   "code": "200",
+   "dates": [
+    "Mon, 16 Nov 2026 14:51:01 Our new book on AI agents is out, and it hit #1",
+    "Mon, 03 Nov 2025 15:32:54 Inside NeurIPS 2025: The Year’s AI Research, Mapped",
+    "Tue, 19 Aug 2025 13:17:39 The Illustrated GPT-OSS",
+    "Mon, 10 Feb 2025 19:00:20 How Transformer LLMs Work [Free Course]",
+    "Mon, 27 Jan 2025 20:15:46 The Illustrated DeepSeek-R1",
+    "Tue, 14 Jan 2025 16:57:23 SWE-Bench authors reflect on the state of LLM agents at Neurips ",
+    "Wed, 16 Oct 2024 15:59:49 Our book, Hands-On Large Language Models, Is Now Out!",
+    "Mon, 13 Nov 2023 16:02:20 LLM Tokenizers, Semantic Search Course, And book update #2"
+   ]
+  }
+ ],
+ "videos": [
+  {
+   "id": "G4yZiAdOBJM",
+   "titre": "Anthropic's Surprise Hit: How Claude Code Became an AI Coding Powerhouse",
+   "auteur": "The MAD Podcast with Matt Turck"
+  },
+  {
+   "id": "Lue8K2jqfKk",
+   "titre": "Claude Code & the evolution of agentic coding — Boris Cherny, Anthropic",
+   "auteur": "AI Engineer"
+  },
+  {
+   "id": "PplmzlgE0kg",
+   "titre": "How Anthropic’s product team moves faster than anyone else | Cat Wu (Head of Product, Claude Code)",
+   "auteur": "Lenny's Podcast"
+  },
+  {
+   "id": "We7BZVKbCVw",
+   "titre": "Head of Claude Code: What happens after coding is solved | Boris Cherny",
+   "auteur": "Lenny's Podcast"
+  },
+  {
+   "id": "Yf_1w00qIKc",
+   "titre": "A conversation on Claude Code",
+   "auteur": "Anthropic"
+  },
+  {
+   "id": "ZpZ7lFoWaT8",
+   "titre": "Anthropic’s Felix Rieseberg on AI Coworkers, Local-First Agents, and the Future of Knowledge Work",
+   "auteur": "Latent Space"
+  }
+ ],
+ "extraits": [
+  {
+   "page": "theory",
+   "affirmation": "Opus 5.6, modèle de l’exemple d’appel",
+   "source": "https://platform.claude.com/docs/en/models/overview",
+   "extrait": "claude-opus-5-6"
+  },
+  {
+   "page": "theory",
+   "affirmation": "Lecture du cache : 0,1 × en général, 0,05 × pour Opus et Sonnet 5.6 et 5.5",
+   "source": "https://platform.claude.com/docs/en/build-with-claude/prompt-caching",
+   "extrait": "Cache hits and refreshes on Claude Opus 5.6, Claude Opus 5.5, Claude Sonnet 5.6, and Claude Sonnet 5.5 are priced at 0.05x the base input price."
+  },
+  {
+   "page": "theory",
+   "affirmation": "Lecture du cache : 0,025 × pour Fable et Mythos 5.2 et 5.1",
+   "source": "https://platform.claude.com/docs/en/build-with-claude/prompt-caching",
+   "extrait": "Cache hits and refreshes on Claude Fable 5.2, Claude Mythos 5.2, Claude Fable 5.1, and Claude Mythos 5.1 are priced at 0.025x the base input price."
+  },
+  {
+   "page": "theory",
+   "affirmation": "Écriture du cache : 1,25 × (5 min) et 2 × (1 h)",
+   "source": "https://platform.claude.com/docs/en/build-with-claude/prompt-caching",
+   "extrait": "* Cache write tokens with a 5-minute TTL are 1.25 times the base input tokens price"
+  },
+  {
+   "page": "theory",
+   "affirmation": "4 points de cache par requête",
+   "source": "https://platform.claude.com/docs/en/build-with-claude/prompt-caching",
+   "extrait": "You can define up to 4 cache breakpoints if you want to:"
+  },
+  {
+   "page": "theory",
+   "affirmation": "Fenêtre de recherche de 20 blocs",
+   "source": "https://platform.claude.com/docs/en/build-with-claude/prompt-caching",
+   "extrait": "Pricing, minimum token thresholds, context ordering requirements, and the 20-block lookback window all apply the same as with explicit breakpoints"
+  },
+  {
+   "page": "theory",
+   "affirmation": "Longueur minimale en cache : 512, 1024, 2048 ou 4096 tokens selon le modèle",
+   "source": "https://platform.claude.com/docs/en/build-with-claude/prompt-caching",
+   "extrait": "| 512 tokens | Claude Fable 5.2, Claude Fable 5.1, Claude Fable 5<br />[Claude Mythos 5.2](htt"
+  },
+  {
+   "page": "theory",
+   "affirmation": "Contexte de démarrage : ordre et 4,2 K tokens d’illustration",
+   "source": "https://code.claude.com/docs/en/context-window",
+   "extrait": "> | Before you type | System prompt | 4,200 |"
+  },
+  {
+   "page": "theory",
+   "affirmation": "MEMORY.md : 200 premières lignes ou 25 KB",
+   "source": "https://code.claude.com/docs/en/memory",
+   "extrait": "| **Loaded into** | Every session | Sessions with [auto memory on](#enable-or-disable-auto-memory), up to the first 200 lines or 25KB of [`MEMORY"
+  },
+  {
+   "page": "theory",
+   "affirmation": "Outil Task renommé Agent en 2.1.63",
+   "source": "https://code.claude.com/docs/en/sub-agents",
+   "extrait": "> In version 2.1.63, the Task tool was renamed to Agent. Existing `Task(...)` references in settings and agent definitions still work as al"
+  },
+  {
+   "page": "theory",
+   "affirmation": "Sous-agents imbriqués jusqu’à 3 niveaux, variable CLAUDE_CODE_MAX_SUBAGENT_SPAWN_DEPTH",
+   "source": "https://code.claude.com/docs/en/sub-agents",
+   "extrait": "CLAUDE_CODE_MAX_SUBAGENT_SPAWN_DEPTH` | Number of [subagent layers](https://code.claude.com/docs/en/sub-agents.md#let-subagents-spawn-their-own-subagents) allowed below the main conversation (default: 3). At the default, subagents can spawn their own subagents, and a subagent at the third layer"
+  },
+  {
+   "page": "theory",
+   "affirmation": "Code de sortie 2 : bloque selon l’événement",
+   "source": "https://code.claude.com/docs/en/hooks",
+   "extrait": "| `PostToolUse` | No | Shows stderr to Claude; the tool already ran |"
+  },
+  {
+   "page": "theory",
+   "affirmation": "5 types de gestionnaires de hook",
+   "source": "https://code.claude.com/docs/en/hooks",
+   "extrait": "* **[MCP tool hooks](#mcp-tool-hook-fields)** (`type: \"mcp_tool\"`): call a tool on a configured [MCP server](https://code.claude.com/docs/en/mcp.md)."
+  },
+  {
+   "page": "theory",
+   "affirmation": "Skills : description et when_to_use coupés à 1536 caractères",
+   "source": "https://code.claude.com/docs/en/skills",
+   "extrait": "Put the key use case first: the combined `description` and `when_to_use` text is truncated at 1,536 characters in the skill listing to reduce context usage"
+  },
+  {
+   "page": "theory",
+   "affirmation": "Skills après compaction : 5 K tokens chacun, 25 K en tout",
+   "source": "https://code.claude.com/docs/en/skills",
+   "extrait": "When the conversation is summarized to free context, Claude Code re-attaches the most recent invocation of each skill after the summary, keeping the first 5,000 tokens of each. Re-attached skills share a combined budget of 25,000 tokens. Claude Code fills this budget starting from the most recently "
+  },
+  {
+   "page": "theory",
+   "affirmation": "MCP : 5 tentatives de reconnexion",
+   "source": "https://code.claude.com/docs/en/mcp",
+   "extrait": "md) sessions**: Claude Code makes the same five attempts, with no `/mcp` panel to show them"
+  },
+  {
+   "page": "theory",
+   "affirmation": "Plugins : name, seul champ obligatoire du manifeste",
+   "source": "https://code.claude.com/docs/en/plugins-reference",
+   "extrait": "`name` is the only required key"
+  },
+  {
+   "page": "theory",
+   "affirmation": "Plugins : sans champ version, le commit fait la version",
+   "source": "https://code.claude.com/docs/en/plugins/publish",
+   "extrait": "json` on every release, or omit it in a git-hosted marketplace so Claude Code [uses the commit SHA](https://code"
+  },
+  {
+   "page": "theory",
+   "affirmation": "Vertex AI devenu Google Cloud’s Agent Platform",
+   "source": "https://code.claude.com/docs/en/agent-sdk/quickstart",
+   "extrait": "* **Google Cloud's Agent Platform**: set `CLAUDE_CODE_USE_VERTEX=1` environment variable and configure Google Clo"
+  },
+  {
+   "page": "ecosystem",
+   "affirmation": "Fable 5.2 et Haiku 5.5, modèles courants de leur gamme",
+   "source": "https://platform.claude.com/docs/en/models/overview",
+   "extrait": "claude-fable-5-2"
+  },
+  {
+   "page": "ecosystem",
+   "affirmation": "Opus 5.6 : 4 $ et 20 $",
+   "source": "https://platform.claude.com/docs/en/about-claude/pricing",
+   "extrait": "| Claude Opus 5.6 | $4 / MTok | $5 / MTok | $8 / MTok | $0.20 / MTok<sup>2</sup> | $20 / MTok |"
+  },
+  {
+   "page": "ecosystem",
+   "affirmation": "Sonnet 5.6 : 2 $ et 10 $",
+   "source": "https://platform.claude.com/docs/en/about-claude/pricing",
+   "extrait": "| Claude Sonnet 5.6 | $2 / MTok | $2.50 / MTok | $4 / MTok | $0.10 / MTok<sup>2</sup> | $10 / MTok |"
+  },
+  {
+   "page": "ecosystem",
+   "affirmation": "fable-mode : cinq skills installés",
+   "source": "https://github.com/mrtooher/fable-mode",
+   "extrait": "Live skills: `fable-mode` (root `SKILL.md`), `fable-opus`, `fable-sonnet`,\n> `double-check`, `execution-guardrails`. `fable-fable`, `fable-haiku` and the v3\n> `agents/` rou"
+  },
+  {
+   "page": "outils",
+   "affirmation": "Ruflo : 48 plugins",
+   "source": "https://github.com/ruvnet/ruflo",
+   "extrait": "All 48 plugins</strong> (plus 3 external)</summary>"
+  },
+  {
+   "page": "outils",
+   "affirmation": "Kodza : 391 composants",
+   "source": "https://github.com/kodza-dev/kodza",
+   "extrait": "391 of them, and counting. Open"
+  },
+  {
+   "page": "outils",
+   "affirmation": "SuperClaude : 30 commandes, 20 agents, 7 modes, 8 serveurs MCP",
+   "source": "https://github.com/SuperClaude-Org/SuperClaude_Framework",
+   "extrait": "| **30** | **20** | **7** | **8** |"
+  },
+  {
+   "page": "outils",
+   "affirmation": "UI UX Pro Max : 80 styles, 194 palettes, 74 appariements, 141 règles, 22 stacks",
+   "source": "https://github.com/nextlevelbuilder/ui-ux-pro-max-skill",
+   "extrait": "Color palette selection (194 palettes)"
+  },
+  {
+   "page": "outils",
+   "affirmation": "token-optimizer-mcp : jusqu’à 33,6 % de coût en moins, selon le projet",
+   "source": "https://github.com/ooples/token-optimizer-mcp",
+   "extrait": "**33.6% cheaper**"
+  },
+  {
+   "page": "outils",
+   "affirmation": "ccusage : 20 agents",
+   "source": "https://ccusage.com/guide/",
+   "extrait": "Codex, OpenCode, Amp, Droid, Codebuff, Cline, Hermes Agent, pi-agent, Goose, OpenClaw, Kilo, Kimi, Qwen, GitHub Copilot CLI, Gemini CLI, Antigravity, Grok Build CLI, ZCode, and DeepSeek Harness"
+  },
+  {
+   "page": "outils",
+   "affirmation": "Hermes Agent : plus de 100 fournisseurs de modèles",
+   "source": "https://hermesagent.com/docs/integrations/providers",
+   "extrait": "100+ LLM providers"
+  },
+  {
+   "page": "outils",
+   "affirmation": "claude-context : Milvus local et Ollama suffisent",
+   "source": "https://github.com/zilliztech/claude-context",
+   "extrait": "- **Embedding Providers**: [OpenAI](https://openai.com), [VoyageAI](https://voyageai.com), [Ollama](https://ollama.com), [Gemini](https://gemini.google.com)"
+  },
+  {
+   "page": "outils",
+   "affirmation": "vibe-kanban : société fermée, projet maintenu par sa communauté",
+   "source": "https://github.com/BloopAI/vibe-kanban",
+   "extrait": "<strong>Vibe Kanban is sunsetting.</strong>"
+  },
+  {
+   "page": "outils",
+   "affirmation": "RTK : jusqu’à 90 % sur la sortie des commandes",
+   "source": "https://github.com/rtk-ai/rtk",
+   "extrait": "**① Install & forget: up to 90% less command output.**"
+  },
+  {
+   "page": "outils",
+   "affirmation": "ccproxy : v2.0 sans LiteLLM",
+   "source": "https://github.com/starbaser/ccproxy",
+   "extrait": "surgical adapter and streaming-FSM layer inside ccproxy — no LiteLLM proxy"
+  },
+  {
+   "page": "outils",
+   "affirmation": "evatosorus : 1 500 espèces",
+   "source": "https://github.com/Sylad/evatosorus",
+   "extrait": "1500+ espèces"
+  },
+  {
+   "page": "outils",
+   "affirmation": "jobmail-assistant : Python 3.12",
+   "source": "https://github.com/Sylad/jobmail-assistant",
+   "extrait": "Python 3.12+"
+  }
+ ],
+ "ainews": [
+  "Wed, 30 Dec 2026 [AINews] AI Engineer Europe: the Major Themes of 2027",
+  "Tue, 29 Dec 2026 [AINews] #DeClaude — Developer sentiment toward Anthropic hits a new l",
+  "Thu, 24 Dec 2026 [AINews] Agent Oversight at OpenAI (EIM-1), Anthropic and Thinking Mac",
+  "Wed, 23 Dec 2026 [AINews] The $100M market for your company&apos;s data",
+  "Tue, 22 Dec 2026 [AINews] Claude Opus 5.6 and Sonnet 5.6 deliver SOTA LLM -and- 10x dro",
+  "Sat, 19 Dec 2026 [AINews] Live Duplex AI from OpenAI, Google, and Thinking Machines, un",
+  "Fri, 18 Dec 2026 [AINews] Claude Conjectures — up to $100M to test hypotheses from 2.3 ",
+  "Thu, 17 Dec 2026 [AINews] Gemini Titanium: frontier blue/red team cybersecurity"
+ ],
+ "versions": {
+  "@anthropic-ai/claude-code": "2.1.358",
+  "@anthropic-ai/claude-agent-sdk": "0.3.358",
+  "claude-agent-sdk (PyPI)": "0.2.205",
+  "@modelcontextprotocol/server-filesystem": "2.6.0",
+  "@modelcontextprotocol/server-memory": "2.2.4",
+  "ccusage": "20.1.7",
+  "convex": "1.52.0",
+  "vibe-kanban": "0.1.48"
+ }
+}

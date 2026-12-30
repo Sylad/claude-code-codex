@@ -8,7 +8,7 @@ export const videoEntries: VideoEntry[] = [
     language: "en",
     author: "Anthropic",
     description:
-      "Chaîne officielle Anthropic. Démonstrations des lancements de Claude Code, visites guidées des fonctions (hooks, MCP, skills, plugins), enregistrements de la conférence Code w/ Claude.",
+      "Chaîne officielle Anthropic : annonces de modèles, recherche, entretiens. Claude Code n'y est qu'un sujet parmi d'autres : aucune des 15 dernières vidéos ne lui était consacrée au 30 décembre 2026.",
     tags: ["claude-code", "officiel", "anthropic", "mcp", "agent-sdk"],
     url: "https://www.youtube.com/@anthropic-ai",
     official: true,
@@ -72,7 +72,7 @@ export const videoEntries: VideoEntry[] = [
     language: "en",
     author: "IndyDevDan",
     description:
-      "Claude Code en profondeur : sous-agents, hooks, agents en parallèle, commandes slash, MCP. Probablement la chaîne individuelle la plus fouillée sur le codage agentique.",
+      "Codage agentique en profondeur, environ une vidéo par semaine. Son fonds sur Claude Code (sous-agents, hooks, MCP) reste précieux ; fin 2026, il parle surtout d'autres agents, d'usines logicielles et de comparaisons de modèles.",
     tags: ["claude-code", "tutoriel", "hooks", "sous-agents", "mcp"],
     url: "https://www.youtube.com/@indydevdan",
     official: false,
@@ -84,7 +84,7 @@ export const videoEntries: VideoEntry[] = [
     language: "en",
     author: "Cole Medin",
     description:
-      "Chaîne sur les agents IA et Claude Code. Réalisations pratiques avec des serveurs MCP, du RAG, des automatisations Claude Code. 2 vidéos par semaine.",
+      "Chaîne sur les agents IA et Claude Code. Réalisations pratiques avec des serveurs MCP, du RAG, des automatisations Claude Code. Quatre à cinq vidéos par semaine en décembre 2026.",
     tags: ["claude-code", "tutoriel", "mcp", "agents"],
     url: "https://www.youtube.com/@ColeMedin",
     official: false,
@@ -102,14 +102,14 @@ export const videoEntries: VideoEntry[] = [
     official: false,
   },
   {
-    id: "latent-space-claude-code-surprise-hit",
+    id: "mad-podcast-claude-code-surprise-hit",
     name: "Anthropic's Surprise Hit: How Claude Code Became an AI Coding Powerhouse",
     nameLang: "en",
     kind: "video",
     language: "en",
-    author: "Latent Space",
+    author: "The MAD Podcast (Matt Turck)",
     description:
-      "Boris Cherny et Cat Wu interrogés par Latent Space. Les origines : pourquoi Claude Code est sorti en utilitaire Unix plutôt qu'en IDE, et comment sa conception a tenu.",
+      "Boris Cherny interrogé par Matt Turck (août 2025). Les origines : un outil personnel devenu produit, pourquoi il vit dans le terminal, la mémoire CLAUDE.md, les sous-agents et les garde-fous.",
     tags: ["claude-code", "podcast", "histoire", "conception"],
     url: "https://www.youtube.com/watch?v=G4yZiAdOBJM",
     official: false,

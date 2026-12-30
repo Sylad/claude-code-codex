@@ -48,7 +48,10 @@ export interface TestedTool {
   status: ToolStatus;
   caseStudyHref?: string;
   verdict?: ToolVerdict;
-  /** Relevé du jour du banc ; `stars`/`lastPush` restent ceux du relevé commun. */
+  /**
+   * Relevé du jour du banc, tant qu'il suit le relevé commun. Au relevé commun suivant (TOOLS_SURVEYED_AT avancé),
+   * la fiche passe à `stars`/`lastPush` et perd ce champ.
+   */
   releveBanc?: ReleveBanc;
 }
 

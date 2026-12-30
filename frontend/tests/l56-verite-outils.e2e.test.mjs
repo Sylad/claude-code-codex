@@ -37,7 +37,7 @@ test('R4 — /case-studies affiche la date du relevé des étoiles et licences',
 test('R5 — /case-studies : étoile affichée = valeur du relevé (ccproxy 359, pas 400 ni 362)', () => {
   const t = texte('case-studies');
   assert.match(t, /★ 91,8\sk/); // rtk 91 787 au relevé du 30-12
-  assert.match(t, /★ 359/);
+  assert.match(t, /★ 359(?!\d)/);
   assert.doesNotMatch(t, /★ 362(?!\d)/);
   assert.doesNotMatch(t, /★ 400(?!\d)/);
 });

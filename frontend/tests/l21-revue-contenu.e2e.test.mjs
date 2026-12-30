@@ -55,8 +55,8 @@ test('L21 — contenus mis à jour : chaîne Anthropic, modèle de l\'exemple, F
   assert.doesNotMatch(brut('videos'), /href="https:\/\/www\.youtube\.com\/@AnthropicAI"/);
   assert.match(brut('videos'), /youtube\.com\/@anthropic-ai/);
   const th = texte(brut('theory'));
-  assert.match(th, /claude-opus-5-5/);
-  assert.doesNotMatch(th, /claude-opus-4-7/);
+  assert.match(th, /claude-opus-5-6/); // L146 (30-12) : Opus 5.6 remplace 5.5 dans l'exemple
+  assert.doesNotMatch(th, /claude-opus-(?:4-7|5-5)/);
   assert.match(th, /512 tokens pour Fable 5\.x/);
   assert.doesNotMatch(th, /Haiku 3\.5/);
   assert.match(texte(brut('case-studies')), /Omnara/);

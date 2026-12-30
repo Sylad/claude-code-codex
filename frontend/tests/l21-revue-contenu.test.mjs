@@ -11,13 +11,23 @@ import { etatsRevue } from './lib/horloge.mjs';
 
 // Jour de la dernière revue des données réelles : les gardes « dans le futur » se jugent à partir de lui (il avance à chaque revue).
 const DERNIERE = Object.values(PAGES_REVUES).map((p) => p.derniereRevue).sort().at(-1);
-/** 0 h 30 à Paris le jour donné, heure d'été ou d'hiver. */
-const minuitTrente = (jour) => {
-  const ete = new Date(`${jour}T00:30:00+02:00`);
-  return jourParis(ete) === jour ? ete : new Date(`${jour}T00:30:00+01:00`);
-};
 
 const ATTENDUES = ['ecosystem', 'theory', 'learning', 'videos', 'outils'];
+
+// Les gardes du build se jugent au bord des vraies dates du site : la revue et l'actualité les plus
+// récentes (et non une date écrite ici, fausse à la revue suivante).
+const plusRecente = (dates) => [...dates].sort().at(-1);
+const ACTU_RECENTE = plusRecente(actualites.map((a) => a.date));
+
+/** Instant où il est `heure` (HH:MM) à Paris le jour `jour`, en été comme en hiver. */
+function aParis(jour, heure) {
+  const instants = ['+01:00', '+02:00'].map((decalage) => new Date(`${jour}T${heure}:00${decalage}`));
+  const heureParis = new Intl.DateTimeFormat('fr-FR', { timeZone: 'Europe/Paris', hour: '2-digit', minute: '2-digit' });
+  const juste = instants.find((d) => heureParis.format(d) === heure);
+  assert.ok(juste, `aucun décalage ne donne ${heure} à Paris le ${jour}`);
+  return juste;
+}
+const veilleDe = (jour) => new Date(new Date(`${jour}T12:00:00Z`).getTime() - 86_400_000).toISOString().slice(0, 10);
 
 test('L21 — les cinq pages de contenu ont une revue datée et un rythme', () => {
   assert.deepEqual(Object.keys(PAGES_REVUES).sort(), [...ATTENDUES].sort());
@@ -51,7 +61,7 @@ test('L21 — une revue en retard est signalée avec son nombre de jours', () =>
 });
 
 test('L21 — une date de revue dans le futur ou invalide est refusée', () => {
-  assert.throws(() => verifierRevues(new Date('2026-11-01T12:00:00Z')), /futur/);
+  assert.throws(() => verifierRevues(new Date(`${veilleDe(DERNIERE)}T12:00:00Z`)), /futur/);
   assert.throws(() => etatRevue('2026-02-30', new Date()), /invalide/);
 });
 
@@ -67,24 +77,29 @@ test('L21 — chaque actualité de la veille est datée, sourcée et rattachée 
   // La plus récente en tête.
   const dates = actualites.map((a) => a.date);
   assert.deepEqual(dates, [...dates].sort().reverse());
-  assert.doesNotThrow(() => verifierActualites(new Date('2026-11-22T12:00:00Z')));
-  assert.throws(() => verifierActualites(new Date('2026-11-01T12:00:00Z')), /futur/);
+  assert.doesNotThrow(() => verifierActualites(new Date(`${ACTU_RECENTE}T12:00:00Z`)));
+  assert.throws(() => verifierActualites(new Date(`${veilleDe(ACTU_RECENTE)}T12:00:00Z`)), /futur/);
 });
 
 test('L21 — les gardes de date comparent au jour de Paris, pas au jour UTC', () => {
-  // 0 h 30 à Paris le 22-11 = 23 h 30 UTC le 21-11 : une revue datée du 22 est acceptée.
-  const minuitTrenteParis = new Date('2026-11-22T00:30:00+01:00');
-  assert.equal(jourParis(minuitTrenteParis), '2026-11-22');
-  assert.equal(jourParis(minuitTrente(DERNIERE)), DERNIERE);
-  assert.doesNotThrow(() => verifierRevues(minuitTrente(DERNIERE)));
-  assert.doesNotThrow(() => verifierActualites(minuitTrenteParis));
-  // Heure d'été : 1 h 30 à Paris le 15-07 = 23 h 30 UTC le 14-07.
+  // Cas fixes : 0 h 30 à Paris le 22-11 = 23 h 30 UTC le 21-11 (hiver) ; 1 h 30 le 15-07 = 23 h 30 UTC le 14-07 (été).
+  assert.equal(jourParis(new Date('2026-11-22T00:30:00+01:00')), '2026-11-22');
+  assert.equal(jourParis(new Date('2026-11-21T23:30:00+01:00')), '2026-11-21');
   assert.equal(jourParis(new Date('2027-07-15T01:30:00+02:00')), '2027-07-15');
-  // 23 h 30 à Paris le 21-11 : le 22 est encore dans le futur.
-  const veille = new Date('2026-11-21T23:30:00+01:00');
-  assert.equal(jourParis(veille), '2026-11-21');
-  assert.throws(() => verifierRevues(new Date(minuitTrente(DERNIERE).getTime() - 3_600_000)), /futur/);
-  assert.throws(() => verifierActualites(veille), /futur/);
+  // L'instant de Paris suit l'heure d'été et l'heure d'hiver.
+  assert.equal(aParis('2026-11-22', '00:30').toISOString(), '2026-11-21T23:30:00.000Z');
+  assert.equal(aParis('2027-07-15', '00:30').toISOString(), '2027-07-14T22:30:00.000Z');
+  for (const [garde, jour] of [[verifierRevues, DERNIERE], [verifierActualites, ACTU_RECENTE]]) {
+    // 0 h 30 à Paris le jour même : encore la veille en UTC, mais accepté.
+    const minuitTrenteParis = aParis(jour, '00:30');
+    assert.equal(minuitTrenteParis.toISOString().slice(0, 10), veilleDe(jour));
+    assert.equal(jourParis(minuitTrenteParis), jour);
+    assert.doesNotThrow(() => garde(minuitTrenteParis), garde.name);
+    // 23 h 30 à Paris la veille : la date est encore dans le futur.
+    const veille = aParis(veilleDe(jour), '23:30');
+    assert.equal(jourParis(veille), veilleDe(jour));
+    assert.throws(() => garde(veille), /futur/, garde.name);
+  }
   // Le retard compte aussi en jours de Paris.
   assert.equal(etatRevue('2026-11-22', new Date('2026-12-23T00:30:00+01:00')).joursDeRetard, 1);
 });

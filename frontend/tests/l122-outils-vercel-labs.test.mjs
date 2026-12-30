@@ -2,7 +2,7 @@
 // statut, verdict et conditions, mesures et pièges du rapport ; rien de privé ; pas d'étude de cas.
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { testedTools } from '../src/data/tools-tested.ts';
+import { testedTools, TOOLS_SURVEYED_AT } from '../src/data/tools-tested.ts';
 
 const ATTENDU = {
   'vercel-skills': {
@@ -64,8 +64,11 @@ for (const [id, a] of Object.entries(ATTENDU)) {
     assert.equal(t.url, a.url);
     assert.equal(t.license, a.license);
     assert.equal(t.caseStudyHref, undefined, 'pas d’étude de cas');
-    // Étoiles du jour du banc : dans la description ; le badge porte le relevé commun (L53), postérieur au banc.
-    assert.equal(t.releveBanc, undefined);
+    // Étoiles du jour du banc : dans la description. Sur la carte, celles du relevé commun, qui suit le banc (L146, 30-12).
+    assert.ok(TOOLS_SURVEYED_AT >= '2026-12-02', 'le badge ★ daterait d’avant le test');
+    assert.ok(t.stars > 0, 'étoiles du relevé commun absentes');
+    assert.ok(t.lastPush <= TOOLS_SURVEYED_AT, 'dernier push du relevé commun absent ou postérieur au relevé');
+    assert.equal(t.releveBanc, undefined, 'relevé du banc dépassé par le relevé commun');
     // L133 : les fiches portent leurs insécables (vérifiées par l133-insecables-fiches) ; ici, le contenu.
     const lu = t.description.replace(/[\u00a0\u202f]/g, ' ');
     assert.match(lu, /2026-12-02/);

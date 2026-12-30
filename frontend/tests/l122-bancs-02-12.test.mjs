@@ -3,7 +3,7 @@
 // mesures et verdicts d'après la demande du lead. Rien de privé, pas d'étude de cas.
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { testedTools } from '../src/data/tools-tested.ts';
+import { testedTools, TOOLS_SURVEYED_AT } from '../src/data/tools-tested.ts';
 
 const ATTENDU = {
   'elephant-goldfish-model': {
@@ -64,7 +64,11 @@ for (const [id, a] of Object.entries(ATTENDU)) {
     assert.equal(t.url, a.url);
     assert.equal(t.license, a.license);
     assert.equal(t.caseStudyHref, undefined, 'pas d’étude de cas');
-    assert.equal(t.releveBanc, undefined, 'relevé commun (L53) postérieur au banc : un seul relevé sur la carte');
+    // L146 : le relevé commun du 30-12 suit le banc, la carte porte ses étoiles ; celles du banc restent dans la description.
+    assert.ok(TOOLS_SURVEYED_AT >= '2026-12-02', 'le badge ★ daterait d’avant le test');
+    assert.ok(t.stars > 0, 'étoiles du relevé commun absentes');
+    assert.ok(t.lastPush <= TOOLS_SURVEYED_AT, 'dernier push du relevé commun absent ou postérieur au relevé');
+    assert.equal(t.releveBanc, undefined, 'relevé du banc dépassé par le relevé commun');
     // L133 : les fiches portent leurs insécables (vérifiées par l133-insecables-fiches) ; ici, le contenu.
     const lu = t.description.replace(/[\u00a0\u202f]/g, ' ');
     assert.match(lu, /Testé 2026-12-02/);

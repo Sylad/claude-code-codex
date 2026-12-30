@@ -169,7 +169,7 @@ export const ecosystemEntries: EcosystemEntry[] = [
     category: "plugin",
     official: true,
     description:
-      "Slash command pour review de code structurée sur une PR ou des changements locaux.",
+      "Review automatique d'une pull request par plusieurs agents, avec un score de confiance qui écarte les faux positifs.",
     tags: ["coding", "review", "git"],
     install:
       "/plugin install code-review@claude-plugins-official",
@@ -290,8 +290,8 @@ export const ecosystemEntries: EcosystemEntry[] = [
     category: "plugin",
     official: true,
     description:
-      "Guidance sécurité officielle pour le code généré/édité — bonnes pratiques, garde-fous OWASP. Complément léger du reference harness defending-code (threat-model / vuln-scan / triage / patch).",
-    tags: ["security", "owasp", "review"],
+      "Review sécurité du code écrit par Claude : alertes sur motifs à chaque édition, relecture du diff par un modèle en fin de tour, puis relecteur de commits (injection, XSS, SSRF, secrets en dur et plus de 25 autres classes).",
+    tags: ["security", "review"],
     install: "/plugin install security-guidance@claude-plugins-official",
     source:
       "https://github.com/anthropics/claude-plugins-official/tree/main/plugins/security-guidance",

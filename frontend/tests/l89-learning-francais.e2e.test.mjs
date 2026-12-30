@@ -56,7 +56,7 @@ test('L89 — noms propres, produits et titres d’œuvres restent tels quels', 
   const t = texte();
   for (const nom of [
     'Anthropic Engineering', '« AI Engineering »', 'The Illustrated Transformer', 'Agent SDK', 'GitHub Actions',
-    'Simon Willison', 'Every — Chain of Thought', 'AINews (Smol AI)', 'Substack', 'RTK',
+    'Simon Willison', 'Every — Chain of Thought', 'AINews (Latent Space)', 'Substack', 'RTK',
   ]) assert.ok(t.includes(nom), `« ${nom} » a disparu`);
 });
 

@@ -23,7 +23,7 @@ const cartes = (corps) => [...corps.matchAll(/<article[\s\S]*?<\/article>/g)].ma
 const texte = (h) => h.split('<').map((m) => m.slice(m.indexOf('>') + 1)).join(' ')
   .replaceAll('&nbsp;', ' ').split(/\s/).filter(Boolean).join(' ');
 
-test('L101 — carte unslop dans « Testé » seulement, verdict, licence, sans badge daté ni étude de cas', () => {
+test('L101 — carte unslop dans « Testé » seulement, verdict, licence, étoiles du dernier relevé, sans étude de cas', () => {
   const g = groupes();
   assert.ok(g.length >= 2);
   for (const x of g) {
