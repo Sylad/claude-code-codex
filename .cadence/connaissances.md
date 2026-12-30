@@ -11,3 +11,4 @@
 - avancer `TOOLS_SURVEYED_AT` exige un rapport `docs/veille-outils/<jour>.md` avec les tableaux des motifs et des empreintes. (L53, 2026-12-30)
 - le build Astro doit partir de frontend, car la route anglaise recherche src/pages depuis le répertoire courant. (L144, 2026-12-30)
 - Le champ `date` d’EtudeFraicheur indique la dernière mise à jour de l’étude, pas le jour de l’essai. (L146, 2026-12-30)
+- `prochaineRevue('2026-12-30')` renvoie exactement le 29 janvier 2027, date supposée sans étude par le nouveau témoin. (L146, 2026-12-30)
