@@ -72,3 +72,23 @@ test('L126 — un second plugin du dépôt partagé peut le nommer', () => {
 test('L126 — témoin : nommer un dépôt qui ne contient pas l’outil est toujours refusé', () => {
   assert.notEqual(secondPlugin('https://github.com/anthropics/autre-depot').status, 0);
 });
+
+// Même faute sur la page : la date du dernier push attendue sur les cartes était écrite en dur. Ici le relevé
+// suivant d'UI SDK : la date avance dans le catalogue et sur sa carte construite. Lit dist : build avant.
+const CARTES = fileURLToPath(new URL('./l122-outils-vercel-labs.e2e.test.mjs', import.meta.url));
+const RELEVE_SUIVANT = `
+testedTools.find((t) => t.url === 'https://github.com/vercel-labs/ui').lastPush = '2026-12-30';
+const fs = process.getBuiltinModule('node:fs');
+const lire = fs.readFileSync;
+fs.readFileSync = (f, ...a) => {
+  const r = lire(f, ...a);
+  if (!/case-studies.index[.]html$/.test(String(f))) return r;
+  return String(r).replace(/<article[^]*?<[/]article>/g, (c) => (c.includes('href="https://github.com/vercel-labs/ui"')
+    ? c.replace(/29(?=\\sdécembre\\s2026)/, '30') : c));
+};
+process.getBuiltinModule('node:module').syncBuiltinESMExports()`;
+
+test('L122 — le relevé suivant d’UI SDK passe quand la carte et le catalogue s’accordent', () => {
+  const r = rejouer('/data/tools-tested.ts', RELEVE_SUIVANT, CARTES);
+  assert.equal(r.status, 0, r.stdout);
+});
