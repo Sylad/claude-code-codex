@@ -12,3 +12,4 @@
 - le build Astro doit partir de frontend, car la route anglaise recherche src/pages depuis le répertoire courant. (L144, 2026-12-30)
 - Le champ `date` d’EtudeFraicheur indique la dernière mise à jour de l’étude, pas le jour de l’essai. (L146, 2026-12-30)
 - `prochaineRevue('2026-12-30')` renvoie exactement le 29 janvier 2027, date supposée sans étude par le nouveau témoin. (L146, 2026-12-30)
+- Le mode « en retard » de README.md:99 change aussi l’horloge des pages ouvertes directement par browser.newPage(). (L150, 2026-12-30)
