@@ -1571,7 +1571,7 @@ lots:
     finished: 2026-12-16
   - id: L142
     title: "Ce qu'on apprend (D-122) : page tenue à jour depuis les pertes et les mécanismes — chaque semaine, les pertes étudiées (qualite/pertes-*.md : fait, coût, cause, mécanisme), les mécanismes gardés ou retirés avec leur chiffre (qualite/mecanismes.tsv) et les retours mesurés du compte pro, réécrits en leçons génériques (aucun nom de client, aucune donnée personnelle, aucun chemin privé). Critères : 1) un script lit les deux sources et produit le contenu de la page, rejoué chaque lundi par le moteur ; 2) une leçon = règle, quand elle s'applique, mécanisme posé, chiffre ; 3) les leçons des 30 derniers jours y sont au premier passage ; 4) essai : une perte ajoutée apparaît au passage suivant, une ligne privée (chemin /home, nom propre hors outils) est refusée."
-    status: todo
+    status: done
     estimate: 1
     created: 2026-12-29
     notes:
@@ -1580,6 +1580,9 @@ lots:
       - { date: 2026-12-30, text: "Décision prise d'office (recommandation du run), à tenir pour acquise en revue : DÉCISION-LEAD : les quatre leçons de départ ne portent pas « relu » et je ne l'ai pas posé à ta place, la page paraît donc vide — recommandation : les relire dans la vraie source (frontend/scripts/lecons-relire.mjs <source>, puis --poser <empreinte> une à une), relancer lecons.mjs --noms <ta liste>, commiter lecons.json et rafraîchir tests/donnees/lecons-publiques.jsonl" }
       - { date: 2026-12-30, text: "Décision prise d'office (recommandation du run), à tenir pour acquise en revue : DÉCISION-LEAD : la revue .cadence/revues/claude-code-codex-L142.md (10 cas voisins et leurs preuves) est illisible depuis le run — fichier absent de cette machine, non joint aux pièces. Faut-il la joindre et relancer une passe sur ses 10 cas exacts ? Recommandation : oui, la joindre comme la fiche et le patch ; les neuf causes corrigées ici viennent de ma propre sonde et ne recoupent pas forcément les siennes." }
       - { date: 2026-12-30, text: "Arbitrage du lead (30-12) : la règle des chemins s'inverse (fiche, arbitrage de 11 h 45) : tout chemin absolu est refusé sauf une courte liste de commandes et de routes publiques ; la liste de dossiers interdits disparaît. Défauts 1 et 2 de la revue fermés par cette règle, pas par deux exceptions de plus" }
+    review: { date: 2026-12-30, verdict: "conforme : revue auto 1bb30d5eaacdb939797d4428b4f9f15b876600dc (.cadence/revues/claude-code-codex-L142.md), reporté sur main da1b294", commit: da1b294041e40c5d5626b0e4b1710e9a05cdd2c4, time: "13:27", instant: "2026-12-30T12:27:49.783Z" }
+    started: 2026-12-30
+    finished: 2026-12-30
   - id: L143
     title: "Failles connues (D-32 du registre parent), relevé du 30-12 : Dependabot 4 hautes, npm audit 1 critique 3 hautes. Corriger ou justifier chaque critique et chaque haute : npm audit fix sans --force ; une montée majeure devient un lot à part ; build et tests verts"
     status: done
