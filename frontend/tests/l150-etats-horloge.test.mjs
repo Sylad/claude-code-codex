@@ -24,14 +24,14 @@ await import(${JSON.stringify(url('./l150-navigateur-partage.e2e.test.mjs'))});
  * Rejoue dans l'état donné les deux tests du fichier qui lisent l'horloge et le stockage (le troisième, sur deux
  * tests en même temps, ne lit pas l'horloge : il reste au vrai navigateur) ; rend la sortie de node.
  */
-function rejouer(etat, { sansHorloge = false } = {}) {
+function rejouer(etat, { sansHorloge = false, motif = '^(premier|second) test' } = {}) {
   const env = { ...process.env };
   delete env.NODE_TEST_CONTEXT; // sinon le node lancé se croit sous-processus de la porte et change de rapporteur
   delete env.CCC_ETAT_REVUE;
   if (etat) env.CCC_ETAT_REVUE = etat;
   const r = spawnSync(process.execPath, [
     '--experimental-test-module-mocks', '--no-warnings', '--test-reporter=tap',
-    '--test-name-pattern=^(premier|second) test', '--input-type=module', '-e', script(sansHorloge),
+    `--test-name-pattern=${motif}`, '--input-type=module', '-e', script(sansHorloge),
   ], { env, encoding: 'utf8' });
   return `${r.stdout}\n${r.stderr}`;
 }
@@ -44,6 +44,23 @@ for (const etat of ETATS) {
     assert.match(sortie, /^# pass 2$/m, sortie);
     assert.match(sortie, /^# fail 0$/m, sortie);
     assert.match(sortie, /^# skipped 0$/m, sortie);
+  });
+}
+
+// L152 (revue de L150, défaut 2) : un test choisi seul par son nom, pour un diagnostic, ne rougit que sur une panne.
+// Vécu : le second, lancé seul, échouait sur « le premier test n'a pas tourné ».
+const SEULS = { premier: ['premier test', '^premier test'], second: ['second', 'second test', '^second test : même serveur, rien du premier$'] };
+for (const [nom, motifs] of Object.entries(SEULS)) {
+  test(`${nom} test lancé seul par son nom : vert dans chaque état, rouge sans l'horloge des tests`, () => {
+    for (const motif of motifs) {
+      for (const etat of ETATS) {
+        const sortie = rejouer(etat, { motif });
+        assert.match(sortie, new RegExp(`^ok 1 - ${nom} test (?!.*# SKIP)`, 'm'), `${motif}, état ${etat}\n${sortie}`);
+        assert.match(sortie, /^# fail 0$/m, sortie);
+        assert.match(sortie, /^1\.\.1$/m, `un seul test choisi\n${sortie}`);
+      }
+      assert.match(rejouer(undefined, { motif, sansHorloge: true }), new RegExp(`^not ok 1 - ${nom} test `, 'm'), motif);
+    }
   });
 }
 

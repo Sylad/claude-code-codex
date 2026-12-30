@@ -330,3 +330,7 @@
   `l150-navigateur-partage.e2e` qui lisent l'horloge (pas le troisième) : `lib/faux-navigateur.mjs`, vraie horloge,
   faux contextes, jour « réel » des fausses pages décalé de 400 jours (une page sans horloge se voit même un jour de revue). Décision : le code de L150, resté hors de main,
   a été repris par cherry-pick (trois commits) avant la correction ; mineurs et « à suivre » de la revue laissés.
+- L152 (30-12, suites de la revue de L150) — `l150-navigateur-partage.e2e` : le second test, lancé seul par son nom,
+  joue d'abord les traces du premier dans un sous-test ; `l150-etats-horloge` rejoue chacun des deux seul. Le rapport
+  `docs/mesures/l150/rapport.md` ne dit plus la cible des 5 min atteinte : manquée à 3 passages `fin` sur 5, pistes
+  (fusion, lecture de fichier, largeurs) ouvertes, non mesurées ; `l152-rapport-l150.test.mjs` compte sur `passages.txt`.

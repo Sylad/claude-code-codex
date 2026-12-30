@@ -14,21 +14,24 @@ const jour = (page) => page.evaluate(() => new Date().toISOString().slice(0, 10)
 const iso = (ms) => new Date(ms).toISOString().slice(0, 10);
 let premier;
 
-test('premier test : laisse un contexte ouvert, un stockage écrit, une horloge d\'un autre jour', async (t) => {
+const laisserDesTraces = async (t) => {
   const env = await setupBrowser(t);
   if (!env) return;
   const context = await env.browser.newContext({ horloge: AUTRE_JOUR });
   const page = await context.newPage();
   await page.goto(`${env.base}/about/`);
   await page.evaluate(() => { localStorage.setItem('l150', 'vu'); document.cookie = 'l150=vu'; });
-  assert.equal(await jour(page), iso(AUTRE_JOUR));
   premier = { base: env.base, page, browser: env.browser };
-});
+  assert.equal(await jour(page), iso(AUTRE_JOUR));
+};
+
+test('premier test : laisse un contexte ouvert, un stockage écrit, une horloge d\'un autre jour', laisserDesTraces);
 
 test('second test : même serveur, rien du premier', async (t) => {
   const env = await setupBrowser(t);
   if (!env) return;
-  assert.ok(premier, 'le premier test n\'a pas tourné');
+  // L152 : lancé seul (`--test-name-pattern`), il joue d'abord les traces du premier, dans un sous-test qui se termine.
+  if (!premier) await t.test('traces du premier test, qui n\'a pas tourné', laisserDesTraces);
   assert.equal(env.base, premier.base, 'serveur relancé');
   assert.equal(premier.page.isClosed(), true, 'contexte du premier test resté ouvert');
   assert.equal(env.browser.contexts().length, 0);

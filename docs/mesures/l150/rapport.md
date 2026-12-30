@@ -50,7 +50,8 @@ portent le code d'après. Avec eux, les mesures dépassent les 15 minutes prévu
 5. **Calcul du contraste** : la luminance d'un pixel se lit dans une table ; mêmes valeurs.
 
 Rien d'autre n'a été réduit : **aucun test retiré, aucune largeur retirée, aucun test fusionné ni déplacé vers une
-lecture de fichier**. La cible était atteinte sans cela.
+lecture de fichier**. Ce n'est pas que la cible soit atteinte sans cela : avec le code final (`fin1` à `fin5`), elle
+est manquée à trois passages sur cinq. Ces pistes restent ouvertes ; leur gain n'a pas été mesuré.
 
 ## Rouges rencontrés
 
