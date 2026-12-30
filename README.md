@@ -116,18 +116,33 @@ build.
 ## Leçons du lundi
 
 La page `/ce-qu-on-apprend` se met à jour depuis un fichier JSON Lines, `lecons-publiques.jsonl`, gardé hors du
-dépôt sur la machine du lead. Une leçon par ligne, cinq champs obligatoires et aucun autre : `date` (AAAA-MM-JJ),
-`regle`, `quand`, `mecanisme`, `chiffre`. Chaque lundi, depuis la racine :
+dépôt sur la machine du lead. Une leçon par ligne, cinq champs obligatoires : `date` (AAAA-MM-JJ), `regle`, `quand`,
+`mecanisme`, `chiffre` ; plus `relu`, posé par la commande de relecture, jamais à la main.
+
+**Une leçon n'est publiée qu'une fois relue.** `relu` est l'empreinte SHA-256 de ses cinq champs : absente, la leçon
+attend ; le texte change après la relecture, l'empreinte ne correspond plus et la leçon attend de nouveau. Depuis la
+racine :
 
 ```bash
-scripts/avec-node.sh node frontend/scripts/lecons.mjs <chemin de lecons-publiques.jsonl>
+# 1. lire en entier les leçons qui attendent, chacune avec son empreinte
+scripts/avec-node.sh node frontend/scripts/lecons-relire.mjs <chemin de lecons-publiques.jsonl>
+# 2. marquer relue celle qu'on vient de lire — une seule par appel, jamais toutes à la fois
+scripts/avec-node.sh node frontend/scripts/lecons-relire.mjs <chemin de lecons-publiques.jsonl> --poser <empreinte>
+# 3. chaque lundi : produire le JSON de la page
+scripts/avec-node.sh node frontend/scripts/lecons.mjs <chemin de lecons-publiques.jsonl> --noms <liste privée de noms>
 ```
 
-La commande garde les 30 derniers jours, la leçon la plus récente en tête, et écrit `frontend/src/data/lecons.json`,
-à commiter. Une seule ligne refusée (champ manquant ou inconnu, date fausse ou future, chemin privé, nom propre
-absent de la liste d'outils permis `NOMS_PERMIS` de `frontend/src/lib/lecons.mjs`) : code 1, la raison avec le
-numéro de ligne, et rien n'est écrit. Le filtre ne reconnaît pas un nom propre en tête de phrase ou en minuscules :
-relire la source avant de l'alimenter. Le lancement du lundi se règle dans le moteur, pas dans ce dépôt.
+La troisième commande garde les leçons relues des 30 derniers jours, la plus récente en tête, écrit
+`frontend/src/data/lecons.json` (à commiter) et nomme les leçons qui attendent. Elle ne juge plus le sens d'un mot ;
+elle refuse seulement des formes fermées — adresse électronique, adresse IP, chemin absolu (Unix, `~`, lecteur
+Windows, partage réseau `\\`), adresse web hors de la liste `HOTES_PERMIS` de `frontend/src/lib/lecons.mjs` — et tout
+mot de la **liste privée de noms** : un fichier texte gardé hors du dépôt (un nom par ligne, `#` pour un
+commentaire), donné par `--noms`. Sans cette liste, la commande le dit et n'écrit rien ; la liste n'est jamais copiée
+dans le dépôt, et un refus ne cite que le mot trouvé dans la leçon. Une seule ligne refusée (forme fermée, nom de la
+liste, champ manquant ou inconnu, date fausse ou future) : code 1, la raison avec le numéro de ligne, rien n'est
+écrit. Le build revérifie `relu` et les formes fermées de chaque leçon publiée, sans la liste (la CI ne l'a pas) : ce
+qui protège un nom absent de la liste, c'est la relecture. `--jour AAAA-MM-JJ` rejoue un autre jour de relevé, dans
+les deux commandes. Le lancement du lundi se règle dans le moteur, pas dans ce dépôt.
 
 ## Mise à jour hebdo
 

@@ -56,8 +56,12 @@ dans la semaine, une seule entrée par semaine. Une entrée refusée fait échou
 **Ce qu'on apprend** (page `/ce-qu-on-apprend/`, L142) : `frontend/src/data/lecons.json` est PRODUIT, jamais écrit à la
 main, par `scripts/avec-node.sh node frontend/scripts/lecons.mjs <lecons-publiques.jsonl>` (chaque lundi, machine du
 lead ; JSON à commiter). La source n'a que cinq champs publics (`date`, `regle`, `quand`, `mecanisme`, `chiffre`) ; ne
-jamais lire de texte libre ni rien du compte pro. Filtre privé dans `src/lib/lecons.mjs`, rejoué au build ; un outil
-public refusé s'ajoute à `NOMS_PERMIS`. Tests : `tests/l142-lecons.test.mjs`, `tests/l142-lecons-page.e2e.test.mjs`
+jamais lire de texte libre ni rien du compte pro. **Publiée seulement si relue** : champ `relu` = empreinte SHA-256 des
+cinq champs, posé une leçon à la fois par `frontend/scripts/lecons-relire.mjs <source> --poser <empreinte>` (sans
+`--poser` : affiche celles qui attendent), jamais à la main ; texte modifié = à relire. `lecons.mjs` exige
+`--noms <liste privée de noms>`, fichier HORS du dépôt, jamais copié ni cité ; il refuse les formes fermées (e-mail, IP,
+chemin absolu, adresse web hors `HOTES_PERMIS`) et les mots de cette liste, sans juger le sens d'un mot. Le build
+(`problemesReleve`, `src/lib/lecons.mjs`) revérifie `relu` et les formes fermées, sans la liste. Tests : `tests/l142-lecons.test.mjs`, `tests/l142-lecons-page.e2e.test.mjs`
 (données : `tests/donnees/lecons-publiques.jsonl`, copie de départ de la vraie source).
 
 **Deux langues** (L108, contenu partagé depuis L112) : le site est en français aux adresses de toujours, et **chaque
