@@ -237,7 +237,7 @@ test('pied de page (320 px tactile, 1440 px) : cibles â‰¥ 44 px, rien hors de lâ
     const page = await context.newPage();
     await page.goto(`${env.base}/`, { waitUntil: 'load' });
     const r = await page.$$eval('footer nav[aria-label="Le site"] a', (as) => as.map((a) => { const b = a.getBoundingClientRect(); return { t: a.textContent.trim(), h: b.height, l: b.left, r: b.right }; }));
-    assert.equal(r.length, 4);
+    assert.equal(r.length, 5);
     for (const x of r) assert.ok(x.h >= 44 && x.l >= 0 && x.r <= width, `${width}px ${x.t} : ${JSON.stringify(x)}`);
     await context.close();
   }

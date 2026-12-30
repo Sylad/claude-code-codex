@@ -18,8 +18,8 @@ classe et une source, décomptes exacts).
 |---|---|
 | faux | 7 |
 | dépassé | 30 |
-| non sourcé | 23 |
-| ok | 70 |
+| non sourcé | 24 |
+| ok | 71 |
 
 ## Ce qui a été vérifié, et ce qui ne l'a pas été
 
@@ -257,6 +257,11 @@ classe et une source, décomptes exacts).
 
 - **faux** — « le batch hebdo retirera les sources qui n'ont pas publié depuis 6+ mois » : aucun code du batch n'applique cette règle (`scripts/` ne contient aucun test d'ancienneté) ; la phrase est au futur et reste fausse (source : `grep -rniE '6 mois|stale|months' scripts/`, relevé le 30-10-2026)
 - **ok** — batch hebdomadaire (cron du lundi 6 h) qui nourrit la page (source : `.github/workflows/batch-update.yml`)
+
+## `/ce-qu-on-apprend`
+
+- **ok** — (L142, 30-12) contenu produit par `frontend/scripts/lecons.mjs`, daté, contrôlé de nouveau au build, aucune leçon écrite à la main dans la page (source : `frontend/src/data/lecons.json`, `frontend/tests/l142-lecons.test.mjs`)
+- **non sourcé** — les chiffres des leçons (« 6 gardes fermées », « 69 minutes ») viennent de la source tenue par le lead ; ils n'ont pas été recoupés (source : aucune)
 
 ## `/livre-de-bord`
 

@@ -33,7 +33,7 @@ export const NOMS_PERMIS = new Set([
 
 const CHEMIN_ABSOLU = /(?<![\p{L}\d:/.<])\/[\w.-]+\/[\w.-]*/u;
 const MOT_A_MAJUSCULE = /(?<![\p{L}\d_])\p{Lu}[\p{L}\d_]*/gu;
-const DEBUT_DE_PHRASE = /(?:^|[.!?…]\s+)[«"“(\s]*$/u;
+const DEBUT_DE_PHRASE = /(?:^|[.!?…]\s)[«"“(\s]*$/u;
 
 /** Jour calendaire « AAAA-MM-JJ » qui existe. @param {unknown} v @returns {v is string} */
 export function estJour(v) {
@@ -121,6 +121,9 @@ export function produire(source, jour) {
     .map(({ date, regle, quand, mecanisme, chiffre }) => ({ date, regle, quand, mecanisme, chiffre }));
   return { releve: jour, lecons };
 }
+
+/** Texte affiché : « » et un nombre ne se séparent pas du mot voisin en fin de ligne. @param {string} t */
+export const lier = (t) => t.replace(/« /g, '«\u00a0').replace(/ »/g, '\u00a0»').replace(/(\d) (?=\p{L})/gu, '$1\u00a0');
 
 /** Contrôle du JSON versionné, au build. @param {Releve} r @returns {string[]} */
 export function problemesReleve(r) {

@@ -8,7 +8,7 @@ import BaseLayout from "@/layouts/BaseLayout.astro";
 import DateLongue from "@/components/site/DateLongue.astro";
 import PageHero from "@/components/site/PageHero.astro";
 import releve from "@/data/lecons.json";
-import { problemesReleve } from "@/lib/lecons.mjs";
+import { lier, problemesReleve } from "@/lib/lecons.mjs";
 
 const problemes = problemesReleve(releve);
 if (problemes.length > 0) {
@@ -34,12 +34,12 @@ if (problemes.length > 0) {
     )}
     {releve.lecons.map((l, i) => (
       <article class="mb-8 rounded-xl border border-white/10 bg-paper-elevated p-borne-6 sm:p-8" data-lecon aria-labelledby={`lecon-${i + 1}`}>
-        <h2 id={`lecon-${i + 1}`} class="text-xl sm:text-2xl font-semibold text-ink leading-snug">{l.regle}</h2>
+        <h2 id={`lecon-${i + 1}`} class="text-xl sm:text-2xl font-semibold text-ink leading-snug">{lier(l.regle)}</h2>
         <p class="mt-1 font-mono text-sm text-ink-muted"><DateLongue day={l.date} /></p>
         <dl class="mt-5 space-y-4 leading-relaxed [overflow-wrap:anywhere]">
-          <div><dt class="text-sm font-semibold text-claude-soft">Quand</dt><dd class="text-ink">{l.quand}</dd></div>
-          <div><dt class="text-sm font-semibold text-claude-soft">Mécanisme</dt><dd class="text-ink">{l.mecanisme}</dd></div>
-          <div><dt class="text-sm font-semibold text-claude-soft">Chiffre</dt><dd class="text-ink">{l.chiffre}</dd></div>
+          <div><dt class="text-sm font-semibold text-claude-soft">Quand</dt><dd class="text-ink">{lier(l.quand)}</dd></div>
+          <div><dt class="text-sm font-semibold text-claude-soft">Mécanisme</dt><dd class="text-ink">{lier(l.mecanisme)}</dd></div>
+          <div><dt class="text-sm font-semibold text-claude-soft">Chiffre</dt><dd class="text-ink">{lier(l.chiffre)}</dd></div>
         </dl>
       </article>
     ))}

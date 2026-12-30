@@ -9,14 +9,14 @@ import { DIST } from './lib/e2e-dist.mjs';
 import { espacesOrdinaires } from '../src/lib/jour-mois.mjs';
 
 const releve = JSON.parse(readFileSync(new URL('../src/data/lecons.json', import.meta.url), 'utf8'));
-const texte = (html) => espacesOrdinaires(html.replace(/<[^>]+>/g, ''))
+const texte = (html) => espacesOrdinaires(html.replace(/<[^<>]+>/g, ''))
   .replace(/&#(\d+);/g, (_, n) => String.fromCharCode(Number(n))).replace(/&quot;/g, '"').replace(/&amp;/g, '&')
   .replace(/\u00ad/g, '').replace(/\s+/g, ' ');
 
 for (const page of ['ce-qu-on-apprend', 'en/ce-qu-on-apprend']) {
   test(`/${page}/ : une carte par leçon, dans l’ordre, avec règle, quand, mécanisme, chiffre et date`, () => {
     const html = readFileSync(join(DIST, page, 'index.html'), 'utf8');
-    const cartes = [...html.matchAll(/<article[^>]*data-lecon[^>]*>([\s\S]*?)<\/article>/g)].map((m) => m[1]);
+    const cartes = html.split('<article').slice(1).map((a) => a.slice(0, a.indexOf('</article>'))).filter((a) => a.includes('data-lecon'));
     assert.equal(cartes.length, releve.lecons.length);
     assert.equal(/data-vide/.test(html), releve.lecons.length === 0);
     releve.lecons.forEach((l, i) => {

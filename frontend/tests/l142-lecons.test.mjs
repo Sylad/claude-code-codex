@@ -8,7 +8,7 @@ import { existsSync, mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSy
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { problemesPrives, problemesReleve, produire } from '../src/lib/lecons.mjs';
+import { lier, problemesPrives, problemesReleve, produire } from '../src/lib/lecons.mjs';
 
 const chemin = (r) => fileURLToPath(new URL(r, import.meta.url));
 const COPIE = chemin('./donnees/lecons-publiques.jsonl');
@@ -93,4 +93,9 @@ test('le JSON versionné est publiable ; le contrôle du build refuse une leçon
   const releve = JSON.parse(readFileSync(chemin('../src/data/lecons.json'), 'utf8'));
   assert.deepEqual(problemesReleve(releve), []);
   assert.match(problemesReleve({ releve: JOUR, lecons: [JSON.parse(avec({ chiffre: 'vu dans /home/x/y' }))] })[0], /leçon 1 : champ « chiffre » : chemin privé/);
+});
+
+test('affichage : guillemets et nombres liés au mot voisin (« seul en fin de ligne, vu à 390 px)', () => {
+  assert.equal(lier(REELLES[3].quand), REELLES[3].quand.replace('« Degraded »', '«\u00a0Degraded\u00a0»'));
+  assert.equal(lier(REELLES[1].chiffre), "6\u00a0runs avaient attendu jusqu'à 69\u00a0minutes");
 });
