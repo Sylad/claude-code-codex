@@ -7,3 +7,4 @@
 - `setupBrowser` saute les tests si Chromium échoue au lancement, même quand le fichier de test apparaît vert. (L144, 2026-12-30)
 - Le test SSR de L145 doit être lancé depuis frontend pour que Vite résolve les imports `@/`. Chromium bloqué ici, mesures réalisées sous Firefox. (L145, 2026-12-30)
 - `lecons.tsv` vit hors du dépôt, dans `/home/sylvain_ladoire/projects/developpeur/qualite/` ; `git ls-files` ne le trouve pas. (L142, 2026-12-30)
+- `withViteSsr` charge sa propre instance de `PAGES_REVUES`. Une mutation en mémoire côté Node reste invisible au composant Astro. (L145, 2026-12-30)
