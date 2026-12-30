@@ -5,7 +5,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { testedTools } from '../src/data/tools-tested.ts';
 
-const fiche = (href) => readFileSync(new URL(`../src/pages${href}.astro`, import.meta.url), 'utf8').replace(/\s+/g, ' ');
+const fiche = (href) => readFileSync(new URL(`../src/pages${href}.astro`, import.meta.url), 'utf8').replace(/&nbsp;|\s+/g, ' ');
 const outil = (id) => testedTools.find((t) => t.id === id);
 
 test('L146 — drona23 : les chiffres de la lecture de mai sont ceux de mai, pas ceux de juin', () => {
