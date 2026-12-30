@@ -65,6 +65,11 @@ test('L21 — une date de revue dans le futur ou invalide est refusée', () => {
   assert.throws(() => etatRevue('2026-02-30', new Date()), /invalide/);
 });
 
+test('L21 — aucune date de revue ni d’actualité n’est dans le futur, à l’horloge réelle', () => {
+  assert.doesNotThrow(() => verifierRevues(new Date()));
+  assert.doesNotThrow(() => verifierActualites(new Date()));
+});
+
 test('L21 — chaque actualité de la veille est datée, sourcée et rattachée à une page', () => {
   assert.ok(actualites.length >= 5);
   for (const a of actualites) {

@@ -57,11 +57,12 @@ export const PAGES_REVUES = {
     corrige: [
       'Modèles : Opus 5.6 et Sonnet 5.6 remplacent les 5.5 ; tarifs et longueurs minimales du cache relus dans la documentation.',
       'Hooks, skills, serveurs MCP et plugins : une quinzaine de points mis à jour (code de sortie 2 selon l’événement, seul champ obligatoire du manifeste, outils Glob et Grep absents par défaut sur macOS et Linux).',
+      'Slack retiré des surfaces de Claude Code : l’ancienne intégration est arrêtée, Claude Tag la remplace sur les offres Team et Enterprise.',
       'Liens de source des plugins remis à leur adresse actuelle.',
     ],
     perimes: [],
     nonVerifie: [
-      'La fin de la page de référence des hooks n’a pas été relue mot à mot : les événements et leurs champs l’ont été.',
+      'La référence des hooks n’a pas été relue en entier : les événements cités, leurs champs et l’effet du code de sortie 2 l’ont été.',
       'Les exemples de configuration n’ont pas été rejoués.',
     ],
   },
@@ -103,7 +104,7 @@ export const PAGES_REVUES = {
       'Motifs de verdict relus dans la documentation des éditeurs et réécrits : claude-context (déploiement local documenté), ccproxy (pip possible), code-review-graph (mode à blanc déjà présent au test, désinstallation ajoutée depuis), SuperClaude (installation documentée en anglais, déjà au test), claude-mem (désinstallation déjà présente au test), Token Optimizer (licence non commerciale, avec une permission pour les petites structures).',
       'Études de cas : deux liens morts retirés ou corrigés, quatre adresses déplacées mises à jour.',
       'Huit fiches : nombre de plugins, d’agents, de composants ou de styles comparé au README ou à la documentation du jour.',
-      'RTK : attribué à ses auteurs, rtk-ai, et licence complétée. ccproxy, drona23 et warhammer40k : état actuel ajouté.',
+      'RTK : attribué à ses auteurs, rtk-ai, et licence complétée. treg : statistiques d’usage désormais désactivées par défaut. ccproxy, drona23 et warhammer40k : état actuel ajouté.',
     ],
     perimes: [],
     nonVerifie: [
@@ -111,7 +112,7 @@ export const PAGES_REVUES = {
       'Au 30 décembre 2026, le motif de 42 verdicts sur 48 n’a pas été relu dans la documentation de l’éditeur.',
       'Les économies mesurées avec RTK datent du 31 octobre 2026.',
       'Outils essayés depuis novembre : leurs versions et leurs mesures restent celles du jour de l’essai.',
-      'Versions et chiffres de maritime-atlas : son dépôt est privé, ils n’ont pas pu être comparés.',
+      'Versions et chiffres d’AetherWX : ils n’ont pas pu être comparés à une source publique.',
     ],
   },
 };

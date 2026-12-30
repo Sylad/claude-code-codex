@@ -2341,6 +2341,276 @@
    "extrait": "* **Google Cloud's Agent Platform**: set `CLAUDE_CODE_USE_VERTEX=1` environment variable and configure Google Clo"
   },
   {
+   "page": "theory",
+   "affirmation": "Moteur commun au terminal, à l’IDE, au bureau et au web",
+   "source": "https://code.claude.com/docs/en/overview",
+   "extrait": "Each [surface](https://code.claude.com/docs/en/glossary.md#surface) connects to the same underlying Claude Code engine, so your repo's CLAUDE.md files, settings, and MCP servers work across all of them."
+  },
+  {
+   "page": "theory",
+   "affirmation": "Slack, surface de Claude Code",
+   "source": "https://code.claude.com/docs/en/slack",
+   "extrait": "The earlier Claude Code in Slack is retired"
+  },
+  {
+   "page": "theory",
+   "affirmation": "WebSearch : exécuté par le moteur de recherche d’Anthropic",
+   "source": "https://code.claude.com/docs/en/tools-reference",
+   "extrait": "WebSearch runs a query against Anthropic's [web search](https://platform.claude.com/docs/en/agents-and-tools/tool-use/web-search-tool) backend and returns result titles and URLs. It"
+  },
+  {
+   "page": "theory",
+   "affirmation": "Glob et Grep absents par défaut sur macOS, Linux et WSL",
+   "source": "https://code.claude.com/docs/en/tools-reference",
+   "extrait": "On macOS, Linux, and WSL, Claude Code leaves Glob and [Grep](#grep-tool-behavior) out of the default tool set, and Claude searches with `find` and `grep` through the Bas"
+  },
+  {
+   "page": "theory",
+   "affirmation": "Explore : modèle de la conversation parente, sauf si elle tourne sur Fable",
+   "source": "https://code.claude.com/docs/en/sub-agents",
+   "extrait": "When the parent conversation runs Fable, Explore runs on Opus or stays on Fable, based on how you connect."
+  },
+  {
+   "page": "theory",
+   "affirmation": "Sous-agents : seuls name et description obligatoires",
+   "source": "https://code.claude.com/docs/en/sub-agents",
+   "extrait": "Only `name` and `description` are required"
+  },
+  {
+   "page": "theory",
+   "affirmation": "Sous-agents : isolation worktree",
+   "source": "https://code.claude.com/docs/en/sub-agents",
+   "extrait": "`isolation: worktree`"
+  },
+  {
+   "page": "theory",
+   "affirmation": "claude purge [path]",
+   "source": "https://code.claude.com/docs/en/cli-reference",
+   "extrait": "`claude purge [path]` | Delete local Claude Code state for a project, such as transcripts, task lists, debug logs, file-edit history, prompt history lines, and the project's entry i"
+  },
+  {
+   "page": "theory",
+   "affirmation": "--fork-session, avec --resume ou --continue",
+   "source": "https://code.claude.com/docs/en/cli-reference",
+   "extrait": "`--fork-session` | When resuming, create a new session ID instead of reusing the original (use with `--resume` or `--continue`) | `claude --resume abc123 --"
+  },
+  {
+   "page": "theory",
+   "affirmation": "--no-session-persistence",
+   "source": "https://code.claude.com/docs/en/cli-reference",
+   "extrait": "`--no-session-persistence` | In print mode only, skip writing the session's transcript to disk, so you can't resume the session. Some session files are [still saved t"
+  },
+  {
+   "page": "theory",
+   "affirmation": "--session-id : un UUID",
+   "source": "https://code.claude.com/docs/en/cli-reference",
+   "extrait": "`--session-id` | Use a specific session ID for the conversation (must be a valid UUID) | `claude --session-id \"550"
+  },
+  {
+   "page": "theory",
+   "affirmation": "CLAUDE_CODE_SKIP_PROMPT_HISTORY",
+   "source": "https://code.claude.com/docs/en/env-vars",
+   "extrait": "CLAUDE_CODE_SKIP_PROMPT_HISTORY` | Set to `1` to skip writing prompt history and session transcripts to disk in an interactive, `-p`, or Agent SDK session. Useful for ephe"
+  },
+  {
+   "page": "theory",
+   "affirmation": "claudeMdExcludes",
+   "source": "https://code.claude.com/docs/en/memory",
+   "extrait": "claudeMdExcludes`](#exclude-specific-claude-md-files) to skip them. For the full layout of root"
+  },
+  {
+   "page": "theory",
+   "affirmation": "CLAUDE.local.md ajouté après CLAUDE.md",
+   "source": "https://code.claude.com/docs/en/memory",
+   "extrait": "`CLAUDE.local.md` is appended after `CLAUDE"
+  },
+  {
+   "page": "theory",
+   "affirmation": "CLAUDE.md géré : /etc/claude-code et C:\\Program Files\\ClaudeCode",
+   "source": "https://code.claude.com/docs/en/memory",
+   "extrait": "/etc/claude-code/CLAUDE.md` • Windows: `C:\\Program Files\\ClaudeCode\\CLAUDE.md` | Organization-wi"
+  },
+  {
+   "page": "theory",
+   "affirmation": "CLAUDE.md du projet relu après /compact",
+   "source": "https://code.claude.com/docs/en/memory",
+   "extrait": "survives compaction: after `/compact`, Claude re-reads it from disk and re-injects it into the session. Rules with [`paths:` frontmatter](#"
+  },
+  {
+   "page": "theory",
+   "affirmation": "Skills : tout le frontmatter est facultatif",
+   "source": "https://code.claude.com/docs/en/skills",
+   "extrait": "All fields are optional"
+  },
+  {
+   "page": "theory",
+   "affirmation": "Skills : enterprise, puis personal, puis project",
+   "source": "https://code.claude.com/docs/en/skills",
+   "extrait": "Enterprise over personal, and personal over project"
+  },
+  {
+   "page": "theory",
+   "affirmation": "Skill et commande de même nom : le skill gagne",
+   "source": "https://code.claude.com/docs/en/skills",
+   "extrait": "A skill and a file in `.claude/commands/` | The skill"
+  },
+  {
+   "page": "theory",
+   "affirmation": "Skills : $ARGUMENTS[N]",
+   "source": "https://code.claude.com/docs/en/skills",
+   "extrait": "`$ARGUMENTS[N]` | Access a specific argument by 0-based index, such as `$ARGUMENTS[0]` for the first argument. |"
+  },
+  {
+   "page": "theory",
+   "affirmation": "Skills : CLAUDE_EFFORT",
+   "source": "https://code.claude.com/docs/en/skills",
+   "extrait": "CLAUDE_EFFORT}` | The current effort level: `low`, `medium`, `high`, `xhigh`, or `max`. Use this to adapt skill in"
+  },
+  {
+   "page": "theory",
+   "affirmation": "Skills : champ shell",
+   "source": "https://code.claude.com/docs/en/skills",
+   "extrait": "| `shell` | No | Shell to use for `` !`command` `` and ` ```! ` blocks in this skill. Accepts `bash` or `powershell`. Defaults to `"
+  },
+  {
+   "page": "theory",
+   "affirmation": "Hooks : code de sortie 2 sur PreToolUse, UserPromptSubmit, Stop et SubagentStop",
+   "source": "https://code.claude.com/docs/en/hooks",
+   "extrait": "| `PreToolUse` | Yes | Blocks the tool call |"
+  },
+  {
+   "page": "theory",
+   "affirmation": "Hooks : les 20 événements cités existent",
+   "source": "https://code.claude.com/docs/en/hooks",
+   "extrait": "* per session: `SessionStart` and `SessionEnd`"
+  },
+  {
+   "page": "theory",
+   "affirmation": "Hooks : champs communs et champs de PreToolUse",
+   "source": "https://code.claude.com/docs/en/hooks",
+   "extrait": "PreToolUse hooks receive `tool_name`, `tool_input`, and `tool_use_id`."
+  },
+  {
+   "page": "theory",
+   "affirmation": "Hooks : permissionDecision, updatedInput, additionalContext",
+   "source": "https://code.claude.com/docs/en/hooks",
+   "extrait": "Return `additionalContext` inside `hookSpecificOutput` alongside the event name:"
+  },
+  {
+   "page": "theory",
+   "affirmation": "MCP : claude mcp reset-project-choices",
+   "source": "https://code.claude.com/docs/en/mcp",
+   "extrait": "claude mcp reset-project-choices"
+  },
+  {
+   "page": "theory",
+   "affirmation": "MCP : notifications list_changed",
+   "source": "https://code.claude.com/docs/en/mcp",
+   "extrait": "send a `list_changed` notification"
+  },
+  {
+   "page": "theory",
+   "affirmation": "MCP : redémarrage d’un serveur stdio tombé",
+   "source": "https://code.claude.com/docs/en/mcp",
+   "extrait": "| `claude -p` run | Claude Code starts the server again the next time Claude calls one of the server's tools, and the call runs once the server connects"
+  },
+  {
+   "page": "theory",
+   "affirmation": "MCP : nombre d’outils dans /mcp",
+   "source": "https://code.claude.com/docs/en/mcp",
+   "extrait": "The `/mcp` panel shows the tool count next to each connected server and flags servers that advertise the tools capability but expose no tools"
+  },
+  {
+   "page": "theory",
+   "affirmation": "MCP : --env accepte plusieurs valeurs",
+   "source": "https://code.claude.com/docs/en/mcp",
+   "extrait": "`--env` accepts multiple `KEY=value` pairs"
+  },
+  {
+   "page": "theory",
+   "affirmation": "MCP : vérifier chaque serveur avant de le connecter",
+   "source": "https://code.claude.com/docs/en/mcp",
+   "extrait": "Verify you trust each server before connecting it"
+  },
+  {
+   "page": "theory",
+   "affirmation": "MCP : Notion, Airtable et Stripe",
+   "source": "https://code.claude.com/docs/en/mcp",
+   "extrait": "https://mcp.notion.com/mcp"
+  },
+  {
+   "page": "theory",
+   "affirmation": "Plugins : --plugin-dir",
+   "source": "https://code.claude.com/docs/en/cli-reference",
+   "extrait": "`--plugin-dir`, and `--mcp-config` like the top-level `claude` command. Opening agent view requires an interactive terminal | `claude agents --json` |"
+  },
+  {
+   "page": "theory",
+   "affirmation": "Plugins : --plugin-url",
+   "source": "https://code.claude.com/docs/en/cli-reference",
+   "extrait": "`--plugin-url` | Fetch a plugin `.zip` archive from a URL for this session only. Repeat the flag for multiple plugins, or pass space-separated URLs in a s"
+  },
+  {
+   "page": "theory",
+   "affirmation": "Plugins : types de source d’une marketplace",
+   "source": "https://code.claude.com/docs/en/plugins/marketplace-reference",
+   "extrait": "`git-subdir`, `archive`, and `command` exist only as plugin sources."
+  },
+  {
+   "page": "theory",
+   "affirmation": "Plugins : monitors/monitors.json",
+   "source": "https://code.claude.com/docs/en/plugins-reference",
+   "extrait": "| Monitors | `monitors/monitors.json` | The monitors array |"
+  },
+  {
+   "page": "theory",
+   "affirmation": "Plugins : bin/ ajouté au PATH",
+   "source": "https://code.claude.com/docs/en/plugins-reference",
+   "extrait": "| Executables | `bin/` | Files here are on the Bash tool's `PATH` while the plugin is enabled, so Claude runs them as bare commands. cl"
+  },
+  {
+   "page": "theory",
+   "affirmation": "Plugins : settings.json à la racine",
+   "source": "https://code.claude.com/docs/en/plugins-reference",
+   "extrait": "| Output styles | `output-styles/` | Output style Markdown files |\n| Workflows | `workflows/` | Workflow `.js` files |\n| Themes | `themes/` | Theme JSON files |"
+  },
+  {
+   "page": "theory",
+   "affirmation": "SDK renommé Claude Agent SDK",
+   "source": "https://code.claude.com/docs/en/agent-sdk/migration-guide",
+   "extrait": "has been renamed to the **Claude Agent SDK**"
+  },
+  {
+   "page": "theory",
+   "affirmation": "SDK : ClaudeSDKClient",
+   "source": "https://code.claude.com/docs/en/agent-sdk/python",
+   "extrait": "`query()` and `ClaudeSDKClient`"
+  },
+  {
+   "page": "theory",
+   "affirmation": "SDK : parent_tool_use_id",
+   "source": "https://code.claude.com/docs/en/agent-sdk/subagents",
+   "extrait": "include a `parent_tool_use_id` field"
+  },
+  {
+   "page": "theory",
+   "affirmation": "SDK : settingSources",
+   "source": "https://code.claude.com/docs/en/agent-sdk/claude-code-features",
+   "extrait": "When you omit `settingSources`, `query()` reads the same filesystem settings as the Claude Code CLI: user, project, and local sett"
+  },
+  {
+   "page": "theory",
+   "affirmation": "SDK : variables Bedrock, Vertex et Foundry",
+   "source": "https://code.claude.com/docs/en/agent-sdk/quickstart",
+   "extrait": "CLAUDE_CODE_USE_BEDROCK=1` environment variable and configure AWS credentials\n* **Claude Platform on AWS**: set `CLAUDE_CODE_USE_ANTHROPIC_AWS=1` and `ANTHROPIC_AWS_WORKSPACE_ID`, then configure AWS credentials\n* **Google Cloud's Agent Platform**: set `CLAUDE_CODE_USE_VERTEX=1` environment variable "
+  },
+  {
+   "page": "theory",
+   "affirmation": "Annuaire public des serveurs MCP",
+   "source": "https://registry.modelcontextprotocol.io/",
+   "extrait": "Official MCP Registry"
+  },
+  {
    "page": "ecosystem",
    "affirmation": "Fable 5.2 et Haiku 5.5, modèles courants de leur gamme",
    "source": "https://platform.claude.com/docs/en/models/overview",
@@ -2363,6 +2633,12 @@
    "affirmation": "fable-mode : cinq skills installés",
    "source": "https://github.com/mrtooher/fable-mode",
    "extrait": "Live skills: `fable-mode` (root `SKILL.md`), `fable-opus`, `fable-sonnet`,\n> `double-check`, `execution-guardrails`. `fable-fable`, `fable-haiku` and the v3\n> `agents/` rou"
+  },
+  {
+   "page": "outils",
+   "affirmation": "treg : statistiques d’usage",
+   "source": "https://github.com/superdesigndev/treg/blob/main/USAGE.md",
+   "extrait": "Off unless you turn it on: `treg config --telemetry on` (or `TREG_TELEMETRY=1`, set for"
   },
   {
    "page": "outils",
@@ -2441,6 +2717,31 @@
    "affirmation": "jobmail-assistant : Python 3.12",
    "source": "https://github.com/Sylad/jobmail-assistant",
    "extrait": "Python 3.12+"
+  }
+ ],
+ "pagesSansFlux": [
+  {
+   "page": "https://every.to/source-code",
+   "dates": [
+    "2026-12-10",
+    "2026-10-30",
+    "2026-10-20",
+    "2026-10-08"
+   ]
+  },
+  {
+   "page": "https://www.anthropic.com/engineering",
+   "dates": [
+    "2026-11-25",
+    "2026-11-06",
+    "2026-10-13"
+   ]
+  },
+  {
+   "page": "https://www.anthropic.com/news",
+   "dates": [
+    "2026-12-21"
+   ]
   }
  ],
  "ainews": [

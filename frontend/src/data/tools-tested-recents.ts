@@ -239,7 +239,7 @@ export const recentTools: TestedTool[] = [
     author: "superdesigndev",
     category: "tool",
     description:
-      "«\u00a0OpenRouter des outils d'agent\u00a0»\u00a0: un jeton et une adresse pour appeler des milliers de points d'accès payants à l'appel (référencement, réseaux sociaux, recherche de contacts et de sociétés, publicité, génération d'images et de vidéos), plus les clés et CLI de l'équipe servis par le serveur\u202f; plugin Claude Code, serveur MCP et skills de «\u00a0workflow\u00a0». Examiné 2026-11-27 (9,7\u00a0k étoiles) sans rien installer\u00a0: le script d'installation, lu sans l'exécuter, envoie des statistiques d'usage dès l'installation et pose son skill dans chaque agent détecté de la machine\u202f; l'essai demande un compte et un solde prépayé, et les requêtes passent par leurs serveurs. Licence Apache 2.0 avec une clause qui interdit d'en faire un service hébergé. Le catalogue sert le marketing et la prospection, pas le développement. Verdict\u00a0: reject. Une idée gardée\u00a0: leur exemple `jev-memory`, un mod de Claude Code (panneau au-dessus du champ de saisie, notification, commande) qui juge chaque phrase après le tour et retient les préférences durables.",
+      "«\u00a0OpenRouter des outils d'agent\u00a0»\u00a0: un jeton et une adresse pour appeler des milliers de points d'accès payants à l'appel (référencement, réseaux sociaux, recherche de contacts et de sociétés, publicité, génération d'images et de vidéos), plus les clés et CLI de l'équipe servis par le serveur\u202f; plugin Claude Code, serveur MCP et skills de «\u00a0workflow\u00a0». Examiné 2026-11-27 (9,7\u00a0k étoiles) sans rien installer\u00a0: le script d'installation, lu sans l'exécuter, envoyait alors des statistiques d'usage dès l'installation (au 30\u00a0décembre\u00a02026, elles sont désactivées par défaut) et pose son skill dans chaque agent détecté de la machine\u202f; l'essai demande un compte et un solde prépayé, et les requêtes passent par leurs serveurs. Licence Apache 2.0 avec une clause qui interdit d'en faire un service hébergé. Le catalogue sert le marketing et la prospection, pas le développement. Verdict\u00a0: reject. Une idée gardée\u00a0: leur exemple `jev-memory`, un mod de Claude Code (panneau au-dessus du champ de saisie, notification, commande) qui juge chaque phrase après le tour et retient les préférences durables.",
     tags: ["claude-code", "mcp", "marketplace", "paid-api", "tested"],
     url: "https://github.com/superdesigndev/treg",
     stars: 11750,
@@ -284,7 +284,7 @@ export const recentTools: TestedTool[] = [
     author: "omnara-ai",
     category: "framework",
     description:
-      "API open source pour déployer et faire tourner des agents en production (état durable, permissions, intégrations Slack / Discord / GitHub, serveurs MCP), présentée par son éditeur comme l'alternative open source à Claude Managed Agents. Signalée par Human Coders le 12 novembre 2026\u202f; pas encore passée au banc d'essai.",
+      "API open source pour déployer et faire tourner des agents en production (état durable, permissions, intégrations Slack / Discord / GitHub, serveurs MCP), présentée par son éditeur comme l'alternative open source à Claude Managed Agents. Pas encore passée au banc d'essai.",
     tags: ["agents", "managed-agents", "mcp", "self-hosted"],
     url: "https://github.com/omnara-ai/omnara",
     stars: 3527,

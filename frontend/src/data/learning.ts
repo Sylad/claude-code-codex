@@ -66,7 +66,7 @@ export const learningEntries: LearningEntry[] = [
     description:
       "Essais d'un praticien qui construit avec Claude — Claude Code pour les chefs de produit, entreprises bâties sur des agents, critiques de modèles. Dernier essai relevé le 10 juillet 2026.",
     tags: ["claude", "agents", "pratique", "newsletter"],
-    alias: ["practitioner", "pm", "ai-native", "weekly"],
+    alias: ["practitioner", "pm", "ai-native"],
     url: "https://every.to/chain-of-thought",
   },
   {

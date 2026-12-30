@@ -143,7 +143,7 @@
 - `frontend/tests/l21-revue-contenu.test.mjs` (module pur : rythme, retard, dates futures refusées, actualités
   datées et sourcées) et `l21-revue-contenu.e2e.test.mjs` (lit `dist` : bloc de revue de chaque page, actualités,
   contenus mis à jour, pas de débordement à 320/390, avertissement de retard dans le navigateur avec date simulée).
-- `frontend/tests/l146-etude-revue.test.mjs` : chaque page revue a sa section d'étude ; source, résultat et code de chaque ligne contrôlés contre le relevé brut.
+- `frontend/tests/l146-etude-revue.test.mjs` : chaque page revue a sa section d'étude ; source, résultat et code de chaque ligne contrôlés contre le relevé brut. Chaque actualité et chaque source de Learning publiée doit y avoir sa ligne.
 - L56/L58/L59 suivent le relevé du 30-12 (étoiles, minimums de cache, modèles Claude 5.x).
 - `frontend/tests/l88-cesure.e2e.test.mjs` (lit `dist`, ~5 min) : oracle `tests/lib/coupures.mjs`, indépendant du
   script — chaque coupure dans un mot est relevée sur le rendu et le trait vérifié sur l'image (capture texte

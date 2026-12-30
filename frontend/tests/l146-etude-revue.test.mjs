@@ -7,6 +7,8 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { existsSync, readFileSync } from 'node:fs';
 import { PAGES_REVUES } from '../src/lib/revue-contenu.mjs';
+import { actualites } from '../src/data/veille-ecosysteme.mjs';
+import { learningEntries as resources } from '../src/data/learning.ts';
 
 const DEPUIS = '2026-12-30';
 const RESULTATS = ['juste', 'corrigé', 'périmé', 'non vérifiable'];
@@ -72,4 +74,26 @@ test('le contrôle voit chaque défaut d’une étude', () => {
   assert.equal(refait(`| ${premier[0]} | ${premier[1]} |`, `| ${premier[0]} |  |`).length, 1);
   assert.equal(refait(`| ${premier[0]} |`, '| https://exemple.fr/jamais-ouvert |').length, 1);
   assert.equal(refait(`| code ${releve.liens.find((l) => l.url === premier[0]).code}`, '| code 404').length, 1);
+});
+
+/** Actualités et sources publiées sans ligne d'affirmation dans l'étude. @returns {string[]} */
+export function oublis(texte, news, sources) {
+  const de = (page) => lignes(section(texte, page)).filter((c) => !c[0].startsWith('http'));
+  const eco = de(PAGES_REVUES.ecosystem);
+  const appr = de(PAGES_REVUES.learning);
+  return [
+    ...news.filter((a) => !eco.some((c) => c[0] === `Actualité du ${a.date} : ${a.titre}`)).map((a) => a.titre),
+    ...sources.filter((r) => !appr.some((c) => c[0].startsWith(`${r.name} : `))).map((r) => r.name),
+  ];
+}
+
+test('chaque actualité et chaque source d’apprentissage publiée a sa ligne dans l’étude', () => {
+  const { texte } = lire(DEPUIS);
+  // Une actualité ajoutée après cette étude relève de l'étude suivante.
+  const news = actualites.filter((a) => a.date <= DEPUIS);
+  assert.ok(news.length > 0 && resources.length > 0);
+  assert.deepEqual(oublis(texte, news, resources), []);
+  const ligne = texte.split('\n').find((l) => l.startsWith(`| ${resources[0].name} : `));
+  assert.deepEqual(oublis(texte.replace(ligne, ''), news, resources), [resources[0].name]);
+  assert.deepEqual(oublis(texte, [{ ...news[0], titre: 'Titre jamais relu' }], []), ['Titre jamais relu']);
 });
