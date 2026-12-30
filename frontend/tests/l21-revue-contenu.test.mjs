@@ -7,6 +7,7 @@ import {
   PAGES_REVUES, RYTHME_JOURS, etatRevue, jourParis, prochaineRevue, verifierRevues,
 } from '../src/lib/revue-contenu.mjs';
 import { actualites, verifierActualites } from '../src/data/veille-ecosysteme.mjs';
+import { etatsRevue } from './lib/horloge.mjs';
 
 const ATTENDUES = ['ecosystem', 'theory', 'learning', 'videos', 'outils'];
 
@@ -76,4 +77,18 @@ test('L21 — les gardes de date comparent au jour de Paris, pas au jour UTC', (
   assert.throws(() => verifierActualites(veille), /futur/);
   // Le retard compte aussi en jours de Paris.
   assert.equal(etatRevue('2026-11-22', new Date('2026-12-23T00:30:00+01:00')).joursDeRetard, 1);
+});
+
+test('L145 — une seule page revue : « à jour » et « en retard » restent vrais pour toutes les pages', () => {
+  for (const cle of Object.keys(PAGES_REVUES)) {
+    for (const derniereRevue of ['2026-12-30', '2027-06-15']) {
+      const pages = { ...PAGES_REVUES, [cle]: { ...PAGES_REVUES[cle], derniereRevue } };
+      const etats = etatsRevue(pages);
+      for (const [autre, p] of Object.entries(pages)) {
+        const ou = `${cle} revue le ${derniereRevue}, page ${autre}`;
+        assert.equal(etatRevue(p.derniereRevue, new Date(etats['à jour'])).enRetard, false, `${ou} : en retard à l'horloge « à jour »`);
+        assert.equal(etatRevue(p.derniereRevue, new Date(etats['en retard'])).enRetard, true, `${ou} : à jour à l'horloge « en retard »`);
+      }
+    }
+  }
 });

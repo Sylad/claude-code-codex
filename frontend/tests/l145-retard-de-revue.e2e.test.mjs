@@ -80,9 +80,13 @@ test('L145 — sans JavaScript, le build décide : avertissement caché à temps
   await withViteSsr([], async (load) => {
     const { default: RevueContenu } = await load('/src/components/site/RevueContenu.astro');
     const container = await AstroContainer.create();
-    for (const [etat, maintenant] of Object.entries(ETATS_REVUE)) {
+    // Le build refuse une revue datée du futur (verifierRevues) : son jour « à jour » est celui de la revue la plus
+    // récente, et la page rendue est celle-là.
+    const [cle, { derniereRevue }] = Object.entries(PAGES_REVUES).sort(([, a], [, b]) => a.derniereRevue.localeCompare(b.derniereRevue)).at(-1);
+    const jours = { ...ETATS_REVUE, 'à jour': Date.parse(`${derniereRevue}T12:00:00Z`) };
+    for (const [etat, maintenant] of Object.entries(jours)) {
       t.mock.timers.enable({ apis: ['Date'], now: maintenant });
-      const html = await container.renderToString(RevueContenu, { props: { page: 'ecosystem', compact: true } });
+      const html = await container.renderToString(RevueContenu, { props: { page: cle, compact: true } });
       t.mock.timers.reset();
       const balise = /<p data-revue-retard[^>]*>/.exec(html)?.[0];
       assert.ok(balise, 'avertissement absent du HTML');
