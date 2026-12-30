@@ -200,7 +200,7 @@ export const testedTools: TestedTool[] = [
     author: "TanStack",
     category: "framework",
     description:
-      "Framework full-stack React (TanStack Router + SSR + server functions RPC + Vite). v1.169.4 à l'essai, v1.170.3 au 2026-12-30, MIT, repo actif. Footprint propre (1 fichier telemetry orphan, désactivable). Adopt conditionnel\u00a0: pour greenfield React → Cloudflare uniquement. Pas pour migrer finance/ol (changement d'archi NAS→CF + DB externe trop coûteux).",
+      "Framework full-stack React (TanStack Router + SSR + server functions RPC + Vite). v1.167 à l'essai, v1.170.3 au 2026-12-30, MIT, repo actif. Footprint propre (1 fichier telemetry orphan, désactivable). Adopt conditionnel\u00a0: pour greenfield React → Cloudflare uniquement. Pas pour migrer finance/ol (changement d'archi NAS→CF + DB externe trop coûteux).",
     tags: ["framework", "react", "ssr", "cloudflare", "vite", "tanstack"],
     url: "https://tanstack.com/start",
     stars: 15511,
@@ -259,7 +259,7 @@ export const testedTools: TestedTool[] = [
     author: "ooples",
     category: "mcp",
     description:
-      "MCP server TypeScript cache + compression tool outputs (95\u00a0% de réduction annoncés à l'essai\u202f; au 30 décembre 2026, le projet annonce jusqu'à 33,6\u00a0% de coût en moins sur ses propres mesures). Jeune projet, promesses floues. Double-up direct avec RTK qui couvre déjà la compaction Bash côté Rust. À surveiller mais pas prioritaire. Revue radar 2026-09-18\u00a0: skip — même levier (compression des sorties) que RTK, dont le benchmark JetBrains a montré qu'il ne réduit pas la facture\u202f; le levier réel est la taille du contexte relu.",
+      "MCP server TypeScript cache + compression tool outputs (95\u00a0% de réduction annoncés à la première lecture\u202f; au 30 décembre 2026, le projet annonce jusqu'à 33,6\u00a0% de coût en moins sur ses propres mesures). Jeune projet, promesses floues. Double-up direct avec RTK qui couvre déjà la compaction Bash côté Rust. À surveiller mais pas prioritaire. Revue radar 2026-09-18\u00a0: skip — même levier (compression des sorties) que RTK, dont le benchmark JetBrains a montré qu'il ne réduit pas la facture\u202f; le levier réel est la taille du contexte relu.",
     tags: ["claude-code", "mcp", "tokens", "compression"],
     url: "https://github.com/ooples/token-optimizer-mcp",
     stars: 619,
