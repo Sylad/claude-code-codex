@@ -6,6 +6,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { DIST, setupBrowser } from './lib/e2e-dist.mjs';
+import { ETATS_REVUE } from './lib/horloge.mjs';
 import { PAGES_REVUES, RYTHME_JOURS, prochaineRevue } from '../src/lib/revue-contenu.mjs';
 import { actualites } from '../src/data/veille-ecosysteme.mjs';
 import { formatDay } from '../src/lib/format-date.mjs';
@@ -14,6 +15,17 @@ const brut = (chemin) => readFileSync(join(DIST, chemin, 'index.html'), 'utf8');
 const texte = (h) => h.replace(/<script[\s\S]*?<\/script>/g, ' ').replace(/<[^>]+>/g, ' ')
   .replace(/&nbsp;|[   ]/g, ' ').replace(/&#39;|&#x27;/g, "'").replace(/\s+/g, ' ');
 const sansNbsp = (s) => s.replace(/[  ]/g, ' ');
+
+/** La page telle qu'un build fait « à jour » (avertissement `hidden`) ou « en retard » la rend. */
+function construitCommeSi(html, etat) {
+  let n = 0;
+  const sortie = html.replace(/<p data-revue-retard[^>]*>/, (balise) => {
+    n++;
+    const nue = balise.replace(/ hidden(="[^"]*")?/, '');
+    return etat === 'à jour' ? nue.replace(/>$/, ' hidden>') : nue;
+  });
+  return { html: sortie, n };
+}
 
 for (const [cle, p] of Object.entries(PAGES_REVUES)) {
   test(`L21 — ${p.chemin} affiche sa dernière revue, son rythme et la prochaine`, () => {
@@ -76,19 +88,52 @@ test('L21 — blocs de revue et actualités sans défilement latéral à 320 et 
   assert.deepEqual(failures, []);
 });
 
-test('L21 — une page passée en retard depuis le build affiche l\'avertissement dans le navigateur', { timeout: 60_000 }, async (t) => {
+/** Sert /<page>/ comme l'aurait rendue un build fait dans l'état `etat`, quel que soit le jour du vrai build. */
+async function servirCommeSi(context, pages, etat) {
+  await context.route(new RegExp(`/(${pages.join('|')})/?$`), async (route) => {
+    const reponse = await route.fetch();
+    const { html, n } = construitCommeSi(await reponse.text(), etat);
+    assert.equal(n, 1, 'un seul avertissement dans la page construite');
+    await route.fulfill({ response: reponse, body: html });
+  });
+}
+
+// Les deux états sont joués exprès, quels que soient le jour réel et le jour du build (L145) : le HTML servi est
+// celui d'un build fait à temps ou en retard, et l'horloge du navigateur est à l'un ou l'autre jour.
+test('L21 — une page passée en retard depuis le build affiche l\'avertissement dans le navigateur', { timeout: 120_000 }, async (t) => {
   const env = await setupBrowser(t);
   if (!env) return;
-  const context = await env.browser.newContext();
+  for (const build of Object.keys(ETATS_REVUE)) {
+    for (const [etat, horloge] of Object.entries(ETATS_REVUE)) {
+      const context = await env.browser.newContext({ horloge });
+      await servirCommeSi(context, ['videos'], build);
+      const page = await context.newPage();
+      await page.goto(`${env.base}/videos/`, { waitUntil: 'load' });
+      assert.equal(await page.locator('[data-revue-retard]').isVisible(), etat === 'en retard', `build ${build}, visite ${etat}`);
+      await context.close();
+    }
+  }
+});
+
+test('L145 — l\'avertissement suit aussi le jour du visiteur quand il arrive par un lien du site, avant que la page ne se montre', { timeout: 60_000 }, async (t) => {
+  const env = await setupBrowser(t);
+  if (!env) return;
+  const context = await env.browser.newContext({ viewport: { width: 1440, height: 900 }, horloge: ETATS_REVUE['en retard'] });
+  // Build fait à temps : seul le script peut montrer l'avertissement.
+  await servirCommeSi(context, ['learning'], 'à jour');
   const page = await context.newPage();
-  const loin = Date.parse(`${prochaineRevue(PAGES_REVUES.videos.derniereRevue)}T12:00:00Z`) + 5 * 86_400_000;
-  await page.addInitScript((ms) => { const D = Date; globalThis.Date = class extends D { constructor(...a) { super(...(a.length ? a : [ms])); } static now() { return ms; } }; }, loin);
-  await page.goto(`${env.base}/videos/`, { waitUntil: 'load' });
+  await page.goto(`${env.base}/about/`, { waitUntil: 'load' });
+  await page.evaluate(() => {
+    window.__memePage = true;
+    // Posé après l'échange, l'avertissement décalerait la page déjà défilée jusqu'à l'ancre (vu sur L126).
+    document.addEventListener('astro:after-swap', () => {
+      window.__cacheALEchange = document.querySelector('[data-revue-retard]').hidden;
+    });
+    document.querySelector('a[href^="/learning"]').click();
+  });
+  await page.locator('[data-revue="learning"]').waitFor();
+  assert.equal(await page.evaluate(() => window.__memePage), true, 'navigation interne attendue, pas un rechargement');
+  assert.equal(await page.evaluate(() => window.__cacheALEchange), false, 'avertissement encore caché à l\'échange des pages');
   assert.equal(await page.locator('[data-revue-retard]').isVisible(), true);
   await context.close();
-  const c2 = await env.browser.newContext();
-  const p2 = await c2.newPage();
-  await p2.goto(`${env.base}/videos/`, { waitUntil: 'load' });
-  assert.equal(await p2.locator('[data-revue-retard]').isVisible(), false);
-  await c2.close();
 });

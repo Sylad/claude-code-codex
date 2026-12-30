@@ -7,6 +7,7 @@ import { extname, join, normalize } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { createRequire } from 'node:module';
 import assert from 'node:assert/strict';
+import { fixerHorloge } from './horloge.mjs';
 
 export const DIST = fileURLToPath(new URL('../../dist/', import.meta.url));
 
@@ -124,6 +125,7 @@ export async function setupBrowser(t) {
     return null;
   }
   reprendreNavigationsCoupees(browser);
+  fixerHorloge(browser); // L145 : aucune page mesurée à la date réelle
   const server = await serveDist();
   t.after(async () => {
     await browser.close();

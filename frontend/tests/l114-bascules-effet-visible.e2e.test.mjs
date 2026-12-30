@@ -7,15 +7,18 @@
 //   (coche ajoutée) et changeait de ligne ;
 // - revue UX de L114 (28-11) : à 390 × 844, la première carte restait sous le pli (917 px) après le clic ;
 //   « Réinitialiser » faisait 20 px de haut (< 24) ; après lui, au clavier, le focus tombait sur <body>.
+// - L145 (30-12) : revue de la page en retard, l'avertissement repoussait l'étiquette de la première carte à
+//   865 px. Chaque mesure se joue donc dans les deux états, à jour et en retard, quel que soit le jour réel.
 // Mesuré sur le site CONSTRUIT (`npx astro build` avant), polices web bloquées.
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { setupBrowser } from './lib/e2e-dist.mjs';
+import { ETATS_REVUE } from './lib/horloge.mjs';
 
 const BASCULES = 'button[aria-pressed]';
 
-async function open(env, { width, height, fontSize }) {
-  const context = await env.browser.newContext({ viewport: { width, height } });
+async function open(env, { width, height, fontSize, etat = 'à jour' }) {
+  const context = await env.browser.newContext({ viewport: { width, height }, horloge: ETATS_REVUE[etat] });
   await context.route(/\.woff2(\?|$)/, (r) => r.abort());
   const page = await context.newPage();
   if (fontSize !== '100%') {
@@ -25,6 +28,7 @@ async function open(env, { width, height, fontSize }) {
   }
   await page.goto(`${env.base}/ecosystem/`, { waitUntil: 'networkidle' });
   await page.waitForFunction(() => [...document.querySelectorAll('astro-island')].every((i) => !i.hasAttribute('ssr')));
+  assert.equal(await page.locator('[data-revue-retard]').isVisible(), etat === 'en retard', `état « ${etat} » non joué`);
   return { context, page };
 }
 
@@ -71,8 +75,8 @@ const CONFIGS = [
   { width: 320, height: 844, fontSize: '200%' },
 ];
 
-for (const cfg of CONFIGS) {
-  test(`L114 — ${cfg.width} px, police ${cfg.fontSize} : chaque clic sur une bascule se voit, aucune bascule ne bouge`, { timeout: 180_000 }, async (t) => {
+for (const cfg of CONFIGS.flatMap((c) => Object.keys(ETATS_REVUE).map((etat) => ({ ...c, etat })))) {
+  test(`L114 — ${cfg.width} px, police ${cfg.fontSize}, revue ${cfg.etat} : chaque clic sur une bascule se voit, aucune bascule ne bouge`, { timeout: 180_000 }, async (t) => {
     const env = await setupBrowser(t);
     if (!env) return;
     const { context, page } = await open(env, cfg);
@@ -110,33 +114,35 @@ for (const cfg of CONFIGS) {
   });
 }
 
-test('L114 — 390 × 844 : sans défiler, chaque clic sur une bascule du catalogue officiel montre le début de la liste', { timeout: 120_000 }, async (t) => {
-  const env = await setupBrowser(t);
-  if (!env) return;
-  const { context, page } = await open(env, { width: 390, height: 844, fontSize: '100%' });
-  const ile = page.locator('astro-island:has(button[aria-pressed])').first();
-  const bascules = ile.locator(BASCULES);
-  const n = await bascules.count();
-  const constats = [];
-  const repos = await ile.evaluate(MESURE);
-  repos.bascules.forEach(([, top], j) => {
-    if (top + 34 > repos.vue) constats.push(`au repos, bascule ${j + 1} sous le pli (${top} px)`);
-  });
-  for (let i = 0; i < n; i++) {
-    for (const clic of ['premier', 'second']) {
-      await bascules.nth(i).click();
-      const m = await ile.evaluate(MESURE);
-      const ou = `bascule ${i + 1}, ${clic} clic`;
-      if (m.scrollY !== 0) constats.push(`${ou} : la page a défilé (${m.scrollY} px)`);
-      // Début de la liste : la carte ET son étiquette de catégorie (« Outil / SDK · officiel ») entières.
-      if (!m.carte || m.carte.etiquette > m.vue) {
-        constats.push(`${ou} : première carte à ${Math.round(m.carte?.top)} px, étiquette jusqu'à ${Math.round(m.carte?.etiquette)} (vue ${m.vue})`);
+for (const etat of Object.keys(ETATS_REVUE)) {
+  test(`L114 — 390 × 844, revue ${etat} : sans défiler, chaque clic sur une bascule du catalogue officiel montre le début de la liste`, { timeout: 120_000 }, async (t) => {
+    const env = await setupBrowser(t);
+    if (!env) return;
+    const { context, page } = await open(env, { width: 390, height: 844, fontSize: '100%', etat });
+    const ile = page.locator('astro-island:has(button[aria-pressed])').first();
+    const bascules = ile.locator(BASCULES);
+    const n = await bascules.count();
+    const constats = [];
+    const repos = await ile.evaluate(MESURE);
+    repos.bascules.forEach(([, top], j) => {
+      if (top + 34 > repos.vue) constats.push(`au repos, bascule ${j + 1} sous le pli (${top} px)`);
+    });
+    for (let i = 0; i < n; i++) {
+      for (const clic of ['premier', 'second']) {
+        await bascules.nth(i).click();
+        const m = await ile.evaluate(MESURE);
+        const ou = `bascule ${i + 1}, ${clic} clic`;
+        if (m.scrollY !== 0) constats.push(`${ou} : la page a défilé (${m.scrollY} px)`);
+        // Début de la liste : la carte ET son étiquette de catégorie (« Outil / SDK · officiel ») entières.
+        if (!m.carte || m.carte.etiquette > m.vue) {
+          constats.push(`${ou} : première carte à ${Math.round(m.carte?.top)} px, étiquette jusqu'à ${Math.round(m.carte?.etiquette)} (vue ${m.vue})`);
+        }
       }
     }
-  }
-  assert.deepEqual(constats, []);
-  await context.close();
-});
+    assert.deepEqual(constats, []);
+    await context.close();
+  });
+}
 
 test('L114 — « Réinitialiser » : 24 px de haut au moins ; après lui, au clavier, le focus va au champ de recherche', { timeout: 120_000 }, async (t) => {
   const env = await setupBrowser(t);
