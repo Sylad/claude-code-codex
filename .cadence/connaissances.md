@@ -10,3 +10,4 @@
 - `withViteSsr` charge sa propre instance de `PAGES_REVUES`. Une mutation en mémoire côté Node reste invisible au composant Astro. (L145, 2026-12-30)
 - avancer `TOOLS_SURVEYED_AT` exige un rapport `docs/veille-outils/<jour>.md` avec les tableaux des motifs et des empreintes. (L53, 2026-12-30)
 - le build Astro doit partir de frontend, car la route anglaise recherche src/pages depuis le répertoire courant. (L144, 2026-12-30)
+- Le champ `date` d’EtudeFraicheur indique la dernière mise à jour de l’étude, pas le jour de l’essai. (L146, 2026-12-30)
