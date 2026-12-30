@@ -1571,8 +1571,10 @@ lots:
     finished: 2026-12-16
   - id: L142
     title: "Ce qu'on apprend (D-122) : page tenue à jour depuis les pertes et les mécanismes — chaque semaine, les pertes étudiées (qualite/pertes-*.md : fait, coût, cause, mécanisme), les mécanismes gardés ou retirés avec leur chiffre (qualite/mecanismes.tsv) et les retours mesurés du compte pro, réécrits en leçons génériques (aucun nom de client, aucune donnée personnelle, aucun chemin privé). Critères : 1) un script lit les deux sources et produit le contenu de la page, rejoué chaque lundi par le moteur ; 2) une leçon = règle, quand elle s'applique, mécanisme posé, chiffre ; 3) les leçons des 30 derniers jours y sont au premier passage ; 4) essai : une perte ajoutée apparaît au passage suivant, une ligne privée (chemin /home, nom propre hors outils) est refusée."
+    public: Ce qu'on apprend, les leçons des 30 derniers jours
     status: done
     estimate: 1
+    visible: true
     created: 2026-12-29
     notes:
       - { date: 2026-12-30, text: "Décision prise d'office (recommandation du run), à tenir pour acquise en revue : DÉCISION-LEAD : déclarer L142 `visible` avec un titre public et faire faire la revue UX avant de le clore ? Recommandation : oui, avec `public: Ce qu'on apprend, les leçons des 30 derniers jours`. " }
@@ -1583,6 +1585,7 @@ lots:
     review: { date: 2026-12-30, verdict: "conforme : revue auto 1bb30d5eaacdb939797d4428b4f9f15b876600dc (.cadence/revues/claude-code-codex-L142.md), reporté sur main da1b294", commit: da1b294041e40c5d5626b0e4b1710e9a05cdd2c4, time: "13:27", instant: "2026-12-30T12:27:49.783Z" }
     started: 2026-12-30
     finished: 2026-12-30
+    ux: { date: 2026-12-30, verdict: "conforme : captures 390 et 1440 px regardées par le lead avec les quatre leçons relues, axe WCAG 2 A/AA sans violation, aucun débordement", time: "13:28", instant: "2026-12-30T12:28:51.432Z" }
   - id: L143
     title: "Failles connues (D-32 du registre parent), relevé du 30-12 : Dependabot 4 hautes, npm audit 1 critique 3 hautes. Corriger ou justifier chaque critique et chaque haute : npm audit fix sans --force ; une montée majeure devient un lot à part ; build et tests verts"
     status: done
