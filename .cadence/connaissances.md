@@ -14,3 +14,4 @@
 - `prochaineRevue('2026-12-30')` renvoie exactement le 29 janvier 2027, date supposée sans étude par le nouveau témoin. (L146, 2026-12-30)
 - Le mode « en retard » de README.md:99 change aussi l’horloge des pages ouvertes directement par browser.newPage(). (L150, 2026-12-30)
 - `l146-etude-figee` et `l146-passage-suivant` lisent `frontend/dist` sans suffixe `.e2e` ; sans build, leur rouge n'est pas un défaut. (L146, 2026-12-30)
+- Dans la simulation sans horloge, le second échec vient de la variable `premier` restée vide après le premier échec. (L150, 2026-12-30)
