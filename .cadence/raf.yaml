@@ -607,7 +607,7 @@ lots:
     finished: 2026-10-31
   - id: L53
     title: "Veille mensuelle des outils des études de cas et de Tools tested : chaque outil existe, dépôt actif, version citée juste, lien vivant, verdict toujours valable (au doute : test-tool en bac à sable) ; rapport daté + corrections ; un verdict qui change devient une entrée du livre de bord"
-    status: todo
+    status: done
     estimate: 0.25
     every: 30
     last: 2026-12-30
@@ -615,6 +615,9 @@ lots:
     notes:
       - { date: 2026-12-30, text: "Décision prise d'office (recommandation du run), à tenir pour acquise en revue : DÉCISION-LEAD : claude-context (skip) et ccproxy (reject + watchlist) gardent-ils leur verdict alors que leurs motifs écrits (services payants obligatoires, uv requis, inutile sans clés) sont tombés ? Recommandation : garder jusqu'à un essai en bac à sable à la prochaine veille (Milvus + Ollama ; ccproxy par pip), un verdict changé demandant une entrée au livre de bord." }
       - { date: 2026-12-30, text: "Décision prise d'office (recommandation du run), à tenir pour acquise en revue : DÉCISION-LEAD : claude-context (skip) et ccproxy (reject + watchlist) gardent-ils leur verdict alors que leurs motifs écrits (services payants obligatoires, uv requis, inutile sans clés) sont tombés ? Recommandation : garder jusqu'à un essai en bac à sable à la prochaine veille (Milvus + Ollama ; ccproxy par pip), un verdict changé demandant une entrée au livre de bord." }
+    review: { date: 2026-12-30, verdict: "conforme : revue auto e3bfd249209b1a53d78c004ae37971f18f47b863 (.cadence/revues/claude-code-codex-L53.md), reporté sur main 9741add", commit: 9741add9319c03847e6a8efe7d49058817a793e7, time: "14:03", instant: "2026-12-30T13:03:15.310Z" }
+    started: 2026-12-30
+    finished: 2026-12-30
   - id: L54
     title: "Livre de bord : texte des schémas lisible au téléphone (≥ 11 px rendu à 390 px, aujourd'hui ~8–9 px : viewBox 420 réduit à 266 px) et boucle de reprise qui part aussi de la QA (ou légende précisée) — mineurs UX de L51"
     status: done
@@ -1631,6 +1634,12 @@ lots:
     public: "Contenus revus en décembre : écosystème, théorie, apprentissage, vidéos, études de cas"
     status: todo
     estimate: 1
+    created: 2026-12-30
+  - id: L147
+    title: "Veille mensuelle des outils des études de cas et de Tools tested : chaque outil existe, dépôt actif, version citée juste, lien vivant, verdict toujours valable (au doute : test-tool en bac à sable) ; rapport daté + corrections ; un verdict qui change devient une entrée du livre de bord"
+    status: todo
+    estimate: 0.25
+    every: 30
     created: 2026-12-30
 acknowledged:
   - { sha: f826a82bbee8f2dca88b22c5626e7c1ed12ab4d0, subject: "chore(L144): skill sync-site-docs retiré, remplacé par docs.articles de cadence (lot « Article <projet> à rafraîchir »)", date: 2026-10-09, reason: "retrait du skill sync-site-docs fait par la vague cadence 2026-10-09-1303 (lot du dépôt cadence, mécanisme docs.articles) ; l'id cité appartient à cadence" }
