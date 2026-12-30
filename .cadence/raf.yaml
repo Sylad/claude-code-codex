@@ -1649,6 +1649,7 @@ lots:
     public: "Contenus revus en décembre : écosystème, théorie, apprentissage, vidéos, études de cas"
     status: done
     estimate: 1
+    delivered: { date: 2026-12-30, sha: b0ff0adcb59f2caac7218e956bad964aa0227470 }
     created: 2026-12-30
     notes:
       - { date: 2026-12-30, text: "Décision prise d'office (recommandation du run), à tenir pour acquise en revue : DÉCISION-LEAD : le test du JSON des leçons fixe le jour du relevé (2026-12-30) et quatre leçons ; dès la publication du lundi suivant il sera rouge, même copie rafraîchie. Lui faire lire le jour dans lecons.json et séparer la copie publiée des données d'essai ? Recommandation : oui, dans un petit lot avant lundi." }
