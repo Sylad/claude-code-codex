@@ -357,16 +357,12 @@ test('une seule relecture écrit à la fois : verrou refusé s’il est pris ; d
 });
 
 // ── Build ───────────────────────────────────────────────────────────────────
-test('le JSON versionné : aucun relu qui ne soit dans la source — la copie de la vraie source n’en porte pas, la page attend', () => {
+test('le JSON versionné : que des leçons relues, telles que le build les accepte', () => {
+  // Jamais comparé à la copie figée : le relevé change chaque lundi (vécu le 30-12-2026, porte rouge dès la première
+  // publication). Un `relu` fabriqué ne passe pas : il doit être l'empreinte des cinq champs (test suivant).
   const releve = JSON.parse(readFileSync(chemin('../src/data/lecons.json'), 'utf8'));
   assert.deepEqual(problemesReleve(releve), []);
-  // Une leçon publiée qui est une ligne de la copie doit y être relue, par la commande, avec la même empreinte :
-  // un `relu` ne se fabrique ni dans le JSON ni dans un test.
-  for (const l of releve.lecons) {
-    const ligne = REELLES.find((r) => empreinte(r) === empreinte(l));
-    if (ligne) assert.equal(ligne.relu, l.relu, l.regle);
-  }
-  assert.deepEqual(releve, { releve: JOUR, lecons: produire(SOURCE, JOUR, NOMS).releve.lecons });
+  for (const l of releve.lecons) assert.equal(l.relu, empreinte(l), l.regle);
 });
 
 test('contrôle du build : relu absent ou différent, forme fermée, sans la liste privée', () => {

@@ -93,6 +93,17 @@ test('captures lisibles : pas de bandeau plus de 6 fois plus large que haut', ()
   }
 });
 
+// Visionneuse de bureau (1440×900) : au-delà de 995 px de haut, une capture large perdrait plus de 20 % de sa largeur,
+// s'ouvre à sa taille naturelle et sort de l'écran. Vu tard (test navigateur) le 30-12-2026 ; les captures d'avant restent.
+test('captures larges : 995 px de haut au plus depuis le 30-12-2026, entières dans la visionneuse', () => {
+  for (const e of readJson().entries.filter((x) => x.date >= '2026-12-30')) {
+    for (const c of e.captures) {
+      const [w, h] = pngSize(join(DATA, c));
+      assert.ok(w < 640 || h <= 995, `${c} : ${w}×${h}, à recadrer`);
+    }
+  }
+});
+
 // « et » ne doivent jamais se retrouver seuls en bout de ligne → espace fine
 // insécable (U+202F) entre le guillemet et le mot, dans les sources.
 test('guillemets français tenus par une espace fine insécable (U+202F)', () => {

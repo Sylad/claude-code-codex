@@ -4,7 +4,7 @@ date: 2026-12-30
 created: 2026-12-30T13:28+01:00
 lots: [L142]
 captures:
-  - { file: captures/L142-ce-qu-on-apprend.png, alt: "Le haut de la page « Ce qu'on apprend » : son titre, la date du relevé, puis deux fiches de leçon, « Une garde qui plante doit bloquer, pas laisser passer » et « Quand un agent recommande une réponse réversible à sa propre question, on l'applique », chacune avec ses lignes Quand, Mécanisme et Chiffre" }
+  - { file: captures/L142-ce-qu-on-apprend.png, alt: "Le haut de la page « Ce qu'on apprend » : son titre, la date du relevé, puis une fiche de leçon, « Une garde qui plante doit bloquer, pas laisser passer », avec ses lignes Quand, Mécanisme et Chiffre" }
 ---
 Une nouvelle page, [Ce qu'on apprend](/ce-qu-on-apprend/), donne les leçons tirées de ce qui nous a coûté du temps en développant avec l'IA.
 
