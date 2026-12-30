@@ -39,7 +39,7 @@ test('R8 — une entrée par semaine, dans l’ordre, datée en français, avec 
       assert.ok(unescape(m[2]).includes(`${h}</h3>`) || new RegExp(`<h3[^>]*>${h}</h3>`).test(unescape(m[2])), `${e.semaine} : rubrique « ${h} »`);
     }
     if (e.theme) assert.match(unescape(m[2]), new RegExp(`<h2[^>]*>\\s*${e.theme.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}\\s*</h2>`), 'titre du thème');
-    for (const it of [...e.appris, ...e.fabrique]) assert.ok(unescape(m[2]).includes(it.titre), `${e.semaine} : « ${it.titre} » absent`);
+    for (const it of [...e.appris, ...e.fabrique]) assert.ok(unescape(m[2]).includes(espacesOrdinaires(it.titre)), `${e.semaine} : « ${it.titre} » absent`);
   });
 });
 

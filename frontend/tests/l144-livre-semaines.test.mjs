@@ -99,12 +99,13 @@ test('C5 : le contrôle voit les formes interdites et laisse passer les formes v
     assert.deepEqual(interdit(texte), [], texte);
 });
 
-/** Dates d'une description, sans celles d'un dernier push ou d'une création de dépôt. */
+/** Dates d'une description, sans celles d'un push ou d'une création de dépôt. */
 const datesDeBanc = (texte) =>
-  [...texte.matchAll(/(dernier push le |créé le )?(2026-\d\d-\d\d)/g)].filter((m) => !m[1]).map((m) => m[2]);
+  [...texte.matchAll(/(push le |créé le )?(2026-\d\d-\d\d)/g)].filter((m) => !m[1]).map((m) => m[2]);
 
 test('C4 : la date d’un dernier push n’est pas une date de banc', () => {
   assert.deepEqual(datesDeBanc('Testé 2026-12-02 (MIT, dernier push le 2026-11-22, créé le 2026-10-29).'), ['2026-12-02']);
+  assert.deepEqual(datesDeBanc('Veille du 2026-12-30 : développement repris (push le 2026-11-24).'), ['2026-12-30']);
 });
 
 test('C4 : la table des verdicts est exactement celle du catalogue, ni oubli ni ajout', () => {
