@@ -1647,11 +1647,14 @@ lots:
   - id: L146
     title: "Revue mensuelle des cinq pages de contenu (due le 22-12) : écosystème, théorie, apprentissage, vidéos, études de cas"
     public: "Contenus revus en décembre : écosystème, théorie, apprentissage, vidéos, études de cas"
-    status: todo
+    status: done
     estimate: 1
     created: 2026-12-30
     notes:
       - { date: 2026-12-30, text: "Décision prise d'office (recommandation du run), à tenir pour acquise en revue : DÉCISION-LEAD : le test du JSON des leçons fixe le jour du relevé (2026-12-30) et quatre leçons ; dès la publication du lundi suivant il sera rouge, même copie rafraîchie. Lui faire lire le jour dans lecons.json et séparer la copie publiée des données d'essai ? Recommandation : oui, dans un petit lot avant lundi." }
+    review: { date: 2026-12-30, verdict: "conforme : revue auto d59eddcd2b1617798abcee93a292cb1827a6ee64 (.cadence/revues/claude-code-codex-L146.md), reporté sur main 8380546", commit: 83805460bf52608557855ebc2f40de16650b3ae1, time: "18:06", instant: "2026-12-30T17:06:47.852Z" }
+    started: 2026-12-30
+    finished: 2026-12-30
   - id: L147
     title: "Veille mensuelle des outils des études de cas et de Tools tested : chaque outil existe, dépôt actif, version citée juste, lien vivant, verdict toujours valable (au doute : test-tool en bac à sable) ; rapport daté + corrections ; un verdict qui change devient une entrée du livre de bord"
     status: todo
