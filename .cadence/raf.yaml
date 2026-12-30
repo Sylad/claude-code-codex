@@ -1598,6 +1598,8 @@ lots:
     visible: true
     every: 7
     created: 2026-12-30
+    notes:
+      - { date: 2026-12-30, text: "Décision prise d'office (recommandation du run), à tenir pour acquise en revue : DÉCISION-LEAD : qui fait la revue de contenu due depuis le 22-12 (/ecosystem/, /theory/, /learning/, /videos/, /case-studies/), et qui stabilise L134 et R6 sous charge ? Recommandation : deux lots séparés, la revue d'abord, car le site affiche « Revue en retard » jusque-là ; et une revue UX de l'avertissement déplacé sur téléphone." }
   - id: L145
     title: "Page en retard de revue : l'avertissement ne pousse plus la liste sous le pli à 390 × 844, et aucun test du site ne dépend de la date du jour"
     public: Les pages restent lisibles sur téléphone même quand leur revue est en retard
