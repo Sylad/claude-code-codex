@@ -104,7 +104,13 @@ test('R6 — la suite des semaines : la semaine suivante en tête passe, un trou
   const reel = ENTRIES.filter((e) => !e.theme).map((e) => e.semaine);
   // Les semaines d'essai se calculent depuis la tête réelle du livre : écrire la semaine suivante ne touche pas ce test.
   const apres = (s) => weekOf(new Date(Date.parse(`${weekBounds(s).from}T00:00:00Z`) + 7 * 86_400_000).toISOString().slice(0, 10));
-  const suivante = (s) => { let w = apres(s); while (SEMAINES_SANS_FAIT.includes(w)) w = apres(w); return w; };
+  const suivante = (s) => {
+    let w = apres(s);
+    while (SEMAINES_SANS_FAIT.includes(w)) {
+      w = apres(w);
+    }
+    return w;
+  };
   const s1 = suivante(reel[0]);
   assert.deepEqual(weekGaps([s1, ...reel], SEMAINES_SANS_FAIT), [], `${s1} en tête`);
   assert.deepEqual(weekGaps([suivante(s1), s1, ...reel], SEMAINES_SANS_FAIT), [], 'deux semaines de plus en tête');
