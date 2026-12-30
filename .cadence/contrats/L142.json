@@ -1,0 +1,1145 @@
+{
+  "lot": "L142",
+  "consigne": "Avant de finir, écris pour CHAQUE point son champ \"rendu\" dans .cadence/contrats/L142.json, puis commite ce fichier :\n- fait : {\"fait\": true, \"preuve\": \"chemin/du/fichier:ligne\"} — un fichier commité qui le prouve (un test de préférence), la ligne est facultative ;\n- non fait : {\"fait\": false, \"raison\": \"pourquoi\"}.\nNe change ni \"demande\", ni \"n\", ni \"texte\", ni \"source\", ni \"ou\", ni \"citation\", ne retire aucun point. Un point sans rendu valable rend le run « contrat incomplet » : ni intégré, ni fini.",
+  "demande": "Lot L142 : La passe précédente n'est pas sur main : elle est jointe en patch tmp/patchs/claude-code-codex-L142.patch — l'appliquer d'abord (git am --3way), puis : appliquer la section « Arbitrage du 30-12, 11 h 45 » de la fiche, points A à E, et rien d'autre ; rejouer les deux preuves qu'elle contient (elle n'a besoin d'aucun autre fichier). Revue : /home/sylvain_ladoire/projects/developpeur/.cadence/revues/claude-code-codex-L142.md (hors du dépôt, lecture permise) ; rien d'autre de cette revue n'est à corriger. Le plus petit changement qui corrige, tests ciblés seulement. (lire en entier le lot au plan, ses notes et précisions comprises) Fiche du lot : /home/sylvain_ladoire/projects/developpeur/tmp/fiches/claude-code-codex-L142.md, jointe en pièce : ses critères numérotés sont ceux de l'acceptation, ses voisins sont à traiter ou à laisser avec la raison, la recommandation de chacune de ses questions vaut décision du lead. Avant de rendre : (1) les données de test viennent d'une vraie source du projet (registre, journal, état réel, image de CI), citée dans le test ; (2) aucun état déduit d'un texte libre par motif : lire un champ fixe, sinon dire inconnu ; (3) relire l'état juste avant d'écrire ; (4) jouer la commande que chaque message conseille ; (5) s'il te manque une décision du lead (plafond, choix non écrit, accord), ne la contourne pas : finis le message du dernier commit par une ligne « DÉCISION-LEAD : <la question, ta recommandation> » ; (6) une preuve de durée tient en 3 tirages avant et 3 après, une seule version de node, sans charge fabriquée et en 15 min au plus au total : la machine est partagée, écris la charge à côté du chiffre ; un test déjà vert dont le code n'a pas changé ne se rejoue pas, la porte de fin s'en charge. Leçons de nos derniers refus, à contrôler une par une sur ton diff : (a) Pour tout appariement de textes (recouvrement, regex, préfixes, liens), jouer deux reformulations et des formes voisines réelles, y compris en code en ligne ; (b) Essayer le code sur la vraie entrée (sortie vitest, ligne de journal, date avec heure, plan ou état réels), pas sur un détail inventé, avant de rendre ; (c) Tester chaque filtre de chemins privés avec un chemin Unix, un lecteur Windows et un partage réseau UNC dans les champs publiés ; (d) Rejouer la preuve de chaque cas nommé dans la demande avant de rendre ; si sa liste est illisible, s'arrêter et la demander, sans lui substituer sa propre sonde ; (e) Tester le refus d’un chemin absolu sous une racine personnalisée contenant une espace, puis vérifier qu’une route publique reste acceptée ; (f) Rapprocher chaque alerte Dependabot ouverte de son identifiant GHSA, du paquet verrouillé et de la version corrigée avant de rendre un lot de sécurité. Puis, une fois tes tests verts, une relecture ICI avant de rendre : lance un sous-agent neuf (outil Agent, general-purpose) avec la demande du lot et le diff à lire lui-même, sans ton résumé ; il cherche ce qui casse (les points ci-dessus, chaque critère du lot un par un) et rend chaque défaut avec une commande qui le montre. Corrige TOUT défaut montré dans ce que CE run a écrit, petit ou grand, avec un test vu rouge puis vert (en correction de revue, les mineurs anciens restent laissés) ; une seule relecture. Écris dans le dernier commit « RELECTURE : <n> défaut(s) trouvé(s), <n> corrigé(s) ».",
+  "points": [
+    {
+      "n": 1,
+      "texte": "Appliquer d'abord le patch joint de la passe précédente, qui n'est pas sur main, avec git am --3way.",
+      "source": "demande",
+      "ou": "",
+      "citation": "l'appliquer d'abord (git am --3way)",
+      "citation_verifiee": true,
+      "rendu": null
+    },
+    {
+      "n": 2,
+      "texte": "Appliquer les points A à E de la section « Arbitrage du 30-12, 11 h 45 » de la fiche.",
+      "source": "demande",
+      "ou": "",
+      "citation": "appliquer la section « Arbitrage du 30-12, 11 h 45 » de la fiche, points A à E",
+      "citation_verifiee": true,
+      "rendu": null
+    },
+    {
+      "n": 3,
+      "texte": "Ne rien changer d'autre que ces points A à E.",
+      "source": "demande",
+      "ou": "",
+      "citation": "et rien d'autre",
+      "citation_verifiee": true,
+      "rendu": null
+    },
+    {
+      "n": 4,
+      "texte": "Rejouer les deux preuves contenues dans la section d'arbitrage de 11 h 45.",
+      "source": "demande",
+      "ou": "",
+      "citation": "rejouer les deux preuves qu'elle contient",
+      "citation_verifiee": true,
+      "rendu": null
+    },
+    {
+      "n": 5,
+      "texte": "Ne corriger rien d'autre de la revue que ce que couvre l'arbitrage.",
+      "source": "demande",
+      "ou": "",
+      "citation": "rien d'autre de cette revue n'est à corriger",
+      "citation_verifiee": true,
+      "rendu": null
+    },
+    {
+      "n": 6,
+      "texte": "Faire le plus petit changement qui corrige.",
+      "source": "demande",
+      "ou": "",
+      "citation": "Le plus petit changement qui corrige",
+      "citation_verifiee": true,
+      "rendu": null
+    },
+    {
+      "n": 7,
+      "texte": "Ne jouer que des tests ciblés.",
+      "source": "demande",
+      "ou": "",
+      "citation": "tests ciblés seulement",
+      "citation_verifiee": true,
+      "rendu": null
+    },
+    {
+      "n": 8,
+      "texte": "Lire en entier le lot au plan, notes et précisions comprises.",
+      "source": "demande",
+      "ou": "",
+      "citation": "lire en entier le lot au plan, ses notes et précisions comprises",
+      "citation_verifiee": true,
+      "rendu": null
+    },
+    {
+      "n": 9,
+      "texte": "Tenir les critères numérotés de la fiche pour les critères d'acceptation.",
+      "source": "demande",
+      "ou": "",
+      "citation": "ses critères numérotés sont ceux de l'acceptation",
+      "citation_verifiee": true,
+      "rendu": null
+    },
+    {
+      "n": 10,
+      "texte": "Traiter chaque voisin de la fiche, ou le laisser en donnant la raison.",
+      "source": "demande",
+      "ou": "",
+      "citation": "ses voisins sont à traiter ou à laisser avec la raison",
+      "citation_verifiee": true,
+      "rendu": null
+    },
+    {
+      "n": 11,
+      "texte": "Tenir la recommandation de chaque question de la fiche pour une décision du lead.",
+      "source": "demande",
+      "ou": "",
+      "citation": "la recommandation de chacune de ses questions vaut décision du lead",
+      "citation_verifiee": true,
+      "rendu": null
+    },
+    {
+      "n": 12,
+      "texte": "Les données de test viennent d'une vraie source du projet (registre, journal, état réel, image de CI).",
+      "source": "demande",
+      "ou": "",
+      "citation": "les données de test viennent d'une vraie source du projet (registre, journal, état réel, image de CI)",
+      "citation_verifiee": true,
+      "rendu": null
+    },
+    {
+      "n": 13,
+      "texte": "La source réelle des données de test est citée dans le test.",
+      "source": "demande",
+      "ou": "",
+      "citation": "citée dans le test",
+      "citation_verifiee": true,
+      "rendu": null
+    },
+    {
+      "n": 14,
+      "texte": "Aucun état n'est déduit d'un texte libre par motif : lire un champ fixe, sinon dire inconnu.",
+      "source": "demande",
+      "ou": "",
+      "citation": "aucun état déduit d'un texte libre par motif : lire un champ fixe, sinon dire inconnu",
+      "citation_verifiee": true,
+      "rendu": null
+    },
+    {
+      "n": 15,
+      "texte": "Relire l'état juste avant d'écrire.",
+      "source": "demande",
+      "ou": "",
+      "citation": "relire l'état juste avant d'écrire",
+      "citation_verifiee": true,
+      "rendu": null
+    },
+    {
+      "n": 16,
+      "texte": "Jouer la commande que chaque message conseille.",
+      "source": "demande",
+      "ou": "",
+      "citation": "jouer la commande que chaque message conseille",
+      "citation_verifiee": true,
+      "rendu": null
+    },
+    {
+      "n": 17,
+      "texte": "Ne pas contourner une décision du lead manquante (plafond, choix non écrit, accord).",
+      "source": "demande",
+      "ou": "",
+      "citation": "s'il te manque une décision du lead (plafond, choix non écrit, accord), ne la contourne pas",
+      "citation_verifiee": true,
+      "rendu": null
+    },
+    {
+      "n": 18,
+      "texte": "Si une décision du lead manque, finir le message du dernier commit par une ligne « DÉCISION-LEAD : <la question, ta recommandation> ».",
+      "source": "demande",
+      "ou": "",
+      "citation": "finis le message du dernier commit par une ligne « DÉCISION-LEAD : <la question, ta recommandation> »",
+      "citation_verifiee": true,
+      "rendu": null
+    },
+    {
+      "n": 19,
+      "texte": "Une preuve de durée tient en 3 tirages avant et 3 tirages après.",
+      "source": "demande",
+      "ou": "",
+      "citation": "une preuve de durée tient en 3 tirages avant et 3 après",
+      "citation_verifiee": true,
+      "rendu": null
+    },
+    {
+      "n": 20,
+      "texte": "Une preuve de durée se fait avec une seule version de node.",
+      "source": "demande",
+      "ou": "",
+      "citation": "une seule version de node",
+      "citation_verifiee": true,
+      "rendu": null
+    },
+    {
+      "n": 21,
+      "texte": "Une preuve de durée se fait sans charge fabriquée.",
+      "source": "demande",
+      "ou": "",
+      "citation": "sans charge fabriquée",
+      "citation_verifiee": true,
+      "rendu": null
+    },
+    {
+      "n": 22,
+      "texte": "Une preuve de durée tient en 15 minutes au plus au total.",
+      "source": "demande",
+      "ou": "",
+      "citation": "en 15 min au plus au total",
+      "citation_verifiee": true,
+      "rendu": null
+    },
+    {
+      "n": 23,
+      "texte": "Écrire la charge de la machine à côté de chaque chiffre de durée.",
+      "source": "demande",
+      "ou": "",
+      "citation": "écris la charge à côté du chiffre",
+      "citation_verifiee": true,
+      "rendu": null
+    },
+    {
+      "n": 24,
+      "texte": "Ne pas rejouer un test déjà vert dont le code n'a pas changé.",
+      "source": "demande",
+      "ou": "",
+      "citation": "un test déjà vert dont le code n'a pas changé ne se rejoue pas",
+      "citation_verifiee": true,
+      "rendu": null
+    },
+    {
+      "n": 25,
+      "texte": "Contrôler une par une sur le diff les leçons (a) à (f) des derniers refus.",
+      "source": "demande",
+      "ou": "",
+      "citation": "à contrôler une par une sur ton diff",
+      "citation_verifiee": true,
+      "rendu": null
+    },
+    {
+      "n": 26,
+      "texte": "Leçon (a) : pour tout appariement de textes (recouvrement, regex, préfixes, liens), jouer deux reformulations.",
+      "source": "demande",
+      "ou": "",
+      "citation": "jouer deux reformulations",
+      "citation_verifiee": true,
+      "rendu": null
+    },
+    {
+      "n": 27,
+      "texte": "Leçon (a) : jouer aussi des formes voisines réelles, y compris en code en ligne.",
+      "source": "demande",
+      "ou": "",
+      "citation": "des formes voisines réelles, y compris en code en ligne",
+      "citation_verifiee": true,
+      "rendu": null
+    },
+    {
+      "n": 28,
+      "texte": "Leçon (b) : essayer le code sur la vraie entrée (sortie vitest, ligne de journal, date avec heure, plan ou état réels), pas sur un détail inventé, avant de rendre.",
+      "source": "demande",
+      "ou": "",
+      "citation": "Essayer le code sur la vraie entrée (sortie vitest, ligne de journal, date avec heure, plan ou état réels), pas sur un détail inventé, avant de rendre",
+      "citation_verifiee": true,
+      "rendu": null
+    },
+    {
+      "n": 29,
+      "texte": "Leçon (c) : tester chaque filtre de chemins privés avec un chemin Unix dans les champs publiés.",
+      "source": "demande",
+      "ou": "",
+      "citation": "Tester chaque filtre de chemins privés avec un chemin Unix",
+      "citation_verifiee": true,
+      "rendu": null
+    },
+    {
+      "n": 30,
+      "texte": "Leçon (c) : tester chaque filtre de chemins privés avec un lecteur Windows dans les champs publiés.",
+      "source": "demande",
+      "ou": "",
+      "citation": "un lecteur Windows",
+      "citation_verifiee": true,
+      "rendu": null
+    },
+    {
+      "n": 31,
+      "texte": "Leçon (c) : tester chaque filtre de chemins privés avec un partage réseau UNC dans les champs publiés.",
+      "source": "demande",
+      "ou": "",
+      "citation": "un partage réseau UNC dans les champs publiés",
+      "citation_verifiee": true,
+      "rendu": null
+    },
+    {
+      "n": 32,
+      "texte": "Leçon (d) : rejouer la preuve de chaque cas nommé dans la demande avant de rendre.",
+      "source": "demande",
+      "ou": "",
+      "citation": "Rejouer la preuve de chaque cas nommé dans la demande avant de rendre",
+      "citation_verifiee": true,
+      "rendu": null
+    },
+    {
+      "n": 33,
+      "texte": "Leçon (d) : si la liste des cas est illisible, s'arrêter et la demander, sans lui substituer sa propre sonde.",
+      "source": "demande",
+      "ou": "",
+      "citation": "si sa liste est illisible, s'arrêter et la demander, sans lui substituer sa propre sonde",
+      "citation_verifiee": true,
+      "rendu": null
+    },
+    {
+      "n": 34,
+      "texte": "Leçon (e) : tester le refus d'un chemin absolu sous une racine personnalisée contenant une espace.",
+      "source": "demande",
+      "ou": "",
+      "citation": "Tester le refus d’un chemin absolu sous une racine personnalisée contenant une espace",
+      "citation_verifiee": true,
+      "rendu": null
+    },
+    {
+      "n": 35,
+      "texte": "Leçon (e) : vérifier qu'une route publique reste acceptée.",
+      "source": "demande",
+      "ou": "",
+      "citation": "vérifier qu’une route publique reste acceptée",
+      "citation_verifiee": true,
+      "rendu": null
+    },
+    {
+      "n": 36,
+      "texte": "Leçon (f) : pour un lot de sécurité, rapprocher chaque alerte Dependabot ouverte de son identifiant GHSA, du paquet verrouillé et de la version corrigée avant de rendre.",
+      "source": "demande",
+      "ou": "",
+      "citation": "Rapprocher chaque alerte Dependabot ouverte de son identifiant GHSA, du paquet verrouillé et de la version corrigée avant de rendre un lot de sécurité",
+      "citation_verifiee": true,
+      "rendu": null
+    },
+    {
+      "n": 37,
+      "texte": "Une fois les tests verts, lancer une relecture par un sous-agent neuf (outil Agent, general-purpose) avant de rendre.",
+      "source": "demande",
+      "ou": "",
+      "citation": "lance un sous-agent neuf (outil Agent, general-purpose)",
+      "citation_verifiee": true,
+      "rendu": null
+    },
+    {
+      "n": 38,
+      "texte": "Le sous-agent reçoit la demande du lot et lit lui-même le diff, sans résumé de l'auteur.",
+      "source": "demande",
+      "ou": "",
+      "citation": "avec la demande du lot et le diff à lire lui-même, sans ton résumé",
+      "citation_verifiee": true,
+      "rendu": null
+    },
+    {
+      "n": 39,
+      "texte": "Le sous-agent cherche ce qui casse : les points de contrôle de la demande et chaque critère du lot, un par un.",
+      "source": "demande",
+      "ou": "",
+      "citation": "il cherche ce qui casse (les points ci-dessus, chaque critère du lot un par un)",
+      "citation_verifiee": true,
+      "rendu": null
+    },
+    {
+      "n": 40,
+      "texte": "Le sous-agent rend chaque défaut avec une commande qui le montre.",
+      "source": "demande",
+      "ou": "",
+      "citation": "rend chaque défaut avec une commande qui le montre",
+      "citation_verifiee": true,
+      "rendu": null
+    },
+    {
+      "n": 41,
+      "texte": "Corriger tout défaut montré dans ce que ce run a écrit, petit ou grand.",
+      "source": "demande",
+      "ou": "",
+      "citation": "Corrige TOUT défaut montré dans ce que CE run a écrit, petit ou grand",
+      "citation_verifiee": true,
+      "rendu": null
+    },
+    {
+      "n": 42,
+      "texte": "Chaque correction de relecture a un test vu rouge puis vert.",
+      "source": "demande",
+      "ou": "",
+      "citation": "avec un test vu rouge puis vert",
+      "citation_verifiee": true,
+      "rendu": null
+    },
+    {
+      "n": 43,
+      "texte": "En correction de revue, les défauts mineurs anciens restent laissés.",
+      "source": "demande",
+      "ou": "",
+      "citation": "en correction de revue, les mineurs anciens restent laissés",
+      "citation_verifiee": true,
+      "rendu": null
+    },
+    {
+      "n": 44,
+      "texte": "Ne faire qu'une seule relecture.",
+      "source": "demande",
+      "ou": "",
+      "citation": "une seule relecture",
+      "citation_verifiee": true,
+      "rendu": null
+    },
+    {
+      "n": 45,
+      "texte": "Écrire dans le dernier commit « RELECTURE : <n> défaut(s) trouvé(s), <n> corrigé(s) ».",
+      "source": "demande",
+      "ou": "",
+      "citation": "Écris dans le dernier commit « RELECTURE : <n> défaut(s) trouvé(s), <n> corrigé(s) »",
+      "citation_verifiee": true,
+      "rendu": null
+    },
+    {
+      "n": 46,
+      "texte": "Les leçons publiées sont génériques : aucun nom de client.",
+      "source": "plan",
+      "ou": "",
+      "citation": "aucun nom de client",
+      "citation_verifiee": true,
+      "rendu": null
+    },
+    {
+      "n": 47,
+      "texte": "Les leçons publiées ne portent aucune donnée personnelle.",
+      "source": "plan",
+      "ou": "",
+      "citation": "aucune donnée personnelle",
+      "citation_verifiee": true,
+      "rendu": null
+    },
+    {
+      "n": 48,
+      "texte": "Les leçons publiées ne portent aucun chemin privé.",
+      "source": "plan",
+      "ou": "",
+      "citation": "aucun\n  chemin privé",
+      "citation_verifiee": true,
+      "rendu": null
+    },
+    {
+      "n": 49,
+      "texte": "Critère 1 du lot : un script lit les deux sources et produit le contenu de la page.",
+      "source": "plan",
+      "ou": "",
+      "citation": "un script lit les deux sources et produit le\n  contenu de la page",
+      "citation_verifiee": true,
+      "rendu": null
+    },
+    {
+      "n": 50,
+      "texte": "Critère 1 du lot : le script est rejoué chaque lundi par le moteur.",
+      "source": "plan",
+      "ou": "",
+      "citation": "rejoué chaque lundi par le moteur",
+      "citation_verifiee": true,
+      "rendu": null
+    },
+    {
+      "n": 51,
+      "texte": "Critère 2 du lot : une leçon = règle, quand elle s'applique, mécanisme posé, chiffre.",
+      "source": "plan",
+      "ou": "",
+      "citation": "une leçon = règle,\n  quand elle s'applique, mécanisme posé, chiffre",
+      "citation_verifiee": true,
+      "rendu": null
+    },
+    {
+      "n": 52,
+      "texte": "Critère 3 du lot : les leçons des 30 derniers jours sont sur la page au premier passage.",
+      "source": "plan",
+      "ou": "",
+      "citation": "les leçons des 30 derniers\n  jours y sont au premier passage",
+      "citation_verifiee": true,
+      "rendu": null
+    },
+    {
+      "n": 53,
+      "texte": "Critère 4 du lot : une perte ajoutée apparaît au passage suivant.",
+      "source": "plan",
+      "ou": "",
+      "citation": "une perte ajoutée apparaît au\n  passage suivant",
+      "citation_verifiee": true,
+      "rendu": null
+    },
+    {
+      "n": 54,
+      "texte": "Critère 4 du lot : une ligne privée (chemin /home) est refusée ; le volet « nom propre hors outils » est remplacé par l'arbitrage du lead (relecture et liste privée).",
+      "source": "plan",
+      "ou": "",
+      "citation": "une ligne privée (chemin /home, nom propre hors outils) est\n  refusée",
+      "citation_verifiee": true,
+      "rendu": null
+    },
+    {
+      "n": 55,
+      "texte": "Décision acquise : L142 est déclaré `visible` avec le titre public « Ce qu'on apprend, les leçons des 30 derniers jours ».",
+      "source": "plan",
+      "ou": "notes, 2026-12-30",
+      "citation": "Recommandation : oui, avec\n      `public: Ce qu'on apprend, les leçons des 30 derniers jours`",
+      "citation_verifiee": true,
+      "rendu": null
+    },
+    {
+      "n": 56,
+      "texte": "Décision acquise : la revue UX de L142 se fait avant de le clore.",
+      "source": "plan",
+      "ou": "notes, 2026-12-30",
+      "citation": "faire faire la revue UX avant de le clore",
+      "citation_verifiee": true,
+      "rendu": null
+    },
+    {
+      "n": 57,
+      "texte": "Arbitrage du lead : la détection de noms propres est retirée.",
+      "source": "plan",
+      "ou": "notes, 2026-12-30",
+      "citation": "la détection de noms propres est retirée",
+      "citation_verifiee": true,
+      "rendu": null
+    },
+    {
+      "n": 58,
+      "texte": "Arbitrage du lead : une leçon n'est publiée que relue (empreinte).",
+      "source": "plan",
+      "ou": "notes, 2026-12-30",
+      "citation": "une leçon n'est publiée que relue (empreinte)",
+      "citation_verifiee": true,
+      "rendu": null
+    },
+    {
+      "n": 59,
+      "texte": "Arbitrage du lead : une liste privée de noms, hors du dépôt, s'applique à l'ajout.",
+      "source": "plan",
+      "ou": "notes, 2026-12-30",
+      "citation": "plus une liste privée de\n      noms hors du dépôt à l'ajout",
+      "citation_verifiee": true,
+      "rendu": null
+    },
+    {
+      "n": 60,
+      "texte": "Décision acquise : ne pas poser « relu » à la place du lead sur les quatre leçons de départ ; la page paraît vide tant qu'il ne les a pas relues.",
+      "source": "plan",
+      "ou": "notes, 2026-12-30",
+      "citation": "je ne l'ai pas posé à ta place, la page paraît donc vide",
+      "citation_verifiee": true,
+      "rendu": null
+    },
+    {
+      "n": 61,
+      "texte": "Arbitrage du lead : tout chemin absolu est refusé, sauf une courte liste de commandes et de routes publiques.",
+      "source": "plan",
+      "ou": "notes, 2026-12-30",
+      "citation": "tout chemin absolu est refusé sauf une courte\n      liste de commandes et de routes publiques",
+      "citation_verifiee": true,
+      "rendu": null
+    },
+    {
+      "n": 62,
+      "texte": "Arbitrage du lead : la liste de dossiers interdits disparaît.",
+      "source": "plan",
+      "ou": "notes, 2026-12-30",
+      "citation": "la liste de dossiers interdits\n      disparaît",
+      "citation_verifiee": true,
+      "rendu": null
+    },
+    {
+      "n": 63,
+      "texte": "Les défauts 1 et 2 de la revue sont fermés par la règle inversée, pas par deux exceptions de plus.",
+      "source": "plan",
+      "ou": "notes, 2026-12-30",
+      "citation": "Défauts 1 et 2 de la revue fermés par cette règle, pas par deux\n      exceptions de plus",
+      "citation_verifiee": true,
+      "rendu": null
+    },
+    {
+      "n": 64,
+      "texte": "Une leçon n'est publiée que si elle porte le champ `relu`, empreinte SHA-256 des champs publiés (regle, quand, mecanisme, chiffre, date).",
+      "source": "/home/sylvain_ladoire/projects/developpeur/tmp/fiches/claude-code-codex-L142.md",
+      "ou": "Ce qui remplace le filtre, 1",
+      "citation": "Une leçon n'est publiée que si elle a été relue : champ `relu`, empreinte SHA-256 des champs publiés (regle, quand, mecanisme, chiffre, date).",
+      "citation_verifiee": true,
+      "rendu": null
+    },
+    {
+      "n": 65,
+      "texte": "Champ `relu` absent ou empreinte différente : la leçon n'est pas publiée, les autres le sont.",
+      "source": "/home/sylvain_ladoire/projects/developpeur/tmp/fiches/claude-code-codex-L142.md",
+      "ou": "Ce qui remplace le filtre, 1",
+      "citation": "Champ absent ou empreinte différente : la leçon n'est pas publiée, les autres le sont",
+      "citation_verifiee": true,
+      "rendu": null
+    },
+    {
+      "n": 66,
+      "texte": "Le script nomme les leçons qui attendent leur relecture.",
+      "source": "/home/sylvain_ladoire/projects/developpeur/tmp/fiches/claude-code-codex-L142.md",
+      "ou": "Ce qui remplace le filtre, 1",
+      "citation": "le script nomme celles qui attendent",
+      "citation_verifiee": true,
+      "rendu": null
+    },
+    {
+      "n": 67,
+      "texte": "Un texte modifié après relecture n'est plus publiable.",
+      "source": "/home/sylvain_ladoire/projects/developpeur/tmp/fiches/claude-code-codex-L142.md",
+      "ou": "Ce qui remplace le filtre, 1",
+      "citation": "Le texte modifié après relecture n'est donc plus publiable.",
+      "citation_verifiee": true,
+      "rendu": null
+    },
+    {
+      "n": 68,
+      "texte": "Une commande du dépôt affiche en entier les leçons non relues.",
+      "source": "/home/sylvain_ladoire/projects/developpeur/tmp/fiches/claude-code-codex-L142.md",
+      "ou": "Ce qui remplace le filtre, 2",
+      "citation": "Une commande du dépôt affiche les leçons non relues en entier",
+      "citation_verifiee": true,
+      "rendu": null
+    },
+    {
+      "n": 69,
+      "texte": "Cette commande pose `relu` sur la leçon désignée, jamais sur toutes à la fois.",
+      "source": "/home/sylvain_ladoire/projects/developpeur/tmp/fiches/claude-code-codex-L142.md",
+      "ou": "Ce qui remplace le filtre, 2",
+      "citation": "pose `relu` sur celle qu'on lui désigne, jamais sur toutes à la fois",
+      "citation_verifiee": true,
+      "rendu": null
+    },
+    {
+      "n": 70,
+      "texte": "À l'ajout, le script refuse seulement les formes fermées : adresse électronique, adresse IP, chemin absolu (Unix, `~`, lecteur Windows, partage réseau), adresse web hors liste.",
+      "source": "/home/sylvain_ladoire/projects/developpeur/tmp/fiches/claude-code-codex-L142.md",
+      "ou": "Ce qui remplace le filtre, 3",
+      "citation": "À l'ajout, le script refuse les formes fermées seulement",
+      "citation_verifiee": true,
+      "rendu": null
+    },
+    {
+      "n": 71,
+      "texte": "À l'ajout, le script refuse tout mot d'une liste privée de noms, lue hors du dépôt par un chemin donné en option.",
+      "source": "/home/sylvain_ladoire/projects/developpeur/tmp/fiches/claude-code-codex-L142.md",
+      "ou": "Ce qui remplace le filtre, 3",
+      "citation": "tout mot d'une liste privée de noms, lue hors du dépôt par un chemin donné en option",
+      "citation_verifiee": true,
+      "rendu": null
+    },
+    {
+      "n": 72,
+      "texte": "Liste privée absente : le script le dit et refuse d'ajouter.",
+      "source": "/home/sylvain_ladoire/projects/developpeur/tmp/fiches/claude-code-codex-L142.md",
+      "ou": "Ce qui remplace le filtre, 3",
+      "citation": "Liste absente : le script le dit et refuse d'ajouter.",
+      "citation_verifiee": true,
+      "rendu": null
+    },
+    {
+      "n": 73,
+      "texte": "La liste privée n'est jamais copiée dans le dépôt.",
+      "source": "/home/sylvain_ladoire/projects/developpeur/tmp/fiches/claude-code-codex-L142.md",
+      "ou": "Ce qui remplace le filtre, 3",
+      "citation": "La liste n'est jamais copiée dans le dépôt",
+      "citation_verifiee": true,
+      "rendu": null
+    },
+    {
+      "n": 74,
+      "texte": "La liste privée n'est jamais citée en entier dans un message.",
+      "source": "/home/sylvain_ladoire/projects/developpeur/tmp/fiches/claude-code-codex-L142.md",
+      "ou": "Ce qui remplace le filtre, 3",
+      "citation": "ni citée en entier dans un message",
+      "citation_verifiee": true,
+      "rendu": null
+    },
+    {
+      "n": 75,
+      "texte": "Le contrôle du build vérifie `relu` pour chaque leçon publiée, sans la liste privée.",
+      "source": "/home/sylvain_ladoire/projects/developpeur/tmp/fiches/claude-code-codex-L142.md",
+      "ou": "Ce qui remplace le filtre, 4",
+      "citation": "Le contrôle du build vérifie `relu` pour chaque leçon publiée, sans la liste privée",
+      "citation_verifiee": true,
+      "rendu": null
+    },
+    {
+      "n": 76,
+      "texte": "`NOMS_PERMIS`, `DEBUT_DE_PHRASE` et la détection de noms propres sont supprimés, avec leurs tests et leur texte au README.",
+      "source": "/home/sylvain_ladoire/projects/developpeur/tmp/fiches/claude-code-codex-L142.md",
+      "ou": "Ce qui remplace le filtre, 5",
+      "citation": "`NOMS_PERMIS`, `DEBUT_DE_PHRASE` et la détection de noms propres sont supprimés, avec leurs tests et leur texte au README.",
+      "citation_verifiee": true,
+      "rendu": null
+    },
+    {
+      "n": 77,
+      "texte": "Les cas « refusé à tort » de la revue (QA, PDF, HEAD, BatchMode, GITHUB_ACTIONS, CLAUDE.md, Mo) passent.",
+      "source": "/home/sylvain_ladoire/projects/developpeur/tmp/fiches/claude-code-codex-L142.md",
+      "ou": "Acceptation",
+      "citation": "Les cas « refusé à tort » de la revue (QA, PDF, HEAD, BatchMode, GITHUB_ACTIONS, CLAUDE.md, Mo) passent.",
+      "citation_verifiee": true,
+      "rendu": null
+    },
+    {
+      "n": 78,
+      "texte": "Les cas de chemins (partage réseau, redirection collée) sont refusés.",
+      "source": "/home/sylvain_ladoire/projects/developpeur/tmp/fiches/claude-code-codex-L142.md",
+      "ou": "Acceptation",
+      "citation": "Les cas de chemins (partage réseau, redirection collée) sont refusés.",
+      "citation_verifiee": true,
+      "rendu": null
+    },
+    {
+      "n": 79,
+      "texte": "Les cas « nom laissé passer » (Lemoine, easyJet, 3M, @pierre.martin, Dupont, ACME) ne sont pas publiés sans `relu`.",
+      "source": "/home/sylvain_ladoire/projects/developpeur/tmp/fiches/claude-code-codex-L142.md",
+      "ou": "Acceptation",
+      "citation": "non publiés sans `relu`",
+      "citation_verifiee": true,
+      "rendu": null
+    },
+    {
+      "n": 80,
+      "texte": "Ces mêmes cas sont refusés à l'ajout quand le nom est dans la liste d'essai.",
+      "source": "/home/sylvain_ladoire/projects/developpeur/tmp/fiches/claude-code-codex-L142.md",
+      "ou": "Acceptation",
+      "citation": "refusés à l'ajout quand le nom est dans la liste d'essai",
+      "citation_verifiee": true,
+      "rendu": null
+    },
+    {
+      "n": 81,
+      "texte": "La preuve d'origine de ces cas est remplacée par un test de ces deux règles.",
+      "source": "/home/sylvain_ladoire/projects/developpeur/tmp/fiches/claude-code-codex-L142.md",
+      "ou": "Acceptation",
+      "citation": "la remplacer par un test de ces deux règles",
+      "citation_verifiee": true,
+      "rendu": null
+    },
+    {
+      "n": 82,
+      "texte": "Les critères 1 à 3 du lot et la page restent inchangés.",
+      "source": "/home/sylvain_ladoire/projects/developpeur/tmp/fiches/claude-code-codex-L142.md",
+      "ou": "Acceptation",
+      "citation": "Les critères 1 à 3 du lot et la page restent inchangés.",
+      "citation_verifiee": true,
+      "rendu": null
+    },
+    {
+      "n": 83,
+      "texte": "Hors périmètre : le déclenchement du lundi.",
+      "source": "/home/sylvain_ladoire/projects/developpeur/tmp/fiches/claude-code-codex-L142.md",
+      "ou": "Hors périmètre",
+      "citation": "Déclenchement du lundi",
+      "citation_verifiee": true,
+      "rendu": null
+    },
+    {
+      "n": 84,
+      "texte": "Hors périmètre : la mise en page.",
+      "source": "/home/sylvain_ladoire/projects/developpeur/tmp/fiches/claude-code-codex-L142.md",
+      "ou": "Hors périmètre",
+      "citation": "mise en page",
+      "citation_verifiee": true,
+      "rendu": null
+    },
+    {
+      "n": 85,
+      "texte": "A : tout `/mot` qui n'est pas précédé d'une lettre, d'un chiffre ou de `_ . ~ - /` est refusé, quel que soit le mot.",
+      "source": "/home/sylvain_ladoire/projects/developpeur/tmp/fiches/claude-code-codex-L142.md",
+      "ou": "Arbitrage du 30-12, 11 h 45, A",
+      "citation": "Tout `/mot` qui n'est pas précédé d'une lettre, d'un chiffre, de `_ . ~ - /` est refusé, quel que soit le mot",
+      "citation_verifiee": true,
+      "rendu": null
+    },
+    {
+      "n": 86,
+      "texte": "A : un `/mot` qui figure dans `CHEMINS_PERMIS` n'est pas refusé.",
+      "source": "/home/sylvain_ladoire/projects/developpeur/tmp/fiches/claude-code-codex-L142.md",
+      "ou": "Arbitrage du 30-12, 11 h 45, A",
+      "citation": "sauf s'il figure dans `CHEMINS_PERMIS`",
+      "citation_verifiee": true,
+      "rendu": null
+    },
+    {
+      "n": 87,
+      "texte": "A : `CHEMINS_PERMIS` est une liste courte et explicite qui contient les commandes (`/clear`, `/compact`, `/hud`…) citées par les leçons et les tests du dépôt.",
+      "source": "/home/sylvain_ladoire/projects/developpeur/tmp/fiches/claude-code-codex-L142.md",
+      "ou": "Arbitrage du 30-12, 11 h 45, A",
+      "citation": "liste courte et explicite : les commandes (`/clear`, `/compact`, `/hud`…)",
+      "citation_verifiee": true,
+      "rendu": null
+    },
+    {
+      "n": 88,
+      "texte": "A : `CHEMINS_PERMIS` contient les routes publiques (`/api`, `/en`, `/app`…) citées par les leçons et les tests du dépôt.",
+      "source": "/home/sylvain_ladoire/projects/developpeur/tmp/fiches/claude-code-codex-L142.md",
+      "ou": "Arbitrage du 30-12, 11 h 45, A",
+      "citation": "les routes publiques (`/api`, `/en`, `/app`…) citées par les leçons et les tests du dépôt",
+      "citation_verifiee": true,
+      "rendu": null
+    },
+    {
+      "n": 89,
+      "texte": "A : `CHEMINS_PERMIS` ne contient rien de plus que ces commandes et ces routes.",
+      "source": "/home/sylvain_ladoire/projects/developpeur/tmp/fiches/claude-code-codex-L142.md",
+      "ou": "Arbitrage du 30-12, 11 h 45, A",
+      "citation": "rien de plus",
+      "citation_verifiee": true,
+      "rendu": null
+    },
+    {
+      "n": 90,
+      "texte": "A : `RACINES` disparaît.",
+      "source": "/home/sylvain_ladoire/projects/developpeur/tmp/fiches/claude-code-codex-L142.md",
+      "ou": "Arbitrage du 30-12, 11 h 45, A",
+      "citation": "`RACINES` disparaît",
+      "citation_verifiee": true,
+      "rendu": null
+    },
+    {
+      "n": 91,
+      "texte": "A : les cas particuliers `/run`, `/cygdrive` et `/c/…` disparaissent, couverts par la règle.",
+      "source": "/home/sylvain_ladoire/projects/developpeur/tmp/fiches/claude-code-codex-L142.md",
+      "ou": "Arbitrage du 30-12, 11 h 45, A",
+      "citation": "ainsi que les cas particuliers `/run`, `/cygdrive` et `/c/…`, couverts par la règle",
+      "citation_verifiee": true,
+      "rendu": null
+    },
+    {
+      "n": 92,
+      "texte": "B : un mot qui commence par `-` et contient un `/` après une ou plusieurs lettres est refusé (`-I/home/…`, `-czf/srv/…`, `-av/data/…`).",
+      "source": "/home/sylvain_ladoire/projects/developpeur/tmp/fiches/claude-code-codex-L142.md",
+      "ou": "Arbitrage du 30-12, 11 h 45, B",
+      "citation": "Un mot qui commence par `-` et contient un `/` après une ou plusieurs lettres est refusé",
+      "citation_verifiee": true,
+      "rendu": null
+    },
+    {
+      "n": 93,
+      "texte": "B : ce refus d'option collée se fait sans liste.",
+      "source": "/home/sylvain_ladoire/projects/developpeur/tmp/fiches/claude-code-codex-L142.md",
+      "ou": "Arbitrage du 30-12, 11 h 45, B",
+      "citation": "sans liste",
+      "citation_verifiee": true,
+      "rendu": null
+    },
+    {
+      "n": 94,
+      "texte": "B : `--dossier=/x` est refusé par la règle A.",
+      "source": "/home/sylvain_ladoire/projects/developpeur/tmp/fiches/claude-code-codex-L142.md",
+      "ou": "Arbitrage du 30-12, 11 h 45, B",
+      "citation": "`--dossier=/x` tombe sous A",
+      "citation_verifiee": true,
+      "rendu": null
+    },
+    {
+      "n": 95,
+      "texte": "C : le refus nomme le morceau refusé.",
+      "source": "/home/sylvain_ladoire/projects/developpeur/tmp/fiches/claude-code-codex-L142.md",
+      "ou": "Arbitrage du 30-12, 11 h 45, C",
+      "citation": "Le refus nomme le morceau refusé",
+      "citation_verifiee": true,
+      "rendu": null
+    },
+    {
+      "n": 96,
+      "texte": "C : le refus dit où ajouter le morceau s'il est public (`CHEMINS_PERMIS`).",
+      "source": "/home/sylvain_ladoire/projects/developpeur/tmp/fiches/claude-code-codex-L142.md",
+      "ou": "Arbitrage du 30-12, 11 h 45, C",
+      "citation": "dit où l'ajouter s'il est public (`CHEMINS_PERMIS`)",
+      "citation_verifiee": true,
+      "rendu": null
+    },
+    {
+      "n": 97,
+      "texte": "D : `et/ou` reste permis.",
+      "source": "/home/sylvain_ladoire/projects/developpeur/tmp/fiches/claude-code-codex-L142.md",
+      "ou": "Arbitrage du 30-12, 11 h 45, D",
+      "citation": "`et/ou`",
+      "citation_verifiee": true,
+      "rendu": null
+    },
+    {
+      "n": 98,
+      "texte": "D : `km/h` reste permis.",
+      "source": "/home/sylvain_ladoire/projects/developpeur/tmp/fiches/claude-code-codex-L142.md",
+      "ou": "Arbitrage du 30-12, 11 h 45, D",
+      "citation": "`km/h`",
+      "citation_verifiee": true,
+      "rendu": null
+    },
+    {
+      "n": 99,
+      "texte": "D : `src/lib/x.mjs` reste permis.",
+      "source": "/home/sylvain_ladoire/projects/developpeur/tmp/fiches/claude-code-codex-L142.md",
+      "ou": "Arbitrage du 30-12, 11 h 45, D",
+      "citation": "`src/lib/x.mjs`",
+      "citation_verifiee": true,
+      "rendu": null
+    },
+    {
+      "n": 100,
+      "texte": "D : `../x` reste permis.",
+      "source": "/home/sylvain_ladoire/projects/developpeur/tmp/fiches/claude-code-codex-L142.md",
+      "ou": "Arbitrage du 30-12, 11 h 45, D",
+      "citation": "`../x`",
+      "citation_verifiee": true,
+      "rendu": null
+    },
+    {
+      "n": 101,
+      "texte": "D : `2/3` reste permis.",
+      "source": "/home/sylvain_ladoire/projects/developpeur/tmp/fiches/claude-code-codex-L142.md",
+      "ou": "Arbitrage du 30-12, 11 h 45, D",
+      "citation": "`2/3`",
+      "citation_verifiee": true,
+      "rendu": null
+    },
+    {
+      "n": 102,
+      "texte": "D : le `/g` d'une expression régulière reste permis seulement si une leçon réelle le cite.",
+      "source": "/home/sylvain_ladoire/projects/developpeur/tmp/fiches/claude-code-codex-L142.md",
+      "ou": "Arbitrage du 30-12, 11 h 45, D",
+      "citation": "`/g` d'une expression régulière si une leçon réelle le cite",
+      "citation_verifiee": true,
+      "rendu": null
+    },
+    {
+      "n": 103,
+      "texte": "E : les formes Windows, `~`, variables d'environnement, réseau, IP et adresse web ne changent pas.",
+      "source": "/home/sylvain_ladoire/projects/developpeur/tmp/fiches/claude-code-codex-L142.md",
+      "ou": "Arbitrage du 30-12, 11 h 45, E",
+      "citation": "Les formes Windows, `~`, variables d'environnement, réseau, IP et adresse web ne changent pas.",
+      "citation_verifiee": true,
+      "rendu": null
+    },
+    {
+      "n": 104,
+      "texte": "Acceptation : les deux preuves de la revue rendent un refus.",
+      "source": "/home/sylvain_ladoire/projects/developpeur/tmp/fiches/claude-code-codex-L142.md",
+      "ou": "Arbitrage du 30-12, 11 h 45, Acceptation",
+      "citation": "les deux preuves de la revue jointe ci-dessous rendent un refus",
+      "citation_verifiee": true,
+      "rendu": null
+    },
+    {
+      "n": 105,
+      "texte": "Acceptation : `/archives/paie.csv` est refusé.",
+      "source": "/home/sylvain_ladoire/projects/developpeur/tmp/fiches/claude-code-codex-L142.md",
+      "ou": "Arbitrage du 30-12, 11 h 45, Acceptation",
+      "citation": "`/archives/paie.csv`",
+      "citation_verifiee": true,
+      "rendu": null
+    },
+    {
+      "n": 106,
+      "texte": "Acceptation : `/data/clients/paie.csv` est refusé.",
+      "source": "/home/sylvain_ladoire/projects/developpeur/tmp/fiches/claude-code-codex-L142.md",
+      "ou": "Arbitrage du 30-12, 11 h 45, Acceptation",
+      "citation": "`/data/clients/paie.csv`",
+      "citation_verifiee": true,
+      "rendu": null
+    },
+    {
+      "n": 107,
+      "texte": "Acceptation : `-xzf/home/x` est refusé.",
+      "source": "/home/sylvain_ladoire/projects/developpeur/tmp/fiches/claude-code-codex-L142.md",
+      "ou": "Arbitrage du 30-12, 11 h 45, Acceptation",
+      "citation": "`-xzf/home/x`",
+      "citation_verifiee": true,
+      "rendu": null
+    },
+    {
+      "n": 108,
+      "texte": "Acceptation : `-av/home/x` est refusé.",
+      "source": "/home/sylvain_ladoire/projects/developpeur/tmp/fiches/claude-code-codex-L142.md",
+      "ou": "Arbitrage du 30-12, 11 h 45, Acceptation",
+      "citation": "`-av/home/x` aussi",
+      "citation_verifiee": true,
+      "rendu": null
+    },
+    {
+      "n": 109,
+      "texte": "Acceptation : les 362 leçons de `lecons.tsv` ne donnent pas plus de refus que ceux justifiés.",
+      "source": "/home/sylvain_ladoire/projects/developpeur/tmp/fiches/claude-code-codex-L142.md",
+      "ou": "Arbitrage du 30-12, 11 h 45, Acceptation",
+      "citation": "les 362 leçons de `lecons.tsv` ne donnent pas plus de refus que ceux justifiés",
+      "citation_verifiee": true,
+      "rendu": null
+    },
+    {
+      "n": 110,
+      "texte": "Chaque refus obtenu sur `lecons.tsv` est justifié un par un dans le message du commit.",
+      "source": "/home/sylvain_ladoire/projects/developpeur/tmp/fiches/claude-code-codex-L142.md",
+      "ou": "Arbitrage du 30-12, 11 h 45, Acceptation",
+      "citation": "justifiés un par un dans le message du commit",
+      "citation_verifiee": true,
+      "rendu": null
+    },
+    {
+      "n": 111,
+      "texte": "Le module compte moins de lignes qu'avant.",
+      "source": "/home/sylvain_ladoire/projects/developpeur/tmp/fiches/claude-code-codex-L142.md",
+      "ou": "Arbitrage du 30-12, 11 h 45, Acceptation",
+      "citation": "Le module compte moins de lignes qu'avant.",
+      "citation_verifiee": true,
+      "rendu": null
+    },
+    {
+      "n": 112,
+      "texte": "Rien d'autre ne change.",
+      "source": "/home/sylvain_ladoire/projects/developpeur/tmp/fiches/claude-code-codex-L142.md",
+      "ou": "Arbitrage du 30-12, 11 h 45, Acceptation",
+      "citation": "Rien d'autre ne change.",
+      "citation_verifiee": true,
+      "rendu": null
+    },
+    {
+      "n": 113,
+      "texte": "Preuve 1 : la commande node sur « archiver avec tar -czf/srv/paie/decembre.tgz paie » sort en code 0 après correction.",
+      "source": "/home/sylvain_ladoire/projects/developpeur/tmp/fiches/claude-code-codex-L142.md",
+      "ou": "Preuves à rejouer",
+      "citation": "const t = 'archiver avec tar -czf/srv/paie/decembre.tgz paie'; if (f(t).length === 0)",
+      "citation_verifiee": true,
+      "rendu": null
+    },
+    {
+      "n": 114,
+      "texte": "Preuve 2 : la commande node sur « ouvrir le dossier « /archives clients/paie/decembre » » sort en code 0 après correction.",
+      "source": "/home/sylvain_ladoire/projects/developpeur/tmp/fiches/claude-code-codex-L142.md",
+      "ou": "Preuves à rejouer",
+      "citation": "const t = 'ouvrir le dossier « /archives clients/paie/decembre »'; if (f(t).length === 0)",
+      "citation_verifiee": true,
+      "rendu": null
+    },
+    {
+      "n": 115,
+      "texte": "Les deux preuves rejouées rendent le code 0 après correction.",
+      "source": "/home/sylvain_ladoire/projects/developpeur/tmp/fiches/claude-code-codex-L142.md",
+      "ou": "Preuves à rejouer",
+      "citation": "codes attendus après correction : 0",
+      "citation_verifiee": true,
+      "rendu": null
+    },
+    {
+      "n": 116,
+      "texte": "Défaut 1 (cas 7) : un chemin privé collé aux options groupées d'une commande (`-czf/srv/…`, `-xzf/home/…`, `-av/home/…`) n'est plus accepté.",
+      "source": "/home/sylvain_ladoire/projects/developpeur/.cadence/revues/claude-code-codex-L142.md",
+      "ou": "DÉFAUT 1",
+      "citation": "`-xzf/home/…` et `-av/home/…` passent aussi, alors que le README annonce le refus « même collé à une option »",
+      "citation_verifiee": true,
+      "rendu": null
+    },
+    {
+      "n": 117,
+      "texte": "Défaut 2 (cas 8) : un chemin absolu hors de l'ancienne liste de racines, entre guillemets et avec une espace dans le premier dossier, n'est plus accepté, y compris par le contrôle du build.",
+      "source": "/home/sylvain_ladoire/projects/developpeur/.cadence/revues/claude-code-codex-L142.md",
+      "ou": "DÉFAUT 2",
+      "citation": "Une leçon cite un dossier d'archives entre guillemets ; même relue, elle est publiée, et le contrôle du build l'accepte.",
+      "citation_verifiee": true,
+      "rendu": null
+    },
+    {
+      "n": 118,
+      "texte": "Second avis, défaut 1 : une leçon relue dont le mécanisme porte « tar -czf/srv/paie/decembre.tgz » n'est plus publiée par la production.",
+      "source": "/home/sylvain_ladoire/projects/developpeur/.cadence/revues/claude-code-codex-L142.md",
+      "ou": "Second avis Codex, DÉFAUT 1",
+      "citation": "la relit et publie le chemin privé du fichier de paie (cas 7)",
+      "citation_verifiee": true,
+      "rendu": null
+    },
+    {
+      "n": 119,
+      "texte": "Second avis, défaut 2 : une leçon relue dont un champ porte « /archives clients/paie/decembre » n'est plus publiée par la production.",
+      "source": "/home/sylvain_ladoire/projects/developpeur/.cadence/revues/claude-code-codex-L142.md",
+      "ou": "Second avis Codex, DÉFAUT 2",
+      "citation": "relit la leçon et publie ce chemin absent de RACINES (cas 8)",
+      "citation_verifiee": true,
+      "rendu": null
+    },
+    {
+      "n": 120,
+      "texte": "Piège : les preuves passent par `problemesFormes` ; `problemesPrives` et `lecons.json.lecons[0]` ont disparu.",
+      "source": "/home/sylvain_ladoire/projects/developpeur/.cadence/revues/claude-code-codex-L142.md",
+      "ou": "Piège",
+      "citation": "passer par `problemesFormes`",
+      "citation_verifiee": true,
+      "rendu": null
+    },
+    {
+      "n": 121,
+      "texte": "Piège : les tests de leçons se jouent avec un TMPDIR hors du dépôt, pour que leur liste privée d'essai soit acceptée.",
+      "source": "/home/sylvain_ladoire/projects/developpeur/.cadence/revues/claude-code-codex-L142.md",
+      "ou": "Second avis Codex, Piège",
+      "citation": "Les tests de leçons exigent un TMPDIR hors du dépôt pour que leur liste privée d’essai soit acceptée.",
+      "citation_verifiee": true,
+      "rendu": null
+    },
+    {
+      "n": 122,
+      "texte": "`frontend/src/data/lecons.json` est produit par le script, jamais écrit à la main.",
+      "source": "/home/sylvain_ladoire/projects/developpeur/tmp/patchs/claude-code-codex-L142.patch",
+      "ou": "CLAUDE.md, « Ce qu'on apprend »",
+      "citation": "`frontend/src/data/lecons.json` est PRODUIT, jamais écrit à la",
+      "citation_verifiee": true,
+      "rendu": null
+    },
+    {
+      "n": 123,
+      "texte": "Toute forme ajoutée à `src/lib/lecons-formes.mjs` reçoit un cas refusé et un voisin permis.",
+      "source": "/home/sylvain_ladoire/projects/developpeur/tmp/patchs/claude-code-codex-L142.patch",
+      "ou": "CLAUDE.md, « Ce qu'on apprend » (commit 5a71424)",
+      "citation": "toute forme ajoutée y reçoit un cas",
+      "citation_verifiee": true,
+      "rendu": null
+    },
+    {
+      "n": 124,
+      "texte": "Ne jamais poser `relu` à la place du lead ; le JSON reste vide tant qu'il n'a rien relu.",
+      "source": "/home/sylvain_ladoire/projects/developpeur/tmp/patchs/claude-code-codex-L142.patch",
+      "ou": "CLAUDE.md, « Ce qu'on apprend » (commit 5a71424)",
+      "citation": "JSON vide tant que le lead n'a rien relu : ne jamais poser `relu` à sa place.",
+      "citation_verifiee": true,
+      "rendu": null
+    },
+    {
+      "n": 125,
+      "texte": "Les routes et commandes que les tests du patch attendent permises (`/en/`, `/nouveautes/`, `/api/users`, `/projets/x`, `/run`, `/clear`…) sont à confronter à la règle A : dans `CHEMINS_PERMIS` si publiques, sinon refusées et le test ajusté.",
+      "source": "/home/sylvain_ladoire/projects/developpeur/tmp/patchs/claude-code-codex-L142.patch",
+      "ou": "frontend/tests/l142-lecons-formes.test.mjs, cas permis",
+      "citation": "'sous /en/ le bandeau, /nouveautes/ et /api/users', 'la route /projets/x'",
+      "citation_verifiee": true,
+      "rendu": null
+    },
+    {
+      "n": 126,
+      "texte": "Le cas « option -I/inc/x », attendu permis par un test du patch, est à confronter à la règle B, qui refuse toute option collée à un `/`.",
+      "source": "/home/sylvain_ladoire/projects/developpeur/tmp/patchs/claude-code-codex-L142.patch",
+      "ou": "frontend/tests/l142-lecons-formes.test.mjs, relecture A5",
+      "citation": "'option -I/inc/x'",
+      "citation_verifiee": true,
+      "rendu": null
+    }
+  ],
+  "alertes": [
+    "document cité et pas donné : « lecons.tsv (les 362 leçons à passer au filtre ; ni joint, ni chemin du dépôt indiqué) » (cité : « rejouer les deux preuves qu'elle contient (elle n'a besoin d'aucun autre fichier) ») — donne-le avec --piece <chemin>",
+    "phrase de la demande citée par aucun point : « Revue : /home/sylvain_ladoire/projects/developpeur/.cadence/revues/claude-code-codex-L142.md (hors du dépôt, lecture permise) ; »"
+  ]
+}
