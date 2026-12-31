@@ -23,3 +23,4 @@
 - `sonarjs/assertions-in-tests` ne reconnaît pas les assertions déléguées aux fonctions de contrôle de `l153-rapport.test.mjs`. (L156, 2026-12-31)
 - `frontend/tests/navbar.e2e.test.mjs:166` saute la capture lorsque `CCC_E2E_SHOTS` est absent, ce qui explique le saut attendu par la mesure. (L155, 2026-12-31)
 - la remesure réelle sur `dark-blue` relève de L157, distinct de L158 (`.cadence/raf.yaml:1762`). (L158, 2026-12-31)
+- tout commit hors `.cadence/` arrivé dans le dépôt mesuré pendant `porte.sh`, livraison d'un autre lot comprise, rend la mesure « non concluante » (`porte.sh:19` et `:41`). (L157, 2026-12-31)
