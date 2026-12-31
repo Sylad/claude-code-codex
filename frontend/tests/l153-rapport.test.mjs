@@ -8,8 +8,8 @@ import { readFileSync } from 'node:fs';
 
 const lire = (f) => readFileSync(new URL(`../../docs/mesures/l153/${f}`, import.meta.url), 'utf8');
 const releve = (f, motif) => lire(f).match(motif)[0];
-const BLOC = /^```releves\n([\s\S]*?)^```$/m;
-const champs = (texte) => texte.match(BLOC)?.[1].split('\n') ?? [];
+const BLOC = /^```releves\r?\n([\s\S]*?)^```$/m;
+const champs = (texte) => texte.match(BLOC)?.[1].split(/\r?\n/) ?? [];
 const reprend = (texte, ligne) => assert.ok(champs(texte).includes(ligne), `absent du bloc « releves » : ${ligne}`);
 const porte = (texte, motif) => assert.ok(champs(texte).some((l) => motif.test(l)), `absent du bloc « releves » : ${motif}`);
 const rapport = lire('rapport.md');
@@ -33,4 +33,18 @@ test('le texte autour du bloc se réécrit sans rougir la porte', () => {
   const reecrit = '# Réécrit\n\nCharge `0,17` sur 1 min ; 666 s ; 3 passages sur `dark-blue` ; `main`.\n\n'
     + rapport.match(BLOC)[0];
   for (const controle of Object.values(controles)) controle(reecrit);
+});
+
+// L156, vécu (revue de L153, défaut 3) : le même rapport enregistré avec les fins de ligne Windows rougissait tout.
+// Données : docs/mesures/l153/rapport.md, le vrai rapport, dont seules les fins de ligne changent.
+test('le rapport enregistré en CRLF donne les mêmes champs qu’en LF, et un bloc vidé y reste refusé', () => {
+  const lf = rapport.replace(/\r\n/g, '\n');
+  const crlf = lf.replaceAll('\n', '\r\n');
+  assert.ok(champs(lf).length > 0, 'bloc « releves » illisible en LF');
+  assert.deepEqual(champs(crlf), champs(lf));
+  const vide = crlf.replace(BLOC, '```releves\r\n```');
+  for (const controle of Object.values(controles)) {
+    controle(crlf);
+    assert.throws(() => controle(vide), /absent du bloc/);
+  }
 });
