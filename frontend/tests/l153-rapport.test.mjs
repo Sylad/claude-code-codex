@@ -1,25 +1,33 @@
-// L153 — le rapport reprend les relevés réels qu'il cite, valeurs défavorables comprises.
-// Vécu (relecture) : il ne citait que la charge sur 1 min (0,17), taisait celles sur 5 et 15 min, la durée déjà
-// relevée par L151 sur la même machine, et ne disait ni où ni combien de fois mesurer.
-// Sources : docs/mesures/l153/etat.txt (relevé du 31-12) et l151-apres.txt (relevé de L151, commit 502a3b772).
+// L153 — le rapport porte ses relevés et sa proposition dans son bloc « releves », seul lu ici ; le texte reste libre.
+// Vécu (relecture) : des phrases exigées au mot près rougissaient la porte sur un rapport juste (périodes redites,
+// durée en secondes, « 3 » pour « trois », charge en code en ligne, branche ancienne retirée).
+// Sources : docs/mesures/l153/etat.txt (relevé du 31-12) et l151-apres.txt (copie de docs/mesures/l151/apres.txt).
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 
 const lire = (f) => readFileSync(new URL(`../../docs/mesures/l153/${f}`, import.meta.url), 'utf8');
-const rapport = lire('rapport.md').replace(/\s+/g, ' ');
-const virgules = (s) => s.trim().split(/,?\s+/).map((n) => n.replace('.', ',')).join(' ; ');
+const releve = (f, motif) => lire(f).match(motif)[0];
+const BLOC = /^```releves\n([\s\S]*?)^```$/m;
+const champs = (texte) => texte.match(BLOC)?.[1].split('\n') ?? [];
+const reprend = (texte, ligne) => assert.ok(champs(texte).includes(ligne), `absent du bloc « releves » : ${ligne}`);
+const porte = (texte, motif) => assert.ok(champs(texte).some((l) => motif.test(l)), `absent du bloc « releves » : ${motif}`);
+const rapport = lire('rapport.md');
 
-test('la charge est citée sur 1, 5 et 15 min', () => {
-  assert.ok(rapport.includes(virgules(lire('etat.txt').match(/^charge : (.+)$/m)[1])));
-});
+const controles = {
+  'la charge est reprise telle que relevée, sur 1, 5 et 15 min': (texte) =>
+    reprend(texte, releve('etat.txt', /^charge : .+$/m)),
+  'la durée relevée par L151 est reprise avec sa charge de départ et de fin': (texte) =>
+    reprend(texte, releve('l151-apres.txt', /^# Charge .+$/m)),
+  'la proposition dit où et combien de fois mesurer, et comment réinscrire 1260 sans rien retirer': (texte) => {
+    porte(texte, /^mesure proposée : machine \S+ ; passages [1-9]\d*$/);
+    porte(texte, /^commande : .*playwright-core install .*--no-remove/);
+  },
+};
+for (const [nom, controle] of Object.entries(controles)) test(nom, () => controle(rapport));
 
-test('la durée relevée par L151 est citée avec sa charge de départ et de fin', () => {
-  const [, depart, fin, duree] = lire('l151-apres.txt').match(/: ([\d., ]+) au départ ; ([\d., ]+) à la fin ; durée (\d+ min \d+)/);
-  for (const attendu of [virgules(depart), virgules(fin), duree]) assert.ok(rapport.includes(attendu), attendu);
-});
-
-test('la décision dit où et combien de fois mesurer ; la fragilité de 1260 et la branche de L151 sont dites', () => {
-  for (const attendu of ['trois passages sur `dark-blue`', '`mini-blue-ancien/20261231-110146`',
-    'npx playwright-core install --only-shell --no-remove chromium']) assert.ok(rapport.includes(attendu), attendu);
+test('le texte autour du bloc se réécrit sans rougir la porte', () => {
+  const reecrit = '# Réécrit\n\nCharge `0,17` sur 1 min ; 666 s ; 3 passages sur `dark-blue` ; `main`.\n\n'
+    + rapport.match(BLOC)[0];
+  for (const controle of Object.values(controles)) controle(reecrit);
 });

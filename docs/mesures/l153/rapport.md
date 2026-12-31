@@ -42,3 +42,14 @@ très au-dessus de 5 min, mais ce n'est ni la porte entière ni une machine calm
 2. Jouer la porte (build et tests) en trois passages sur `dark-blue` calme, une seule version de Node, en notant la
    charge et les tests sautés. Un seul passage ne suffit pas : L150 va de 247 à 419 s sur cette machine.
 3. Médiane sous 5 min : accepter la durée et clore. Sinon : ouvrir le chantier (fusion, lecture de fichier, largeurs).
+
+## Relevés et champs fixes
+
+Lignes reprises telles quelles des relevés, et proposition en champs. Le test ne lit que ce bloc ; le texte reste libre.
+
+```releves
+charge : 0.17 10.72 28.85
+# Charge (1, 5, 15 min) : 5.11, 4.83, 6.13 au départ ; 33.04, 49.80, 35.30 à la fin ; durée 11 min 06.
+mesure proposée : machine dark-blue ; passages 3
+commande : cd frontend && ../scripts/avec-node.sh npx playwright-core install --only-shell --no-remove chromium
+```
