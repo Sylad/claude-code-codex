@@ -1,6 +1,7 @@
 // L155 — docs/mesures/l155/porte.sh applique la règle du plan : trois passages, médiane sous 5 min ou chantier.
-// Source des données : résumé de node --test de docs/mesures/l153/l151-apres.txt (vraie sortie du 31-12) et durées des
-// passages fin3, fin4 et fin5 de docs/mesures/l150/rapport.md (278,9 ; 295,7 ; 340,5 s), puis fin1 et fin2 (418,8 ; 390,9 s).
+// Sources : résumé de node --test de docs/mesures/l153/l151-apres.txt (vraie sortie du 31-12, un test rouge) et durées de
+// docs/mesures/l150/passages.txt : fin3, fin4, fin5 (278,9 ; 295,7 ; 340,5 s ; fin3 rouge), fin1 et fin2 (418,8 ; 390,9 s).
+// Hors du cas « vrais codes », les codes de sortie sont fixés ici, et 300 s est la borne exacte de la règle, pas un relevé.
 // Le build et la suite sont remplacés par un faux avec-node.sh ; l'horloge avance d'autant, sans attendre.
 import test from 'node:test';
 import assert from 'node:assert/strict';
@@ -15,7 +16,13 @@ const RESUME = lire('l153/l151-apres.txt').split('\n').filter((l) => /^# (tests|
 const HORLOGE = /^maintenant\(\) .*$/m;
 
 const COMMIT = '-c user.name=essai -c user.email=essai@example.invalid -c commit.gpgsign=false commit -q --allow-empty -m essai';
-const git = (cwd, args) => assert.equal(spawnSync('/bin/bash', ['-c', `git ${args}`], { cwd, encoding: 'utf8' }).status, 0);
+// Sans les variables GIT_* héritées : elles feraient viser le dépôt de l'appelant.
+const sansGit = () => Object.fromEntries(Object.entries(process.env).filter(([nom]) => !nom.startsWith('GIT_')));
+const git = (cwd, args) => {
+  const r = spawnSync('/bin/bash', ['-c', `git ${args}`], { cwd, env: sansGit(), encoding: 'utf8' });
+  assert.equal(r.status, 0, r.stderr);
+  return r.stdout;
+};
 
 function jouer(t, { durees, resume = RESUME, codes = [0, 0, 0], pendant = '' }) {
   const racine = mkdtempSync(join(tmpdir(), 'l155-'));
@@ -40,9 +47,12 @@ esac
   const source = lire('l155/porte.sh');
   assert.match(source, HORLOGE);
   ecrire('porte.sh', source.replace(HORLOGE, 'maintenant() { cat horloge; }'));
+  ecrire('frontend/suivi', 'départ');
+  ecrire('.gitignore', '/*\n!/frontend\n'); // les fichiers du faux lanceur ne comptent pas comme des modifications
   git(racine, 'init -q');
+  git(racine, 'add frontend');
   git(racine, COMMIT);
-  const r = spawnSync('/bin/bash', ['porte.sh'], { cwd: racine, encoding: 'utf8' });
+  const r = spawnSync('/bin/bash', ['porte.sh'], { cwd: racine, env: sansGit(), encoding: 'utf8' });
   return { code: r.status, sortie: r.stdout + r.stderr, appels: readFileSync(join(racine, 'appels'), 'utf8') };
 }
 
@@ -69,9 +79,40 @@ test('un passage rouge, des tests sautés en plus ou un résumé illisible : non
   }
 });
 
+test('vrais codes de fin3, fin4 et fin5 (un rouge, deux verts) : non concluant, durées affichées', (t) => {
+  const r = jouer(t, { durees: [278.9, 295.7, 340.5], codes: [1, 0, 0] });
+  assert.match(r.sortie, /^passage 1 : 278,9 s ; code 1 ;/m);
+  assert.match(r.sortie, /^verdict : non concluant/m);
+});
+
+// Vécu (relecture de L155) : seul HEAD était comparé, un fichier modifié pendant la mesure passait.
+test('un fichier suivi modifié ou un fichier ajouté pendant la mesure : non concluant', (t) => {
+  for (const pendant of ['date +%N >> frontend/suivi;', 'touch frontend/ajoute;']) {
+    const r = jouer(t, { durees: [278.9, 278.9, 278.9], pendant });
+    assert.match(r.sortie, /^verdict : non concluant, le code a changé pendant la mesure$/m);
+  }
+});
+
+// Vécu (relecture de L155) : avec GIT_DIR hérité (hook git), le test commitait dans le dépôt de l'appelant.
+test('GIT_DIR hérité : le dépôt visé ne reçoit aucun commit', (t) => {
+  const temoin = mkdtempSync(join(tmpdir(), 'l155-temoin-'));
+  t.after(() => rmSync(temoin, { recursive: true, force: true }));
+  git(temoin, 'init -q');
+  git(temoin, COMMIT);
+  const avant = process.env.GIT_DIR;
+  process.env.GIT_DIR = join(temoin, '.git');
+  try {
+    assert.match(jouer(t, { durees: [278.9, 278.9, 278.9] }).sortie, /^verdict : accepter/m);
+  } finally {
+    if (avant === undefined) delete process.env.GIT_DIR;
+    else process.env.GIT_DIR = avant;
+  }
+  assert.equal(git(temoin, 'rev-list --count HEAD').trim(), '1');
+});
+
 test('un commit arrivé pendant la mesure : non concluant', (t) => {
   const r = jouer(t, { durees: [278.9, 278.9, 278.9], pendant: `git ${COMMIT};` });
-  assert.match(r.sortie, /^verdict : non concluant, le commit a changé pendant la mesure$/m);
+  assert.match(r.sortie, /^verdict : non concluant, le code a changé pendant la mesure$/m);
 });
 
 test('le résumé du reporter « spec » (terminal) se lit comme celui de TAP', (t) => {

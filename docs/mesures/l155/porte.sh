@@ -11,7 +11,12 @@ charge() { cut -d' ' -f1-3 /proc/loadavg; }
 maintenant() { echo "${EPOCHREALTIME//[!0-9]/}"; }   # microsecondes, sans le séparateur de la locale
 secondes() { echo "$(($1 / 1000000)),$(($1 / 100000 % 10)) s"; }
 
+# Le code mesuré : commit, fichiers modifiés et ajoutés.
+code_lu() { { git rev-parse HEAD; git status --porcelain; git diff HEAD; } | sha256sum; }
+depart="$(code_lu)"
 commit="$(git rev-parse --short HEAD)"
+[ -z "$(git status --porcelain)" ] || commit="$commit + modifications non commitées"
+echo "date : $(date '+%F %T')"
 echo "machine : $(hostname), $(nproc) cœurs ; node $(scripts/avec-node.sh node --version) ; commit $commit"
 sortie="$(mktemp)"; trap 'rm -f "$sortie"' EXIT
 durees=(); refus=""
@@ -27,8 +32,8 @@ for passage in 1 2 3; do
     refus="un passage est rouge ou n'a pas $SAUTES test sauté"
     grep -E '^(not ok|✖) ' "$sortie" | head -20
   fi
-  # main avance pendant la mesure (commits de plan) : les trois passages ne porteraient plus sur le même code.
-  [ "$(git rev-parse --short HEAD)" = "$commit" ] || refus="le commit a changé pendant la mesure"
+  # main avance (commits de plan) : les trois passages doivent porter sur le même code.
+  [ "$(code_lu)" = "$depart" ] || refus="le code a changé pendant la mesure"
 done
 
 mediane="$(printf '%s\n' "${durees[@]}" | sort -n | sed -n 2p)"
