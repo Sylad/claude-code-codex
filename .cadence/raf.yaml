@@ -1786,6 +1786,7 @@ lots:
     title: "Lot à part de l'arbitrage de L158 (.cadence/revues/claude-code-codex-L158.md) : reprendre les 1 défaut(s) « à suivre » de sa relecture, le lot étant entré sans attendre (D-136)"
     status: done
     estimate: 0.3
+    delivered: { date: 2026-12-31, sha: 2588ed06cad28b099004543ec3587acca920f310 }
     created: 2026-12-31
     notes:
       - { date: 2026-12-31, text: "défauts, scénarios et preuves rejouables : /home/sylvain_ladoire/projects/developpeur/.cadence/revues/claude-code-codex-L158.md" }
