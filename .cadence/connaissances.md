@@ -19,3 +19,4 @@
 - dans cette copie, `spawnSync` peut renvoyer `EPERM` et une sortie vide malgré un processus enfant terminé avec le code 0. (L151, 2026-12-31)
 - Le report de L151 sur main a changé ses SHA. Son commit final 502a3b772 y correspond à 1bb4c25. (L153, 2026-12-31)
 - `.cadence/raf.yaml:1722` sur main conserve la recommandation périmée de reporter L151, remplacée par la décision du commit `2f46535`. (L153, 2026-12-31)
+- dans la copie jetable, Astro doit utiliser un `cacheDir` temporaire pour éviter l’écriture dans les `node_modules` partagés en lecture seule. (L154, 2026-12-31)
