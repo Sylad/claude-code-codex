@@ -1,0 +1,548 @@
+{
+  "lot": "L153",
+  "consigne": "Avant de finir, écris pour CHAQUE point son champ \"rendu\" dans .cadence/contrats/L153.json, puis commite ce fichier :\n- fait : {\"fait\": true, \"preuve\": \"chemin/du/fichier:ligne\"} — un fichier commité qui le prouve (un test de préférence), la ligne est facultative ;\n- non fait : {\"fait\": false, \"raison\": \"pourquoi\"}.\nNe change ni \"demande\", ni \"n\", ni \"texte\", ni \"source\", ni \"ou\", ni \"citation\", ne retire aucun point. Un point sans rendu valable rend le run « contrat incomplet » : ni intégré, ni fini.",
+  "demande": "Lot L153 : Lot à part de l'arbitrage de L152 (.cadence/decisions/claude-code-codex-L152.txt) : la porte dépasse 5 min à trois passages `fin` sur cinq (critère de L150 non tenu) : ouvrir un lot pour mesurer fusion, lecture de fichier et largeurs, ou accepter la durée actuelle ? Recommandation : installer d (lire en entier le lot au plan, ses notes et précisions comprises) Avant de rendre : (1) les données de test viennent d'une vraie source du projet (registre, journal, état réel, image de CI), citée dans le test ; (1 bis) Capture de preuve d'un écran : la donnée de ce qui est montré doit se voir (une couche cochée est dessinée sur la carte, jamais une légende seule sur une carte vide) ; si ta sonde ne sert pas cette donnée, sers-la depuis un vrai fichier ; (2) aucun état déduit d'un texte libre par motif : lire un champ fixe, sinon dire inconnu ; (3) relire l'état juste avant d'écrire ; (4) jouer la commande que chaque message conseille ; (5) s'il te manque une décision du lead (plafond, choix non écrit, accord), ne la contourne pas : finis le message du dernier commit par une ligne « DÉCISION-LEAD : <la question, ta recommandation> » ; (6) une preuve de durée tient en 3 tirages avant et 3 après, une seule version de node, sans charge fabriquée et en 15 min au plus au total : la machine est partagée, écris la charge à côté du chiffre ; un test déjà vert dont le code n'a pas changé ne se rejoue pas ; (7) la suite ENTIÈRE du projet ne se joue pas dans ta session, ni par la relecture : la porte de fin la joue une fois, et te rend ses rouges ; pendant le lot, seulement les tests des fichiers touchés et de ceux qui les importent, et une suite entière seulement pour comprendre un rouge de la porte. Leçons de nos derniers refus, à contrôler une par une sur ton diff : (a) Relire chaque phrase, chiffre et heure du rapport d'étude contre le fichier brut ou la capture commités qu'il cite, avant de rendre ; (b) Pour tout appariement de textes (recouvrement, regex, préfixes, liens), jouer deux reformulations et des formes voisines réelles, y compris en code en ligne ; (c) Pour un lot récurrent, ajouter une entrée fictive de la période suivante et vérifier que les tests du passage courant restent verts ; (d) Essayer le code sur la vraie entrée (sortie vitest, ligne de journal, date avec heure, plan ou état réels), pas sur un détail inventé, avant de rendre ; (e) Tester chaque filtre de chemins privés avec un chemin Unix, un lecteur Windows et un partage réseau UNC dans les champs publiés ; (f) Rejouer la preuve de chaque cas nommé dans la demande avant de rendre ; si sa liste est illisible, s'arrêter et la demander, sans lui substituer sa propre sonde ; (g) Tester le refus d’un chemin absolu sous une racine personnalisée contenant une espace, puis vérifier qu’une route publique reste acceptée ; (h) Relire l’annonce de fermeture et distinguer le devenir de l’entreprise, du service hébergé et du projet open source ; (i) Chercher dans la FAQ et les configurations locales de chaque outil si les services payants motivant son rejet sont réellement obligatoires ; (j) Vérifier toute promesse d'absence de trafic réseau dans les configurations distantes documentées, en distinguant les requêtes du navigateur de celles du serveur. Puis, une fois tes tests verts, une relecture ICI avant de rendre : lance un sous-agent neuf (outil Agent, general-purpose) avec la demande du lot et le diff à lire lui-même, sans ton résumé ; il cherche ce qui casse (les points ci-dessus, chaque critère du lot un par un) et rend chaque défaut avec une commande qui le montre. Corrige TOUT défaut montré dans ce que CE run a écrit, petit ou grand, avec un test vu rouge puis vert (en correction de revue, les mineurs anciens restent laissés) ; une seule relecture. Écris dans le dernier commit « RELECTURE : <n> défaut(s) trouvé(s), <n> corrigé(s) ».",
+  "points": [
+    {
+      "n": 1,
+      "texte": "Lire en entier le lot au plan, y compris ses notes et précisions.",
+      "source": "demande",
+      "ou": "",
+      "citation": "lire en entier le lot au plan, ses notes et précisions comprises",
+      "citation_verifiee": true,
+      "rendu": null
+    },
+    {
+      "n": 2,
+      "texte": "Trancher entre ouvrir un lot de mesure et accepter la durée actuelle de la porte.",
+      "source": "demande",
+      "ou": "",
+      "citation": "ouvrir un lot pour mesurer fusion, lecture de fichier et largeurs, ou accepter la durée actuelle ?",
+      "citation_verifiee": true,
+      "rendu": null
+    },
+    {
+      "n": 3,
+      "texte": "Installer d'abord Chromium 1260 (L151), avant de remesurer la porte.",
+      "source": "plan",
+      "ou": "notes, 2026-12-30",
+      "citation": "d'abord Chromium 1260 (L151)",
+      "citation_verifiee": true,
+      "rendu": null
+    },
+    {
+      "n": 4,
+      "texte": "Remesurer la durée de la porte après l'installation de Chromium 1260.",
+      "source": "plan",
+      "ou": "notes, 2026-12-30",
+      "citation": "remesurer la porte",
+      "citation_verifiee": true,
+      "rendu": null
+    },
+    {
+      "n": 5,
+      "texte": "La nouvelle mesure de la porte se fait sur une machine calme.",
+      "source": "plan",
+      "ou": "notes, 2026-12-30",
+      "citation": "sur machine calme",
+      "citation_verifiee": true,
+      "rendu": null
+    },
+    {
+      "n": 6,
+      "texte": "N'engager le travail de mesure détaillée de ce lot que si la porte remesurée dépasse encore 5 min.",
+      "source": "plan",
+      "ou": "notes, 2026-12-30",
+      "citation": "n'ouvrir ce lot que si elle dépasse encore 5 min.",
+      "citation_verifiee": true,
+      "rendu": null
+    },
+    {
+      "n": 7,
+      "texte": "Si le lot est engagé, mesurer la durée de la fusion.",
+      "source": "demande",
+      "ou": "",
+      "citation": "mesurer fusion",
+      "citation_verifiee": true,
+      "rendu": null
+    },
+    {
+      "n": 8,
+      "texte": "Si le lot est engagé, mesurer la durée de la lecture de fichier.",
+      "source": "demande",
+      "ou": "",
+      "citation": "mesurer fusion, lecture de fichier",
+      "citation_verifiee": true,
+      "rendu": null
+    },
+    {
+      "n": 9,
+      "texte": "Si le lot est engagé, mesurer la durée des largeurs.",
+      "source": "demande",
+      "ou": "",
+      "citation": "mesurer fusion, lecture de fichier et largeurs",
+      "citation_verifiee": true,
+      "rendu": null
+    },
+    {
+      "n": 10,
+      "texte": "Les données de test viennent d'une vraie source du projet (registre, journal, état réel, image de CI).",
+      "source": "demande",
+      "ou": "",
+      "citation": "les données de test viennent d'une vraie source du projet (registre, journal, état réel, image de CI)",
+      "citation_verifiee": true,
+      "rendu": null
+    },
+    {
+      "n": 11,
+      "texte": "La source réelle des données de test est citée dans le test.",
+      "source": "demande",
+      "ou": "",
+      "citation": "citée dans le test",
+      "citation_verifiee": true,
+      "rendu": null
+    },
+    {
+      "n": 12,
+      "texte": "Sur une capture de preuve d'un écran, la donnée de ce qui est montré est visible (une couche cochée est dessinée sur la carte, jamais une légende seule sur une carte vide).",
+      "source": "demande",
+      "ou": "",
+      "citation": "la donnée de ce qui est montré doit se voir",
+      "citation_verifiee": true,
+      "rendu": null
+    },
+    {
+      "n": 13,
+      "texte": "Si la sonde ne sert pas la donnée à montrer, la servir depuis un vrai fichier.",
+      "source": "demande",
+      "ou": "",
+      "citation": "si ta sonde ne sert pas cette donnée, sers-la depuis un vrai fichier",
+      "citation_verifiee": true,
+      "rendu": null
+    },
+    {
+      "n": 14,
+      "texte": "Aucun état n'est déduit d'un texte libre par motif.",
+      "source": "demande",
+      "ou": "",
+      "citation": "aucun état déduit d'un texte libre par motif",
+      "citation_verifiee": true,
+      "rendu": null
+    },
+    {
+      "n": 15,
+      "texte": "Un état se lit dans un champ fixe et, à défaut, est annoncé inconnu.",
+      "source": "demande",
+      "ou": "",
+      "citation": "lire un champ fixe, sinon dire inconnu",
+      "citation_verifiee": true,
+      "rendu": null
+    },
+    {
+      "n": 16,
+      "texte": "Relire l'état juste avant d'écrire.",
+      "source": "demande",
+      "ou": "",
+      "citation": "relire l'état juste avant d'écrire",
+      "citation_verifiee": true,
+      "rendu": null
+    },
+    {
+      "n": 17,
+      "texte": "Jouer la commande que chaque message conseille.",
+      "source": "demande",
+      "ou": "",
+      "citation": "jouer la commande que chaque message conseille",
+      "citation_verifiee": true,
+      "rendu": null
+    },
+    {
+      "n": 18,
+      "texte": "Ne pas contourner une décision du lead manquante (plafond, choix non écrit, accord).",
+      "source": "demande",
+      "ou": "",
+      "citation": "s'il te manque une décision du lead (plafond, choix non écrit, accord), ne la contourne pas",
+      "citation_verifiee": true,
+      "rendu": null
+    },
+    {
+      "n": 19,
+      "texte": "S'il manque une décision du lead, finir le message du dernier commit par une ligne « DÉCISION-LEAD : » portant la question et la recommandation.",
+      "source": "demande",
+      "ou": "",
+      "citation": "finis le message du dernier commit par une ligne « DÉCISION-LEAD : <la question, ta recommandation> »",
+      "citation_verifiee": true,
+      "rendu": null
+    },
+    {
+      "n": 20,
+      "texte": "Une preuve de durée tient en 3 tirages avant et 3 tirages après.",
+      "source": "demande",
+      "ou": "",
+      "citation": "une preuve de durée tient en 3 tirages avant et 3 après",
+      "citation_verifiee": true,
+      "rendu": null
+    },
+    {
+      "n": 21,
+      "texte": "Une preuve de durée utilise une seule version de node.",
+      "source": "demande",
+      "ou": "",
+      "citation": "une seule version de node",
+      "citation_verifiee": true,
+      "rendu": null
+    },
+    {
+      "n": 22,
+      "texte": "Une preuve de durée se fait sans charge fabriquée.",
+      "source": "demande",
+      "ou": "",
+      "citation": "sans charge fabriquée",
+      "citation_verifiee": true,
+      "rendu": null
+    },
+    {
+      "n": 23,
+      "texte": "Une preuve de durée prend 15 min au plus au total.",
+      "source": "demande",
+      "ou": "",
+      "citation": "en 15 min au plus au total",
+      "citation_verifiee": true,
+      "rendu": null
+    },
+    {
+      "n": 24,
+      "texte": "Écrire la charge de la machine à côté de chaque chiffre de durée.",
+      "source": "demande",
+      "ou": "",
+      "citation": "écris la charge à côté du chiffre",
+      "citation_verifiee": true,
+      "rendu": null
+    },
+    {
+      "n": 25,
+      "texte": "Ne pas rejouer un test déjà vert dont le code n'a pas changé.",
+      "source": "demande",
+      "ou": "",
+      "citation": "un test déjà vert dont le code n'a pas changé ne se rejoue pas",
+      "citation_verifiee": true,
+      "rendu": null
+    },
+    {
+      "n": 26,
+      "texte": "Ne pas jouer la suite entière du projet dans la session, sauf pour comprendre un rouge de la porte.",
+      "source": "demande",
+      "ou": "",
+      "citation": "la suite ENTIÈRE du projet ne se joue pas dans ta session",
+      "citation_verifiee": true,
+      "rendu": null
+    },
+    {
+      "n": 27,
+      "texte": "La relecture ne joue pas non plus la suite entière du projet.",
+      "source": "demande",
+      "ou": "",
+      "citation": "ni par la relecture",
+      "citation_verifiee": true,
+      "rendu": null
+    },
+    {
+      "n": 28,
+      "texte": "Pendant le lot, jouer seulement les tests des fichiers touchés et de ceux qui les importent.",
+      "source": "demande",
+      "ou": "",
+      "citation": "pendant le lot, seulement les tests des fichiers touchés et de ceux qui les importent",
+      "citation_verifiee": true,
+      "rendu": null
+    },
+    {
+      "n": 29,
+      "texte": "Contrôler une par une sur le diff les leçons des derniers refus.",
+      "source": "demande",
+      "ou": "",
+      "citation": "à contrôler une par une sur ton diff",
+      "citation_verifiee": true,
+      "rendu": null
+    },
+    {
+      "n": 30,
+      "texte": "Avant de rendre, relire chaque phrase, chiffre et heure du rapport d'étude contre le fichier brut ou la capture commités qu'il cite.",
+      "source": "demande",
+      "ou": "",
+      "citation": "Relire chaque phrase, chiffre et heure du rapport d'étude contre le fichier brut ou la capture commités qu'il cite",
+      "citation_verifiee": true,
+      "rendu": null
+    },
+    {
+      "n": 31,
+      "texte": "Pour tout appariement de textes (recouvrement, regex, préfixes, liens), jouer deux reformulations.",
+      "source": "demande",
+      "ou": "",
+      "citation": "Pour tout appariement de textes (recouvrement, regex, préfixes, liens), jouer deux reformulations",
+      "citation_verifiee": true,
+      "rendu": null
+    },
+    {
+      "n": 32,
+      "texte": "Pour tout appariement de textes, jouer des formes voisines réelles, y compris en code en ligne.",
+      "source": "demande",
+      "ou": "",
+      "citation": "des formes voisines réelles, y compris en code en ligne",
+      "citation_verifiee": true,
+      "rendu": null
+    },
+    {
+      "n": 33,
+      "texte": "Pour un lot récurrent, ajouter une entrée fictive de la période suivante.",
+      "source": "demande",
+      "ou": "",
+      "citation": "Pour un lot récurrent, ajouter une entrée fictive de la période suivante",
+      "citation_verifiee": true,
+      "rendu": null
+    },
+    {
+      "n": 34,
+      "texte": "Pour un lot récurrent, vérifier que les tests du passage courant restent verts avec cette entrée fictive.",
+      "source": "demande",
+      "ou": "",
+      "citation": "vérifier que les tests du passage courant restent verts",
+      "citation_verifiee": true,
+      "rendu": null
+    },
+    {
+      "n": 35,
+      "texte": "Avant de rendre, essayer le code sur la vraie entrée (sortie vitest, ligne de journal, date avec heure, plan ou état réels), pas sur un détail inventé.",
+      "source": "demande",
+      "ou": "",
+      "citation": "Essayer le code sur la vraie entrée (sortie vitest, ligne de journal, date avec heure, plan ou état réels), pas sur un détail inventé",
+      "citation_verifiee": true,
+      "rendu": null
+    },
+    {
+      "n": 36,
+      "texte": "Tester chaque filtre de chemins privés avec un chemin Unix dans les champs publiés.",
+      "source": "demande",
+      "ou": "",
+      "citation": "Tester chaque filtre de chemins privés avec un chemin Unix",
+      "citation_verifiee": true,
+      "rendu": null
+    },
+    {
+      "n": 37,
+      "texte": "Tester chaque filtre de chemins privés avec un lecteur Windows dans les champs publiés.",
+      "source": "demande",
+      "ou": "",
+      "citation": "un lecteur Windows",
+      "citation_verifiee": true,
+      "rendu": null
+    },
+    {
+      "n": 38,
+      "texte": "Tester chaque filtre de chemins privés avec un partage réseau UNC dans les champs publiés.",
+      "source": "demande",
+      "ou": "",
+      "citation": "un partage réseau UNC dans les champs publiés",
+      "citation_verifiee": true,
+      "rendu": null
+    },
+    {
+      "n": 39,
+      "texte": "Rejouer la preuve de chaque cas nommé dans la demande avant de rendre.",
+      "source": "demande",
+      "ou": "",
+      "citation": "Rejouer la preuve de chaque cas nommé dans la demande avant de rendre",
+      "citation_verifiee": true,
+      "rendu": null
+    },
+    {
+      "n": 40,
+      "texte": "Si la liste des cas est illisible, s'arrêter et la demander.",
+      "source": "demande",
+      "ou": "",
+      "citation": "si sa liste est illisible, s'arrêter et la demander",
+      "citation_verifiee": true,
+      "rendu": null
+    },
+    {
+      "n": 41,
+      "texte": "Ne pas substituer sa propre sonde à une liste de cas illisible.",
+      "source": "demande",
+      "ou": "",
+      "citation": "sans lui substituer sa propre sonde",
+      "citation_verifiee": true,
+      "rendu": null
+    },
+    {
+      "n": 42,
+      "texte": "Tester le refus d'un chemin absolu sous une racine personnalisée contenant une espace.",
+      "source": "demande",
+      "ou": "",
+      "citation": "Tester le refus d’un chemin absolu sous une racine personnalisée contenant une espace",
+      "citation_verifiee": true,
+      "rendu": null
+    },
+    {
+      "n": 43,
+      "texte": "Vérifier qu'une route publique reste acceptée.",
+      "source": "demande",
+      "ou": "",
+      "citation": "vérifier qu’une route publique reste acceptée",
+      "citation_verifiee": true,
+      "rendu": null
+    },
+    {
+      "n": 44,
+      "texte": "Relire l'annonce de fermeture.",
+      "source": "demande",
+      "ou": "",
+      "citation": "Relire l’annonce de fermeture",
+      "citation_verifiee": true,
+      "rendu": null
+    },
+    {
+      "n": 45,
+      "texte": "Distinguer le devenir de l'entreprise, celui du service hébergé et celui du projet open source.",
+      "source": "demande",
+      "ou": "",
+      "citation": "distinguer le devenir de l’entreprise, du service hébergé et du projet open source",
+      "citation_verifiee": true,
+      "rendu": null
+    },
+    {
+      "n": 46,
+      "texte": "Chercher dans la FAQ de chaque outil si les services payants motivant son rejet sont réellement obligatoires.",
+      "source": "demande",
+      "ou": "",
+      "citation": "Chercher dans la FAQ",
+      "citation_verifiee": true,
+      "rendu": null
+    },
+    {
+      "n": 47,
+      "texte": "Chercher dans les configurations locales de chaque outil si les services payants motivant son rejet sont réellement obligatoires.",
+      "source": "demande",
+      "ou": "",
+      "citation": "les configurations locales de chaque outil si les services payants motivant son rejet sont réellement obligatoires",
+      "citation_verifiee": true,
+      "rendu": null
+    },
+    {
+      "n": 48,
+      "texte": "Vérifier toute promesse d'absence de trafic réseau dans les configurations distantes documentées.",
+      "source": "demande",
+      "ou": "",
+      "citation": "Vérifier toute promesse d'absence de trafic réseau dans les configurations distantes documentées",
+      "citation_verifiee": true,
+      "rendu": null
+    },
+    {
+      "n": 49,
+      "texte": "Dans cette vérification, distinguer les requêtes du navigateur de celles du serveur.",
+      "source": "demande",
+      "ou": "",
+      "citation": "en distinguant les requêtes du navigateur de celles du serveur",
+      "citation_verifiee": true,
+      "rendu": null
+    },
+    {
+      "n": 50,
+      "texte": "Une fois les tests verts et avant de rendre, faire une relecture dans la session.",
+      "source": "demande",
+      "ou": "",
+      "citation": "une fois tes tests verts, une relecture ICI avant de rendre",
+      "citation_verifiee": true,
+      "rendu": null
+    },
+    {
+      "n": 51,
+      "texte": "Confier la relecture à un sous-agent neuf (outil Agent, general-purpose).",
+      "source": "demande",
+      "ou": "",
+      "citation": "lance un sous-agent neuf (outil Agent, general-purpose)",
+      "citation_verifiee": true,
+      "rendu": null
+    },
+    {
+      "n": 52,
+      "texte": "Donner au sous-agent la demande du lot et le diff à lire lui-même.",
+      "source": "demande",
+      "ou": "",
+      "citation": "avec la demande du lot et le diff à lire lui-même",
+      "citation_verifiee": true,
+      "rendu": null
+    },
+    {
+      "n": 53,
+      "texte": "Ne pas donner de résumé au sous-agent.",
+      "source": "demande",
+      "ou": "",
+      "citation": "sans ton résumé",
+      "citation_verifiee": true,
+      "rendu": null
+    },
+    {
+      "n": 54,
+      "texte": "Le sous-agent cherche ce qui casse, en contrôlant les points de la demande et chaque critère du lot un par un.",
+      "source": "demande",
+      "ou": "",
+      "citation": "il cherche ce qui casse (les points ci-dessus, chaque critère du lot un par un)",
+      "citation_verifiee": true,
+      "rendu": null
+    },
+    {
+      "n": 55,
+      "texte": "Le sous-agent rend chaque défaut avec une commande qui le montre.",
+      "source": "demande",
+      "ou": "",
+      "citation": "rend chaque défaut avec une commande qui le montre",
+      "citation_verifiee": true,
+      "rendu": null
+    },
+    {
+      "n": 56,
+      "texte": "Corriger tout défaut montré, petit ou grand, dans ce que ce run a écrit.",
+      "source": "demande",
+      "ou": "",
+      "citation": "Corrige TOUT défaut montré dans ce que CE run a écrit, petit ou grand",
+      "citation_verifiee": true,
+      "rendu": null
+    },
+    {
+      "n": 57,
+      "texte": "Chaque correction s'accompagne d'un test vu rouge puis vert.",
+      "source": "demande",
+      "ou": "",
+      "citation": "avec un test vu rouge puis vert",
+      "citation_verifiee": true,
+      "rendu": null
+    },
+    {
+      "n": 58,
+      "texte": "En correction de revue, laisser les défauts mineurs anciens.",
+      "source": "demande",
+      "ou": "",
+      "citation": "en correction de revue, les mineurs anciens restent laissés",
+      "citation_verifiee": true,
+      "rendu": null
+    },
+    {
+      "n": 59,
+      "texte": "Ne faire qu'une seule relecture.",
+      "source": "demande",
+      "ou": "",
+      "citation": "une seule relecture",
+      "citation_verifiee": true,
+      "rendu": null
+    },
+    {
+      "n": 60,
+      "texte": "Écrire dans le dernier commit la ligne « RELECTURE : » avec le nombre de défauts trouvés et corrigés.",
+      "source": "demande",
+      "ou": "",
+      "citation": "Écris dans le dernier commit « RELECTURE : <n> défaut(s) trouvé(s), <n> corrigé(s) »",
+      "citation_verifiee": true,
+      "rendu": null
+    }
+  ],
+  "alertes": []
+}
