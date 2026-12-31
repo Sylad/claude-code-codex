@@ -338,3 +338,6 @@
   `docs/mesures/l153/rapport.md` avec les mêmes champs en LF et en CRLF. Aucun écran ni rapport touché.
 - L158 (31-12, suite de la revue de L155) — `docs/mesures/l155/porte.sh` compare le code au commit de départ et lit le
   contenu des fichiers non suivis ; `.cadence/` en est exclu : un commit de plan seul ne fait plus refuser la mesure.
+- L159 (31-12, suite de la revue de L158) — `docs/mesures/l155/porte.sh` ne prend plus sa propre sortie gardée dans le
+  dépôt (`>`, `>>`, `2>`, `| tee`) pour un code changé : le fichier est trouvé par les descripteurs ouverts (`/proc`), pas
+  par son nom ; tout autre fichier compte toujours. Aucun écran touché.

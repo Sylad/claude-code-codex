@@ -1,0 +1,17 @@
+== essai de porte.sh dans ce dépôt, « npm test » remplacé par « node --test tests/navbar.e2e.test.mjs » : ce n'est PAS une mesure de la porte, son verdict ne vaut rien pour la durée
+== bash <copie> > docs/mesures/l159/redirige.txt (fichier neuf du dépôt) ; code 0
+date : 2026-12-31 17:15:21
+machine : dark-blue, 12 cœurs ; node v22.23.5 ; commit 82e1f344a
+passage 1 : 13,3 s ; code 0 ; sautés 1 ; charge 8.08 7.06 7.74 -> 8.15 7.13 7.75
+passage 2 : 11,7 s ; code 0 ; sautés 1 ; charge 8.15 7.13 7.75 -> 7.59 7.04 7.71
+passage 3 : 11,7 s ; code 0 ; sautés 1 ; charge 7.59 7.04 7.71 -> 8.05 7.18 7.75
+médiane : 11,7 s
+verdict : accepter la durée et clore
+== bash <copie> | tee docs/mesures/l159/tee.txt (fichier neuf du dépôt) ; code 0
+date : 2026-12-31 17:16:17
+machine : dark-blue, 12 cœurs ; node v22.23.5 ; commit 82e1f344a
+passage 1 : 17,6 s ; code 0 ; sautés 1 ; charge 10.26 7.71 7.92 -> 12.80 8.43 8.15
+passage 2 : 16,4 s ; code 0 ; sautés 1 ; charge 12.80 8.43 8.15 -> 14.23 9.01 8.34
+passage 3 : 13,2 s ; code 0 ; sautés 1 ; charge 14.23 9.01 8.34 -> 13.82 9.17 8.41
+médiane : 16,4 s
+verdict : accepter la durée et clore
