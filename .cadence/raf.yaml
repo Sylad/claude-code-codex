@@ -1787,6 +1787,13 @@ lots:
     created: 2026-12-31
     notes:
       - { date: 2026-12-31, text: "défauts, scénarios et preuves rejouables : /home/sylvain_ladoire/projects/developpeur/.cadence/revues/claude-code-codex-L158.md" }
+  - id: L160
+    title: "Lot à part de l'arbitrage de L157 (.cadence/decisions/claude-code-codex-L157.txt) : lancer à la main, sans rouvrir de lot, les commandes de docs/mesures/l157/rapport.md sur dark-blue ? Recommandation : oui ; un lot de plus buterait sur la même interdiction (L153, L155, L157). Médiane sous 5 min"
+    status: todo
+    estimate: 0.3
+    created: 2026-12-31
+    notes:
+      - { date: 2026-12-31, text: "lancer à la main, sans rouvrir de lot, les commandes de docs/mesures/l157/rapport.md sur dark-blue ? Recommandation : oui ; un lot de plus buterait sur la même interdiction (L153, L155, L157). Médiane sous 5 min, accepter la durée et clore ; sinon, ouvrir le chantier fusion, lecture de fichier et largeurs." }
 acknowledged:
   - { sha: f826a82bbee8f2dca88b22c5626e7c1ed12ab4d0, subject: "chore(L144): skill sync-site-docs retiré, remplacé par docs.articles de cadence (lot « Article <projet> à rafraîchir »)", date: 2026-10-09, reason: "retrait du skill sync-site-docs fait par la vague cadence 2026-10-09-1303 (lot du dépôt cadence, mécanisme docs.articles) ; l'id cité appartient à cadence" }
   - { sha: ce68cfd54f23613f8c1414916140292e1fb5cd2f, subject: "plan: visible: true sur les lots « Revue UX — » (règle raf check de cadence L271)", date: 2026-10-23, reason: "plan seul : pose visible: true sur les revues UX, cite un lot du dépôt cadence" }
