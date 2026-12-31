@@ -22,3 +22,4 @@
 - dans la copie jetable, Astro doit utiliser un `cacheDir` temporaire pour éviter l’écriture dans les `node_modules` partagés en lecture seule. (L154, 2026-12-31)
 - `sonarjs/assertions-in-tests` ne reconnaît pas les assertions déléguées aux fonctions de contrôle de `l153-rapport.test.mjs`. (L156, 2026-12-31)
 - `frontend/tests/navbar.e2e.test.mjs:166` saute la capture lorsque `CCC_E2E_SHOTS` est absent, ce qui explique le saut attendu par la mesure. (L155, 2026-12-31)
+- la remesure réelle sur `dark-blue` relève de L157, distinct de L158 (`.cadence/raf.yaml:1762`). (L158, 2026-12-31)
