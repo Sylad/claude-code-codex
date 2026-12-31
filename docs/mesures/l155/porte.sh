@@ -11,37 +11,51 @@ charge() { cut -d' ' -f1-3 /proc/loadavg; }
 maintenant() { echo "${EPOCHREALTIME//[!0-9]/}"; }   # microsecondes, sans le séparateur de la locale
 secondes() { echo "$(($1 / 1000000)),$(($1 / 100000 % 10)) s"; }
 
-# Fichiers où s'écrit la sortie du script (L159), un motif git par fichier : ses descripteurs 1 et 2, ou, derrière
-# un tube, ce que le programme qui le lit a ouvert en écriture (tee). Relu à chaque lecture du code.
+# Fichiers où s'écrit la sortie du script (L159) : ses descripteurs 1 et 2 ; derrière un tube, la sortie du programme qui
+# le lit, et tous les fichiers que tee écrit.
 releve_en_cours() {
   local racine fd p f sources
   racine="$(git rev-parse --show-toplevel)"
   for fd in "/proc/$$/fd/1" "/proc/$$/fd/2"; do
     sources=("$fd")
     if [ -p "$fd" ]; then
-      for p in /proc/[0-9]*/fd; do [ "$p/0" -ef "$fd" ] && sources+=("$p"); done
+      for p in /proc/[0-9]*; do
+        [ "$p/fd/0" -ef "$fd" ] || continue
+        if [ "$(cat "$p/comm" 2>/dev/null)" = tee ]; then sources+=("$p/fd"); else sources+=("$p/fd/1"); fi
+      done
     fi
     find "${sources[@]}" -maxdepth 1 -perm -200 -printf '%l\0' 2>/dev/null
-  done | while IFS= read -r -d '' f; do
-    printf ':(top,exclude,literal)%s\0' "${f#"$racine"/}"   # hors du dépôt, le motif ne désigne rien
-  done
+  done | while IFS= read -r -d '' f; do printf '%s\0' "${f#"$racine"/}"; done
 }
 
-# Le code mesuré : commits arrivés et écart depuis le départ, contenu des fichiers non suivis (pas celui d'une copie de
-# travail imbriquée) ; sauf .cadence/ (plan et suivi du lead) et le relevé en cours.
+# Le code mesuré : fichiers modifiés depuis le commit de départ et fichiers non suivis, avec leur contenu (pas celui d'une
+# copie de travail imbriquée) ; sauf .cadence/ (plan et suivi du lead).
 commit="$(git rev-parse --short HEAD)"; base="$commit"
 code_lu() {
-  local hors
-  mapfile -d '' -t hors < <(releve_en_cours)
-  hors+=(':(exclude).cadence')
-  { git rev-list "$base..HEAD" -- . "${hors[@]}"
-    git diff "$base" -- . "${hors[@]}"
-    git ls-files -oz --exclude-standard -- . "${hors[@]}" | tar -c --no-recursion --null -T - --mtime=@0; } | sha256sum
+  local -n lu="$1"; local f
+  lu=()
+  while IFS= read -r -d '' f; do
+    lu["$f"]="$(tar -c --no-recursion --mtime=@0 -- "$f" 2>/dev/null | sha256sum)"
+  done < <(git diff --no-renames --name-only -z "$base" -- . ':(exclude).cadence'
+           git ls-files -oz --exclude-standard -- . ':(exclude).cadence')
 }
-if [ -p "/proc/$$/fd/1" ] || [ -p "/proc/$$/fd/2" ]; then sleep 1; fi   # laisser tee ouvrir son fichier
-depart="$(code_lu)"
+# Un commit arrivé ou un fichier différent du départ, hors relevé en cours : tee peut n'ouvrir le sien qu'après le départ.
+code_change() {
+  local f r releve hors; local -A present
+  code_lu present
+  mapfile -d '' -t releve < <(releve_en_cours)
+  hors=("${releve[@]/#/:(top,exclude,literal)}")
+  [ -z "$(git rev-list "$base..HEAD" -- . ':(exclude).cadence' "${hors[@]}")" ] || return 0
+  for f in "${!depart[@]}" "${!present[@]}"; do
+    for r in "${releve[@]}"; do [ "$f" != "$r" ] || continue 2; done
+    [ "${depart["$f"]-}" = "${present["$f"]-}" ] || return 0
+  done
+  return 1
+}
+declare -A depart; code_lu depart
+if [ -p "/proc/$$/fd/1" ] || [ -p "/proc/$$/fd/2" ]; then sleep 1; fi   # tee a d'ordinaire ouvert son fichier
 mapfile -d '' -t releve < <(releve_en_cours)
-[ -z "$(git status --porcelain -- . "${releve[@]}")" ] || commit="$commit + modifications non commitées"
+[ -z "$(git status --porcelain -- . "${releve[@]/#/:(top,exclude,literal)}")" ] || commit="$commit + modifications non commitées"
 echo "date : $(date '+%F %T')"
 echo "machine : $(hostname), $(nproc) cœurs ; node $(scripts/avec-node.sh node --version) ; commit $commit"
 sortie="$(mktemp)"; trap 'rm -f "$sortie"' EXIT
@@ -59,7 +73,7 @@ for passage in 1 2 3; do
     grep -E '^(not ok|✖) ' "$sortie" | head -20
   fi
   # main avance : un commit de plan seul ne gêne pas, mais les trois passages doivent porter sur le même code.
-  [ "$(code_lu)" = "$depart" ] || refus="le code a changé pendant la mesure"
+  ! code_change || refus="le code a changé pendant la mesure"
 done
 
 mediane="$(printf '%s\n' "${durees[@]}" | sort -n | sed -n 2p)"

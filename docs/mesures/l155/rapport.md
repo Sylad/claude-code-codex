@@ -28,9 +28,9 @@ Le relevé de L153 (`../l153/etat.txt`) vient de `mini-blue` : 1260 y était pr�
    Un commit qui ne touche que `.cadence/` (plan) ne compte pas comme un code changé ; un commit qui touche un autre
    fichier, si (L158). Un commit de plan qui change la page du plan entre le build et les tests peut faire rougir le
    passage : recommencer.
-   La sortie peut être gardée dans un fichier du dépôt, par `>`, `>>`, `2>` ou `| tee` : ce fichier ne compte pas comme un
-   code changé (L159). Limite : derrière deux tubes (`… | grep … | tee fichier`), il compte encore ; le garder alors hors
-   du dépôt. Tout autre fichier ajouté ou modifié pendant la mesure compte.
+   La sortie peut être gardée dans un fichier du dépôt, par `>`, `>>`, `2>`, `| tee fichier` ou `| filtre > fichier` : ce
+   fichier ne compte pas comme un code changé (L159). Par tout autre montage (deux tubes, boucle qui rouvre le fichier à
+   chaque ligne), il compte : garder alors la sortie hors du dépôt.
    Si le même test rougit deux fois, le corriger d'abord ; `fin1`, `fin2` et `fin3` de L150 avaient chacun un rouge.
 
 Durée à prévoir : 12 à 21 min si chaque passage dure comme ceux de L150 après réduction (247 à 419 s).

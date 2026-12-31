@@ -218,11 +218,29 @@ test('un fichier du dépôt qui ne reçoit pas la sortie compte toujours comme d
     lancer: 'set -o pipefail; bash porte.sh | bash frontend/filtre.sh',
   });
   assert.match(filtre.sortie, REFUS);
+  // Relecture de L159 : fichier de code ouvert en écriture par ce programme, mais qui ne reçoit pas la sortie.
+  const tenu = jouer(t, { durees: DUREES, pendant: change, lancer: 'set -o pipefail; bash porte.sh | cat 9>> frontend/suivi' });
+  assert.match(tenu.sortie, REFUS);
   // Sortie jetée : un autre programme branché sur /dev/null écrit dans le code.
   const jetee = jouer(t, {
     durees: DUREES, pendant: change, lancer: 'sleep 60 < /dev/null 9>> frontend/suivi & bash porte.sh > /dev/null; c=$?; kill $!; exit $c',
   });
   assert.equal(jetee.code, 1);
+});
+
+// Relecture de L159 : le relevé déjà là était compté au départ, puis écarté une fois ouvert par tee ; la mesure était refusée.
+test('tee ouvre très tard un relevé déjà là : la mesure vaut, un code changé compte toujours', (t) => {
+  const nonSuivis = { [RELEVE]: lire('l155/essai.txt') };
+  const lancer = `set -o pipefail; bash porte.sh | (sleep 1.5; tee "${RELEVE}")`;
+  const attendre = 'sleep 0.7;'; // au premier passage, tee a ouvert son fichier
+  assert.match(jouer(t, { durees: DUREES, nonSuivis, lancer, pendant: attendre }).sortie, /^verdict : accepter/m);
+  assert.match(jouer(t, { durees: DUREES, nonSuivis, lancer, pendant: `${attendre} date +%N >> frontend/suivi;` }).sortie, REFUS);
+});
+
+test('un fichier suivi supprimé, ou renommé, pendant la mesure : non concluant', (t) => {
+  for (const pendant of ['rm -f cadence.yaml;', '[ -e frontend/autre ] || git mv frontend/suivi frontend/autre;']) {
+    assert.match(jouer(t, { durees: DUREES, pendant }).sortie, REFUS, pendant);
+  }
 });
 
 test('le résumé du reporter « spec » (terminal) se lit comme celui de TAP', (t) => {
