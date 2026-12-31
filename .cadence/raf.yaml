@@ -1742,11 +1742,15 @@ lots:
       - { date: 2026-12-31, text: "qui remesure la porte, et où, puisque la suite entière est interdite dans ce lot ? Recommandation : remettre d'abord L151 dans main (branche mini-blue-ancien/20261231-110146) et réinscrire Chromium 1260, puis trois passages sur dark-blue calme ; médiane sous 5 min, accepter la durée et clore ; sinon, ouvrir le chantier fusion, lecture de fichier et largeurs." }
   - id: L156
     title: "Lot à part de l'arbitrage de L153 (.cadence/revues/claude-code-codex-L153.md) : reprendre les 1 défaut(s) « à suivre » de sa relecture, le lot étant entré sans attendre (D-136)"
-    status: todo
+    status: done
     estimate: 0.3
+    delivered: { date: 2026-11-03, sha: 6bcc450f25c7ab40440aa8a3087901c26cb0531b }
     created: 2026-12-31
     notes:
       - { date: 2026-12-31, text: "défauts, scénarios et preuves rejouables : /home/sylvain_ladoire/projects/developpeur/.cadence/revues/claude-code-codex-L153.md" }
+    review: { date: 2026-12-31, verdict: "conforme : revue auto 7fd32f76bbcf37799cc0291fe4a9346bae0f1f75 (.cadence/revues/claude-code-codex-L156.md), reporté sur main a27fe72", commit: a27fe72ac878e68e9fab650ab9838a83b3727f89, time: "11:57", instant: "2026-12-31T10:57:07.267Z" }
+    started: 2026-12-31
+    finished: 2026-12-31
 acknowledged:
   - { sha: f826a82bbee8f2dca88b22c5626e7c1ed12ab4d0, subject: "chore(L144): skill sync-site-docs retiré, remplacé par docs.articles de cadence (lot « Article <projet> à rafraîchir »)", date: 2026-10-09, reason: "retrait du skill sync-site-docs fait par la vague cadence 2026-10-09-1303 (lot du dépôt cadence, mécanisme docs.articles) ; l'id cité appartient à cadence" }
   - { sha: ce68cfd54f23613f8c1414916140292e1fb5cd2f, subject: "plan: visible: true sur les lots « Revue UX — » (règle raf check de cadence L271)", date: 2026-10-23, reason: "plan seul : pose visible: true sur les revues UX, cite un lot du dépôt cadence" }
