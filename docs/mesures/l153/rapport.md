@@ -17,7 +17,7 @@ La question « ouvrir le chantier ou accepter la durée » reste donc ouverte.
 ## Seule durée connue avec Chromium 1260
 
 L151 a relevé 11 min 06 pour 120 fichiers de tests, soit une partie de la suite, sans le build (`l151-apres.txt`,
-copie de `docs/mesures/l151/apres.txt` au commit `502a3b772`). La charge était de 5,11 ; 4,83 ; 6,13 au départ et de
+copie de `docs/mesures/l151/apres.txt`, dans `main` depuis `675a0a9`). La charge était de 5,11 ; 4,83 ; 6,13 au départ et de
 33,04 ; 49,80 ; 35,30 à la fin. Le relevé ne nomme pas sa machine et compte un test rouge, vert rejoué seul. C'est
 très au-dessus de 5 min, mais ce n'est ni la porte entière ni une machine calme : cela ne tranche pas.
 
@@ -28,17 +28,17 @@ très au-dessus de 5 min, mais ce n'est ni la porte entière ni une machine calm
   La porte de fin de ce lot, si elle tourne sur `mini-blue`, ne dit pas si `dark-blue` tient les 5 min.
 - **Mémoire à surveiller.** Sur `dark-blue`, la porte montait à 11,2 à 12,0 Go avec 11 fichiers en parallèle, pour une
   limite de 16 Go (`run.memoryMax`, `cadence.yaml`). Le pic avec 19 fichiers n'a pas été mesuré.
-- **L151 manque à `main`.** Ses commits ne sont que sur la branche `mini-blue-ancien/20261231-110146`, alors que le plan
-  a déjà reçu sa note. Sans son garde, un Chromium absent fait sauter les tests navigateur et la porte paraît courte :
-  une durée ne compte que si le nombre de tests sautés reste celui de L150 (1).
+- **L151 est dans `main`** (`675a0a9`, lu quand `main` était à `f488b7d`, `main.txt`). Avec son garde, un Chromium
+  absent fait échouer les tests navigateur au lieu de les sauter. Une durée ne compte que si le nombre de tests sautés
+  reste celui de L150 (1).
 - **Chromium 1260 peut disparaître.** Il a été inscrit au nom d'une copie de travail temporaire (message de
-  `502a3b772`) : une installation Playwright d'un autre projet sans `--no-remove` peut le retirer. Commande notée au
+  `1bb4c25`) : une installation Playwright d'un autre projet sans `--no-remove` peut le retirer. Commande notée au
   plan (L151), à lancer par le lead depuis le dépôt principal, non jouée ici :
   `cd frontend && ../scripts/avec-node.sh npx playwright-core install --only-shell --no-remove chromium`.
 
 ## Décision proposée au lead
 
-1. Remettre L151 dans `main` et réinscrire Chromium 1260.
+1. Réinscrire Chromium 1260 depuis le dépôt principal (commande ci-dessus). L151 n'est pas à reporter.
 2. Jouer la porte (build et tests) en trois passages sur `dark-blue` calme, une seule version de Node, en notant la
    charge et les tests sautés. Un seul passage ne suffit pas : L150 va de 247 à 419 s sur cette machine.
 3. Médiane sous 5 min : accepter la durée et clore. Sinon : ouvrir le chantier (fusion, lecture de fichier, largeurs).
@@ -50,6 +50,7 @@ Lignes reprises telles quelles des relevés, et proposition en champs. Le test n
 ```releves
 charge : 0.17 10.72 28.85
 # Charge (1, 5, 15 min) : 5.11, 4.83, 6.13 au départ ; 33.04, 49.80, 35.30 à la fin ; durée 11 min 06.
+675a0a9 2026-12-31 11:02:42 +0100 fix(L151): Chromium attendu absent, les tests navigateur échouent au lieu d'être sautés
 mesure proposée : machine dark-blue ; passages 3
 commande : cd frontend && ../scripts/avec-node.sh npx playwright-core install --only-shell --no-remove chromium
 ```

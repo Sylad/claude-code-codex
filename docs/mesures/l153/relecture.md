@@ -13,3 +13,6 @@ puis verts) :
 
 Écart du relecteur : il a lu hors du dépôt un fichier du moteur et le cache des navigateurs. Le chiffre tiré du fichier
 du moteur n'est pas repris dans le rapport.
+
+Après la revue (31-12) : le point 5 partait d'un état périmé. L151 était dans `main` depuis 11 h 02 (`675a0a9`,
+`main.txt`) ; le rapport le dit et ne renvoie plus à l'ancienne branche.

@@ -1,7 +1,7 @@
 // L153 — le rapport porte ses relevés et sa proposition dans son bloc « releves », seul lu ici ; le texte reste libre.
 // Vécu (relecture) : des phrases exigées au mot près rougissaient la porte sur un rapport juste (périodes redites,
 // durée en secondes, « 3 » pour « trois », charge en code en ligne, branche ancienne retirée).
-// Sources : docs/mesures/l153/etat.txt (relevé du 31-12) et l151-apres.txt (copie de docs/mesures/l151/apres.txt).
+// Sources : docs/mesures/l153/etat.txt, main.txt (relevés du 31-12) et l151-apres.txt (copie de l151/apres.txt).
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
@@ -19,6 +19,9 @@ const controles = {
     reprend(texte, releve('etat.txt', /^charge : .+$/m)),
   'la durée relevée par L151 est reprise avec sa charge de départ et de fin': (texte) =>
     reprend(texte, releve('l151-apres.txt', /^# Charge .+$/m)),
+  // Vécu (relecture) : le rapport demandait de reporter L151, déjà dans main. main.txt : sortie de git log sur main.
+  'L151 est situé par son commit relevé dans main': (texte) =>
+    reprend(texte, releve('main.txt', /^[0-9a-f]{7,} .+fix\(L151\).+$/m)),
   'la proposition dit où et combien de fois mesurer, et comment réinscrire 1260 sans rien retirer': (texte) => {
     porte(texte, /^mesure proposée : machine \S+ ; passages [1-9]\d*$/);
     porte(texte, /^commande : .*playwright-core install .*--no-remove/);

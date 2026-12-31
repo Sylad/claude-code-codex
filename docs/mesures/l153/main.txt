@@ -1,0 +1,4 @@
+date : 2026-12-31 11:30:29
+commande : git log --format='%h %ci %s' main -- frontend/tests/l151-chromium-absent.test.mjs
+main : f488b7d
+675a0a9 2026-12-31 11:02:42 +0100 fix(L151): Chromium attendu absent, les tests navigateur échouent au lieu d'être sautés
