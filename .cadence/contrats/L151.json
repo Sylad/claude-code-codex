@@ -10,7 +10,10 @@
       "ou": "",
       "citation": "le Chromium attendu par playwright-core 1.66.1 (headless shell 1260) manque au cache partagé de la machine ; sans lui, les tests navigateur se sautent et la porte passe au vert. L'installer",
       "citation_verifiee": true,
-      "rendu": null
+      "rendu": {
+        "fait": true,
+        "preuve": "docs/mesures/l151/apres.txt:1"
+      }
     },
     {
       "n": 2,
@@ -19,7 +22,10 @@
       "ou": "notes, 2026-12-30",
       "citation": "quand il manque ? Recommandation : oui aux deux",
       "citation_verifiee": true,
-      "rendu": null
+      "rendu": {
+        "fait": true,
+        "preuve": "frontend/tests/l151-chromium-absent.test.mjs:44"
+      }
     },
     {
       "n": 3,
@@ -28,7 +34,10 @@
       "ou": "notes, 2026-12-30",
       "citation": "l'installation d'abord",
       "citation_verifiee": true,
-      "rendu": null
+      "rendu": {
+        "fait": true,
+        "preuve": "docs/mesures/l151/avant.txt:1"
+      }
     },
     {
       "n": 4,
@@ -37,7 +46,10 @@
       "ou": "notes, 2026-12-30",
       "citation": "le garde dans un lot à part",
       "citation_verifiee": true,
-      "rendu": null
+      "rendu": {
+        "fait": true,
+        "preuve": ".cadence/raf.yaml:1692"
+      }
     },
     {
       "n": 5,
@@ -46,7 +58,10 @@
       "ou": "",
       "citation": "lire en entier le lot au plan, ses notes et précisions comprises",
       "citation_verifiee": true,
-      "rendu": null
+      "rendu": {
+        "fait": true,
+        "preuve": ".cadence/raf.yaml:1692"
+      }
     },
     {
       "n": 6,
@@ -55,7 +70,10 @@
       "ou": "(1)",
       "citation": "les données de test viennent d'une vraie source du projet",
       "citation_verifiee": true,
-      "rendu": null
+      "rendu": {
+        "fait": true,
+        "preuve": "frontend/tests/l151-chromium-absent.test.mjs:3"
+      }
     },
     {
       "n": 7,
@@ -64,7 +82,10 @@
       "ou": "(1)",
       "citation": "citée dans le test",
       "citation_verifiee": true,
-      "rendu": null
+      "rendu": {
+        "fait": true,
+        "preuve": "frontend/tests/l151-chromium-absent.test.mjs:3"
+      }
     },
     {
       "n": 8,
@@ -73,7 +94,10 @@
       "ou": "(1 bis)",
       "citation": "la donnée de ce qui est montré doit se voir",
       "citation_verifiee": true,
-      "rendu": null
+      "rendu": {
+        "fait": false,
+        "raison": "Sans objet : aucun écran modifié, aucune capture."
+      }
     },
     {
       "n": 9,
@@ -82,7 +106,10 @@
       "ou": "(1 bis)",
       "citation": "si ta sonde ne sert pas cette donnée, sers-la depuis un vrai fichier",
       "citation_verifiee": true,
-      "rendu": null
+      "rendu": {
+        "fait": false,
+        "raison": "Sans objet : aucun écran modifié, aucune sonde."
+      }
     },
     {
       "n": 10,
@@ -91,7 +118,10 @@
       "ou": "(2)",
       "citation": "aucun état déduit d'un texte libre par motif",
       "citation_verifiee": true,
-      "rendu": null
+      "rendu": {
+        "fait": true,
+        "preuve": "frontend/tests/l151-chromium-absent.test.mjs:19"
+      }
     },
     {
       "n": 11,
@@ -100,7 +130,10 @@
       "ou": "(2)",
       "citation": "lire un champ fixe, sinon dire inconnu",
       "citation_verifiee": true,
-      "rendu": null
+      "rendu": {
+        "fait": true,
+        "preuve": "frontend/tests/l151-chromium-absent.test.mjs:19"
+      }
     },
     {
       "n": 12,
@@ -109,7 +142,10 @@
       "ou": "(3)",
       "citation": "relire l'état juste avant d'écrire",
       "citation_verifiee": true,
-      "rendu": null
+      "rendu": {
+        "fait": false,
+        "raison": "Sans objet : le code du lot n'écrit aucun état."
+      }
     },
     {
       "n": 13,
@@ -118,7 +154,10 @@
       "ou": "(4)",
       "citation": "jouer la commande que chaque message conseille",
       "citation_verifiee": true,
-      "rendu": null
+      "rendu": {
+        "fait": true,
+        "preuve": "frontend/tests/l151-chromium-absent.test.mjs:58"
+      }
     },
     {
       "n": 14,
@@ -127,7 +166,10 @@
       "ou": "(5)",
       "citation": "s'il te manque une décision du lead (plafond, choix non écrit, accord), ne la contourne pas",
       "citation_verifiee": true,
-      "rendu": null
+      "rendu": {
+        "fait": true,
+        "preuve": "docs/mesures/l151/relecture.md"
+      }
     },
     {
       "n": 15,
@@ -136,7 +178,10 @@
       "ou": "(5)",
       "citation": "finis le message du dernier commit par une ligne « DÉCISION-LEAD : <la question, ta recommandation> »",
       "citation_verifiee": true,
-      "rendu": null
+      "rendu": {
+        "fait": true,
+        "preuve": "frontend/tests/lib/e2e-dist.mjs:174"
+      }
     },
     {
       "n": 16,
@@ -145,7 +190,10 @@
       "ou": "(6)",
       "citation": "une preuve de durée tient en 3 tirages avant et 3 après",
       "citation_verifiee": true,
-      "rendu": null
+      "rendu": {
+        "fait": false,
+        "raison": "Sans objet : le lot n'affirme aucun gain de durée, aucune preuve de durée faite."
+      }
     },
     {
       "n": 17,
@@ -154,7 +202,10 @@
       "ou": "(6)",
       "citation": "une seule version de node",
       "citation_verifiee": true,
-      "rendu": null
+      "rendu": {
+        "fait": false,
+        "raison": "Sans objet : le lot n'affirme aucun gain de durée, aucune preuve de durée faite."
+      }
     },
     {
       "n": 18,
@@ -163,7 +214,10 @@
       "ou": "(6)",
       "citation": "sans charge fabriquée",
       "citation_verifiee": true,
-      "rendu": null
+      "rendu": {
+        "fait": false,
+        "raison": "Sans objet : le lot n'affirme aucun gain de durée, aucune preuve de durée faite."
+      }
     },
     {
       "n": 19,
@@ -172,7 +226,10 @@
       "ou": "(6)",
       "citation": "en 15 min au plus au total",
       "citation_verifiee": true,
-      "rendu": null
+      "rendu": {
+        "fait": false,
+        "raison": "Sans objet : le lot n'affirme aucun gain de durée, aucune preuve de durée faite."
+      }
     },
     {
       "n": 20,
@@ -181,7 +238,10 @@
       "ou": "(6)",
       "citation": "écris la charge à côté du chiffre",
       "citation_verifiee": true,
-      "rendu": null
+      "rendu": {
+        "fait": true,
+        "preuve": "docs/mesures/l151/apres.txt:2"
+      }
     },
     {
       "n": 21,
@@ -190,7 +250,10 @@
       "ou": "(6)",
       "citation": "un test déjà vert dont le code n'a pas changé ne se rejoue pas",
       "citation_verifiee": true,
-      "rendu": null
+      "rendu": {
+        "fait": true,
+        "preuve": "docs/mesures/l151/apres.txt:3"
+      }
     },
     {
       "n": 22,
@@ -199,7 +262,10 @@
       "ou": "(7)",
       "citation": "la suite ENTIÈRE du projet ne se joue pas dans ta session, ni par la relecture",
       "citation_verifiee": true,
-      "rendu": null
+      "rendu": {
+        "fait": true,
+        "preuve": "docs/mesures/l151/apres.txt:1"
+      }
     },
     {
       "n": 23,
@@ -208,7 +274,10 @@
       "ou": "(7)",
       "citation": "seulement les tests des fichiers touchés et de ceux qui les importent",
       "citation_verifiee": true,
-      "rendu": null
+      "rendu": {
+        "fait": true,
+        "preuve": "docs/mesures/l151/apres.txt:1"
+      }
     },
     {
       "n": 24,
@@ -217,7 +286,10 @@
       "ou": "",
       "citation": "Leçons de nos derniers refus, à contrôler une par une sur ton diff",
       "citation_verifiee": true,
-      "rendu": null
+      "rendu": {
+        "fait": true,
+        "preuve": "docs/mesures/l151/relecture.md"
+      }
     },
     {
       "n": 25,
@@ -226,7 +298,10 @@
       "ou": "(a)",
       "citation": "Relire chaque phrase, chiffre et heure du rapport d'étude contre le fichier brut ou la capture commités qu'il cite",
       "citation_verifiee": true,
-      "rendu": null
+      "rendu": {
+        "fait": true,
+        "preuve": "docs/mesures/l151/apres.txt"
+      }
     },
     {
       "n": 26,
@@ -235,7 +310,10 @@
       "ou": "(b)",
       "citation": "Pour tout appariement de textes (recouvrement, regex, préfixes, liens), jouer deux reformulations",
       "citation_verifiee": true,
-      "rendu": null
+      "rendu": {
+        "fait": false,
+        "raison": "Sans objet : aucun appariement de textes libres ; le test lit seulement les compteurs TAP de node --test."
+      }
     },
     {
       "n": 27,
@@ -244,7 +322,10 @@
       "ou": "(b)",
       "citation": "des formes voisines réelles, y compris en code en ligne",
       "citation_verifiee": true,
-      "rendu": null
+      "rendu": {
+        "fait": false,
+        "raison": "Sans objet : aucun appariement de textes libres."
+      }
     },
     {
       "n": 28,
@@ -253,7 +334,10 @@
       "ou": "(c)",
       "citation": "ajouter une entrée fictive de la période suivante et vérifier que les tests du passage courant restent verts",
       "citation_verifiee": true,
-      "rendu": null
+      "rendu": {
+        "fait": false,
+        "raison": "Sans objet : lot non récurrent."
+      }
     },
     {
       "n": 29,
@@ -262,7 +346,10 @@
       "ou": "(d)",
       "citation": "Essayer le code sur la vraie entrée",
       "citation_verifiee": true,
-      "rendu": null
+      "rendu": {
+        "fait": true,
+        "preuve": "docs/mesures/l151/avant.txt"
+      }
     },
     {
       "n": 30,
@@ -271,7 +358,10 @@
       "ou": "(e)",
       "citation": "Tester chaque filtre de chemins privés avec un chemin Unix",
       "citation_verifiee": true,
-      "rendu": null
+      "rendu": {
+        "fait": false,
+        "raison": "Sans objet : aucun filtre de chemins privés dans le diff."
+      }
     },
     {
       "n": 31,
@@ -280,7 +370,10 @@
       "ou": "(e)",
       "citation": "un lecteur Windows",
       "citation_verifiee": true,
-      "rendu": null
+      "rendu": {
+        "fait": false,
+        "raison": "Sans objet : aucun filtre de chemins privés dans le diff."
+      }
     },
     {
       "n": 32,
@@ -289,7 +382,10 @@
       "ou": "(e)",
       "citation": "un partage réseau UNC dans les champs publiés",
       "citation_verifiee": true,
-      "rendu": null
+      "rendu": {
+        "fait": false,
+        "raison": "Sans objet : aucun filtre de chemins privés dans le diff."
+      }
     },
     {
       "n": 33,
@@ -298,7 +394,10 @@
       "ou": "(f)",
       "citation": "Rejouer la preuve de chaque cas nommé dans la demande avant de rendre",
       "citation_verifiee": true,
-      "rendu": null
+      "rendu": {
+        "fait": true,
+        "preuve": "frontend/tests/l151-chromium-absent.test.mjs:44"
+      }
     },
     {
       "n": 34,
@@ -307,7 +406,10 @@
       "ou": "(f)",
       "citation": "si sa liste est illisible, s'arrêter et la demander, sans lui substituer sa propre sonde",
       "citation_verifiee": true,
-      "rendu": null
+      "rendu": {
+        "fait": false,
+        "raison": "Sans objet : la demande nomme un seul cas, lisible, et il est rejoué."
+      }
     },
     {
       "n": 35,
@@ -316,7 +418,10 @@
       "ou": "(g)",
       "citation": "Tester le refus d’un chemin absolu sous une racine personnalisée contenant une espace",
       "citation_verifiee": true,
-      "rendu": null
+      "rendu": {
+        "fait": false,
+        "raison": "Sans objet : aucun filtre de chemins privés dans le diff."
+      }
     },
     {
       "n": 36,
@@ -325,7 +430,10 @@
       "ou": "(g)",
       "citation": "vérifier qu’une route publique reste acceptée",
       "citation_verifiee": true,
-      "rendu": null
+      "rendu": {
+        "fait": false,
+        "raison": "Sans objet : aucun filtre de chemins privés dans le diff."
+      }
     },
     {
       "n": 37,
@@ -334,7 +442,10 @@
       "ou": "(h)",
       "citation": "Relire l’annonce de fermeture et distinguer le devenir de l’entreprise, du service hébergé et du projet open source",
       "citation_verifiee": true,
-      "rendu": null
+      "rendu": {
+        "fait": false,
+        "raison": "Sans objet : aucune annonce de fermeture dans ce lot."
+      }
     },
     {
       "n": 38,
@@ -343,7 +454,10 @@
       "ou": "(i)",
       "citation": "Chercher dans la FAQ et les configurations locales de chaque outil si les services payants motivant son rejet sont réellement obligatoires",
       "citation_verifiee": true,
-      "rendu": null
+      "rendu": {
+        "fait": false,
+        "raison": "Sans objet : aucune étude d'outil dans ce lot."
+      }
     },
     {
       "n": 39,
@@ -352,7 +466,10 @@
       "ou": "(j)",
       "citation": "Vérifier toute promesse d'absence de trafic réseau dans les configurations distantes documentées",
       "citation_verifiee": true,
-      "rendu": null
+      "rendu": {
+        "fait": false,
+        "raison": "Sans objet : aucune promesse d'absence de trafic réseau dans ce lot."
+      }
     },
     {
       "n": 40,
@@ -361,7 +478,10 @@
       "ou": "(j)",
       "citation": "en distinguant les requêtes du navigateur de celles du serveur",
       "citation_verifiee": true,
-      "rendu": null
+      "rendu": {
+        "fait": false,
+        "raison": "Sans objet : aucune promesse d'absence de trafic réseau dans ce lot."
+      }
     },
     {
       "n": 41,
@@ -370,7 +490,10 @@
       "ou": "",
       "citation": "lance un sous-agent neuf (outil Agent, general-purpose)",
       "citation_verifiee": true,
-      "rendu": null
+      "rendu": {
+        "fait": true,
+        "preuve": "docs/mesures/l151/relecture.md"
+      }
     },
     {
       "n": 42,
@@ -379,7 +502,10 @@
       "ou": "",
       "citation": "avec la demande du lot et le diff à lire lui-même, sans ton résumé",
       "citation_verifiee": true,
-      "rendu": null
+      "rendu": {
+        "fait": true,
+        "preuve": "docs/mesures/l151/relecture.md"
+      }
     },
     {
       "n": 43,
@@ -388,7 +514,10 @@
       "ou": "",
       "citation": "il cherche ce qui casse (les points ci-dessus, chaque critère du lot un par un)",
       "citation_verifiee": true,
-      "rendu": null
+      "rendu": {
+        "fait": true,
+        "preuve": "docs/mesures/l151/relecture.md"
+      }
     },
     {
       "n": 44,
@@ -397,7 +526,10 @@
       "ou": "",
       "citation": "rend chaque défaut avec une commande qui le montre",
       "citation_verifiee": true,
-      "rendu": null
+      "rendu": {
+        "fait": true,
+        "preuve": "docs/mesures/l151/relecture.md"
+      }
     },
     {
       "n": 45,
@@ -406,7 +538,10 @@
       "ou": "",
       "citation": "Corrige TOUT défaut montré dans ce que CE run a écrit, petit ou grand",
       "citation_verifiee": true,
-      "rendu": null
+      "rendu": {
+        "fait": true,
+        "preuve": "docs/mesures/l151/relecture.md"
+      }
     },
     {
       "n": 46,
@@ -415,7 +550,10 @@
       "ou": "",
       "citation": "avec un test vu rouge puis vert",
       "citation_verifiee": true,
-      "rendu": null
+      "rendu": {
+        "fait": false,
+        "raison": "Sans objet : la relecture n'a trouvé aucun défaut à corriger ; le test du lot, lui, a été vu rouge puis vert."
+      }
     },
     {
       "n": 47,
@@ -424,7 +562,10 @@
       "ou": "",
       "citation": "en correction de revue, les mineurs anciens restent laissés",
       "citation_verifiee": true,
-      "rendu": null
+      "rendu": {
+        "fait": false,
+        "raison": "Sans objet : ce run n'est pas une correction de revue."
+      }
     },
     {
       "n": 48,
@@ -433,7 +574,10 @@
       "ou": "",
       "citation": "une seule relecture",
       "citation_verifiee": true,
-      "rendu": null
+      "rendu": {
+        "fait": true,
+        "preuve": "docs/mesures/l151/relecture.md"
+      }
     },
     {
       "n": 49,
@@ -442,7 +586,10 @@
       "ou": "",
       "citation": "Écris dans le dernier commit « RELECTURE : <n> défaut(s) trouvé(s), <n> corrigé(s) »",
       "citation_verifiee": true,
-      "rendu": null
+      "rendu": {
+        "fait": true,
+        "preuve": "docs/mesures/l151/relecture.md"
+      }
     }
   ],
   "alertes": [
