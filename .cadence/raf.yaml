@@ -1764,6 +1764,13 @@ lots:
     created: 2026-12-31
     notes:
       - { date: 2026-12-31, text: "lancer toi-même la remesure sur dark-blue, hors session de lot ? Recommandation : oui ; réinscrire d'abord Chromium 1260 depuis le dépôt principal (« cd frontend && ../scripts/avec-node.sh npx playwright-core install --only-shell --no-remove chromium »), puis, charge sur 1 et 5 min sous 6, « bash docs/mesures/l155/porte.sh » depuis sa racine ; médiane sous 5 min, accepter la durée et clore ; sinon, ouvrir le chantier fusion, lecture de fichier et largeurs." }
+  - id: L158
+    title: "Lot à part de l'arbitrage de L155 (.cadence/revues/claude-code-codex-L155.md) : reprendre les 2 défaut(s) « à suivre » de sa relecture, le lot étant entré sans attendre (D-136)"
+    status: todo
+    estimate: 0.3
+    created: 2026-12-31
+    notes:
+      - { date: 2026-12-31, text: "défauts, scénarios et preuves rejouables : /home/sylvain_ladoire/projects/developpeur/.cadence/revues/claude-code-codex-L155.md" }
 acknowledged:
   - { sha: f826a82bbee8f2dca88b22c5626e7c1ed12ab4d0, subject: "chore(L144): skill sync-site-docs retiré, remplacé par docs.articles de cadence (lot « Article <projet> à rafraîchir »)", date: 2026-10-09, reason: "retrait du skill sync-site-docs fait par la vague cadence 2026-10-09-1303 (lot du dépôt cadence, mécanisme docs.articles) ; l'id cité appartient à cadence" }
   - { sha: ce68cfd54f23613f8c1414916140292e1fb5cd2f, subject: "plan: visible: true sur les lots « Revue UX — » (règle raf check de cadence L271)", date: 2026-10-23, reason: "plan seul : pose visible: true sur les revues UX, cite un lot du dépôt cadence" }
