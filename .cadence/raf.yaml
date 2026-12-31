@@ -1728,6 +1728,13 @@ lots:
     status: todo
     estimate: 0.2
     created: 2026-12-31
+  - id: L155
+    title: "Lot à part de l'arbitrage de L153 (.cadence/decisions/claude-code-codex-L153.txt) : qui remesure la porte, et où, puisque la suite entière est interdite dans ce lot ? Recommandation : remettre d'abord L151 dans main (branche mini-blue-ancien/20261231-110146) et réinscrire Chromium 1260, puis tr"
+    status: todo
+    estimate: 0.3
+    created: 2026-12-31
+    notes:
+      - { date: 2026-12-31, text: "qui remesure la porte, et où, puisque la suite entière est interdite dans ce lot ? Recommandation : remettre d'abord L151 dans main (branche mini-blue-ancien/20261231-110146) et réinscrire Chromium 1260, puis trois passages sur dark-blue calme ; médiane sous 5 min, accepter la durée et clore ; sinon, ouvrir le chantier fusion, lecture de fichier et largeurs." }
 acknowledged:
   - { sha: f826a82bbee8f2dca88b22c5626e7c1ed12ab4d0, subject: "chore(L144): skill sync-site-docs retiré, remplacé par docs.articles de cadence (lot « Article <projet> à rafraîchir »)", date: 2026-10-09, reason: "retrait du skill sync-site-docs fait par la vague cadence 2026-10-09-1303 (lot du dépôt cadence, mécanisme docs.articles) ; l'id cité appartient à cadence" }
   - { sha: ce68cfd54f23613f8c1414916140292e1fb5cd2f, subject: "plan: visible: true sur les lots « Revue UX — » (règle raf check de cadence L271)", date: 2026-10-23, reason: "plan seul : pose visible: true sur les revues UX, cite un lot du dépôt cadence" }
