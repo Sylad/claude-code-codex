@@ -1,0 +1,6 @@
+date : 2026-12-31 11:03:05
+machine : mini-blue, 20 cœurs, 24031 Mo de mémoire
+charge : 0.17 10.72 28.85
+node : v22.23.5 ; fichiers de tests en parallèle par défaut : 19
+chromium_headless_shell-1260/chrome-headless-shell-linux64/chrome-headless-shell
+navigateur lancé : 161.0.8219.4
