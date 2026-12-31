@@ -1,0 +1,9 @@
+== essai de porte.sh, « npm test » remplacé par « node --test tests/l25-surtitre-accueil.e2e.test.mjs » (0 test sauté, d'où le refus attendu)
+date : 2026-12-31 12:04:02
+machine : dark-blue, 12 cœurs ; node v22.23.5 ; commit a2f431947
+passage 1 : 4,3 s ; code 0 ; sautés 0 ; charge 6.86 5.17 5.57 -> 7.11 5.25 5.59
+passage 2 : 4,4 s ; code 0 ; sautés 0 ; charge 7.11 5.25 5.59 -> 6.86 5.23 5.58
+passage 3 : 4,3 s ; code 0 ; sautés 0 ; charge 6.86 5.23 5.58 -> 6.79 5.24 5.59
+médiane : 4,3 s
+verdict : non concluant, un passage est rouge ou n'a pas 1 test sauté
+code 1

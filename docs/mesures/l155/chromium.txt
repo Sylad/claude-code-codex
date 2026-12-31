@@ -1,0 +1,29 @@
+== avant
+date : 2026-12-31 12:02:24
+machine : dark-blue, 12 cœurs
+charge : 6.70 4.49 5.41
+chromium_headless_shell-1194
+chromium_headless_shell-1228
+chromium_headless_shell-1255
+
+== installation
+commande : cd frontend && ../scripts/avec-node.sh npx playwright-core install --only-shell --no-remove chromium
+code : 0
+
+== apres
+date : 2026-12-31 12:02:29
+machine : dark-blue, 12 cœurs
+charge : 6.64 4.51 5.41
+chromium_headless_shell-1194
+chromium_headless_shell-1228
+chromium_headless_shell-1255
+chromium_headless_shell-1260
+version : Google Chrome for Testing 161.0.8219.4
+inscriptions du cache pour ce projet :
+copie de travail temporaire
+
+== main
+commande : git log --format='%h %ci %s' main -- frontend/tests/l151-chromium-absent.test.mjs
+main : c21019e40
+675a0a9bb 2026-12-31 11:02:42 +0100 fix(L151): Chromium attendu absent, les tests navigateur échouent au lieu d'être sautés
+branches *110146* : 0
