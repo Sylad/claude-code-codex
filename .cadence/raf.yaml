@@ -1715,6 +1715,11 @@ lots:
     created: 2026-12-30
     notes:
       - { date: 2026-12-30, text: "la porte dépasse 5 min à trois passages `fin` sur cinq (critère de L150 non tenu) : ouvrir un lot pour mesurer fusion, lecture de fichier et largeurs, ou accepter la durée actuelle ? Recommandation : installer d'abord Chromium 1260 (L151), remesurer la porte sur machine calme, et n'ouvrir ce lot que si elle dépasse encore 5 min." }
+  - id: L154
+    title: "Page hermes-agent : « le modèle actuel est Sonnet 5.5 » est périmé ; chercher aussi les autres noms de modèles périmés du site (hors périmètre de L146)"
+    status: todo
+    estimate: 0.2
+    created: 2026-12-31
 acknowledged:
   - { sha: f826a82bbee8f2dca88b22c5626e7c1ed12ab4d0, subject: "chore(L144): skill sync-site-docs retiré, remplacé par docs.articles de cadence (lot « Article <projet> à rafraîchir »)", date: 2026-10-09, reason: "retrait du skill sync-site-docs fait par la vague cadence 2026-10-09-1303 (lot du dépôt cadence, mécanisme docs.articles) ; l'id cité appartient à cadence" }
   - { sha: ce68cfd54f23613f8c1414916140292e1fb5cd2f, subject: "plan: visible: true sur les lots « Revue UX — » (règle raf check de cadence L271)", date: 2026-10-23, reason: "plan seul : pose visible: true sur les revues UX, cite un lot du dépôt cadence" }
