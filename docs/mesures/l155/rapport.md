@@ -25,7 +25,9 @@ Le relevé de L153 (`../l153/etat.txt`) vient de `mini-blue` : 1260 y était pr�
    suite entière trois fois, écrit la charge à côté de chaque durée, puis la médiane et le verdict.
 3. Suivre le verdict : médiane sous 5 min, accepter la durée et clore ; sinon, ouvrir le chantier. « Non concluant »
    (passage rouge, nombre de tests sautés différent de celui de L150, code changé en cours de route) : recommencer.
-   Un commit qui ne touche que `.cadence/` (plan) ne compte pas comme un code changé ; tout autre commit, si (L158).
+   Un commit qui ne touche que `.cadence/` (plan) ne compte pas comme un code changé ; un commit qui touche un autre
+   fichier, si (L158). Un commit de plan qui change la page du plan entre le build et les tests peut faire rougir le
+   passage : recommencer.
    Si le même test rougit deux fois, le corriger d'abord ; `fin1`, `fin2` et `fin3` de L150 avaient chacun un rouge.
 
 Durée à prévoir : 12 à 21 min si chaque passage dure comme ceux de L150 après réduction (247 à 419 s).

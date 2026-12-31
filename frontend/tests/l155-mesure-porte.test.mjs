@@ -29,7 +29,7 @@ const git = (cwd, args) => {
   return r.stdout;
 };
 
-function jouer(t, { durees, resume = RESUME, codes = [0, 0, 0], pendant = '', nonSuivis = {} }) {
+function jouer(t, { durees, resume = RESUME, codes = [0, 0, 0], pendant = '', nonSuivis = {}, copie = '' }) {
   const racine = mkdtempSync(join(tmpdir(), 'l155-'));
   t.after(() => rmSync(racine, { recursive: true, force: true }));
   for (const d of ['frontend', 'scripts', '.cadence']) mkdirSync(join(racine, d));
@@ -62,6 +62,7 @@ esac
   git(racine, 'add frontend .cadence cadence.yaml');
   git(racine, COMMIT);
   for (const [nom, texte] of Object.entries(nonSuivis)) ecrire(nom, texte);
+  if (copie) git(racine, `worktree add -q ${copie}`);
   const r = spawnSync('/bin/bash', ['porte.sh'], { cwd: racine, env: sansGit(), encoding: 'utf8' });
   const commites = git(racine, 'log -3 --format= --name-only').trim().split('\n'); // au plus un commit par passage
   return { commites, code: r.status, sortie: r.stdout + r.stderr, appels: readFileSync(join(racine, 'appels'), 'utf8') };
@@ -155,6 +156,20 @@ test('un fichier non suivi présent au départ : changé, non concluant ; même 
   ]) {
     assert.match(jouer(t, { durees: DUREES, pendant, nonSuivis: { [nom]: avant } }).sortie, attendu, `${nom} : ${pendant}`);
   }
+});
+
+// Relecture de L158 : le code revient à l'identique, mais un passage a pu tourner sur l'autre ; un commit de code compte toujours.
+test('un commit de code annulé dans le même passage, ou qui enregistre un fichier déjà modifié : non concluant', (t) => {
+  const aller = `date +%N >> frontend/suivi; git add frontend; git ${COMMIT}; git show HEAD~1:frontend/suivi > frontend/suivi; git add frontend; git ${COMMIT};`;
+  assert.match(jouer(t, { durees: DUREES, pendant: aller }).sortie, REFUS);
+  const r = jouer(t, { durees: DUREES, nonSuivis: { 'frontend/suivi': 'modifié avant' }, pendant: `git add frontend; git ${COMMIT};` });
+  assert.match(r.sortie, REFUS);
+});
+
+// Relecture de L158 : une copie de travail d'agent dans le dépôt n'est pas le code mesuré.
+test('une copie de travail imbriquée qui change pendant la mesure : elle reste valable', (t) => {
+  const r = jouer(t, { durees: DUREES, copie: 'frontend/copie', pendant: 'date +%N >> frontend/copie/frontend/suivi;' });
+  assert.match(r.sortie, /^verdict : accepter/m);
 });
 
 test('le résumé du reporter « spec » (terminal) se lit comme celui de TAP', (t) => {
