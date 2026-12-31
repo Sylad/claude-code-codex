@@ -21,10 +21,10 @@ releve_en_cours() {
     if [ -p "$fd" ]; then
       for p in /proc/[0-9]*; do
         [ "$p/fd/0" -ef "$fd" ] || continue
-        if [ "$(cat "$p/comm" 2>/dev/null)" = tee ]; then sources+=("$p/fd"); else sources+=("$p/fd/1"); fi
+        if [ "$(cat "$p/comm" 2>/dev/null)" = tee ]; then sources+=("$p/fd/"*); else sources+=("$p/fd/1"); fi
       done
     fi
-    find "${sources[@]}" -maxdepth 1 -perm -200 -printf '%l\0' 2>/dev/null
+    find "${sources[@]}" -printf '%l\0' 2>/dev/null
   done | while IFS= read -r -d '' f; do printf '%s\0' "${f#"$racine"/}"; done
 }
 
@@ -35,8 +35,8 @@ code_lu() {
   local -n lu="$1"; local f
   lu=()
   while IFS= read -r -d '' f; do
-    lu["$f"]="$(tar -c --no-recursion --mtime=@0 -- "$f" 2>/dev/null | sha256sum)"
-  done < <(git diff --no-renames --name-only -z "$base" -- . ':(exclude).cadence'
+    lu["$f"]="$(printf '%s\0' "$f" | tar -c --no-recursion --null -T - --mtime=@0 2>/dev/null | sha256sum)"
+  done < <(git diff --name-only -z "$base" -- . ':(exclude).cadence'
            git ls-files -oz --exclude-standard -- . ':(exclude).cadence')
 }
 # Un commit arrivé ou un fichier différent du départ, hors relevé en cours : tee peut n'ouvrir le sien qu'après le départ.

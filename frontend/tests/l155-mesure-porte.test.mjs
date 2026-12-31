@@ -151,6 +151,7 @@ test('un fichier non suivi présent au départ : changé, non concluant ; même 
   const avant = lire('l151/avant.txt');
   for (const [nom, pendant, attendu] of [
     ['frontend/avec espace', 'cat releve-apres > "frontend/avec espace";', REFUS],
+    ['frontend/a\\tb', "cat releve-apres > 'frontend/a\\tb';", REFUS], // tar lit « \\t » comme une tabulation
     ['frontend/ajoute', 'rm -f frontend/ajoute;', REFUS],
     ['frontend/ajoute', 'touch -d 2026-12-30 frontend/ajoute;', /^verdict : accepter/m],
     ['.cadence/ajoute', 'cat releve-apres > .cadence/ajoute;', /^verdict : accepter/m],
@@ -223,9 +224,20 @@ test('un fichier du dépôt qui ne reçoit pas la sortie compte toujours comme d
   assert.match(tenu.sortie, REFUS);
   // Sortie jetée : un autre programme branché sur /dev/null écrit dans le code.
   const jetee = jouer(t, {
-    durees: DUREES, pendant: change, lancer: 'sleep 60 < /dev/null 9>> frontend/suivi & bash porte.sh > /dev/null; c=$?; kill $!; exit $c',
+    durees: DUREES, pendant: change, lancer: 'sleep 60 < /dev/null >> frontend/suivi & bash porte.sh > /dev/null; c=$?; kill $!; exit $c',
   });
   assert.equal(jetee.code, 1);
+});
+
+test('un commit du relevé en cours ne compte pas ; un commit annulé du fichier voisin compte', (t) => {
+  const commettre = (nom) => `git add "${nom}"; git ${COMMIT};`;
+  const lancer = garde(`> "${RELEVE}"`);
+  const r = jouer(t, { durees: DUREES, lancer, pendant: commettre(RELEVE) });
+  assert.match(r.commites.join(), /relev/);
+  assert.match(r.sortie, /^verdict : accepter/m);
+  const voisin = 'frontend/relevé 1.txt';
+  const annule = `touch "${voisin}"; ${commettre(voisin)} git rm -q "${voisin}"; git ${COMMIT};`;
+  assert.match(jouer(t, { durees: DUREES, lancer, pendant: annule }).sortie, REFUS);
 });
 
 // Relecture de L159 : le relevé déjà là était compté au départ, puis écarté une fois ouvert par tee ; la mesure était refusée.
