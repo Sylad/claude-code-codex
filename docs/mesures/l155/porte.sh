@@ -11,10 +11,13 @@ charge() { cut -d' ' -f1-3 /proc/loadavg; }
 maintenant() { echo "${EPOCHREALTIME//[!0-9]/}"; }   # microsecondes, sans le séparateur de la locale
 secondes() { echo "$(($1 / 1000000)),$(($1 / 100000 % 10)) s"; }
 
-# Le code mesuré : commit, fichiers modifiés et ajoutés.
-code_lu() { { git rev-parse HEAD; git status --porcelain; git diff HEAD; } | sha256sum; }
+# Le code mesuré : écart au commit de départ et contenu des fichiers non suivis, sauf .cadence/ (plan et suivi du lead).
+commit="$(git rev-parse --short HEAD)"; base="$commit"
+code_lu() {
+  { git diff "$base" -- . ':(exclude).cadence'
+    git ls-files -oz --exclude-standard -- . ':(exclude).cadence' | tar -c --null -T - --mtime=@0; } | sha256sum
+}
 depart="$(code_lu)"
-commit="$(git rev-parse --short HEAD)"
 [ -z "$(git status --porcelain)" ] || commit="$commit + modifications non commitées"
 echo "date : $(date '+%F %T')"
 echo "machine : $(hostname), $(nproc) cœurs ; node $(scripts/avec-node.sh node --version) ; commit $commit"
@@ -32,7 +35,7 @@ for passage in 1 2 3; do
     refus="un passage est rouge ou n'a pas $SAUTES test sauté"
     grep -E '^(not ok|✖) ' "$sortie" | head -20
   fi
-  # main avance (commits de plan) : les trois passages doivent porter sur le même code.
+  # main avance : un commit de plan seul ne gêne pas, mais les trois passages doivent porter sur le même code.
   [ "$(code_lu)" = "$depart" ] || refus="le code a changé pendant la mesure"
 done
 

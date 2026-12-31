@@ -336,3 +336,5 @@
   (fusion, lecture de fichier, largeurs) ouvertes, non mesurées ; `l152-rapport-l150.test.mjs` compte sur `passages.txt`.
 - L156 (31-12, suite de la revue de L153) — `l153-rapport.test.mjs` lit le bloc « releves » de
   `docs/mesures/l153/rapport.md` avec les mêmes champs en LF et en CRLF. Aucun écran ni rapport touché.
+- L158 (31-12, suite de la revue de L155) — `docs/mesures/l155/porte.sh` compare le code au commit de départ et lit le
+  contenu des fichiers non suivis ; `.cadence/` en est exclu : un commit de plan seul ne fait plus refuser la mesure.

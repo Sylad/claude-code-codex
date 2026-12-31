@@ -2,6 +2,8 @@
 // Sources : résumé de node --test de docs/mesures/l153/l151-apres.txt (vraie sortie du 31-12, un test rouge) et durées de
 // docs/mesures/l150/passages.txt : fin3, fin4, fin5 (278,9 ; 295,7 ; 340,5 s ; fin3 rouge), fin1 et fin2 (418,8 ; 390,9 s).
 // Hors du cas « vrais codes », les codes de sortie sont fixés ici, et 300 s est la borne exacte de la règle, pas un relevé.
+// L158 : plan vécu de .cadence/raf.yaml (l'état d'avant est le même sans sa dernière ligne) ; le fichier non suivi porte les
+// relevés docs/mesures/l151/avant.txt puis apres.txt.
 // Le build et la suite sont remplacés par un faux avec-node.sh ; l'horloge avance d'autant, sans attendre.
 import test from 'node:test';
 import assert from 'node:assert/strict';
@@ -15,6 +17,9 @@ const RESUME = lire('l153/l151-apres.txt').split('\n').filter((l) => /^# (tests|
 // Bash recalcule EPOCHREALTIME à chaque lecture : la copie jouée lit un fichier d'horloge à la place.
 const HORLOGE = /^maintenant\(\) .*$/m;
 
+const PLAN = readFileSync(new URL('../../.cadence/raf.yaml', import.meta.url), 'utf8');
+const PLAN_AVANT = PLAN.trimEnd().split('\n').slice(0, -1).join('\n');
+
 const COMMIT = '-c user.name=essai -c user.email=essai@example.invalid -c commit.gpgsign=false commit -q --allow-empty -m essai';
 // Sans les variables GIT_* héritées : elles feraient viser le dépôt de l'appelant.
 const sansGit = () => Object.fromEntries(Object.entries(process.env).filter(([nom]) => !nom.startsWith('GIT_')));
@@ -24,10 +29,10 @@ const git = (cwd, args) => {
   return r.stdout;
 };
 
-function jouer(t, { durees, resume = RESUME, codes = [0, 0, 0], pendant = '' }) {
+function jouer(t, { durees, resume = RESUME, codes = [0, 0, 0], pendant = '', nonSuivis = {} }) {
   const racine = mkdtempSync(join(tmpdir(), 'l155-'));
   t.after(() => rmSync(racine, { recursive: true, force: true }));
-  for (const d of ['frontend', 'scripts']) mkdirSync(join(racine, d));
+  for (const d of ['frontend', 'scripts', '.cadence']) mkdirSync(join(racine, d));
   const ecrire = (nom, texte) => writeFileSync(join(racine, nom), texte);
   ecrire('horloge', '0');
   ecrire('durees', `${durees.map((s) => Math.round(s * 1e6)).join('\n')}\n`);
@@ -48,12 +53,18 @@ esac
   assert.match(source, HORLOGE);
   ecrire('porte.sh', source.replace(HORLOGE, 'maintenant() { cat horloge; }'));
   ecrire('frontend/suivi', 'départ');
-  ecrire('.gitignore', '/*\n!/frontend\n'); // les fichiers du faux lanceur ne comptent pas comme des modifications
+  ecrire('cadence.yaml', 'départ');
+  ecrire('.cadence/raf.yaml', PLAN_AVANT);
+  ecrire('plan', PLAN);
+  ecrire('releve-apres', lire('l151/apres.txt'));
+  ecrire('.gitignore', '/*\n!/frontend\n!/.cadence\n!/cadence.yaml\n'); // les fichiers du faux lanceur ne comptent pas comme des modifications
   git(racine, 'init -q');
-  git(racine, 'add frontend');
+  git(racine, 'add frontend .cadence cadence.yaml');
   git(racine, COMMIT);
+  for (const [nom, texte] of Object.entries(nonSuivis)) ecrire(nom, texte);
   const r = spawnSync('/bin/bash', ['porte.sh'], { cwd: racine, env: sansGit(), encoding: 'utf8' });
-  return { code: r.status, sortie: r.stdout + r.stderr, appels: readFileSync(join(racine, 'appels'), 'utf8') };
+  const commites = git(racine, 'log -3 --format= --name-only').trim().split('\n'); // au plus un commit par passage
+  return { commites, code: r.status, sortie: r.stdout + r.stderr, appels: readFileSync(join(racine, 'appels'), 'utf8') };
 }
 
 test('médiane sous 5 min malgré un passage plus long : accepter la durée', (t) => {
@@ -110,9 +121,40 @@ test('GIT_DIR hérité : le dépôt visé ne reçoit aucun commit', (t) => {
   assert.equal(git(temoin, 'rev-list --count HEAD').trim(), '1');
 });
 
-test('un commit arrivé pendant la mesure : non concluant', (t) => {
-  const r = jouer(t, { durees: [278.9, 278.9, 278.9], pendant: `git ${COMMIT};` });
-  assert.match(r.sortie, /^verdict : non concluant, le code a changé pendant la mesure$/m);
+const DUREES = [278.9, 278.9, 278.9];
+const REFUS = /^verdict : non concluant, le code a changé pendant la mesure$/m;
+const PLAN_CHANGE = 'cat plan > .cadence/raf.yaml; git add .cadence;';
+
+// Vécu (revue de L155) : main reçoit des commits de plan pendant la mesure, ils la faisaient refuser.
+test('un commit de plan seul pendant la mesure : elle reste valable', (t) => {
+  const r = jouer(t, { durees: DUREES, pendant: `${PLAN_CHANGE} git ${COMMIT};` });
+  assert.deepEqual(r.commites, ['.cadence/raf.yaml']);
+  assert.match(r.sortie, /^verdict : accepter la durée et clore$/m);
+  assert.equal(r.code, 0);
+});
+
+test('un commit de code pendant la mesure, seul ou avec le plan : non concluant', (t) => {
+  for (const debut of ['', PLAN_CHANGE]) {
+    for (const fichier of ['frontend/suivi', 'cadence.yaml']) {
+      const r = jouer(t, { durees: DUREES, pendant: `${debut} date +%N >> ${fichier}; git add ${fichier}; git ${COMMIT};` });
+      assert.ok(r.commites.includes(fichier));
+      assert.match(r.sortie, REFUS);
+      assert.equal(r.code, 1);
+    }
+  }
+});
+
+// Vécu (second avis de la revue de L155) : seul le nom d'un fichier non suivi était lu, pas son contenu.
+test('un fichier non suivi présent au départ : changé, non concluant ; même contenu, ou sous .cadence, la mesure vaut', (t) => {
+  const avant = lire('l151/avant.txt');
+  for (const [nom, pendant, attendu] of [
+    ['frontend/avec espace', 'cat releve-apres > "frontend/avec espace";', REFUS],
+    ['frontend/ajoute', 'rm -f frontend/ajoute;', REFUS],
+    ['frontend/ajoute', 'touch -d 2026-12-30 frontend/ajoute;', /^verdict : accepter/m],
+    ['.cadence/ajoute', 'cat releve-apres > .cadence/ajoute;', /^verdict : accepter/m],
+  ]) {
+    assert.match(jouer(t, { durees: DUREES, pendant, nonSuivis: { [nom]: avant } }).sortie, attendu, `${nom} : ${pendant}`);
+  }
 });
 
 test('le résumé du reporter « spec » (terminal) se lit comme celui de TAP', (t) => {
