@@ -1766,6 +1766,7 @@ lots:
     created: 2026-12-31
     notes:
       - { date: 2026-12-31, text: "lancer toi-même la remesure sur dark-blue, hors session de lot ? Recommandation : oui ; réinscrire d'abord Chromium 1260 depuis le dépôt principal (« cd frontend && ../scripts/avec-node.sh npx playwright-core install --only-shell --no-remove chromium »), puis, charge sur 1 et 5 min sous 6, « bash docs/mesures/l155/porte.sh » depuis sa racine ; médiane sous 5 min, accepter la durée et clore ; sinon, ouvrir le chantier fusion, lecture de fichier et largeurs." }
+      - { date: 2026-12-31, text: "Décision prise d'office (recommandation du run), à tenir pour acquise en revue : DÉCISION-LEAD : lancer à la main, sans rouvrir de lot, les commandes de docs/mesures/l157/rapport.md sur dark-blue ? Recommandation : oui ; un lot de plus buterait sur la même interdiction (L153, L155, L157). Médiane sous 5 min, accepter la durée et clore ; sinon, ouvrir le chantier fusion, lecture de fichier et largeurs." }
   - id: L158
     title: "Lot à part de l'arbitrage de L155 (.cadence/revues/claude-code-codex-L155.md) : reprendre les 2 défaut(s) « à suivre » de sa relecture, le lot étant entré sans attendre (D-136)"
     status: done
