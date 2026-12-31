@@ -1729,6 +1729,7 @@ lots:
     title: "Page hermes-agent : « le modèle actuel est Sonnet 5.5 » est périmé ; chercher aussi les autres noms de modèles périmés du site (hors périmètre de L146)"
     status: done
     estimate: 0.2
+    delivered: { date: 2026-12-31, sha: 197fbfd50210b4618bebf6460582d2744d89c75f }
     created: 2026-12-31
     notes:
       - { date: 2026-12-31, text: "Décision prise d'office (recommandation du run), à tenir pour acquise en revue : DÉCISION-LEAD : le batch hebdomadaire signe ses commits « Claude Sonnet 4.7 », modèle absent de la liste d'Anthropic, alors qu'il appelle Haiku 4.5. Corriger la signature ? Recommandation : oui, « Claude Haiku 4.5 », dans un petit lot." }
@@ -1739,6 +1740,7 @@ lots:
     title: "Lot à part de l'arbitrage de L153 (.cadence/decisions/claude-code-codex-L153.txt) : qui remesure la porte, et où, puisque la suite entière est interdite dans ce lot ? Recommandation : remettre d'abord L151 dans main (branche mini-blue-ancien/20261231-110146) et réinscrire Chromium 1260, puis tr"
     status: done
     estimate: 0.3
+    delivered: { date: 2026-12-31, sha: 197fbfd50210b4618bebf6460582d2744d89c75f }
     created: 2026-12-31
     notes:
       - { date: 2026-12-31, text: "qui remesure la porte, et où, puisque la suite entière est interdite dans ce lot ? Recommandation : remettre d'abord L151 dans main (branche mini-blue-ancien/20261231-110146) et réinscrire Chromium 1260, puis trois passages sur dark-blue calme ; médiane sous 5 min, accepter la durée et clore ; sinon, ouvrir le chantier fusion, lecture de fichier et largeurs." }
