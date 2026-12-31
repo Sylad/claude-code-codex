@@ -22,10 +22,10 @@ test('R2 — finance-tracker : claude-sonnet-5-5 (et plus Sonnet 4.5)', () => {
   assert.doesNotMatch(t, /Sonnet 4\.5/);
 });
 
-test('R3 — hermes-agent : Sonnet 4.6 daté de juin 2026, Sonnet 5.5 cité, étoiles du relevé', () => {
+test('R3 — hermes-agent : Sonnet 4.6 daté de juin 2026, étoiles du relevé', () => {
   const t = texte('case-studies/hermes-agent');
   assert.match(t, /Sonnet 4\.6 \(juin 2026\)/);
-  assert.match(t, /Sonnet 5\.5/);
+  assert.doesNotMatch(t, /Sonnet 5\.5/); // périmé, voir l154-modeles
   assert.doesNotMatch(t, /196 852 ⭐ MIT, push aujourd/);
   assert.match(t, /277 838 au 30 décembre/);
 });

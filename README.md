@@ -9,7 +9,7 @@
 > Codex non-officiel sur Claude Code, l'écosystème Anthropic et la collab IA × dev.
 
 Site fan-made, mis à jour chaque semaine via un job GitHub Actions qui scrape
-les sources publiques, résume les nouveautés via Claude Sonnet, et commit
+les sources publiques, résume les nouveautés via Claude Haiku, et commit
 sur `main` — Cloudflare Pages rebuild auto.
 
 100% du code écrit en pair-programming avec Claude Code. Aucune affiliation
