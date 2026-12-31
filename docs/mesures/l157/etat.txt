@@ -1,0 +1,23 @@
+== machine, lue depuis la session du lot L157
+date : 2026-12-31 15:12:02
+machine : dark-blue, 12 cœurs
+charge (1, 5, 15 min) : 2.44 5.67 8.19
+
+== Chromium attendu par playwright-core
+commande : grep -A2 '"chromium-headless-shell"' frontend/node_modules/playwright-core/browsers.json
+      "name": "chromium-headless-shell",
+      "revision": "1260",
+      "installByDefault": true,
+
+== main
+commande : git log -1 --format='%h %ci %s' main
+ed9f450c6 2026-12-31 14:43:32 +0100 plan: L159 — lot à part de l'arbitrage de L158
+
+commande : git log --format='%h %ci %s' main -- docs/mesures/l155
+4bbcaeade 2026-12-31 14:43:24 +0100 fix(L158): porte.sh ignore une copie de travail imbriquée et compte un commit de code annulé ; contrat rendu
+bb5f5a6ed 2026-12-31 14:43:23 +0100 fix(L158): porte.sh accepte un commit de plan seul et voit un fichier non suivi réécrit
+30fc48b2e 2026-12-31 12:36:02 +0100 fix(L155): porte.sh refuse un code changé en cours de mesure ; contrat rendu et relecture
+ee266b29d 2026-12-31 12:36:01 +0100 docs(L155): la porte se remesure par le lead sur dark-blue, commande et règle prêtes
+
+commande : git grep -n '^verdict : ' main -- docs
+main:docs/mesures/l155/essai.txt:8:verdict : non concluant, un passage est rouge ou n'a pas 1 test sauté
