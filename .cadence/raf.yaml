@@ -1784,11 +1784,14 @@ lots:
     finished: 2026-12-31
   - id: L159
     title: "Lot à part de l'arbitrage de L158 (.cadence/revues/claude-code-codex-L158.md) : reprendre les 1 défaut(s) « à suivre » de sa relecture, le lot étant entré sans attendre (D-136)"
-    status: todo
+    status: done
     estimate: 0.3
     created: 2026-12-31
     notes:
       - { date: 2026-12-31, text: "défauts, scénarios et preuves rejouables : /home/sylvain_ladoire/projects/developpeur/.cadence/revues/claude-code-codex-L158.md" }
+    review: { date: 2026-12-31, verdict: "conforme : revue auto 7f918a3829c1f2709ad5b4ed72f1187a4f6b6580 (.cadence/revues/claude-code-codex-L159.md), reporté sur main 4e27826", commit: 4e278260d24837b46d19fdbcda32821dea77b6ef, time: "17:50", instant: "2026-12-31T16:50:02.167Z" }
+    started: 2026-12-31
+    finished: 2026-12-31
   - id: L160
     title: "Lot à part de l'arbitrage de L157 (.cadence/decisions/claude-code-codex-L157.txt) : lancer à la main, sans rouvrir de lot, les commandes de docs/mesures/l157/rapport.md sur dark-blue ? Recommandation : oui ; un lot de plus buterait sur la même interdiction (L153, L155, L157). Médiane sous 5 min"
     status: todo
