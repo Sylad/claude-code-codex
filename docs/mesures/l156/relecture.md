@@ -21,5 +21,8 @@ défaut, une commande qui le montre. Résultat : aucun défaut.
 
 - `frontend/tests/lib/veille-outils.mjs` (L53), rapport de veille servi en CRLF : 19 tests sur 19 rouges
   (« section « Relevé » absente »). Même cause que le défaut 3, dans un lecteur de tableaux voulu strict.
-- ESLint, `l153-rapport.test.mjs` lignes 30 et 32 : deux `sonarjs/assertions-in-tests` absentes de la base figée, déjà
-  là avant ce lot (mêmes deux erreurs sur la version de `607c2439d`).
+
+## Après la porte
+
+La porte refusait `l153-rapport.test.mjs` : deux `sonarjs/assertions-in-tests` (lignes 30 et 32), venues de L153 et absentes
+de la base figée. Les deux tests disent maintenant leur assertion (`assert.doesNotThrow`) ; les contrôles n'ont pas changé.

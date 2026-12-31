@@ -27,12 +27,12 @@ const controles = {
     porte(texte, /^commande : .*playwright-core install .*--no-remove/);
   },
 };
-for (const [nom, controle] of Object.entries(controles)) test(nom, () => controle(rapport));
+for (const [nom, controle] of Object.entries(controles)) test(nom, () => assert.doesNotThrow(() => controle(rapport)));
 
 test('le texte autour du bloc se réécrit sans rougir la porte', () => {
   const reecrit = '# Réécrit\n\nCharge `0,17` sur 1 min ; 666 s ; 3 passages sur `dark-blue` ; `main`.\n\n'
     + rapport.match(BLOC)[0];
-  for (const controle of Object.values(controles)) controle(reecrit);
+  for (const controle of Object.values(controles)) assert.doesNotThrow(() => controle(reecrit));
 });
 
 // L156, vécu (revue de L153, défaut 3) : le même rapport enregistré avec les fins de ligne Windows rougissait tout.
