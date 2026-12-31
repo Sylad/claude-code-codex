@@ -4,7 +4,7 @@
 // comparé au fond sous lui ET autour de lui (`ring: 2`, 1 px CSS en capture ×2, comme le texte orangé de
 // L74) : c'est le bord de la lettre qui se lit sur l'image. Avant L25, posé nu sur l'image, il tombait à
 // 4,46:1 à 768 px (haut de page) ; il porte désormais la pastille sombre de PageHero.
-// Lit le site CONSTRUIT : lancer `npx astro build` avant. « skip » sans playwright-core/Chromium.
+// Lit le site CONSTRUIT : lancer `npx astro build` avant. Échec sans playwright-core/Chromium.
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { setupBrowser, contexteEntete, contrasteEntete, LARGEURS_ENTETE } from './lib/e2e-dist.mjs';

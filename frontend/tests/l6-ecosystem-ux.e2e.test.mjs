@@ -1,5 +1,5 @@
 // L6 — revue UX de /ecosystem (WCAG 2.2 AA, Nielsen), mesurée sur le site CONSTRUIT
-// (`npx astro build` avant ; « skip » sans playwright-core/Chromium). Constats de la revue
+// (`npx astro build` avant ; échec sans playwright-core/Chromium). Constats de la revue
 // (2026-11-21) : filtres sans aria-pressed (B1), « copier » à 2,88:1 (B2), compteur et copie
 // jamais annoncés (B3), 15 « commandes » qui sont des phrases (M1), commandes tronquées
 // illisibles avant la copie (M2), focus de la recherche à 2,6:1 et sans libellé (M3, M5),

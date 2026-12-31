@@ -1,5 +1,5 @@
 // L35 — section « Nouveautés à tester » de /ecosystem, mesurée sur le site CONSTRUIT
-// (`npx astro build` avant ; « skip » sans playwright-core/Chromium) : chaque entrée vient d'un flux
+// (`npx astro build` avant ; échec sans playwright-core/Chromium) : chaque entrée vient d'un flux
 // (lien identique), chaque flux montre sa date de relevé, lisible à 390 px sans défilement latéral.
 import test from 'node:test';
 import assert from 'node:assert/strict';

@@ -1,5 +1,5 @@
 // L7 — revue UX de /atelier-ia/ (WCAG 2.2 AA, Nielsen), mesurée sur le site CONSTRUIT
-// (`npx astro build` avant ; tests navigateur en « skip » sans playwright-core/Chromium).
+// (`npx astro build` avant ; tests navigateur en échec sans playwright-core/Chromium).
 // Constats de la revue (2026-11-22) :
 //  t1 — WCAG 1.3.1 / 2.4.6 : le nom de chaque outil n'était pas dans le titre de sa carte (un <p>
 //       au-dessus d'un <h2> « Gros chantiers projet »), et les sept cartes, des <article> sans

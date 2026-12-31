@@ -1,5 +1,5 @@
 // L78 — suite de la revue UX de /learning, mesurée sur le site CONSTRUIT (`npx astro build` avant ;
-// « skip » sans playwright-core/Chromium), à 1440 et 390 px.
+// échec sans playwright-core/Chromium), à 1440 et 390 px.
 // Point 2 : curseur main sur les 4 filtres et sur « Réinitialiser » (grille cursor-pointer, Nielsen 1).
 // Point 3 : le texte du catalogue dit ce que la page fait (filtres par type + recherche), sans tri ni langue.
 // Point 4 : à l'état vide, un seul bouton pour réinitialiser.

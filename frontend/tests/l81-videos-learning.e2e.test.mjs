@@ -1,5 +1,5 @@
 // L81 — suites de la revue L10 (/videos, /learning) et des dates du site, mesurées sur le site
-// CONSTRUIT (`npx astro build` avant ; « skip » sans playwright-core ni Chromium). Avant L81 :
+// CONSTRUIT (`npx astro build` avant ; échec sans playwright-core ni Chromium). Avant L81 :
 //  2. le texte d'exemple du champ de recherche tronqué à 320 px texte 200 % (« Rechercher ( »)
 //     (WCAG 1.4.4 et 3.3.2 ; Nielsen 6 : l'exemple n'est plus lisible, et il disparaît à la saisie) ;
 //  3. deux arrêts clavier par carte, le titre et l'icône vers la même adresse (30 pour 15)

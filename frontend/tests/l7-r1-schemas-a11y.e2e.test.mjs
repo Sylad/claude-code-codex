@@ -1,5 +1,5 @@
 // L7 r1 — correctifs de la revue UX de /atelier-ia/ (2026-11-22), mesurés sur le site CONSTRUIT
-// (`npx astro build` avant ; tests navigateur en « skip » sans playwright-core/Chromium).
+// (`npx astro build` avant ; tests navigateur en échec sans playwright-core/Chromium).
 // Majeurs :
 //  1 — schéma « Architecture mentale » : à 1440 px, 79 % de sa largeur visible (svg 853 px dans 702),
 //      nœuds « Sylvain… » et « Codex » coupés (Nielsen 6).

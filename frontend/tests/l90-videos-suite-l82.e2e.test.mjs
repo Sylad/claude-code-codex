@@ -1,5 +1,5 @@
 // L90 — suite des mineurs de la revue UX de L82 sur /videos, mesurée sur le site CONSTRUIT
-// (`npx astro build` avant ; « skip » du test navigateur sans playwright-core/Chromium). Avant L90 :
+// (`npx astro build` avant ; échec du test navigateur sans playwright-core/Chromium). Avant L90 :
 //  1. à 320 px et texte 200 %, les cases « Officiel Anthropic » et « En français uniquement » se comprimaient
 //     à 8×13 px (élément flex sans shrink-0) : l'état coché se voyait mal (WCAG 1.4.11) ;
 //  2. la même personne s'appelait « Sylvain » dans les cartes et « l'auteur » ailleurs (Nielsen 4) ;

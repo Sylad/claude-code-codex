@@ -1,5 +1,5 @@
 // L85/t1 — en-tête avec les espacements de texte élargis de WCAG 1.4.12 (interligne 1,5, espacement des
-// lettres 0,12 em, des mots 0,16 em), sur le site CONSTRUIT (`npx astro build` avant ; « skip » sans
+// lettres 0,12 em, des mots 0,16 em), sur le site CONSTRUIT (`npx astro build` avant ; échec sans
 // playwright-core ni Chromium). Critères tirés de la revue UX de L85 (constat B1) et de la fiche du lot,
 // pas du code : de 1024 à 1112 px, la barre débordait de la fenêtre (76 px en français, 95 px en anglais à
 // 1024 px) — « Nouveautés » coupé, contrôle de langue hors champ, sans défilement pour les faire venir.

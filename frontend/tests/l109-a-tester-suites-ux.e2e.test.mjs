@@ -1,5 +1,5 @@
 // L109 — suites de la revue UX de L35 sur « Nouveautés à tester » (/ecosystem), mesurées sur le site
-// CONSTRUIT (`npx astro build` avant ; « skip » sans playwright-core/Chromium) :
+// CONSTRUIT (`npx astro build` avant ; échec sans playwright-core/Chromium) :
 // 1) aucune carte étirée par la grille : sous son contenu, une carte n'a que son propre rembourrage ;
 // 2) le compteur dit ce qu'il compte (« N skills relevées, M déjà au catalogue ») ;
 // 3) le lang de chaque extrait est celui que son texte donne, jamais fr supposé.

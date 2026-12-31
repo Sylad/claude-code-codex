@@ -1,5 +1,5 @@
 // L5 — revue UX de /theory (WCAG 2.2 AA), mesurée sur le site CONSTRUIT
-// (`npx astro build` avant ; « skip » sans playwright-core/Chromium). Avant L5 :
+// (`npx astro build` avant ; échec sans playwright-core/Chromium). Avant L5 :
 // numéros du sommaire à 4,43:1 (text-ink/50, 11 px) ; anneau de focus des blocs de code
 // invisible (anneau « auto » de Chromium, #101010 sur fond sombre) ; lignes de 92 à 108 caractères ;
 // aucun sommaire sous 64em (19 400 px de page à 390 px, 8 sections) ; entrée active du sommaire

@@ -83,6 +83,13 @@ Les étoiles, licences et dates de push des outils testés (`frontend/src/data/t
 
 Le champ `verdict` est le badge de la carte : le verdict écrit dans la fiche, ou, quand la fiche a une étude de cas (`caseStudyHref`), celui de la Décision de l'étude ; sans verdict écrit, la carte dit « sans verdict ». Étoiles affichées au format du texte de la page (« 41,8 k » en français). Tests : `frontend/tests/l126-verdicts.test.mjs` (verdict ↔ Décision, relevés ↔ description) et `l126-carte-outil.e2e.test.mjs` (cartes construites).
 
+## Tests
+
+`cd frontend && ../scripts/avec-node.sh npx astro build`, puis `../scripts/avec-node.sh npm test` dans le même dossier.
+Les tests navigateur demandent le Chromium de la version installée de `playwright-core` ; s'il manque, ils échouent en
+donnant la commande, à lancer depuis la racine :
+`cd frontend && ../scripts/avec-node.sh npx playwright-core install --only-shell --no-remove chromium`.
+
 ## Revue du contenu
 
 Cinq pages de contenu disent quand elles ont été revues : `/ecosystem`, `/theory`,

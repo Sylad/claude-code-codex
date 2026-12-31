@@ -1,5 +1,5 @@
 // L12 — revue UX du gabarit commun (barre de navigation, en-tête de page, pied), WCAG 2.2 AA et
-// Nielsen, mesurée sur le site CONSTRUIT (`npx astro build` avant ; « skip » sans playwright-core
+// Nielsen, mesurée sur le site CONSTRUIT (`npx astro build` avant ; échec sans playwright-core
 // ni Chromium) à 1440, 390, 320 px et 320 px texte 200 %. Avant L12 (1c7fac7) :
 //  1. contour de focus = celui du navigateur : `outline: auto 1px`, dessin et couleur laissés au
 //     navigateur (Chromium : anneau fin blanc et noir ; la couleur calculée, rgb(16,16,16), ne dit

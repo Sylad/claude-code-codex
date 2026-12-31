@@ -1,5 +1,5 @@
 // L91 — rédaction de /videos (revue UX de L90), mesurée sur le site CONSTRUIT
-// (`npx astro build` avant ; « skip » du test navigateur sans playwright-core/Chromium). Avant L91 :
+// (`npx astro build` avant ; échec du test navigateur sans playwright-core/Chromium). Avant L91 :
 //  1. les cartes BenBK et Julien Snsn disaient « suivie par Sylvain » ET « Recommandation de Sylvain » (Nielsen 8) ;
 //  2. l'encadré mêlait « suivies par Sylvain » et « on liste celles qu'on regarde » (Nielsen 4) ;
 //  3. la revue notait qu'à 390 px cocher un filtre faisait remonter son libellé de 435 px. Mesure de L91

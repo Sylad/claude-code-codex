@@ -1,5 +1,5 @@
 // L85 — en-tête avec le texte agrandi par la page (html { font-size: 200% }, WCAG 1.4.4), sur le site
-// CONSTRUIT (`npx astro build` avant ; « skip » sans playwright-core ni Chromium). Revue UX de L82 : à
+// CONSTRUIT (`npx astro build` avant ; échec sans playwright-core ni Chromium). Revue UX de L82 : à
 // 1440 px, texte à 200 %, « Guides », « Ressources » et « Nouveautés » sortaient du cadre de la barre et
 // n'étaient plus atteignables — les requêtes média `lg:` (64em) ne suivent pas la taille du texte de la
 // page, seulement la police par défaut du navigateur.

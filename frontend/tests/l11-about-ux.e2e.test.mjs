@@ -1,5 +1,5 @@
 // L11 — revue UX de /about (WCAG 2.2 AA, Nielsen), mesurée sur le site CONSTRUIT
-// (`npx astro build` avant ; « skip » sans playwright-core/Chromium). Avant L11 (7fb8125) :
+// (`npx astro build` avant ; échec sans playwright-core/Chromium). Avant L11 (7fb8125) :
 //  1. un seul h2 (le nom de l'auteur) : « L'histoire courte », « Stack du site », « Sources », « Crédits IA »,
 //     « Si tu veux faire pareil » n'étaient que des paragraphes stylés (WCAG 1.3.1, 2.4.6) ;
 //  2. titre anglais « Vibe coded with Claude Code » lu avec la voix française (3.1.2) ;

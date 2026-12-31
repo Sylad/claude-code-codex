@@ -1,5 +1,5 @@
 // L20 — rubrique « Nouveau projet » (/nouveau-projet/). Critères tirés du lot et de la consigne du 02-10,
-// mesurés sur le site CONSTRUIT (`npx astro build` avant ; tests navigateur en « skip » sans Chromium) :
+// mesurés sur le site CONSTRUIT (`npx astro build` avant ; tests navigateur en échec sans Chromium) :
 //  - la page couvre CLAUDE.md de départ, skills et agents, cadence (plan, Nouveautés, livraison),
 //    garde-fous (tests, revue UX, confidentialité), liste de contrôle du premier jour ;
 //  - la gestion des tokens y figure point par point : une session par chantier, /clear en fin de lot,

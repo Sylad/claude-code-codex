@@ -2,7 +2,7 @@
 // « · ». Avant L106, à 375 px, le sur-titre de l'accueil laissait un « · » seul en fin de première ligne.
 // Mesure sur le rendu : pour chaque « · », on compare la ligne (haut du rectangle) du point et celle du
 // premier caractère visible qui le suit ; si celui-ci est plus bas, le point finit sa ligne.
-// Lit le site CONSTRUIT : lancer `npx astro build` avant. « skip » sans playwright-core/Chromium.
+// Lit le site CONSTRUIT : lancer `npx astro build` avant. Échec sans playwright-core/Chromium.
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readdirSync, readFileSync, statSync } from 'node:fs';

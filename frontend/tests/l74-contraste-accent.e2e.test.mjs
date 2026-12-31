@@ -10,7 +10,7 @@
 // un exemplaire par forme (balise + classes sur 3 niveaux). Chacun est amené à 72, 180 et 320 px du haut
 // de la fenêtre, et mesuré au PIRE PIXEL : chaque pixel de glyphe contre le fond sous lui ET autour de
 // lui (1 px CSS, `ring: 2` en capture ×2) — un halo ou une ombre ne compte que s'il couvre le bord.
-// Lit le site CONSTRUIT : lancer `npx astro build` avant. « skip » sans playwright-core/Chromium.
+// Lit le site CONSTRUIT : lancer `npx astro build` avant. Échec sans playwright-core/Chromium.
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { setupBrowser, worstPixelContrast } from './lib/e2e-dist.mjs';

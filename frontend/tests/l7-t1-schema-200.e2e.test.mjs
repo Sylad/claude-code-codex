@@ -1,5 +1,5 @@
 // L7/t1 — revue UX r2 de /atelier-ia/ (2026-11-22), mesurée sur le site CONSTRUIT
-// (`npx astro build` avant ; tests navigateur en « skip » sans playwright-core/Chromium).
+// (`npx astro build` avant ; tests navigateur en échec sans playwright-core/Chromium).
 //  R1 — 1440 et 1024 px, texte à 200 % (html{font-size:200%}) : `lg:-mx-16` (128 px) dépassait la
 //       gouttière de la page (64 px) : figure de x = −64 à 1489, nœuds coupés à gauche.
 //  R3 — état d'erreur de MermaidDiagram : zone vide de 200 px (min-h du cadre) au-dessus du message.

@@ -1,5 +1,5 @@
 // L124 — /learning et /videos à 320 px, texte à 200 % et espacements de texte de WCAG 1.4.12, sur le site
-// CONSTRUIT (`npx astro build` avant ; « skip » sans playwright-core ni Chromium). Constat de la revue UX de L85 :
+// CONSTRUIT (`npx astro build` avant ; échec sans playwright-core ni Chromium). Constat de la revue UX de L85 :
 // le libellé de recherche « (auteur, sujet, » était insécable (`whitespace-nowrap`) et sortait de la
 // colonne (14 px à police par défaut 20 px) au lieu de passer à la ligne (WCAG 1.4.10, 1.4.12). /videos a le
 // même libellé (LearningCatalog.vue et VideosCatalog.vue) : les deux pages sont mesurées.

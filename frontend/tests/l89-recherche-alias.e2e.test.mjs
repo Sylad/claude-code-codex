@@ -1,6 +1,6 @@
 // L89, 2e passe (revue UX M1 du 2026-12-03, absorbe L129) — depuis la francisation de L89, « llm », « evals » et
 // « patterns » rendaient 0 source sur /learning (2 à 3 avant). Mesuré sur le site CONSTRUIT (`npx astro build`
-// avant ; « skip » sans playwright-core/Chromium), à 1440 et 390 px, en tapant dans le champ de recherche :
+// avant ; échec sans playwright-core/Chromium), à 1440 et 390 px, en tapant dans le champ de recherche :
 // - les anciens termes anglais retrouvent au moins 2 sources chacun, par des alias invisibles ;
 // - ces alias ne s'affichent nulle part (ni carte, ni étiquette) ;
 // - la recherche ignore les accents dans les deux sens (« evaluation » ⇔ « évaluation ») ;

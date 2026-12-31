@@ -2,7 +2,7 @@
 // par des points de suspension (WCAG 1.4.4 : texte agrandi à 200 % sans perte de contenu). Constat de la revue UX
 // de L126 : à 320 px en texte 200 %, 19 titres finissaient en « … » (classe `truncate` sur le h4). Le nom passe
 // désormais à la ligne, et se coupe au besoin n'importe où plutôt que de déborder de sa carte.
-// Site CONSTRUIT (`npx astro build` avant ; « skip » sans playwright-core ni Chromium).
+// Site CONSTRUIT (`npx astro build` avant ; échec sans playwright-core ni Chromium).
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { setupBrowser, pageReady } from './lib/e2e-dist.mjs';

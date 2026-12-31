@@ -7,7 +7,7 @@
 // Polices servies par le site depuis L128 (public/fonts/) ; CCC_FONTS_OFFLINE=1 simule leur absence :
 // les configurations « polices web » sont alors mesurées avec les polices de repli, et la sortie le dit.
 //
-// Lit le site CONSTRUIT : lancer `npx astro build` avant. Tests en « skip » sans
+// Lit le site CONSTRUIT : lancer `npx astro build` avant. Tests en échec sans
 // playwright-core ni Chromium. CCC_NAV_TABLE=<fichier> écrit le tableau des mesures.
 import test from 'node:test';
 import assert from 'node:assert/strict';

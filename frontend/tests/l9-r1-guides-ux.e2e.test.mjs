@@ -1,5 +1,5 @@
 // L9 — revue UX r1 des guides longs (tmp/ux-codex-L9-r1.md), un test par écart, mesuré sur le site CONSTRUIT
-// (`npx astro build` avant ; tests navigateur en « skip » sans playwright-core/Chromium) :
+// (`npx astro build` avant ; tests navigateur en échec sans playwright-core/Chromium) :
 //  R1 (majeur, Nielsen 2 et 4) : la légende du schéma du tunnel de Cloudflare dit ce que montre le dessin —
 //     aucune connexion ouverte depuis Internet ; les requêtes passent DANS le tunnel, dessinées du même
 //     trait que les connexions sortantes, sens annoté.

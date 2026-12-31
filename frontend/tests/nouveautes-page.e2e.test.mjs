@@ -4,7 +4,7 @@
 //
 // Lit le site CONSTRUIT (frontend/dist) : lancer `npx astro build` avant. Les tests
 // statiques échouent si dist est absent ou périmé ; les tests navigateur se mettent en
-// « skip » sans playwright-core ni Chromium.
+// échec sans playwright-core ni Chromium.
 // CCC_E2E_SHOTS=<dossier> enregistre une capture de la page à 1440, 390 et 320 px.
 import test from 'node:test';
 import assert from 'node:assert/strict';

@@ -25,6 +25,11 @@ huit, 5 min 40 à 6 min 59 aux trois autres (machine partagée) ; 6 min 39 avant
 navigateur passe par `setupBrowser` (un navigateur par fichier), attend `pageStable` et jamais `networkidle` ; un
 balayage de toutes les pages passe par `pagesDeFront` (`tests/lib/de-front.mjs`).
 
+**Chromium des tests** (L151) : sans le Chromium qu'attend `playwright-core`, `setupBrowser` fait échouer le test (il le
+sautait : porte verte sans rien mesurer). Après une montée de `playwright-core`, depuis la racine :
+`cd frontend && ../scripts/avec-node.sh npx playwright-core install --only-shell --no-remove chromium` (`--no-remove` :
+le cache `~/.cache/ms-playwright` sert aussi aux autres projets). Test : `tests/l151-chromium-absent.test.mjs`.
+
 **Date du jour dans les tests** (L145) : aucun test ne lit une page à la date réelle. `setupBrowser` fixe l'horloge du
 navigateur (`frontend/tests/lib/horloge.mjs`) ; un test dont le rendu dépend d'une date joue les deux états exprès
 (`newContext({ horloge: ETATS_REVUE['en retard'] })`). Un navigateur lancé à la main passe par `fixerHorloge`.

@@ -1,5 +1,5 @@
 // L10 — revue UX de /videos (WCAG 2.2 AA, Nielsen), mesurée sur le site CONSTRUIT
-// (`npx astro build` avant ; « skip » sans playwright-core/Chromium). Avant L10 (fd51c5f) :
+// (`npx astro build` avant ; échec sans playwright-core/Chromium). Avant L10 (fd51c5f) :
 //  1. champ de recherche nommé par son seul texte indicatif, anneau de focus à 30 % d'opacité (1 px) ;
 //  2. filtres sans état exposé (aria-pressed), compteur non annoncé, qui comptait les chaînes comme « vidéos » ;
 //  3. nombre de chaque filtre à 4,31:1 (opacity-70, 12 px) à 1440 px ; point séparateur à 3,23:1 ;

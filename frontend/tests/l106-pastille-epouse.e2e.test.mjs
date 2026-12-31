@@ -5,7 +5,7 @@
 // la boîte ne change pas (largeur = texte + padding, hauteur d'une ligne).
 // Mesure indépendante du correctif : les lignes viennent de Range.getClientRects() caractère par caractère
 // (espaces exclus : une espace en fin de ligne ne se voit pas), la boîte de getBoundingClientRect().
-// Lit le site CONSTRUIT : lancer `npx astro build` avant. « skip » sans playwright-core/Chromium.
+// Lit le site CONSTRUIT : lancer `npx astro build` avant. Échec sans playwright-core/Chromium.
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readdirSync, readFileSync, statSync } from 'node:fs';

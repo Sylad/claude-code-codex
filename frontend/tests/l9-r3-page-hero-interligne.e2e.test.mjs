@@ -6,7 +6,7 @@
 //  - 390 px et 1440 px, texte 100 % : taille, hauteur de ligne et hauteur du bloc identiques à la référence ;
 //  - 390 px, texte 200 % : la taille reste bornée (compromis m3 du r1), mais la hauteur de ligne garde la
 //    proportion de `text-4xl` (40/36), pas 1,5.
-// Lit le site CONSTRUIT : lancer `npx astro build` avant. « skip » sans playwright-core/Chromium.
+// Lit le site CONSTRUIT : lancer `npx astro build` avant. Échec sans playwright-core/Chromium.
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readdirSync, readFileSync } from 'node:fs';

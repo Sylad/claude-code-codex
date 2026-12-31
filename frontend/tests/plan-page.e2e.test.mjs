@@ -4,7 +4,7 @@
 // masqué) ne doit sortir dans le site construit — vérifié sur TOUS les fichiers de dist,
 // y compris sous forme échappée (HTML, JSON).
 //
-// Lit le site CONSTRUIT : lancer `npx astro build` avant. Tests navigateur en « skip »
+// Lit le site CONSTRUIT : lancer `npx astro build` avant. Tests navigateur en échec
 // sans playwright-core ni Chromium. CCC_E2E_SHOTS=<dossier> enregistre des captures.
 import test from 'node:test';
 import assert from 'node:assert/strict';

@@ -1,4 +1,4 @@
-// L83 — suite de la revue UX de L81, mesurée sur le site CONSTRUIT (`npx astro build` avant ; « skip »
+// L83 — suite de la revue UX de L81, mesurée sur le site CONSTRUIT (`npx astro build` avant ; échec
 // sans playwright-core ni Chromium). Avant L83 (ba68d6c) :
 //  m1. /nouveautes à 320 px texte 200 % : le libellé « Copier le lien » sortait de 26 px de son bouton
 //      (« Lien copié » 34 px, « Copie impossible » 7 px) (WCAG 1.4.4, 1.4.10) ;

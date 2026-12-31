@@ -1,4 +1,4 @@
-// L87 — suite de la QA en ligne de L83, sur le site CONSTRUIT (`npx astro build` avant ; « skip » sans
+// L87 — suite de la QA en ligne de L83, sur le site CONSTRUIT (`npx astro build` avant ; échec sans
 // playwright-core ni Chromium). Toutes les pages de dist, à 320 px texte 200 %, 390 et 1440 px :
 //  - un jour suivi de son mois (« 31 octobre », « 1er décembre ») est sur la même ligne que lui, dans
 //    tout le texte (avant L87 : « …le 31 | octobre 2026 » sur /nouveautes à 1440, « 3 | novembre » à

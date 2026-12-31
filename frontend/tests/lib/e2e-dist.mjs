@@ -1,5 +1,5 @@
 // Outils communs aux tests navigateur sur le site CONSTRUIT (frontend/dist) :
-// petit serveur statique + Chromium via playwright-core (skip propre s'il manque).
+// petit serveur statique + Chromium via playwright-core (échec du test s'il manque, L151).
 // Repris d'evatosorus (L13).
 import { after } from 'node:test';
 import { createServer } from 'node:http';
@@ -170,22 +170,27 @@ function vueDuTest(t, partage) {
   return vue;
 }
 
-/** Renvoie { browser, base } pour le test `t`, ou null (test passé en skip) ; ses contextes se ferment avec lui. */
+/** Installe le Chromium attendu par le playwright-core du dépôt, sans retirer ceux des autres projets (cache partagé). */
+export const INSTALLER_CHROMIUM = 'cd frontend && ../scripts/avec-node.sh npx playwright-core install --only-shell --no-remove chromium';
+
+/**
+ * Renvoie { browser, base } pour le test `t` ; ses contextes se ferment avec lui.
+ * L151 : sans playwright-core ou sans Chromium, le test ÉCHOUE. Il passait avant en « skip » : playwright-core
+ * avancé sans son Chromium, tous les tests navigateur se sautaient et la porte restait verte.
+ */
 export async function setupBrowser(t) {
   let chromium;
   try {
     const require = createRequire(new URL('../../package.json', import.meta.url));
     ({ chromium } = require('playwright-core'));
-  } catch {
-    t.skip('playwright-core non installé');
-    return null;
+  } catch (cause) {
+    throw new Error('playwright-core ne se charge pas : test navigateur non joué. S’il manque, depuis la racine du dépôt : cd frontend && ../scripts/avec-node.sh npm ci', { cause });
   }
   let partage;
   try {
     partage = await navigateurPartage(chromium);
-  } catch (e) {
-    t.skip(`Chromium indisponible (${String(e.message).split('\n')[0]})`);
-    return null;
+  } catch (cause) {
+    throw new Error(`Chromium ne se lance pas : test navigateur non joué (${String(cause.message).split('\n')[0]}). S’il manque, depuis la racine du dépôt : ${INSTALLER_CHROMIUM}`, { cause });
   }
   serveur ??= serveDist();
   return { browser: vueDuTest(t, partage), base: `http://127.0.0.1:${(await serveur).address().port}` };

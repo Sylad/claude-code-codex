@@ -1,6 +1,6 @@
 // L9 — revue UX r0 des guides longs (/k8s-for-java-developers/, /argocd-k8s-pour-les-nuls/,
 // /cloudflare-pour-les-nuls/), critères tirés du rapport de revue, mesurés sur le site CONSTRUIT
-// (`npx astro build` avant ; tests navigateur en « skip » sans playwright-core/Chromium) :
+// (`npx astro build` avant ; tests navigateur en échec sans playwright-core/Chromium) :
 //  B1 (bloquant, WCAG 1.4.3) : la note du diagramme de séquence de Cloudflare tient dans son cadre,
 //     aux couleurs du site (plus le jaune de mermaid).
 //  M1 (Nielsen 6, 7) : sommaire (colonne dès 80em, bloc repliable en dessous), un id sur chaque section,

@@ -1,0 +1,10 @@
+# Après L151, 2026-12-31, Chromium 1260 installé : les 120 fichiers de tests qui importent e2e-dist.mjs, de-front.mjs ou mesure-barre.mjs, code 1
+# Charge (1, 5, 15 min) : 5.11, 4.83, 6.13 au départ ; 33.04, 49.80, 35.30 à la fin ; durée 11 min 06.
+# Rejoué seul deux fois ensuite, l134-date-longue-320 passe (2 tests sur 2, deux fois).
+not ok 184 - L134 — /learning et /videos (fr et en) à 320 px, texte 200 % et espacements 1.4.12, police 16, 20 et 32 px : chaque date tient dans sa boîte
+# tests 827
+# pass 825
+# fail 1
+# cancelled 0
+# skipped 1
+    +   '/en/videos/ 320 px, police 32 px, texte 200 %, espacements : « 30 décem­bredécembre 2026 » : mois coupé sans trait de césure'

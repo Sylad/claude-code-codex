@@ -1,5 +1,5 @@
 // L126 — cartes Tools tested de /case-studies/ (constats de la revue UX de L122, Nielsen 6, 7 et 8), sur le site
-// CONSTRUIT (`npx astro build` avant ; tests navigateur en « skip » sans playwright-core ni Chromium) :
+// CONSTRUIT (`npx astro build` avant ; tests navigateur en échec sans playwright-core ni Chromium) :
 // 1. une ancre stable par carte (`#outil-<id>`) : le lien d'une Nouveauté vers un outil mène à SA carte, en haut
 //    de la fenêtre et sous l'en-tête fixe, au lieu de la section « Tools tested » 5 900 px plus haut ;
 // 2. un badge de verdict par carte, lisible sans la couleur (libellé + glyphe + bord), texte ≥ 4,5:1, bord ≥ 3:1 ;

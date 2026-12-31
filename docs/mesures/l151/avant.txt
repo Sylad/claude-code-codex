@@ -1,0 +1,23 @@
+# Avant L151, 2026-12-31, Chromium 1260 absent du cache : node --test tests/l25-surtitre-accueil.e2e.test.mjs, code 0
+TAP version 13
+# Subtest: accueil : sur-titre ≥ 4,5:1 au pire pixel, fond autour des lettres compris (6 largeurs, 3 défilements)
+ok 1 - accueil : sur-titre ≥ 4,5:1 au pire pixel, fond autour des lettres compris (6 largeurs, 3 défilements) # SKIP Chromium indisponible (browserType.launch: Executable doesn't exist at ~/.cache/ms-playwright/chromium_headless_shell-1260/chrome-headless-shell-linux64/chrome-headless-shell)
+  ---
+  duration_ms: 288.488558
+  type: 'test'
+  ...
+# Subtest: témoin L25 : le sur-titre sans pastille rougit à 768 px
+ok 2 - témoin L25 : le sur-titre sans pastille rougit à 768 px # SKIP Chromium indisponible (browserType.launch: Executable doesn't exist at ~/.cache/ms-playwright/chromium_headless_shell-1260/chrome-headless-shell-linux64/chrome-headless-shell)
+  ---
+  duration_ms: 13.950876
+  type: 'test'
+  ...
+1..2
+# tests 2
+# suites 0
+# pass 0
+# fail 0
+# cancelled 0
+# skipped 2
+# todo 0
+# duration_ms 420.532309

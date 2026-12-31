@@ -1,5 +1,5 @@
 // L134 — date longue (DateLongue.astro) à 320 px, texte à 200 % et espacements de texte de WCAG 1.4.12, sur le
-// site CONSTRUIT (`npx astro build` avant ; « skip » sans playwright-core ni Chromium). Constat de la revue de
+// site CONSTRUIT (`npx astro build` avant ; échec sans playwright-core ni Chromium). Constat de la revue de
 // L124 : à police par défaut 32 px, « novembre » et « décembre » (bloc « Dernière revue » de /learning et
 // /videos) étaient plus larges que leur ligne et sortaient de leur boîte : 39 px de défilement horizontal.
 //

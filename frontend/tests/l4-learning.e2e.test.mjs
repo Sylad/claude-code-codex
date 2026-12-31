@@ -1,5 +1,5 @@
 // L4 — revue UX de /learning (WCAG 2.2 AA) : défauts corrigés, mesurés sur le site CONSTRUIT
-// (`npx astro build` avant ; « skip » sans playwright-core/Chromium). Avant L4 :
+// (`npx astro build` avant ; échec sans playwright-core/Chromium). Avant L4 :
 // date et compteur du fil à 4,28:1 (text-ink/50, 10 px), champ de recherche sans nom accessible,
 // anneau de focus du champ à 30 % d'opacité, filtres sans état exposé, compteur non annoncé,
 // bouton « Réinitialiser » de 20 px de haut, titres d'articles anglais lus avec la voix française.

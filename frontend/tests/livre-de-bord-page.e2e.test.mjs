@@ -1,6 +1,6 @@
 // L44 — page /livre-de-bord/ sur le site CONSTRUIT : une entrée datée par semaine, rubriques,
 // liens, aucun texte privé ; lien depuis le pied de page de chaque page.
-// Lit dist : lancer `npx astro build` avant. Tests navigateur en « skip » sans Chromium.
+// Lit dist : lancer `npx astro build` avant. Tests navigateur en échec sans Chromium.
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { existsSync, readFileSync } from 'node:fs';

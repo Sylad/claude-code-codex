@@ -2,7 +2,7 @@
 // par page-hero, nouveautes-page et plan-page. Pour chacun de ces trois tests, avec SES sélecteurs et
 // une page qu'il mesure : l'en-tête intact passe, un en-tête sans contraste rougit sur chacun de ses
 // trois textes, un sélecteur qui ne trouve rien rougit, un texte invisible (aucun glyphe) rougit.
-// Lit le site CONSTRUIT : lancer `npx astro build` avant. « skip » sans playwright-core/Chromium.
+// Lit le site CONSTRUIT : lancer `npx astro build` avant. Échec sans playwright-core/Chromium.
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { setupBrowser, contexteEntete, contrasteEntete, ENTETE_PAGEHERO, ENTETE_NOUVEAUTES, ENTETE_PLAN } from './lib/e2e-dist.mjs';
