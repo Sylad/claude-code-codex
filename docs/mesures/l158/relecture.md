@@ -14,7 +14,7 @@ Lot : les deux défauts « à suivre » de la revue de L155, tous deux dans `doc
 - `frontend/tests/l155-mesure-porte.test.mjs` : 2 tests rouges sur 10 avec l'ancien script (commit de plan seul, fichier
   non suivi réécrit), 10 verts après ; puis 2 rouges sur 12 après la relecture, 12 verts une fois corrigé.
 - Chaque morceau de l'empreinte retiré à son tour : au moins un test rougit.
-- ESLint et `cadence analyse` : non joués, `typescript-eslint` et `tsc` manquent dans les `node_modules` de cette copie.
+- ESLint (fichier de test) et `cadence analyse` : verts, joués après la porte (voir plus bas).
 
 ## Relecture
 
@@ -29,3 +29,9 @@ L155, le lot au plan et le diff `8ece9a1..6b84995` à lire lui-même, sans résu
    ancien, verdict « non concluant » justifié. Non corrigé dans le script ; la conduite à tenir est écrite au rapport.
 
 Reste connu : une modification non commitée puis annulée pendant un même passage n'est pas vue, avant comme après L158.
+
+## Après la porte
+
+La porte s'arrêtait au build (« Cannot find module 'astro/config' ») : cette copie n'avait aucun `frontend/node_modules`,
+et `npx` prenait un Astro de son cache. Aucun fichier du lot en cause. Paquets du verrou installés dans la copie
+(`cd frontend && ../scripts/avec-node.sh npm ci`, 548 paquets, rien à commiter) : build vert, 86 pages.
