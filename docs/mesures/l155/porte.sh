@@ -11,16 +11,37 @@ charge() { cut -d' ' -f1-3 /proc/loadavg; }
 maintenant() { echo "${EPOCHREALTIME//[!0-9]/}"; }   # microsecondes, sans le séparateur de la locale
 secondes() { echo "$(($1 / 1000000)),$(($1 / 100000 % 10)) s"; }
 
+# Fichiers où s'écrit la sortie du script (L159), un motif git par fichier : ses descripteurs 1 et 2, ou, derrière
+# un tube, ce que le programme qui le lit a ouvert en écriture (tee). Relu à chaque lecture du code.
+releve_en_cours() {
+  local racine fd p f sources
+  racine="$(git rev-parse --show-toplevel)"
+  for fd in "/proc/$$/fd/1" "/proc/$$/fd/2"; do
+    sources=("$fd")
+    if [ -p "$fd" ]; then
+      for p in /proc/[0-9]*/fd; do [ "$p/0" -ef "$fd" ] && sources+=("$p"); done
+    fi
+    find "${sources[@]}" -maxdepth 1 -perm -200 -printf '%l\0' 2>/dev/null
+  done | while IFS= read -r -d '' f; do
+    printf ':(top,exclude,literal)%s\0' "${f#"$racine"/}"   # hors du dépôt, le motif ne désigne rien
+  done
+}
+
 # Le code mesuré : commits arrivés et écart depuis le départ, contenu des fichiers non suivis (pas celui d'une copie de
-# travail imbriquée) ; sauf .cadence/ (plan et suivi du lead).
+# travail imbriquée) ; sauf .cadence/ (plan et suivi du lead) et le relevé en cours.
 commit="$(git rev-parse --short HEAD)"; base="$commit"
 code_lu() {
-  { git rev-list "$base..HEAD" -- . ':(exclude).cadence'
-    git diff "$base" -- . ':(exclude).cadence'
-    git ls-files -oz --exclude-standard -- . ':(exclude).cadence' | tar -c --no-recursion --null -T - --mtime=@0; } | sha256sum
+  local hors
+  mapfile -d '' -t hors < <(releve_en_cours)
+  hors+=(':(exclude).cadence')
+  { git rev-list "$base..HEAD" -- . "${hors[@]}"
+    git diff "$base" -- . "${hors[@]}"
+    git ls-files -oz --exclude-standard -- . "${hors[@]}" | tar -c --no-recursion --null -T - --mtime=@0; } | sha256sum
 }
+if [ -p "/proc/$$/fd/1" ] || [ -p "/proc/$$/fd/2" ]; then sleep 1; fi   # laisser tee ouvrir son fichier
 depart="$(code_lu)"
-[ -z "$(git status --porcelain)" ] || commit="$commit + modifications non commitées"
+mapfile -d '' -t releve < <(releve_en_cours)
+[ -z "$(git status --porcelain -- . "${releve[@]}")" ] || commit="$commit + modifications non commitées"
 echo "date : $(date '+%F %T')"
 echo "machine : $(hostname), $(nproc) cœurs ; node $(scripts/avec-node.sh node --version) ; commit $commit"
 sortie="$(mktemp)"; trap 'rm -f "$sortie"' EXIT

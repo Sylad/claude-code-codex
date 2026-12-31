@@ -4,6 +4,7 @@
 // Hors du cas « vrais codes », les codes de sortie sont fixés ici, et 300 s est la borne exacte de la règle, pas un relevé.
 // L158 : plan vécu de .cadence/raf.yaml (l'état d'avant est le même sans sa dernière ligne) ; le fichier non suivi porte les
 // relevés docs/mesures/l151/avant.txt puis apres.txt.
+// L159 : le relevé déjà là qu'une mesure prolonge ou remplace est docs/mesures/l155/essai.txt (vraie sortie de porte.sh).
 // Le build et la suite sont remplacés par un faux avec-node.sh ; l'horloge avance d'autant, sans attendre.
 import test from 'node:test';
 import assert from 'node:assert/strict';
@@ -29,7 +30,7 @@ const git = (cwd, args) => {
   return r.stdout;
 };
 
-function jouer(t, { durees, resume = RESUME, codes = [0, 0, 0], pendant = '', nonSuivis = {}, copie = '' }) {
+function jouer(t, { durees, resume = RESUME, codes = [0, 0, 0], pendant = '', nonSuivis = {}, copie = '', lancer = 'bash porte.sh' }) {
   const racine = mkdtempSync(join(tmpdir(), 'l155-'));
   t.after(() => rmSync(racine, { recursive: true, force: true }));
   for (const d of ['frontend', 'scripts', '.cadence']) mkdirSync(join(racine, d));
@@ -63,7 +64,7 @@ esac
   git(racine, COMMIT);
   for (const [nom, texte] of Object.entries(nonSuivis)) ecrire(nom, texte);
   if (copie) git(racine, `worktree add -q ${copie}`);
-  const r = spawnSync('/bin/bash', ['porte.sh'], { cwd: racine, env: sansGit(), encoding: 'utf8' });
+  const r = spawnSync('/bin/bash', ['-c', lancer], { cwd: racine, env: sansGit(), encoding: 'utf8' });
   const commites = git(racine, 'log -3 --format= --name-only').trim().split('\n'); // au plus un commit par passage
   return { commites, code: r.status, sortie: r.stdout + r.stderr, appels: readFileSync(join(racine, 'appels'), 'utf8') };
 }
@@ -170,6 +171,58 @@ test('un commit de code annulé dans le même passage, ou qui enregistre un fich
 test('une copie de travail imbriquée qui change pendant la mesure : elle reste valable', (t) => {
   const r = jouer(t, { durees: DUREES, copie: 'frontend/copie', pendant: 'date +%N >> frontend/copie/frontend/suivi;' });
   assert.match(r.sortie, /^verdict : accepter/m);
+});
+
+// Vécu (revue de L158) : « porte.sh > fichier neuf du dépôt » grossissait à chaque passage et faisait refuser la mesure.
+const RELEVE = 'frontend/relevé [1].txt';
+const garde = (redirection, fichier = RELEVE) => `bash porte.sh ${redirection}; c=$?; cat "${fichier}"; exit $c`;
+const REDIRECTIONS = [
+  { lancer: garde(`> "${RELEVE}"`) },
+  { lancer: garde(`> "${RELEVE}" 2>&1`) },
+  { lancer: `bash porte.sh 2> "${RELEVE}"`, pendant: `echo avis >> "${RELEVE}";` },
+  { lancer: `set -o pipefail; bash porte.sh | tee "${RELEVE}"` },
+  // tee n'ouvre son fichier qu'après le départ du script.
+  { lancer: `set -o pipefail; bash porte.sh | (sleep 0.3; tee -a "${RELEVE}")`, nonSuivis: { [RELEVE]: lire('l155/essai.txt') } },
+  { lancer: garde(`>> "${RELEVE}"`), nonSuivis: { [RELEVE]: lire('l155/essai.txt') } },
+  { lancer: garde('> frontend/suivi', 'frontend/suivi') }, // relevé déjà commité, remplacé
+];
+
+test('la sortie de la mesure gardée dans le dépôt : elle reste valable, sans passer pour une modification', (t) => {
+  for (const cas of REDIRECTIONS) {
+    const r = jouer(t, { durees: DUREES, ...cas });
+    const mesure = r.sortie.slice(r.sortie.lastIndexOf('date : '));
+    assert.match(mesure, /^verdict : accepter la durée et clore$/m, cas.lancer);
+    assert.match(mesure, /; commit [0-9a-f]+$/m, cas.lancer);
+    assert.equal(r.code, 0, cas.lancer);
+  }
+});
+
+test('la sortie gardée dans le dépôt ne cache pas un code changé, ajouté à côté ou commité', (t) => {
+  for (const cas of REDIRECTIONS) {
+    for (const change of ['touch "frontend/relevé 1.txt";', `date +%N >> cadence.yaml; git add cadence.yaml; git ${COMMIT};`]) {
+      const r = jouer(t, { durees: DUREES, ...cas, pendant: change });
+      assert.match(r.sortie, REFUS, `${cas.lancer} : ${change}`);
+      assert.equal(r.code, 1);
+    }
+  }
+});
+
+test('un fichier du dépôt qui ne reçoit pas la sortie compte toujours comme du code', (t) => {
+  const change = 'date +%N >> frontend/suivi;';
+  // Sortie hors du dépôt, dans un dossier voisin au nom plus long.
+  const dehors = jouer(t, { durees: DUREES, pendant: change, lancer: 'f="$PWD-releve"; bash porte.sh > "$f"; c=$?; cat "$f"; rm "$f"; exit $c' });
+  assert.match(dehors.sortie, REFUS);
+  // Filtre du dépôt, seulement lu par le programme au bout du tube.
+  const filtre = jouer(t, {
+    durees: DUREES, nonSuivis: { 'frontend/filtre.sh': 'cat\n' }, pendant: 'echo "# note" >> frontend/filtre.sh;',
+    lancer: 'set -o pipefail; bash porte.sh | bash frontend/filtre.sh',
+  });
+  assert.match(filtre.sortie, REFUS);
+  // Sortie jetée : un autre programme branché sur /dev/null écrit dans le code.
+  const jetee = jouer(t, {
+    durees: DUREES, pendant: change, lancer: 'sleep 60 < /dev/null 9>> frontend/suivi & bash porte.sh > /dev/null; c=$?; kill $!; exit $c',
+  });
+  assert.equal(jetee.code, 1);
 });
 
 test('le résumé du reporter « spec » (terminal) se lit comme celui de TAP', (t) => {
