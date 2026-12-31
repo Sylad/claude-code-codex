@@ -1691,12 +1691,15 @@ lots:
     finished: 2026-12-30
   - id: L151
     title: "Lot à part de l'arbitrage de L150 (.cadence/decisions/claude-code-codex-L150.txt) : le Chromium attendu par playwright-core 1.66.1 (headless shell 1260) manque au cache partagé de la machine ; sans lui, les tests navigateur se sautent et la porte passe au vert. L'installer, et faire échouer la "
-    status: todo
+    status: done
     estimate: 0.3
     created: 2026-12-30
     notes:
       - { date: 2026-12-30, text: "le Chromium attendu par playwright-core 1.66.1 (headless shell 1260) manque au cache partagé de la machine ; sans lui, les tests navigateur se sautent et la porte passe au vert. L'installer, et faire échouer la porte quand il manque ? Recommandation : oui aux deux, l'installation d'abord, le garde dans un lot à part." }
       - { date: 2026-12-31, text: "Décision prise d'office (recommandation du run), à tenir pour acquise en revue : DÉCISION-LEAD : relancer l'installation depuis le dépôt principal après fusion, pour que 1260 y soit inscrit durablement ? Recommandation : oui, une fois, « cd frontend && ../scripts/avec-node.sh npx playwright-core install --only-shell --no-remove chromium » (rien à télécharger si 1260 est encore là)." }
+    review: { date: 2026-12-31, verdict: "conforme : revue auto 502a3b7720390da1ed80fee6e1c84e05c228b612 (.cadence/revues/claude-code-codex-L151.md), reporté sur main 1bb4c25", commit: 1bb4c258c490c30cb068f8a62d6d3260572fd174, time: "11:07", instant: "2026-12-31T10:07:39.229Z" }
+    started: 2026-12-31
+    finished: 2026-12-31
   - id: L152
     title: "Lot à part de l'arbitrage de L150 (.cadence/revues/claude-code-codex-L150.md) : reprendre les 4 défaut(s) « à suivre » de sa relecture, le lot étant entré sans attendre (D-136)"
     status: done
