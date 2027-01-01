@@ -341,3 +341,6 @@
 - L159 (31-12, suite de la revue de L158) — `docs/mesures/l155/porte.sh` ne prend plus sa propre sortie gardée dans le
   dépôt (`>`, `>>`, `2>`, `| tee`) pour un code changé : le fichier est trouvé par les descripteurs ouverts (`/proc`), pas
   par son nom ; tout autre fichier compte toujours. Aucun écran touché.
+- L160 (01-01-2027, suite de L157) — porte mesurée sur `dark-blue` par `docs/mesures/l155/porte.sh` : médiane 3 min 55,
+  trois passages verts (`docs/mesures/l157/porte.txt`, `docs/mesures/l160/rapport.md`). Décision, selon la règle du plan :
+  sous 5 min, durée acceptée, le chantier fusion / lecture de fichier / largeurs n'est pas ouvert. Aucun écran touché.

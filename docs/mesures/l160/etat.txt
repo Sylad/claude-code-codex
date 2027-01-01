@@ -1,0 +1,23 @@
+== étape 1 du rapport de L157, jouée depuis la copie de travail du lot L160, pas depuis le dépôt principal
+date : 2027-01-01 12:21:27
+commande : (cd frontend && ../scripts/avec-node.sh npx playwright-core install --only-shell --no-remove chromium)
+BEWARE: your OS is not officially supported by Playwright; downloading fallback build for ubuntu24.04-x64.
+BEWARE: your OS is not officially supported by Playwright; downloading fallback build for ubuntu24.04-x64.
+code 0
+
+== inscriptions dans ~/.cache/ms-playwright/.links, relues après la mesure
+date : 2027-01-01 12:34:14
+au nom de cette copie (temporaire) : 1
+au nom du dépôt principal : 0
+
+== main
+commande : git log -1 --format='%h %ci %s' main
+c0f1159c91 2027-01-01 10:54:49 +0100 registre: D-1, ce que la demande attend est écrit
+commande : git log --format='%h %ci %s' main -- docs/mesures/l155/porte.sh
+1e541f352c 2026-12-31 17:49:06 +0100 fix(L159): porte.sh suit aussi un nom de fichier à barre oblique inverse ; gardes du relevé testées
+34287d7bf6 2026-12-31 17:49:05 +0100 fix(L159): porte.sh n'écarte que le fichier qui reçoit la sortie, même ouvert tard par tee
+dcd12a04f5 2026-12-31 17:49:03 +0100 fix(L159): porte.sh ne prend plus son propre relevé, gardé dans le dépôt, pour un code changé
+4bbcaeadeb 2026-12-31 14:43:24 +0100 fix(L158): porte.sh ignore une copie de travail imbriquée et compte un commit de code annulé ; contrat rendu
+bb5f5a6ede 2026-12-31 14:43:23 +0100 fix(L158): porte.sh accepte un commit de plan seul et voit un fichier non suivi réécrit
+30fc48b2e0 2026-12-31 12:36:02 +0100 fix(L155): porte.sh refuse un code changé en cours de mesure ; contrat rendu et relecture
+ee266b29d3 2026-12-31 12:36:01 +0100 docs(L155): la porte se remesure par le lead sur dark-blue, commande et règle prêtes

@@ -1,0 +1,7 @@
+date : 2027-01-01 12:21:34
+machine : dark-blue, 12 cœurs ; node v22.23.5 ; commit c66f0d7e7a
+passage 1 : 235,3 s ; code 0 ; sautés 1 ; charge 1.55 1.14 1.33 -> 39.58 28.97 13.04
+passage 2 : 232,0 s ; code 0 ; sautés 1 ; charge 39.58 28.97 13.04 -> 45.56 43.89 22.94
+passage 3 : 246,6 s ; code 0 ; sautés 1 ; charge 45.56 43.89 22.94 -> 42.64 51.05 31.24
+médiane : 235,3 s
+verdict : accepter la durée et clore

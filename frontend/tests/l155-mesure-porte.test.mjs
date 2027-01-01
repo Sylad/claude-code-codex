@@ -258,3 +258,32 @@ test('un fichier suivi supprimé, ou renommé, pendant la mesure : non concluant
 test('le résumé du reporter « spec » (terminal) se lit comme celui de TAP', (t) => {
   assert.match(jouer(t, { durees: [278.9, 278.9, 278.9], resume: RESUME.replaceAll('# ', 'ℹ ') }).sortie, /^verdict : accepter/m);
 });
+
+// L160 : la mesure réelle du 01-01-2027, docs/mesures/l157/porte.txt (vraie sortie de porte.sh sur dark-blue).
+const RAPPORT = lire('l160/rapport.md');
+const PASSAGE = /^passage (\d) : ([\d,]+) s ; code (\d+) ; sautés (\S+) ; charge ([\d. ]+) -> ([\d. ]+)$/;
+const passages = (texte) => texte.split(/\r?\n/).flatMap((ligne) => {
+  const m = ligne.match(PASSAGE);
+  return m ? [{ n: m[1], s: Number(m[2].replace(',', '.')), code: m[3], sautes: m[4], avant: m[5], apres: m[6] }] : [];
+});
+const enMinutes = (s) => `${Math.floor(Math.round(s) / 60)} min ${String(Math.round(s) % 60).padStart(2, '0')}`;
+
+test('mesure réelle : porte.sh, rejoué sur ses durées et ses codes, redonne sa médiane et son verdict', (t) => {
+  const releve = lire('l157/porte.txt');
+  const lus = passages(releve);
+  assert.deepEqual(passages(releve.replaceAll('\n', '\r\n')), lus);
+  assert.deepEqual(lus.map((p) => [p.n, p.code, p.sautes]), [['1', '0', '1'], ['2', '0', '1'], ['3', '0', '1']]);
+  const fin = (texte) => texte.slice(texte.indexOf('médiane : ')).trim();
+  assert.equal(fin(jouer(t, { durees: lus.map((p) => p.s), codes: lus.map((p) => p.code) }).sortie), fin(releve));
+});
+
+test('le rapport de la mesure réelle reprend chaque durée avec sa charge, et la médiane', () => {
+  const lus = passages(lire('l157/porte.txt'));
+  const virgule = (texte) => texte.replaceAll('.', ',').replaceAll(' ', ' ; ');
+  for (const p of lus) {
+    const ligne = `| ${p.n} | ${p.s.toFixed(1).replace('.', ',')} s (${enMinutes(p.s)}) | ${virgule(p.avant)} | ${virgule(p.apres)} |`;
+    assert.ok(RAPPORT.includes(ligne), ligne);
+  }
+  const mediane = lus.map((p) => p.s).sort((a, b) => a - b)[1];
+  assert.ok(RAPPORT.includes(`**Médiane : ${mediane.toFixed(1).replace('.', ',')} s, soit ${enMinutes(mediane)}`));
+});
