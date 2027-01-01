@@ -22,8 +22,9 @@ Tests : `cd frontend && npx astro build && npm test` (node --test ; les tests e2
 ils échouent si le JSON versionné n'est plus à jour. Node ≥ 22.23.4 obligatoire pour Astro 7 (`.nvmrc`).
 Durée de la porte (build et tests) sur `dark-blue`, calme au départ (L160, 01-01-2027) : médiane 3 min 55 sur trois
 passages verts (3 min 52 à 4 min 07). Sous 5 min : durée acceptée, pas de chantier (fusion, lecture de fichier, largeurs). Machine
-partagée le 30-12 (L150) : 4 min 07 à 6 min 59. Remesurer (le lead, ou un lot dont c'est la demande) : `bash docs/mesures/l155/porte.sh` ; relevé :
-`docs/mesures/l157/porte.txt` ; détail par fichier : `docs/mesures/l150/rapport.md`. Un nouveau test
+partagée le 30-12 (L150) : 4 min 07 à 6 min 59. Remesurer (le lead, ou un lot dont c'est la demande) :
+`bash docs/mesures/l155/porte.sh`, relevé gardé dans le dossier de mesures du nouveau lot ; celui de L160
+(`docs/mesures/l160/porte.txt`) reste tel quel. Détail par fichier : `docs/mesures/l150/rapport.md`. Un nouveau test
 navigateur passe par `setupBrowser` (un navigateur par fichier), attend `pageStable` et jamais `networkidle` ; un
 balayage de toutes les pages passe par `pagesDeFront` (`tests/lib/de-front.mjs`).
 

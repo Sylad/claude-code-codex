@@ -1,6 +1,6 @@
 # L157 — la remesure de la porte attend toujours le lead
 
-> **Suite, 01-01-2027 (L160) : la mesure est faite**, relevé dans `porte.txt`, médiane sous 5 min, durée acceptée.
+> **Suite, 01-01-2027 (L160) : la mesure est faite**, relevé dans `../l160/porte.txt`, médiane sous 5 min, durée acceptée.
 > Voir `../l160/rapport.md`. Le reste de cette page dit l'état au 31-12 et n'a pas été réécrit.
 
 **Ce lot n'a ni remesuré la porte ni réinscrit Chromium 1260.** La durée n'y est donc ni acceptée ni refusée. Si le

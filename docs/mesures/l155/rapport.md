@@ -1,5 +1,8 @@
 # L155 — qui remesure la porte, et où
 
+> **Suite, 01-01-2027 (L160) : la mesure est faite**, voir `../l160/rapport.md`. Peut désormais la lancer : le lead, ou un
+> lot dont c'est la demande. Le reste de cette page dit l'état au 31-12.
+
 Réponse : **le lead, sur `dark-blue`, depuis le dépôt principal, hors de toute session de lot**, par
 `bash docs/mesures/l155/porte.sh`. La porte n'est **pas** remesurée ici : la suite entière est interdite dans ce lot.
 

@@ -259,7 +259,7 @@ test('le résumé du reporter « spec » (terminal) se lit comme celui de TAP', 
   assert.match(jouer(t, { durees: [278.9, 278.9, 278.9], resume: RESUME.replaceAll('# ', 'ℹ ') }).sortie, /^verdict : accepter/m);
 });
 
-// L160 : la mesure réelle du 01-01-2027, docs/mesures/l157/porte.txt (vraie sortie de porte.sh sur dark-blue).
+// L160 : la mesure réelle du 01-01-2027, docs/mesures/l160/porte.txt (vraie sortie de porte.sh sur dark-blue).
 const RAPPORT = lire('l160/rapport.md');
 const PASSAGE = /^passage (\d) : ([\d,]+) s ; code (\d+) ; sautés (\S+) ; charge ([\d. ]+) -> ([\d. ]+)$/;
 const passages = (texte) => texte.split(/\r?\n/).flatMap((ligne) => {
@@ -269,7 +269,7 @@ const passages = (texte) => texte.split(/\r?\n/).flatMap((ligne) => {
 const enMinutes = (s) => `${Math.floor(Math.round(s) / 60)} min ${String(Math.round(s) % 60).padStart(2, '0')}`;
 
 test('mesure réelle : porte.sh, rejoué sur ses durées et ses codes, redonne sa médiane et son verdict', (t) => {
-  const releve = lire('l157/porte.txt');
+  const releve = lire('l160/porte.txt');
   const lus = passages(releve);
   assert.deepEqual(passages(releve.replaceAll('\n', '\r\n')), lus);
   assert.deepEqual(lus.map((p) => [p.n, p.code, p.sautes]), [['1', '0', '1'], ['2', '0', '1'], ['3', '0', '1']]);
@@ -278,7 +278,7 @@ test('mesure réelle : porte.sh, rejoué sur ses durées et ses codes, redonne s
 });
 
 test('le rapport de la mesure réelle reprend chaque durée avec sa charge, et la médiane', () => {
-  const lus = passages(lire('l157/porte.txt'));
+  const lus = passages(lire('l160/porte.txt'));
   const virgule = (texte) => texte.replaceAll('.', ',').replaceAll(' ', ' ; ');
   for (const p of lus) {
     const ligne = `| ${p.n} | ${p.s.toFixed(1).replace('.', ',')} s (${enMinutes(p.s)}) | ${virgule(p.avant)} | ${virgule(p.apres)} |`;
@@ -286,4 +286,13 @@ test('le rapport de la mesure réelle reprend chaque durée avec sa charge, et l
   }
   const mediane = lus.map((p) => p.s).sort((a, b) => a - b)[1];
   assert.ok(RAPPORT.includes(`**Médiane : ${mediane.toFixed(1).replace('.', ',')} s, soit ${enMinutes(mediane)}`));
+});
+
+// Vécu (relecture de L160) : l'en-tête interdisait toute session de lot, CLAUDE.md permettait celle dont c'est la demande.
+test('porte.sh et CLAUDE.md disent la même chose de qui peut lancer la mesure', () => {
+  const claude = readFileSync(new URL('../../CLAUDE.md', import.meta.url), 'utf8');
+  for (const texte of [claude, lire('l155/porte.sh'), lire('l155/rapport.md')]) {
+    assert.match(texte.replace(/\s+(?:[#>] )?/g, ' '), /le lead, ou un lot dont c'est la demande/i);
+  }
+  assert.doesNotMatch(lire('l155/porte.sh'), /jamais dans une session de lot/i);
 });
