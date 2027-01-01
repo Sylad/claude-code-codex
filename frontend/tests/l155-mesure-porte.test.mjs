@@ -289,39 +289,48 @@ test('le rapport de la mesure réelle reprend chaque durée avec sa charge, et l
 });
 
 // Vécu (relecture puis revue de L160) : trois textes se contredisaient, puis une phrase de même sens faisait rougir la porte.
-test('porte.sh et CLAUDE.md disent la même chose de qui peut lancer la mesure', () => {
+test('CLAUDE.md et le rapport de L155 portent le même champ « lanceurs-porte » que porte.sh', () => {
   const claude = readFileSync(new URL('../../CLAUDE.md', import.meta.url), 'utf8');
-  memesLanceurs({ 'CLAUDE.md': claude, 'porte.sh': lire('l155/porte.sh'), 'rapport.md': lire('l155/rapport.md') });
+  memesLanceurs(lire('l155/porte.sh'), { 'CLAUDE.md': claude, 'docs/mesures/l155/rapport.md': lire('l155/rapport.md') });
 });
 
-// Seul le champ fixe « lanceurs-porte » est comparé, seul sur sa ligne (commentaire) : le sens des phrases se relit à la main.
-function lanceurs(texte) {
-  return [...texte.matchAll(/^(?:#|<!--) lanceurs-porte : ([a-z, -]+?)(?: -->)?$/gm)].map((m) => m[1]);
+// Seul ce champ fixe (un commentaire, seul sur sa ligne) est comparé : le sens des phrases autour se relit à la main.
+function lignes(texte, debut) {
+  return texte.split(/\r?\n/).filter((l) => l.startsWith(debut));
 }
-function memesLanceurs(textes) {
-  const attendu = lanceurs(textes['porte.sh']);
-  for (const [nom, texte] of Object.entries(textes)) {
-    const lus = lanceurs(texte);
-    assert.equal(lus.length, 1, `${nom} : une seule ligne « lanceurs-porte : … » attendue, en commentaire, ${lus.length} lue(s)`);
-    assert.deepEqual(lus, attendu, `${nom} : mettre la même ligne « lanceurs-porte » que docs/mesures/l155/porte.sh`);
+function memesLanceurs(porte, pages) {
+  const source = lignes(porte, '# lanceurs-porte : ');
+  assert.equal(source.length, 1, `docs/mesures/l155/porte.sh : une seule ligne « # lanceurs-porte : … » attendue, ${source.length} lue(s)`);
+  const attendue = `<!-- ${source[0].slice(2)} -->`;
+  for (const [nom, texte] of Object.entries(pages)) {
+    assert.deepEqual(lignes(texte, '<!-- lanceurs-porte'), [attendue], `${nom} : écrire une seule fois, seule sur sa ligne : ${attendue}`);
   }
 }
 
 // Phrases : CLAUDE.md de L160, puis celle de la revue de L160 (défaut 1), puis une autre de même sens.
-test('reformuler la phrase « qui peut lancer » ne rougit pas ; changer, doubler ou perdre le champ rougit', () => {
+test('« qui peut lancer » : la phrase se reformule, la règle change partout ; un champ différent, doublé ou perdu rougit', () => {
   const porte = lire('l155/porte.sh');
-  const [qui] = lanceurs(porte);
-  const champ = `<!-- lanceurs-porte : ${qui} -->`;
-  const essai = (claude) => () => memesLanceurs({ 'porte.sh': porte, 'CLAUDE.md': claude });
+  const essai = (claude, source = porte) => () => memesLanceurs(source, { 'CLAUDE.md': claude });
+  const [ligne] = lignes(porte, '# lanceurs-porte : ');
+  const champ = `<!-- ${ligne.slice(2)} -->`;
   for (const phrase of [
     "le lead, ou un lot dont c'est la demande", "par le lead ou par un lot dont c'est la demande", 'réservé au lead et au lot qui le demande',
   ]) {
     const claude = `Remesurer (${phrase}) :\n\`bash docs/mesures/l155/porte.sh\`.\n${champ}\n`;
     assert.doesNotThrow(essai(claude), phrase);
-    assert.doesNotThrow(essai(claude.replaceAll('\n', '\r\n')), `${phrase}, en CRLF`);
+    assert.doesNotThrow(essai(claude.replaceAll('\n', '\r\n'), porte.replaceAll('\n', '\r\n')), `${phrase}, en CRLF`);
   }
-  assert.throws(essai('<!-- lanceurs-porte : lead -->\n'), /mettre la même ligne/);
-  assert.throws(essai(`${champ}\n${champ}\n`), /2 lue/);
-  assert.throws(essai("Remesurer (le lead, ou un lot dont c'est la demande)\n"), /0 lue/);
-  assert.throws(essai(`La ligne \`${champ}\` est citée en code.\n`), /0 lue/);
+  // Relecture de L161 : la règle changée dans tous les fichiers à la fois reste verte.
+  const autre = (texte) => texte.replace('lanceurs-porte : ', 'lanceurs-porte : autre, ');
+  assert.doesNotThrow(essai(autre(champ), autre(porte)));
+  const conseil = { message: new RegExp(`^CLAUDE.md : .* : ${champ}`) };
+  assert.throws(essai(autre(champ)), conseil);
+  assert.throws(essai(`${champ}\n${champ}\n`), conseil);
+  assert.throws(essai("Remesurer (le lead, ou un lot dont c'est la demande)\n"), conseil);
+  assert.throws(essai(`La ligne \`${champ}\` est citée en code.\n`), conseil);
+  // Relecture de L161 : la ligne de porte.sh recopiée telle quelle ferait un titre Markdown ; et c'est porte.sh qui est nommé
+  // quand c'est lui qui a perdu ou doublé son champ.
+  assert.throws(essai(`${ligne}\n`), conseil);
+  assert.throws(essai(champ, porte.replace(ligne, '#')), /porte\.sh : .* 0 lue/);
+  assert.throws(essai(champ, `${porte}${ligne}\n`), /porte\.sh : .* 2 lue/);
 });
