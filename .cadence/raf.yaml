@@ -1797,6 +1797,7 @@ lots:
     title: "Lot à part de l'arbitrage de L157 (.cadence/decisions/claude-code-codex-L157.txt) : lancer à la main, sans rouvrir de lot, les commandes de docs/mesures/l157/rapport.md sur dark-blue ? Recommandation : oui ; un lot de plus buterait sur la même interdiction (L153, L155, L157). Médiane sous 5 min"
     status: done
     estimate: 0.3
+    delivered: { date: 2027-01-01, sha: 0951f6b11aace1f347e906c1de771e66d3894561 }
     created: 2026-12-31
     notes:
       - { date: 2026-12-31, text: "lancer à la main, sans rouvrir de lot, les commandes de docs/mesures/l157/rapport.md sur dark-blue ? Recommandation : oui ; un lot de plus buterait sur la même interdiction (L153, L155, L157). Médiane sous 5 min, accepter la durée et clore ; sinon, ouvrir le chantier fusion, lecture de fichier et largeurs." }
