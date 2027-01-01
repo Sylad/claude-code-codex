@@ -26,3 +26,4 @@
 - tout commit hors `.cadence/` arrivé dans le dépôt mesuré pendant `porte.sh`, livraison d'un autre lot comprise, rend la mesure « non concluante » (`porte.sh:19` et `:41`). (L157, 2026-12-31)
 - `porte.sh` reconnaît les fichiers de sortie par `/proc` et ne suit qu’un seul étage de tube. (L159, 2026-12-31)
 - sur dark-blue, installer Chromium depuis une copie temporaire inscrit cette copie dans le cache Playwright. L’inscription du dépôt principal reste distincte, décision actée sur main (ac35f5c). (L160, 2027-01-01)
+- le filtre historique `--test-name-pattern="porte.sh et CLAUDE.md"` sélectionne désormais zéro test et rend le code 0. (L161, 2027-01-01)
