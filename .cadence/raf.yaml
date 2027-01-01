@@ -767,6 +767,7 @@ lots:
     notes:
       - { date: 2026-12-01, text: "01-12 : étape 1 faite (6d923c7, docs/etudes/modern-web-guidance-legacy-scan.md) : 9 pistes utiles sur 45 ; conseil : étape 2 /test-tool du skill (version figée 1.0.3, DISABLE_TELEMETRY=1, compter les déclenchements « MANDATORY », surveiller « PROBLEM DETECTED »). Étape 2 = geste du lead (touche ~/.claude)." }
       - { date: 2026-12-16, text: "16-12 arbitrage du lead (D-93) : DÉCOUPÉ — L68 se clôt sur l'étape 1 avec L68/t1 (214 fichiers et non 239, docs/etudes/modern-web-guidance-legacy-scan.md:15 ; sha 7ba5ecc, pas 6d923c7) ; étapes 2 et 3 dans le lot de suite. D-1 doit pointer le lot de suite." }
+      - { date: 2027-01-01, text: "Décision prise d'office (recommandation du run), à tenir pour acquise en revue : DÉCISION-LEAD : la note du 01-12 de L68 (.cadence/raf.yaml:768) cite 6d923c7, absent du dépôt, au lieu de 7ba5ecc ; faut-il la réécrire alors que la demande dit « rien d'autre » et que raf est interdit ici ? Recommandation : le lead corrige la note par raf (ou la laisse, la note du 16-12 donnant déjà le bon sha), ferme L68/t1 et fait pointer D-1 vers L141." }
     tasks:
       - { id: t1, title: "Corriger « 239 fichiers de guides » en 214 (guides/ du paquet 1.0.3) dans l'étude legacy-scan ; garder la commande exacte et le sha des fronts scannés ; note du lot : 6d923c7 → 7ba5ecc", status: todo }
   - id: L69
