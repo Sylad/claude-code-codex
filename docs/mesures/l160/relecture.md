@@ -18,7 +18,7 @@ le lot au plan et le diff à lire lui-même, sans résumé. Deux défauts, mineu
 ## Leçons
 
 - (a) Durées, charges et médiane tenues par `frontend/tests/l155-mesure-porte.test.mjs` ; le reste relu à la main.
-- (b), (h) Lecture du relevé ligne à ligne, même résultat en LF et en CRLF. Pas d'autre appariement de textes libres.
+- (b), (h) Lecture du relevé ligne à ligne, même résultat en LF et en CRLF. Le test appariait aussi la phrase « qui peut lancer » : champ fixe depuis L161.
 - (c) Scénario 2 ci-dessus.
 - (e) `main` lu à `c0f1159c91` : contient L155, L158 et L159 pour `porte.sh` (`etat.txt`).
 - (f) Code changé pendant la mesure : gardé par `porte.sh`, qui n'en a vu aucun ; cas déjà testés.

@@ -344,3 +344,7 @@
 - L160 (01-01-2027, suite de L157) — porte mesurée sur `dark-blue` par `docs/mesures/l155/porte.sh` : médiane 3 min 55,
   trois passages verts (`docs/mesures/l160/porte.txt`, `docs/mesures/l160/rapport.md`). Décision, selon la règle du plan :
   sous 5 min, durée acceptée, le chantier fusion / lecture de fichier / largeurs n'est pas ouvert. Aucun écran touché.
+- L161 (01-01-2027, suite des revues de L160 et L68) — qui peut lancer la mesure de la porte : champ fixe `lanceurs-porte`
+  (une ligne de commentaire, la même dans `CLAUDE.md`, `docs/mesures/l155/porte.sh` et son `rapport.md`), seul comparé
+  par le test ; la phrase autour se reformule librement. Contrat de L68 : points 57 et 58 dits non faits, l'étude n'a
+  jamais contenu la commande exacte ni le sha des fronts (`frontend/tests/contrats.test.mjs`). Aucun écran touché.

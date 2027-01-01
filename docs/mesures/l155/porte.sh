@@ -2,6 +2,7 @@
 # L155 — remesure la porte (build puis suite entière) en trois passages et applique la règle du plan.
 # À lancer par le lead, ou un lot dont c'est la demande (trois passages, 25 min au plus), sur dark-blue calme, depuis la
 # racine du dépôt : bash docs/mesures/l155/porte.sh. Dans tout autre lot, la suite entière est réservée à la porte de fin.
+# lanceurs-porte : lead, lot-demandeur
 set -uo pipefail
 PLAFOND_US=300000000   # 5 min (L150)
 SAUTES=1               # nombre de tests sautés relevé par L150 ; plus haut, des tests n'ont pas tourné

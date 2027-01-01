@@ -27,6 +27,7 @@ partagée le 30-12 (L150) : 4 min 07 à 6 min 59. Remesurer (le lead, ou un lot 
 (`docs/mesures/l160/porte.txt`) reste tel quel. Détail par fichier : `docs/mesures/l150/rapport.md`. Un nouveau test
 navigateur passe par `setupBrowser` (un navigateur par fichier), attend `pageStable` et jamais `networkidle` ; un
 balayage de toutes les pages passe par `pagesDeFront` (`tests/lib/de-front.mjs`).
+<!-- lanceurs-porte : lead, lot-demandeur -->
 
 **Chromium des tests** (L151) : sans le Chromium qu'attend `playwright-core`, `setupBrowser` fait échouer le test (il le
 sautait : porte verte sans rien mesurer). Après une montée de `playwright-core`, depuis la racine :

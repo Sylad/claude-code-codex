@@ -288,11 +288,40 @@ test('le rapport de la mesure réelle reprend chaque durée avec sa charge, et l
   assert.ok(RAPPORT.includes(`**Médiane : ${mediane.toFixed(1).replace('.', ',')} s, soit ${enMinutes(mediane)}`));
 });
 
-// Vécu (relecture de L160) : l'en-tête interdisait toute session de lot, CLAUDE.md permettait celle dont c'est la demande.
+// Vécu (relecture puis revue de L160) : trois textes se contredisaient, puis une phrase de même sens faisait rougir la porte.
 test('porte.sh et CLAUDE.md disent la même chose de qui peut lancer la mesure', () => {
   const claude = readFileSync(new URL('../../CLAUDE.md', import.meta.url), 'utf8');
-  for (const texte of [claude, lire('l155/porte.sh'), lire('l155/rapport.md')]) {
-    assert.match(texte.replace(/\s+(?:[#>] )?/g, ' '), /le lead, ou un lot dont c'est la demande/i);
+  memesLanceurs({ 'CLAUDE.md': claude, 'porte.sh': lire('l155/porte.sh'), 'rapport.md': lire('l155/rapport.md') });
+});
+
+// Seul le champ fixe « lanceurs-porte » est comparé, seul sur sa ligne (commentaire) : le sens des phrases se relit à la main.
+function lanceurs(texte) {
+  return [...texte.matchAll(/^(?:#|<!--) lanceurs-porte : ([a-z, -]+?)(?: -->)?$/gm)].map((m) => m[1]);
+}
+function memesLanceurs(textes) {
+  const attendu = lanceurs(textes['porte.sh']);
+  for (const [nom, texte] of Object.entries(textes)) {
+    const lus = lanceurs(texte);
+    assert.equal(lus.length, 1, `${nom} : une seule ligne « lanceurs-porte : … » attendue, en commentaire, ${lus.length} lue(s)`);
+    assert.deepEqual(lus, attendu, `${nom} : mettre la même ligne « lanceurs-porte » que docs/mesures/l155/porte.sh`);
   }
-  assert.doesNotMatch(lire('l155/porte.sh'), /jamais dans une session de lot/i);
+}
+
+// Phrases : CLAUDE.md de L160, puis celle de la revue de L160 (défaut 1), puis une autre de même sens.
+test('reformuler la phrase « qui peut lancer » ne rougit pas ; changer, doubler ou perdre le champ rougit', () => {
+  const porte = lire('l155/porte.sh');
+  const [qui] = lanceurs(porte);
+  const champ = `<!-- lanceurs-porte : ${qui} -->`;
+  const essai = (claude) => () => memesLanceurs({ 'porte.sh': porte, 'CLAUDE.md': claude });
+  for (const phrase of [
+    "le lead, ou un lot dont c'est la demande", "par le lead ou par un lot dont c'est la demande", 'réservé au lead et au lot qui le demande',
+  ]) {
+    const claude = `Remesurer (${phrase}) :\n\`bash docs/mesures/l155/porte.sh\`.\n${champ}\n`;
+    assert.doesNotThrow(essai(claude), phrase);
+    assert.doesNotThrow(essai(claude.replaceAll('\n', '\r\n')), `${phrase}, en CRLF`);
+  }
+  assert.throws(essai('<!-- lanceurs-porte : lead -->\n'), /mettre la même ligne/);
+  assert.throws(essai(`${champ}\n${champ}\n`), /2 lue/);
+  assert.throws(essai("Remesurer (le lead, ou un lot dont c'est la demande)\n"), /0 lue/);
+  assert.throws(essai(`La ligne \`${champ}\` est citée en code.\n`), /0 lue/);
 });

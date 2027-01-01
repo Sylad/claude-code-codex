@@ -683,8 +683,8 @@
       "citation": "garder la commande exacte",
       "citation_verifiee": true,
       "rendu": {
-        "fait": true,
-        "preuve": "docs/etudes/modern-web-guidance-legacy-scan.md:54"
+        "fait": false,
+        "raison": "rien à garder : l'étude n'a jamais contenu la commande exacte, ni à 7ba5ecc ni après correction ; les lignes 56 et 57 disent seulement npm pack, Node 22.23.5, DISABLE_TELEMETRY=1 et réseau coupé (rendu corrigé par L161, défaut 1 de la revue de L68)"
       }
     },
     {
@@ -695,8 +695,8 @@
       "citation": "le sha des fronts",
       "citation_verifiee": true,
       "rendu": {
-        "fait": true,
-        "preuve": "docs/etudes/modern-web-guidance-legacy-scan.md:5"
+        "fait": false,
+        "raison": "rien à garder : l'étude n'a jamais contenu le sha des fronts scannés, ni à 7ba5ecc ni après correction ; le 9eb7c28 de la ligne 5 est celui du dépôt de l'outil (rendu corrigé par L161, défaut 1 de la revue de L68)"
       }
     },
     {

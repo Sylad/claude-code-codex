@@ -1,5 +1,5 @@
 # L155 — qui remesure la porte, et où
-
+<!-- lanceurs-porte : lead, lot-demandeur -->
 > **Suite, 01-01-2027 (L160) : la mesure est faite**, voir `../l160/rapport.md`. Peut désormais la lancer : le lead, ou un
 > lot dont c'est la demande. Le reste de cette page dit l'état au 31-12.
 
