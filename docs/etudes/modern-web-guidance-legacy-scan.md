@@ -12,7 +12,7 @@ configuration de Claude Code, et aucun des deux dépôts n'a été modifié : `g
 
 - **Un skill et un CLI.** Le skill `modern-web-guidance` (environ 205 jetons au chargement) demande à l'agent d'appeler
   `npx -y modern-web-guidance@latest search "<requête>"`, puis `retrieve <id>`. Le CLI renvoie alors un guide (motif
-  moderne, pièges, solution de repli). Le paquet contient 239 fichiers de guides en Markdown, un index d'embeddings
+  moderne, pièges, solution de repli). Le paquet contient 214 fichiers de guides en Markdown, un index d'embeddings
   quantifié et un moteur BM25. La recherche se fait **hors ligne**, sans clé ni appel d'API. Un second skill,
   `chrome-extensions`, est livré à part.
 - **Qui le porte.** Les équipes Chrome, Edge, Firefox et MDN, selon le README. Le dépôt GitHub n'est qu'une copie de
