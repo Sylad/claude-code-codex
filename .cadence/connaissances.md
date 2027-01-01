@@ -25,3 +25,4 @@
 - la remesure réelle sur `dark-blue` relève de L157, distinct de L158 (`.cadence/raf.yaml:1762`). (L158, 2026-12-31)
 - tout commit hors `.cadence/` arrivé dans le dépôt mesuré pendant `porte.sh`, livraison d'un autre lot comprise, rend la mesure « non concluante » (`porte.sh:19` et `:41`). (L157, 2026-12-31)
 - `porte.sh` reconnaît les fichiers de sortie par `/proc` et ne suit qu’un seul étage de tube. (L159, 2026-12-31)
+- sur dark-blue, installer Chromium depuis une copie temporaire inscrit cette copie dans le cache Playwright. L’inscription du dépôt principal reste distincte, décision actée sur main (ac35f5c). (L160, 2027-01-01)
