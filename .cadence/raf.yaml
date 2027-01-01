@@ -1804,6 +1804,13 @@ lots:
     review: { date: 2027-01-01, verdict: "conforme : revue auto 2fd305c170451fed2a00c0dbe4f67f939da54e40 (.cadence/revues/claude-code-codex-L160.md), reporté sur main 5aa791f", commit: 5aa791fa74d31f108b0dace8a52d86d456e5ebb1, time: "12:46", instant: "2027-01-01T11:46:37.538Z" }
     started: 2027-01-01
     finished: 2027-01-01
+  - id: L161
+    title: "Lot à part de l'arbitrage de L160 (.cadence/revues/claude-code-codex-L160.md) : reprendre les 1 défaut(s) « à suivre » de sa relecture, le lot étant entré sans attendre (D-136)"
+    status: todo
+    estimate: 0.3
+    created: 2027-01-01
+    notes:
+      - { date: 2027-01-01, text: "défauts, scénarios et preuves rejouables : /home/sylvain_ladoire/projects/developpeur/.cadence/revues/claude-code-codex-L160.md" }
 acknowledged:
   - { sha: f826a82bbee8f2dca88b22c5626e7c1ed12ab4d0, subject: "chore(L144): skill sync-site-docs retiré, remplacé par docs.articles de cadence (lot « Article <projet> à rafraîchir »)", date: 2026-10-09, reason: "retrait du skill sync-site-docs fait par la vague cadence 2026-10-09-1303 (lot du dépôt cadence, mécanisme docs.articles) ; l'id cité appartient à cadence" }
   - { sha: ce68cfd54f23613f8c1414916140292e1fb5cd2f, subject: "plan: visible: true sur les lots « Revue UX — » (règle raf check de cadence L271)", date: 2026-10-23, reason: "plan seul : pose visible: true sur les revues UX, cite un lot du dépôt cadence" }
